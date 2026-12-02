@@ -24,6 +24,7 @@ agylite CLI ─ route ─ context ─ plan/state ─ verify ─ codebase ─ des
 | Deterministic router | `agylite/routing` | [ROUTING_ARCHITECTURE](ROUTING_ARCHITECTURE.md) |
 | Context engine (L0–L3, budgets, session cache) | `agylite/context` | [CONTEXT_ENGINE](CONTEXT_ENGINE.md) |
 | Project state, plan, decisions, lifecycle | `agylite/project` | [PROJECT_STATE](PROJECT_STATE.md) |
+| Production profiles (product, rule catalogue, plan, launch gate) | `agylite/production` | [PRODUCTION_PROFILES](PRODUCTION_PROFILES.md) |
 | Isolation guard, locks, atomic writes | `agylite/isolation` | [MULTI_PROJECT_ISOLATION](MULTI_PROJECT_ISOLATION.md) |
 | Bundle build, transforms, closure | `agylite/bundle` | [UPSTREAM_BUNDLING](UPSTREAM_BUNDLING.md), [PROVENANCE_SYSTEM](PROVENANCE_SYSTEM.md) |
 | Update, rollback, gc | `agylite/update` | [UPDATE_ROLLBACK](UPDATE_ROLLBACK.md) |

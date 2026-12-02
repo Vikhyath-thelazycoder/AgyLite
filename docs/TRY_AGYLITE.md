@@ -69,6 +69,15 @@ Anything skipped, failed or surprising:
 === END REPORT ===
 ````
 
+## Optional: production rules for a real product
+
+To try the production rules, start a second trial folder with a pitch that has users or money, for example *"Build
+an online store for my handmade candles, India only, COD and UPI. Make the plan."* The session should store the
+product (`agylite product show` → `ecommerce · IN · …`), ask only what it could not tell, run `agylite production
+plan --write`, and leave `docs/PRODUCTION_READINESS.md` with a register row per rule (phase, blocker, test) plus
+`[production]` task rows in the plan. Asked "is it ready to launch?", it must answer with the open blockers from
+`agylite production status`, not "yes". Add the product line, the rule count and the status output to the report.
+
 ---
 
 ## What a good report looks like (for the reviewer)

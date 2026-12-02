@@ -116,6 +116,13 @@ flowchart LR
   within a token budget.
 - **Plan.** Every project has one plan (`docs/IMPLEMENTATION_PLAN.md`). Blocking requirement questions must be
   answered before a task starts, and task status rolls up into its phase.
+- **Production rules.** Describe the product (*"an online store for my candles, India only, COD and UPI"*) and
+  Agylite stores its type, facets and markets (`agylite product detect`), then `agylite production plan --write`
+  puts every security, privacy, reliability, cost and launch rule that product needs into a register
+  (`docs/PRODUCTION_READINESS.md`), `SECURITY.md`, the PRD/TRD, a legal-pages checklist and the plan, each rule with
+  its phase and its test. A static portfolio gets a few dozen rules; a store or a subscription app gets hundreds.
+  `agylite production status` refuses "ready to launch" while a blocker rule is open
+  ([how it works](docs/architecture/PRODUCTION_PROFILES.md)).
 - **Verify.** `agylite verify` runs the tests, type checks, lint and build that the change reaches, and records
   machine-readable evidence. Browser and screenshot "verification" is turned off by policy.
 - **Watch it.** `agylite dashboard --open` shows the Agent Office: one agent per capability, lighting up as it works.
@@ -156,6 +163,7 @@ agylite handoff write --done "…" --left "…" --next "…"       # pause: the 
 |---|---|
 | Routing and context | `route`, `context`, `bootstrap` |
 | Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide` |
+| Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |
 | Engineering | `gates` (acceptance gates) |
 | Testing | `verify`, `test`, `verify exception --reason` |

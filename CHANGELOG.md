@@ -4,6 +4,22 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+### Added
+- Production profiles (D-054): describe the product and Agylite stores its type, facets and markets
+  (`agylite product detect|set|show`), asks only what it cannot tell, and writes every rule that product needs from a
+  479-rule catalogue (security, privacy, reliability, cost, launch; India, EU, UK and US laws) into
+  `docs/PRODUCTION_READINESS.md`, `SECURITY.md`, the PRD/TRD, `docs/LEGAL_AND_POLICIES.md` and the plan, each rule
+  with its phase and its test (`agylite production plan --write`, `--refresh` keeps statuses and notes).
+- `agylite production rules [--module X]` prints the rules for the product or one module's page.
+- `agylite production status`: the launch gate. It lists open blocker rules per phase and exits 1 while any is open;
+  a blocker closes only when done, not applicable, or accepted in writing (reason, control, owner, expiry).
+- Capability `engineering/production-readiness`: readiness, launch, privacy policy, cookie banner, cloud cost, App
+  Store and incident-runbook requests route to it, and new products with users or payments get it in their plan.
+
+### Changed
+- The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
+  are picked by register row.
+
 ## [2.2.1] - 2026-12-02
 
 ### Changed

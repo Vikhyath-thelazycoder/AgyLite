@@ -583,8 +583,9 @@ Still to do:
   - [x] **PP1 — requirement catalogue DONE 2026-12-02.**
   - [x] **PP2 — product detector and intake DONE 2026-12-02.**
   - [x] **PP3 — plan and documents from the profile DONE 2026-12-02.**
-  - [x] **PP4 — capability, routing and the release gate DONE 2026-12-02. ▶ Next: PP6 close** (PP5 is done inside
-        Step 7; details in "Production profiles (PP) — detailed").
+  - [x] **PP4 — capability, routing and the release gate DONE 2026-12-02.**
+  - [x] **PP6 — close DONE 2026-12-02.** Production profiles are complete except PP5, which is done inside Step 7.
+        ▶ Next: the Hallmark audit, then G2 (order below); releasing PP1–PP4 as 2.3.0 needs the owner's word.
   - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
@@ -1545,12 +1546,18 @@ rebuilds the bundle (PP6).
       and gates from PP3 are its security, legal and launch stages; mobile adds Store release; the YouTube and launch
       media domains are optional stages for products that publish video.
 
-### PP6 — Close
-- [ ] `docs/architecture/PRODUCTION_PROFILES.md` (types, facets, markets, catalogue, generation, gate) and links from
+### PP6 — Close · DONE 2026-12-02
+Result: `docs/architecture/PRODUCTION_PROFILES.md`, a row in `TARGET_ARCHITECTURE.md`, one README bullet (and the
+Production row in "All commands"), an optional production section in `TRY_AGYLITE.md`, CHANGELOG "Unreleased". Scratch
+bundle rebuilt in a scratch home (`--no-activate --self-test`): still ff771c6004f8, 0 errors, self-tests pass, its
+registry current. On this machine the live bundle's `registry.yaml` is stale against the new cards (`agylite registry
+check`; doctor and validate do not fail on it); it was left untouched and is rebuilt by the next release or
+`agylite registry build`. 591 tests, validate 25/25, doctor 64/0, adapters current. No paid run.
+- [x] `docs/architecture/PRODUCTION_PROFILES.md` (types, facets, markets, catalogue, generation, gate) and links from
       `docs/architecture/TARGET_ARCHITECTURE.md`; README and `TRY_AGYLITE.md` one paragraph each; CHANGELOG
       "Unreleased".
-- [ ] Free checks green; scratch bundle rebuilt if PP4 changed the bundle; report to the owner.
-- [ ] Paid check: none planned. If the owner wants one, a small "plan quality" suite (four pitches × three arms, on
+- [x] Free checks green; scratch bundle rebuilt if PP4 changed the bundle; report to the owner.
+- [x] Paid check: none run (none planned). If the owner wants one, a small "plan quality" suite (four pitches × three arms, on
       Sonnet 5.5 per the 2026-11-22 rule) with a dry run and cost estimate first; the remaining Step 5 suites are on
       hold until the owner says so.
 
@@ -1622,3 +1629,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-12-02 | PP2 | Product detector and intake: `agylite/production/detect.py` (request words + repository markers → type, also, facets, markets, confidence, evidence, unknown; offline), state `product` + `agylite product detect/set/show` + session line, intake (`product` BLOCKING question with best guess, 6 type questions, the catalogue's 12 decision rules as questions answered through `agylite decide add`), `tests/test_production_detect.py` (22 tests, 43 pitches). ▶ Next: PP3. |
 | 2026-12-02 | PP3 | Plan and documents from the profile: `agylite production plan [--write|--refresh]` writes the gap register (`docs/PRODUCTION_READINESS.md`), SECURITY.md rules by section, PRD/TRD non-functional rows and `docs/LEGAL_AND_POLICIES.md`, each inside `agylite:production` markers, and one `[production]` task row per production phase in the living plan; refresh keeps Status, Where and Note and marks rows that no longer apply N/A. `agylite production rules`. CORE-20 and ABUSE-06 corrected. 12 tests with golden files for four products. ▶ Next: PP4. |
 | 2026-12-02 | PP4 | Capability `engineering/production-readiness` (guide + 49 rule pages in `references/`), routing (`production-readiness`, `new-product-production`; 15 scenarios), hook product line, `agylite production status` launch gate, gate step in `agylite-production`, release and security-test finish lines; risk-acceptance lines now survive `--refresh`. ▶ Next: PP6. |
+| 2026-12-02 | PP6 | Close: `docs/architecture/PRODUCTION_PROFILES.md` + architecture link, README and TRY_AGYLITE paragraphs, CHANGELOG "Unreleased"; scratch bundle still ff771c6004f8 (0 errors); all free checks green; no paid run. ▶ Next: Hallmark audit, then G2. |
