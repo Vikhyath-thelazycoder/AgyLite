@@ -4,6 +4,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.2.1] - 2026-12-02
+
 ### Changed
 - Single plugin (D-055): the Agylite plugin is the only install. The first session start sets up the engine in
   `~/.agylite` from the plugin's own files (the `install.sh` line is now a manual fallback).

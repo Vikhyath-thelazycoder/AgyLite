@@ -580,7 +580,7 @@ Still to do:
         A stopped suite prints its own `--resume` line in the log. No engine or code change between suites (the
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
-  - [ ] **SP — Single plugin (owner 2026-12-02, D-055), NOW, before PP1.** Everything ships inside the Agylite plugin:
+  - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1). ▶ Next: PP1.** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
               background (same lock and log as the auto-update); the launcher's "not set up yet" message becomes "setting
@@ -591,7 +591,8 @@ Still to do:
               telemetry and update check off, no global hooks) and `testing/browser-qa` points there; no skills land in
               `~/.claude/skills`. Removing the old `~/.claude/skills/gstack` install: ask the owner first.
         - [x] SP3 (DONE 2026-12-02; README FAQ on browser verification corrected to D-049 too) one install command in README and CLAUDE.md; `doctor` warns when a separate gstack install remains.
-        - [ ] SP4 release 2.2.1 after tests, validate, doctor and a scratch-HOME plugin-only install pass (ask first).
+        - [x] SP4 (DONE 2026-12-02: v2.2.1 published, bundle ff771c6004f8; plugin-only fresh HOME → v2.2.1, doctor 63/0,
+              validate 24/24, no ~/.claude/skills created) release 2.2.1 after tests, validate, doctor and a scratch-HOME plugin-only install pass (ask first).
   - [ ] **Production profiles (PP) — widened from "Security profiles" (owner 2026-11-19; widened by the owner
         2026-11-27, D-054), right after Step 5b.** Goal: the user describes a product idea, says "make the plan", and
         Agylite works out the product type (static site, content site, web app, e-commerce, marketplace, Android/iOS
@@ -1567,3 +1568,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-11-15 | G1 | Built: Step 5c (questions and chat are not work), `agylite next`, small-change path, `agylite handoff`, announce line. All checks green; bundle ID unchanged; Step 5 dry run still 180 sessions; hook +57 characters, closest prompt 9,579 / 9,600. ▶ Next: Step 5 on the owner's word. |
 | 2026-11-27 | Plan | Owner request: plans for new products must carry the security, privacy, reliability, cost and launch rules of their product type. "Security profiles" widened into **Production profiles (PP0–PP6)**, D-054. PP0 done: owner's playbook stored (`docs/research/production/security-privacy-playbook.md`); 103-item checklist and web research compared (`docs/research/production/production-readiness-gaps.md`: 31 items the playbook lacked, type-specific gaps for e-commerce, marketplaces, mobile, static sites, APIs and AI, dated legal facts). Step 6 legal/cost/app-store/runbook gaps moved into the catalogue; Step 7 takes stages and skips from the stored product type. ▶ Next: PP1 after Step 5b, or earlier on the owner's word. |
 | 2026-12-02 | Release | Step 5b: v2.2.0 published (tag, bundle 983bee4b2e54, scratch install doctor 63/0, validate 24/24). S5-5 fixed (task-notification prompts not routed), S5-3/S5-4 recorded. Paid runs from now on: agent Sonnet 5.5, judge Opus 5.5 (owner). ▶ Next: PP1 requirement catalogue. |
+| 2026-12-02 | Release | SP single plugin (D-055) done and published as v2.2.1 (bundle ff771c6004f8): the plugin sets up its own engine; gstack /qa and browse install inside `~/.agylite/runtimes/gstack`; one install command; doctor warns about a separate gstack install. ▶ Next: PP1 requirement catalogue. |
