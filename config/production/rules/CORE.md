@@ -181,6 +181,7 @@ Stored third-party tokens use authenticated encryption (AES-256-GCM), never CBC,
 
 - Test: A unit test round-trips a token and a tampered ciphertext fails to decrypt.
 - Phase: Accounts
+- Only for: types content-site, web-app, ecommerce, marketplace, mobile-app, api-service
 - Refs: A04
 - Sources: A§3.16, A§3.10
 

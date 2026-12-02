@@ -305,6 +305,8 @@ class TestTemplates(unittest.TestCase):
         "FEATURES.md": ["Feature list"],
         "IMPLEMENTATION_PLAN.md": ["P1 · Foundations", "Change history"],
         "PROJECT_DECISIONS.md": [],
+        "PRODUCTION_READINESS.md": [],   # PP3: the body is the generated block
+        "LEGAL_AND_POLICIES.md": [],
     }
 
     def test_templates_have_spec_20_sections(self):

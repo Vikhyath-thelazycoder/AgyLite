@@ -463,7 +463,10 @@ def _project_cmd(args):
             return 1
         stage = "new" if args.new else "existing" if args.existing else lifecycle.detect_stage(project.root)
         stack = args.stack if args.stack is not None else lifecycle.detect_stack(project.root)
+        old_product = (pstate.load_state(project) or {}).get("product")
         st = pstate.new_state(project, stage, stack)
+        if old_product:   # --force resets state, not the product the user chose (PP3: `init --docs` then writes it)
+            st["product"] = old_product
         written = []
         if args.docs:
             from datetime import date
@@ -484,6 +487,10 @@ def _project_cmd(args):
         from .events import emit
         emit(project, "PROJECT_DETECTED", details={"name": project.name, "origin": project.origin, "stage": stage})
         emit(project, "STATE_UPDATED", details={"change": "project_initialised", "stack": stack, "docs": written})
+        if args.docs and st.get("product"):
+            from .production import plan
+            written += [d for d in plan.write(project, pstate.require_state(project), st["product"])["docs"]
+                        if d not in written]
         print(f"initialised {project.name} ({project.project_id}) as {stage} project; stack: {', '.join(stack) or '—'}")
         for w in written:
             print(f"  + {w}")
@@ -611,6 +618,44 @@ def _product_cmd(args):
         out = {"detected": found, "stored": bool(product),
                **({"kept": "the stored product was set by the user; change it with `agylite product set`"} if keep else {})}
     _print(out, args.json)
+    return 0
+
+
+def _production_cmd(args):
+    """PP3: write the production rules for the stored product into docs/ and the plan; PP1 module pages."""
+    from .production import catalogue, plan
+    from .project import state as pstate
+    if args.production_cmd == "rules":
+        cat = catalogue.load()
+        pages = catalogue.render_pages(cat)
+        if args.module:
+            if args.module not in pages:
+                print(f"unknown module {args.module} (one of: {', '.join(pages)})", file=sys.stderr)
+                return 2
+            print(pages[args.module], end="")
+            return 0
+        product = (pstate.load_state(_project_ref(args)) or {}).get("product")
+        if not product:
+            print("no product stored (run `agylite product detect` or `agylite product set`)", file=sys.stderr)
+            return 1
+        sel = catalogue.select(product, cat)
+        _print({"rules": [{"id": r["id"], "title": r["title"], "phase": r["phase"], "blocker": r["blocker"]}
+                          for r in sel["rules"]], "not_applicable": [m["module"] for m in sel["not_applicable"]]},
+               args.json)
+        return 0
+    project = _project_ref(args)
+    st = pstate.load_state(project)
+    if not st or not st.get("product"):
+        print("no product stored (run `agylite product detect \"<pitch>\"` or `agylite product set …`)", file=sys.stderr)
+        return 1
+    write = args.write or args.refresh
+    result = plan.write(project, st, st["product"], write=write)
+    if write and (result["docs"] or result["plan"]):
+        from .events import emit
+        emit(project, "STATE_UPDATED", details={"change": "production_plan", "docs": result["docs"],
+                                                "plan": result["plan"]})
+    _print({**result, "written": write, **({} if write else {"write_with": "agylite production plan --write"})},
+           args.json)
     return 0
 
 
@@ -1643,6 +1688,17 @@ def build_parser():
     project_arg(q)
     project_arg(psub.add_parser("show", help="Print the stored product"))
     p.set_defaults(func=_guarded(_product_cmd))
+
+    p = sub.add_parser("production", help="Production rules for the stored product: plan and documents (PP3), rule pages")
+    psub = p.add_subparsers(dest="production_cmd", required=True)
+    q = psub.add_parser("plan", help="Preview, or with --write add the rules to docs/ and the living plan")
+    q.add_argument("--write", action="store_true", help="Write the documents and plan rows (inside markers only)")
+    q.add_argument("--refresh", action="store_true", help="Same as --write: add new rules, keep every status and note")
+    project_arg(q)
+    q = psub.add_parser("rules", help="One module's rule page (--module SHOP), or the rules selected for the product")
+    q.add_argument("--module", help="Module id, e.g. AUTH, SHOP, PRIV-IN")
+    project_arg(q)
+    p.set_defaults(func=_guarded(_production_cmd))
 
     p = sub.add_parser("state", help="Compact project state (cheap read)")
     project_arg(p)

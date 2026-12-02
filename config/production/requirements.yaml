@@ -182,6 +182,7 @@ modules:
         rule: Stored third-party tokens use authenticated encryption (AES-256-GCM), never CBC, with the key in the secret store; provider encryption at rest is on.
         test: A unit test round-trips a token and a tampered ciphertext fails to decrypt.
         phase: accounts
+        types: [content-site, web-app, ecommerce, marketplace, mobile-app, api-service]  # a static site stores no tokens
         refs: [A04]
         sources: [A§3.16, A§3.10]
       - id: CORE-21
@@ -665,6 +666,7 @@ modules:
         title: CAPTCHA on every public form
         rule: Every public form has a CAPTCHA verified on the server (token used once, hostname and action checked), a hidden honeypot and per-address and per-email limits, before any email is sent or row written.
         test: A submission with a reused token, a filled honeypot or no token is refused and writes nothing.
+        phase: foundations   # forms exist from the first build, before accounts
         types: [+static-site]
         refs: [API6]
         sources: [A§3.5]

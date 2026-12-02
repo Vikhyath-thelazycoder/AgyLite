@@ -581,8 +581,9 @@ Still to do:
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
   - [x] **PP1 — requirement catalogue DONE 2026-12-02.**
-  - [x] **PP2 — product detector and intake DONE 2026-12-02. ▶ Next: PP3 plan and documents from the profile** (details
-        in "Production profiles (PP) — detailed").
+  - [x] **PP2 — product detector and intake DONE 2026-12-02.**
+  - [x] **PP3 — plan and documents from the profile DONE 2026-12-02. ▶ Next: PP4 capability, routing and the release
+        gate** (details in "Production profiles (PP) — detailed").
   - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
@@ -1466,8 +1467,22 @@ never overwrites a product the user set; `product set` replaces a list it is giv
       site, "an app for my gym" asks web or mobile); repository-marker tests on small fixture folders; the question
       appears only when needed and only once.
 
-### PP3 — Plan and documents from the profile
-- [ ] `agylite production plan [--write] [--refresh]`, also run by `agylite project init --docs` when a product is
+### PP3 — Plan and documents from the profile · DONE 2026-12-02
+Result: `agylite/production/plan.py`, `agylite production plan [--write|--refresh]` and `agylite production rules
+[--module M]` (moved up from PP4: SECURITY.md points to it, and the rule pages are not in the user's project), two new
+templates (PRODUCTION_READINESS.md, LEGAL_AND_POLICIES.md). Register rows use the rule IDs (stable across refreshes),
+columns `ID | Requirement | Status | Where | Phase | Blocker | Test | Note`. Deviations: the living plan gets no marker
+block (a marker inside a phase would break the task table and `plan index`); it gets one `[production] <phase> rules:`
+task row per production phase, added with `plan add-task`'s code into the user's phase whose name carries the phase
+word ("Accounts and billing" takes Accounts; "after launch" is not "launch") or into a new `Production: <phase>` phase,
+and a refresh rewrites only that row's rule list and acceptance cells, never its status. SECURITY.md, PRD.md and TRD.md
+get their block appended after the user's sections instead of replacing the prompts (the prompts are user text).
+`--refresh` is the same as `--write` (both keep statuses). A rule that stops applying is marked `N/A` with "not
+applicable (product changed on <date>)"; it returns to MISSING if it applies again. `init --docs --force` keeps a stored
+product and writes its blocks. Catalogue fixes found by the static golden: CORE-20 limited to types that store tokens,
+ABUSE-06 moved to foundations, so a static site gets no Accounts phase. `tests/test_production_plan.py` (12 tests,
+golden summaries in `tests/fixtures/production/`, regenerate with `UPDATE_GOLDEN=1`).
+- [x] `agylite production plan [--write] [--refresh]`, also run by `agylite project init --docs` when a product is
       stored: selects the rules (PP1) for the product (PP2) and writes, each inside
       `<!-- agylite:production:start -->` / `end` markers so text outside them is never touched:
       - `docs/PRODUCTION_READINESS.md` (new template): the gap register in A §9 form (`ID | Requirement | Status |
@@ -1483,10 +1498,10 @@ never overwrites a product the user set; `product set` replaces a list it is giv
       - `docs/LEGAL_AND_POLICIES.md` (new template): pages to publish per type and market (privacy, terms, refund and
         cancellation, cookies, grievance officer, imprint, store listing and privacy forms) with their must-contain
         lines and the "not legal advice, confirm" header.
-- [ ] `--refresh` adds rules that became applicable (new facet, new catalogue rows) and never resets a row's status
+- [x] `--refresh` adds rules that became applicable (new facet, new catalogue rows) and never resets a row's status
       or deletes a user's note; a removed facet marks its rows "not applicable (facet removed on <date>)" instead of
       deleting them.
-- [ ] Tests `tests/test_production_plan.py`, golden files for four products: static portfolio (IN), Indian D2C store
+- [x] Tests `tests/test_production_plan.py`, golden files for four products: static portfolio (IN), Indian D2C store
       with COD and UPI, EU B2B SaaS with an AI feature, Android + iOS subscription app (IN + US). Checks: expected
       modules present or absent, every row has phase and test, second run changes nothing, text outside the markers
       survives, a row marked done stays done after `--refresh`.
@@ -1589,3 +1604,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-12-02 | PP1 | Requirement catalogue: `config/production/{profiles,requirements}.yaml` (479 rules, 49 modules, matrix for 9 types), `agylite/production/catalogue.py` (load, validate, select, pages), 49 generated module pages in `config/production/rules/` (written by `agylite registry cards`), validate check `production-catalogue`, `tests/test_production_catalogue.py` (18 tests: real file, A §3–6/§11 and B 1–103 coverage, OWASP Top 10/API/LLM refs, broken fixtures, selection). ▶ Next: PP2. |
 | 2026-12-02 | Release | SP single plugin (D-055) done and published as v2.2.1 (bundle ff771c6004f8): the plugin sets up its own engine; gstack /qa and browse install inside `~/.agylite/runtimes/gstack`; one install command; doctor warns about a separate gstack install. ▶ Next: PP1 requirement catalogue. |
 | 2026-12-02 | PP2 | Product detector and intake: `agylite/production/detect.py` (request words + repository markers → type, also, facets, markets, confidence, evidence, unknown; offline), state `product` + `agylite product detect/set/show` + session line, intake (`product` BLOCKING question with best guess, 6 type questions, the catalogue's 12 decision rules as questions answered through `agylite decide add`), `tests/test_production_detect.py` (22 tests, 43 pitches). ▶ Next: PP3. |
+| 2026-12-02 | PP3 | Plan and documents from the profile: `agylite production plan [--write|--refresh]` writes the gap register (`docs/PRODUCTION_READINESS.md`), SECURITY.md rules by section, PRD/TRD non-functional rows and `docs/LEGAL_AND_POLICIES.md`, each inside `agylite:production` markers, and one `[production]` task row per production phase in the living plan; refresh keeps Status, Where and Note and marks rows that no longer apply N/A. `agylite production rules`. CORE-20 and ABUSE-06 corrected. 12 tests with golden files for four products. ▶ Next: PP4. |

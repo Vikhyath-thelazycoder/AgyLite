@@ -54,7 +54,7 @@ Webhooks check the signature first and no limit can drop real payment events.
 Every public form has a CAPTCHA verified on the server (token used once, hostname and action checked), a hidden honeypot and per-address and per-email limits, before any email is sent or row written.
 
 - Test: A submission with a reused token, a filled honeypot or no token is refused and writes nothing.
-- Phase: Accounts
+- Phase: Foundations
 - Only for: types +static-site
 - Refs: API6
 - Example: Cloudflare Turnstile
