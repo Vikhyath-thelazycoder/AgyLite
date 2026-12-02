@@ -580,7 +580,9 @@ Still to do:
         A stopped suite prints its own `--resume` line in the log. No engine or code change between suites (the
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
-  - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1). ▶ Next: PP1.** Everything ships inside the Agylite plugin:
+  - [x] **PP1 — requirement catalogue DONE 2026-12-02. ▶ Next: PP2 product detector and intake** (details in
+        "Production profiles (PP) — detailed").
+  - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
               background (same lock and log as the auto-update); the launcher's "not set up yet" message becomes "setting
@@ -1407,26 +1409,32 @@ subscription app gets the mobile, store and subscription modules instead of the 
       marked *confirm* (gaps doc §3.2–3.3).
 - [x] Product types, facets, markets, the module matrix, intake questions and defaults (gaps doc §2, §4–6).
 
-### PP1 — Requirement catalogue (one source of truth)
-- [ ] `config/production/profiles.yaml`: types (`static-site, content-site, web-app, ecommerce, marketplace,
+### PP1 — Requirement catalogue (one source of truth) · DONE 2026-12-02
+Result: 479 rules in 49 modules (above the 350–450 estimate: the 20 attacks, the 21-line quick list and the pentest
+findings are rows of their own, ATK/QUICK/PT). Deviations: the module pages are written to `config/production/rules/`
+(the capability folder would fail the registry structure check before PP4 adds its card; PP4 changes `PAGES_DIR`);
+two facets added to gaps doc §2.2 (`rag` for AI-RAG, `public-api` for the API module's ○ cells); a `SERVER` module
+(A 3.4 API baseline) so static sites skip it; B items outside gaps doc §3.1 are mapped by section range in
+`b_covered_by` (B's titles were never stored). `types: [+x]` adds a ◐ type without restricting the rule.
+- [x] `config/production/profiles.yaml`: types (`static-site, content-site, web-app, ecommerce, marketplace,
       mobile-app, api-service, cli-or-library, browser-extension`), facets (gaps doc §2.2), markets (`IN, EU, UK, US,
       global`), the phase list (A §1 + `Store release` + the `Payments` gate), the module matrix (gaps doc §4: ● always,
       ○ by facet, – with a reason and a recheck trigger), detection signals (words and repository markers, used by PP2).
-- [ ] `config/production/requirements.yaml`: one entry per rule. Fields: `id` (`<MODULE>-<nn>`), `module`, `title`,
+- [x] `config/production/requirements.yaml`: one entry per rule. Fields: `id` (`<MODULE>-<nn>`), `module`, `title`,
       `rule` (one or two plain sentences), `test` (how it is proved: a test, a scan, a manual check with evidence),
       `phase`, `blocker` (bool), `types`, `facets`, `markets`, `refs` (ASVS / MASVS / OWASP Top 10, API, LLM IDs),
       `sources` (A §, B #, C link key), optional `decision` + `question` (A's *decision* items), `confirm` (bool) and
       `checked` (date) for legal or dated rows, `example` (stack names only here).
       Content: every rule of A §3–6 and §11 (the 20 attacks and the 3.15 quick list as rows; 3.16 as `refs`), the 31
       rows from B, every row of gaps doc §3.2, the dated facts of §3.3. Expect 350–450 rules.
-- [ ] Agent-facing pages generated from the YAML, one per module: `capabilities/engineering/production-readiness/
+- [x] Agent-facing pages generated from the YAML, one per module: `capabilities/engineering/production-readiness/
       references/<module>.md` (rule, test, phase, sources; generated header "do not edit"). The generator runs with
       the existing card-docs generation and `validate` fails when a page is stale.
-- [ ] `agylite/production/catalogue.py`: load, validate, select (`select(product) → rules + not-applicable modules`).
-- [ ] `agylite validate` check `production-catalogue`: unique IDs; every rule has `test`, `phase` and `sources`;
+- [x] `agylite/production/catalogue.py`: load, validate, select (`select(product) → rules + not-applicable modules`).
+- [x] `agylite validate` check `production-catalogue`: unique IDs; every rule has `test`, `phase` and `sources`;
       phases, types, facets and markets are known; every ● or ○ cell of the matrix has at least one rule; `confirm`
       rows have `checked`; **warning** when `checked` is older than 183 days (laws move); stack names only in `example`.
-- [ ] Tests `tests/test_production_catalogue.py`: the checks above on the real file and on broken fixtures; coverage
+- [x] Tests `tests/test_production_catalogue.py`: the checks above on the real file and on broken fixtures; coverage
       test that every A section heading of §3–6 and §11 and every B item number 1–103 is referenced by at least one rule
       or listed in an explicit "covered by" map.
 
@@ -1568,4 +1576,5 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-11-15 | G1 | Built: Step 5c (questions and chat are not work), `agylite next`, small-change path, `agylite handoff`, announce line. All checks green; bundle ID unchanged; Step 5 dry run still 180 sessions; hook +57 characters, closest prompt 9,579 / 9,600. ▶ Next: Step 5 on the owner's word. |
 | 2026-11-27 | Plan | Owner request: plans for new products must carry the security, privacy, reliability, cost and launch rules of their product type. "Security profiles" widened into **Production profiles (PP0–PP6)**, D-054. PP0 done: owner's playbook stored (`docs/research/production/security-privacy-playbook.md`); 103-item checklist and web research compared (`docs/research/production/production-readiness-gaps.md`: 31 items the playbook lacked, type-specific gaps for e-commerce, marketplaces, mobile, static sites, APIs and AI, dated legal facts). Step 6 legal/cost/app-store/runbook gaps moved into the catalogue; Step 7 takes stages and skips from the stored product type. ▶ Next: PP1 after Step 5b, or earlier on the owner's word. |
 | 2026-12-02 | Release | Step 5b: v2.2.0 published (tag, bundle 983bee4b2e54, scratch install doctor 63/0, validate 24/24). S5-5 fixed (task-notification prompts not routed), S5-3/S5-4 recorded. Paid runs from now on: agent Sonnet 5.5, judge Opus 5.5 (owner). ▶ Next: PP1 requirement catalogue. |
+| 2026-12-02 | PP1 | Requirement catalogue: `config/production/{profiles,requirements}.yaml` (479 rules, 49 modules, matrix for 9 types), `agylite/production/catalogue.py` (load, validate, select, pages), 49 generated module pages in `config/production/rules/` (written by `agylite registry cards`), validate check `production-catalogue`, `tests/test_production_catalogue.py` (18 tests: real file, A §3–6/§11 and B 1–103 coverage, OWASP Top 10/API/LLM refs, broken fixtures, selection). ▶ Next: PP2. |
 | 2026-12-02 | Release | SP single plugin (D-055) done and published as v2.2.1 (bundle ff771c6004f8): the plugin sets up its own engine; gstack /qa and browse install inside `~/.agylite/runtimes/gstack`; one install command; doctor warns about a separate gstack install. ▶ Next: PP1 requirement catalogue. |

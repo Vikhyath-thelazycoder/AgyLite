@@ -153,6 +153,16 @@ def run(root: Path, online=False, unittests=True) -> int:
             "Forbidden files in the bundle plan: " + ", ".join(_forbidden_bundled(root)[:3]))
     r.end_section()
 
+    r.section("🏭 Production Catalogue (production-catalogue, PP1)")
+    from ..production import catalogue
+    errors, warnings = catalogue.problems(root=root)
+    r.check(not errors, f"Requirement catalogue valid: {len(catalogue.load(root)['rules']) if not errors else 0} rules, "
+            "matrix covered, sources known, module pages current",
+            f"{len(errors)} catalogue problems: " + "; ".join(errors[:3]))
+    for w in warnings[:5]:
+        r.warn(w)
+    r.end_section()
+
     r.section("✍️  Skill Quality (Agylite's own entry skills and agents)")
     from . import skill_quality
     try:

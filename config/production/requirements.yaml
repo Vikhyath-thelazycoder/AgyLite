@@ -1,0 +1,3112 @@
+# Production requirement catalogue: one entry per rule, the single source of truth (plan PP1, D-054).
+# Modules, types, facets, markets and phases: profiles.yaml. Agent pages are generated from this file into
+# config/production/rules/<MODULE>.md by `agylite registry cards`; `agylite validate` fails when they are stale.
+#
+# Rule fields: id (<MODULE>-<nn>), title, rule (one or two plain sentences), test (how it is proved), phase,
+# blocker, sources (A§<section> playbook, B#<n> 103-item checklist cited by number only, C:<key> below),
+# optional: types, facets, markets, refs (OWASP Top 10 A01..A10, API1..API10, LLM01..LLM10, ASVS-Vn, MASVS-<GROUP>),
+# decision + question (the playbook's *decision* items), confirm + checked (legal or dated rows), example (the only
+# place for stack and provider names).
+# A module's `defaults` fill missing fields of its rules. `types` restricts a rule to the named types; `+type` instead
+# adds a type whose matrix cell is ◐ (only rules that name it) and keeps every default type.
+#
+# Not legal advice: every row with `confirm: true` must be checked against the current official text when used.
+
+version: 1
+
+c_sources:
+  general: General practice or general knowledge, not re-checked on the web (gaps doc §3.2, "C (general practice)")
+  owasp-asvs: https://owasp.org/www-project-application-security-verification-standard/
+  owasp-masvs: https://github.com/OWASP/owasp-masvs/releases
+  pci-saq-a: https://blog.report-uri.com/pci-dss-4-0-1-saq-a-and-client-side-security-a-plain-english-faq/
+  pci-643: https://blog.report-uri.com/pci-dss-4-0-1-and-requirements-6-4-3-and-11-6-1-what-changed-for-payment-page-scripts/
+  stripe-card-testing: https://stripe.com/resources/more/checkout-fraud
+  play-target-api: https://support.google.com/googleplay/android-developer/answer/11926878?hl=en
+  android-16kb: https://developer.android.com/16kb-page-size
+  play-closed-testing: https://support.google.com/googleplay/android-developer/answer/14151465?hl=en
+  android-dev-verification: https://android-developers.googleblog.com/2026/03/android-developer-verification.html
+  apple-account-deletion: https://developer.apple.com/support/offering-account-deletion-in-your-app
+  apple-required-reason: https://developer.apple.com/tutorials/data/documentation/bundleresources/describing-use-of-required-reason-api.md
+  apple-us-guidelines: https://www.macrumors.com/2025/05/01/apple-updates-u-s-app-review-guidelines-epic/
+  age-signal-laws: https://www.wiley.law/alert-State-App-Store-Accountability-Acts-Introduce-New-Obligations-for-App-Developers
+  dpdp-rules: https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf
+  rbi-coft: https://website.rbi.org.in/web/rbi/-/notifications/tokenisation-card-transactions-permitting-card-on-file-tokenisation-coft-services-12159
+  rbi-auth-2025: https://website.rbi.org.in/web/rbi/-/press-releases/rbi-issues-directions-on-framework-on-authentication-mechanisms-for-digital-payment-transactions
+  ecom-rules-2020: https://khaitanco.com/thought-leaderships/Stricter-Regulations-on-E-Commerce-The-Consumer-Protection-E-Commerce-Rules-2020
+  ecom-amend-2026: https://www.khaitanco.com/sites/default/files/2026-09/Ergo_E-Commerce%20Amendment%20Rules_18%20September%202026.pdf
+  eu-ai-act-50: https://artificialintelligenceact.eu/transparency-rules-article-50/
+  eu-cra: https://digital-strategy.ec.europa.eu/en/policies/cra-reporting
+  eaa: https://www.twobirds.com/en/insights/2025/a-guide-to-navigating-the-european-accessibility-act-for-online-retailers-service-providers-and-plat
+
+# Source B items not cited by a rule's `sources`. B's text is not stored; items outside gaps doc §3.1 are mapped by the
+# section range the gaps doc gives them (§3.1 intro and the §4 module column), to the module whose rules cover them.
+b_covered_by:
+  - {items: "1, 4, 6-8, 12, 14", module: DATA, note: "data-layer items A covers (indexes, validation, backups, transactions)"}
+  - {items: "15-16, 18, 29", module: PERF, note: "speed items A covers (measure first, caching, queries)"}
+  - {items: "21-24, 27-28, 35-38, 41-42, 44", module: OPS, note: "run-time items A covers (retries, queues, health, logs, alerts, switches)"}
+  - {items: "48-53, 55-57, 59-62", module: CORE, note: "security items A covers (validation, injection, XSS, CSRF, CORS, SSRF, headers, secrets)"}
+  - {items: "63-68, 73", module: DEV, note: "delivery items A covers (environments, CI, reviews, infrastructure as code)"}
+  - {items: "76-80", module: EMAIL, note: "email and notification items A covers"}
+  - {items: "82-83", module: TAX, note: "invoice items A covers"}
+  - {items: "84-89", module: PRIV, note: "privacy items A covers (consent, deletion, export, retention)"}
+  - {items: "91-93, 98-99", module: AI, note: "AI items A covers (prompt injection, spend caps, evals, hallucination)"}
+
+modules:
+  CORE:
+    defaults: {phase: foundations, blocker: true}
+    rules:
+      - id: CORE-01
+        title: Secrets only in the secret store
+        rule: Secrets live in the platform's secret store, never in code, chat, logs, screenshots or browser bundles; local development uses an ignored env file with test keys.
+        test: Secret scan of the tree and full history is clean; the built frontend bundle is grepped for key prefixes and holds none.
+        types: [+cli-or-library, +browser-extension]
+        refs: [A04, ASVS-V13]
+        sources: [A§3.3]
+      - id: CORE-02
+        title: Separate keys per environment
+        rule: Every environment has its own keys, and the database service key is used only on the server.
+        test: The environment list shows distinct keys per environment; a search of client code finds no service key name.
+        sources: [A§3.3]
+      - id: CORE-03
+        title: Secret scanning in CI
+        rule: Secret scanning runs on every commit and once over the full history.
+        test: The CI log shows the scanner on the last commit and a full-history run with no findings.
+        types: [+cli-or-library, +browser-extension]
+        sources: [A§3.3, A§3.12]
+        example: Gitleaks
+      - id: CORE-04
+        title: No key reaches the frontend
+        rule: A feature that needs a paid API calls it from the server behind limits and a spending cap.
+        test: The bundle check of CORE-01 passes and each paid API call site is a server route.
+        sources: [A§3.3]
+      - id: CORE-05
+        title: Rotate keys at handover and after exposure
+        rule: Every key is rotated at handover and after any suspected exposure, with a written runbook.
+        test: The rotation runbook exists and its last run is logged with a date.
+        phase: launch
+        blocker: false
+        sources: [A§3.3]
+      - id: CORE-06
+        title: Security headers on every response
+        rule: Every response carries a strict Content-Security-Policy with frame-ancestors 'none', HSTS with includeSubDomains once the domain is final, nosniff, a strict-origin-when-cross-origin referrer policy and a Permissions-Policy that turns off unused device features.
+        test: A header check on the home page, a signed-in page, an API route and an error page shows every header.
+        refs: [A02, ASVS-V3]
+        sources: [A§3.5]
+      - id: CORE-07
+        title: HTTPS forced
+        rule: Every http request gets a 301 to https, TLS 1.2 or later, Secure cookies and no mixed content.
+        test: curl of the http address returns 301 to https; a TLS scan shows no version below 1.2; the browser console shows no mixed-content warning.
+        refs: [A02, A04]
+        sources: [A§3.5]
+      - id: CORE-08
+        title: XSS protections
+        rule: Framework escaping everywhere, strict CSP, rich text cleaned with an allow-list and raw HTML off in structured content.
+        test: An XSS payload list is sent through every text field and rendered page and nothing executes.
+        refs: [A05]
+        sources: [A§3.5]
+      - id: CORE-09
+        title: Dependencies locked and scanned
+        rule: Lockfiles committed, automated vulnerability alerts on, upgrades reviewed and dependency scans in CI; high and critical findings block merge.
+        test: CI shows the dependency scan on the last commit with no open high or critical finding.
+        types: [+cli-or-library, +browser-extension]
+        refs: [A03, A06]
+        sources: [A§3.5, A§3.12]
+        example: Trivy, Dependabot, Renovate
+      - id: CORE-10
+        title: Static analysis in CI
+        rule: Static analysis for injection, missing checks and weak crypto runs on every pull request.
+        test: The CI log shows the static analyser on the last pull request with no open high finding.
+        types: [+cli-or-library]
+        sources: [A§3.12]
+        example: Semgrep CE
+      - id: CORE-11
+        title: Container image scan
+        rule: Every container image is scanned for vulnerabilities and licences before deploy.
+        test: The CI log shows the image scan for the deployed image digest.
+        blocker: false
+        sources: [A§3.12]
+        example: Trivy
+      - id: CORE-12
+        title: Supply chain hygiene
+        rule: Lockfile installs, CI actions pinned to commit SHAs with a read-only token, a protected main branch, automated update pull requests, and new packages checked for age, maintainers and lookalike names.
+        test: The workflow files pin every action to a 40-character SHA; branch protection is on; the new-package checklist is in the pull request template.
+        types: [+cli-or-library, +browser-extension]
+        refs: [A03, A08]
+        sources: [A§3.16]
+      - id: CORE-13
+        title: Verification level chosen
+        rule: Pick an OWASP ASVS 5.0 level (L1 for sites and simple apps, L2 for anything with accounts, money or personal data) and map the register rows to its chapters.
+        test: The security document names the level and the register has an ASVS column filled for every security row.
+        phase: prep
+        blocker: false
+        sources: [C:owasp-asvs]
+      - id: CORE-14
+        title: Third-party script inventory
+        rule: Every script on a page is listed with owner and purpose, loaded only from hosts the CSP allows, with Subresource Integrity where the file is static.
+        test: The inventory matches the scripts a browser loads on each page template; static files carry integrity attributes.
+        sources: [C:pci-643, A§3.16]
+      - id: CORE-15
+        title: Exposed files never served
+        rule: .git, .env, backups, source maps and config files are never served.
+        test: A request for each path on production returns 404.
+        refs: [A02]
+        sources: [A§3.16]
+      - id: CORE-16
+        title: Default and shared credentials removed
+        rule: No default or shared credentials anywhere; every staff and provider account is personal with MFA.
+        test: The access list shows one named person per account and MFA on each.
+        refs: [A07]
+        sources: [A§3.16]
+      - id: CORE-17
+        title: Domain protection
+        rule: The domain has registrar lock, auto-renew, MFA on the registrar account and CAA records.
+        test: A WHOIS shows the lock; the registrar shows auto-renew and MFA; a DNS lookup shows CAA records.
+        phase: prep
+        types: [static-site, content-site, web-app, ecommerce, marketplace, mobile-app, api-service]
+        sources: [C:general]
+      - id: CORE-18
+        title: Subdomain takeover prevented
+        rule: No DNS record is left pointing at a removed service; DNSSEC on where the registrar supports it.
+        test: Every CNAME and A record resolves to a service the project owns; the DNS review is dated.
+        blocker: false
+        sources: [A§3.16]
+      - id: CORE-19
+        title: Licence check in CI
+        rule: A licence check runs in CI and refuses GPL or AGPL code in a closed product unless its terms were accepted in writing.
+        test: The CI log shows the licence check with no refused licence.
+        types: [+cli-or-library, +browser-extension]
+        blocker: false
+        sources: [A§6.1, A§1]
+      - id: CORE-20
+        title: Encryption for stored tokens
+        rule: Stored third-party tokens use authenticated encryption (AES-256-GCM), never CBC, with the key in the secret store; provider encryption at rest is on.
+        test: A unit test round-trips a token and a tampered ciphertext fails to decrypt.
+        phase: accounts
+        refs: [A04]
+        sources: [A§3.16, A§3.10]
+      - id: CORE-21
+        title: Cryptographic randomness
+        rule: Every token, ID and code comes from a cryptographic random source; a lint rule refuses Math.random outside visual effects.
+        test: The lint rule is on and a search finds no Math.random in token or ID code.
+        refs: [A04]
+        sources: [A§3.10]
+      - id: CORE-22
+        title: Signed or pinned dependencies and builds
+        rule: Untrusted data is never deserialised into objects or code, and releases come only from CI with pinned dependencies.
+        test: A search finds no unsafe deserialiser on request data; the release log shows CI as the only publisher.
+        types: [+cli-or-library]
+        refs: [A08]
+        sources: [A§3.16]
+
+  SERVER:
+    defaults: {phase: foundations, blocker: true}
+    rules:
+      - id: SERVER-01
+        title: Auth by default on every route
+        rule: Every API route needs a verified session unless it is on one reviewed public list; CI fails on a route in neither list.
+        test: A test walks every route signed out and expects 401 for everything not on the public list.
+        refs: [A01, API5, ASVS-V8]
+        sources: [A§3.4]
+      - id: SERVER-02
+        title: Parameterized queries only
+        rule: Only the query builder or SQL with bound parameters; user input is never joined into SQL, filter strings or EXECUTE, and dynamic SQL in functions uses identifier and literal quoting.
+        test: Static analysis rule for string-built SQL passes; an injection payload list against every filter returns no extra rows.
+        refs: [A05]
+        sources: [A§3.4]
+      - id: SERVER-03
+        title: Schema validation that refuses unknown keys
+        rule: Every route validates its body with a fixed schema that refuses unknown keys and __proto__, constructor and prototype; request JSON is never deep-merged.
+        test: A test sends an unknown key and a __proto__ key to each route and gets 400.
+        refs: [A05]
+        sources: [A§3.4]
+      - id: SERVER-04
+        title: Input caps and output escaping
+        rule: Schemas set length caps and allowed characters where it matters; output is escaped and rich text cleaned with an allow-list.
+        test: Over-length input is refused with 400; the XSS list of CORE-08 passes.
+        sources: [A§3.4]
+      - id: SERVER-05
+        title: Body size limits
+        rule: Every route has a body size limit (64 KB JSON unless the route needs more).
+        test: A test posts a body one byte over the limit and gets 413.
+        sources: [A§3.4]
+      - id: SERVER-06
+        title: No state change over GET; CSRF defence
+        rule: No change over GET, an Origin check on every change request and a CSRF token where cookies authenticate.
+        test: A change request with a foreign Origin is refused; a GET to each change route does nothing.
+        sources: [A§3.4, A§3.5]
+      - id: SERVER-07
+        title: CORS allow-list
+        rule: Browsers are answered only from the project's own listed addresses, never *, with credentials only for those; webhooks and health checks accept no browser calls.
+        test: A preflight from a foreign origin gets no allow header; the allow list in config matches the documented addresses.
+        refs: [API8]
+        sources: [A§3.4]
+      - id: SERVER-08
+        title: Idempotency keys
+        rule: Paid or state-changing POSTs require an Idempotency-Key, one per user intent, and buttons disable while a request runs.
+        test: The same request sent twice with one key changes state once.
+        phase: accounts
+        sources: [A§3.4]
+      - id: SERVER-09
+        title: Stable error shape
+        rule: Errors return code, message, requestId and optional retryAfter, with no stack traces or provider details.
+        test: Forced errors on each route return the shape and no internal text.
+        refs: [A10]
+        sources: [A§3.4]
+      - id: SERVER-10
+        title: Cursor pagination with a maximum
+        rule: Every list uses cursor pagination with a maximum page size.
+        test: Asking for a page above the maximum returns the maximum.
+        blocker: false
+        refs: [API4]
+        sources: [A§3.4, A§5]
+      - id: SERVER-11
+        title: Request IDs end to end
+        rule: Every response carries a request ID that follows the request into worker logs.
+        test: One request's ID is found in the API log and the worker log of the job it started.
+        blocker: false
+        sources: [A§3.4]
+      - id: SERVER-12
+        title: Health check
+        rule: A health route returns status, version and a quick database check, with no secrets or user data, rate-limited and never cached.
+        test: The route answers in under a second, sends no-store and holds no secret or personal field.
+        blocker: false
+        sources: [A§3.4]
+      - id: SERVER-13
+        title: No debug in production
+        rule: Production mode on, no public source maps, debug flags and test switches off, live keys only in production and dev-only pages removed or staff-only.
+        test: A request for a source map returns 404; a forced error shows a plain message and request ID; the config check lists every debug flag off.
+        refs: [A02]
+        sources: [A§3.4]
+      - id: SERVER-14
+        title: Search requests debounced and cancelled
+        rule: Search waits for typing to stop (about 300 ms) and cancels the previous request.
+        test: A browser test types a word and sees one request.
+        phase: core
+        blocker: false
+        sources: [A§3.4]
+      - id: SERVER-15
+        title: Route and host inventory
+        rule: One list of every route and host; old API versions and preview hosts are removed or locked with noindex; staging holds no production data.
+        test: The list matches the router's routes and the DNS records; staging data is checked for real customer rows.
+        phase: hardening
+        refs: [API9]
+        sources: [A§3.16]
+      - id: SERVER-16
+        title: Outside API responses are untrusted
+        rule: Responses from payment, AI, media and social APIs are validated with schemas before use.
+        test: A test feeds a malformed provider response and the app refuses it without crashing.
+        phase: core
+        refs: [API10]
+        sources: [A§3.16]
+      - id: SERVER-17
+        title: Responses return only needed fields
+        rule: Responses return only the fields each screen needs, never whole rows.
+        test: A response snapshot test per route shows no internal or other-user field.
+        refs: [API3]
+        sources: [A§3.16]
+
+  SITE:
+    defaults: {phase: foundations, blocker: true}
+    rules:
+      - id: SITE-01
+        title: Forms through a server function
+        rule: Forms post to a server function with CAPTCHA, a honeypot and limits; no form-to-email service that exposes the address.
+        test: A bot submission without a CAPTCHA token is refused; the page source holds no email address.
+        sources: [A§3.5, C:general]
+      - id: SITE-02
+        title: Hosting config as code
+        rule: HTTPS, headers and redirects are configured in a file in the repository, not by hand in a console.
+        test: The repository holds the host's config file and a header check matches it.
+        blocker: false
+        sources: [A§3.5]
+        example: _headers, vercel.json, netlify.toml
+      - id: SITE-03
+        title: Null email policy for domains that send no mail
+        rule: A domain that sends no email publishes SPF v=spf1 -all, DMARC p=reject and a null MX.
+        test: DNS lookups show the three records.
+        blocker: false
+        sources: [C:general]
+      - id: SITE-04
+        title: Redirect map when replacing a site
+        rule: When an old site is replaced, every old address gets a 301 to its new address.
+        test: A crawl of the old sitemap returns 301 to a live page for every address.
+        phase: launch
+        blocker: false
+        sources: [C:general]
+      - id: SITE-05
+        title: Search basics
+        rule: Titles, descriptions, canonical addresses, sitemap, robots, structured data and noindex on private and staging pages.
+        test: An SEO audit of the main templates shows each field; staging returns noindex.
+        phase: launch
+        blocker: false
+        sources: [A§11]
+      - id: SITE-06
+        title: Search console after launch
+        rule: Verify the domain in Google Search Console and Bing Webmaster Tools with a kept DNS record, submit the sitemap and check indexing and Core Web Vitals reports two weeks after launch.
+        test: Both consoles show the domain verified and the sitemap read; the two-week check is logged.
+        phase: after-launch
+        blocker: false
+        sources: [B#90, C:general]
+      - id: SITE-07
+        title: Open Graph images
+        rule: Every shared page has a title, description and an Open Graph image.
+        test: A link preview check on the main pages shows the image and text.
+        phase: launch
+        blocker: false
+        sources: [C:general]
+      - id: SITE-08
+        title: Direct answers for search and AI answers
+        rule: Pages give a direct answer to each question people ask, and chosen AI answer bots may reach public pages.
+        test: robots.txt allows the chosen bots; each main question has a page with a short answer.
+        phase: launch
+        blocker: false
+        sources: [A§11, A§3.6]
+      - id: SITE-09
+        title: Cache only finished public pages
+        rule: Only finished public HTML is cached, keyed on the headers that change it; preview routes skip the cache and send noindex.
+        test: A preview URL returns no-store and noindex; a public page shows a cache hit.
+        refs: [A02]
+        sources: [A§3.5]
+      - id: SITE-10
+        title: DNS TTL lowered before moves
+        rule: Lower DNS TTL a day before any move and raise it after.
+        test: The move runbook has the TTL step; a lookup before the move shows the low TTL.
+        phase: launch
+        blocker: false
+        sources: [B#74]
+      - id: SITE-11
+        title: Certificate renewal watched
+        rule: Certificates renew automatically and an alert fires 14 days before expiry.
+        test: The monitor shows the certificate expiry check and its alert route.
+        phase: after-launch
+        sources: [B#75]
+
+  AUTH:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: AUTH-01
+        title: One managed auth provider
+        rule: Use one managed auth service with verified email and password plus at most a few reviewed social providers; each new provider is reviewed against nOAuth.
+        test: The auth config lists the providers and each has a review note.
+        refs: [A07]
+        sources: [A§3.1]
+        example: Supabase Auth with Google
+      - id: AUTH-02
+        title: Short access tokens with refresh rotation
+        rule: Access tokens last 5 to 60 minutes and refresh tokens rotate on every use with reuse detection that ends the session outside the provider's grace cases.
+        test: A test reuses an old refresh token outside the grace interval and the session ends.
+        decision: access-token-length
+        question: How long should access tokens last (5–60 minutes; shorter is safer, longer means fewer renewals)?
+        refs: [API2, A07]
+        sources: [A§3.1]
+      - id: AUTH-03
+        title: Verify every token on the server
+        rule: Tokens are verified with asymmetric keys, a fixed algorithm list, iss, aud, exp, nbf and kid from a cached JWKS with about 30 s clock skew; never decoded without verifying.
+        test: Tests send a token signed with none, with HS256, expired and with a wrong audience, and each is refused.
+        types: [+api-service]
+        refs: [A07, ASVS-V9]
+        sources: [A§3.1, A§3.10]
+      - id: AUTH-04
+        title: Staff MFA
+        rule: MFA on every staff account and every provider console; each code works once and 5 wrong tries lock the account.
+        test: A replayed code is refused; the sixth wrong code is refused even when right.
+        facets: [admin]
+        sources: [A§3.1, A§3.10]
+      - id: AUTH-05
+        title: Staff role from the user ID
+        rule: The staff role is stored against the user ID after a verified sign-in, never matched on an email claim, with no shared role passwords.
+        test: A user whose email claim matches a staff email but whose ID is not on the staff list gets 403.
+        facets: [admin]
+        sources: [A§3.1, A§3.10]
+      - id: AUTH-06
+        title: Signing keys rotated with overlap
+        rule: Signing keys rotate with overlap and an emergency runbook revokes a leaked key.
+        test: A key-rotation drill on staging keeps signed-in users signed in; the runbook is dated.
+        phase: hardening
+        blocker: false
+        sources: [A§3.1, A§3.12]
+      - id: AUTH-07
+        title: Auth emails from your own sender
+        rule: Auth emails go through the project's own sender with SPF, DKIM and DMARC, never the provider's test sender.
+        test: A received sign-up email passes SPF, DKIM and DMARC in its headers.
+        sources: [A§3.1]
+      - id: AUTH-08
+        title: Normalised emails and handles
+        rule: Emails and handles are trimmed, NFKC-normalised and lowercased before compare or store, and compared by Unicode confusable skeleton.
+        test: Signing up with a lookalike of an existing or staff email is refused.
+        refs: [A07]
+        sources: [A§3.1, A§3.10]
+      - id: AUTH-09
+        title: Password hashing
+        rule: Leave hashing to the auth provider; without one use Argon2id (or bcrypt with the 72-byte rule) and never hash a username and password joined together.
+        test: Code review shows the provider call or Argon2id with tuned cost; a test with a 73-byte password fails on a one-byte change.
+        refs: [A04]
+        sources: [A§3.1, B#54]
+      - id: AUTH-10
+        title: Leaked-password check
+        rule: Turn on the provider's leaked-password check, or check new passwords against a breach list.
+        test: Signing up with a known breached password is refused.
+        blocker: false
+        sources: [A§3.6, B#54]
+      - id: AUTH-11
+        title: Optional 2FA for customers
+        rule: Customers can turn on 2FA; it is required for sellers and anyone who handles money.
+        test: A customer can enrol and sign in with 2FA; a seller account cannot reach payouts without it.
+        blocker: false
+        sources: [B#58]
+      - id: AUTH-12
+        title: Same reply whether an email exists
+        rule: Sign-in, sign-up and reset give the same reply and timing whether an email exists.
+        test: A timing test over 50 requests shows no significant difference between known and unknown emails.
+        refs: [API2]
+        sources: [A§3.1, A§3.6]
+      - id: AUTH-13
+        title: Password reset safety
+        rule: Reset links are single use, expire in about an hour and die when the password changes.
+        test: A used link and a one-hour-old link are both refused.
+        refs: [A07]
+        sources: [A§3.16]
+      - id: AUTH-14
+        title: Email change confirmed from both addresses
+        rule: An email change is confirmed from both the old and the new address and the old address is notified.
+        test: Changing the email without the old-address confirmation leaves it unchanged.
+        sources: [A§3.16]
+      - id: AUTH-15
+        title: Identity linking only with verified emails
+        rule: Identities are linked only when the provider says the email is verified.
+        test: A social sign-in with an unverified email matching an account does not link to it.
+        refs: [A07]
+        sources: [A§3.10]
+      - id: AUTH-16
+        title: No open redirect after sign-in
+        rule: Return addresses after sign-in are relative paths only.
+        test: A return address pointing to another host is ignored.
+        sources: [A§3.1]
+
+  SESSION:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: SESSION-01
+        title: Revocation scope decided
+        rule: Write down which APIs also check that the session still exists on every call; at least payments, plan changes, account and security settings, OAuth connect, export, deletion and every staff API.
+        test: A token copied before sign-out is refused by every listed API; the decision is in the decisions log.
+        decision: revocation-scope
+        question: Which APIs must refuse a signed-out session at once, and is a copied token acceptable on ordinary reads until it expires?
+        sources: [A§3.1]
+      - id: SESSION-02
+        title: Session lengths decided
+        rule: Customer and staff session lengths are decided separately from token expiry, with idle and total limits.
+        test: The decision is logged and a test of each limit ends the session when passed.
+        decision: session-lengths
+        question: How long may customer and staff sessions stay idle, and is there a total limit?
+        sources: [A§3.1]
+      - id: SESSION-03
+        title: Idle means the person did something
+        rule: last_active_at is recorded from requests the person started, at most once a minute (staff) or hour (customers); refreshes and marked background requests never count; a job ends idle sessions.
+        test: A tab that only polls is signed out after the idle limit.
+        sources: [A§3.1]
+      - id: SESSION-04
+        title: Staff limits enforced by the app
+        rule: When staff need different lengths than customers, staff idle and total time are checked in the app on every staff call.
+        test: A staff session past its idle limit gets 401 on a staff API while a customer session of the same age works.
+        facets: [admin]
+        sources: [A§3.1]
+      - id: SESSION-05
+        title: No-store on signed-in pages; full sign-out
+        rule: Signed-in pages send Cache-Control private, no-store; sign-out clears cookies and local storage and ends the session on the server.
+        test: After sign-out the back button shows no account data; the server rejects the old session.
+        sources: [A§3.1]
+      - id: SESSION-06
+        title: Session fixation
+        rule: A new session ID is issued after sign-in and after any privilege change.
+        test: The session cookie value differs before and after sign-in.
+        sources: [A§3.1]
+      - id: SESSION-07
+        title: Session list and sign-out everywhere
+        rule: A sessions list, sign out this device or everywhere, other sessions ended after a password or email change, and a new-device email.
+        test: Changing the password ends the session in a second browser.
+        blocker: false
+        sources: [A§3.1]
+      - id: SESSION-08
+        title: Cookie flags
+        rule: Session cookies are Secure, HttpOnly and SameSite=Lax (Strict for staff).
+        test: The cookie inspector shows the three flags.
+        sources: [A§3.1]
+
+  AUTHZ:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: AUTHZ-01
+        title: Two locks on data
+        rule: The API checks identity, ownership, plan and role on every request and the database's row-level security repeats ownership.
+        test: The cross-account matrix (AUTHZ-06) passes through the API and through direct database calls.
+        refs: [A01, ASVS-V8]
+        sources: [A§2, A§3.2]
+      - id: AUTHZ-02
+        title: Views and functions respect row security
+        rule: Every view runs as the caller and privileged functions live in a schema the public API cannot reach.
+        test: An RLS test reads each view and function as another user and gets nothing.
+        refs: [A01]
+        sources: [A§3.2, A§3.10]
+        example: Postgres security_invoker = true
+      - id: AUTHZ-03
+        title: Bypassing endpoints turned off
+        rule: Database features that bypass the API, such as an auto-generated public GraphQL endpoint, are off unless used and protected.
+        test: A request to the auto-generated endpoint returns 404 or is refused.
+        sources: [A§3.2, A§3.10]
+        example: Supabase pg_graphql off
+      - id: AUTHZ-04
+        title: Server-set fields never from the body
+        rule: user_id, plan, role, status, balance and price are set by the server and never read from the request body.
+        test: A mass-assignment test adds each field to every write route and the stored value is unchanged.
+        refs: [API3, A01]
+        sources: [A§3.2, A§3.2a]
+      - id: AUTHZ-05
+        title: Least-privilege staff and workers
+        rule: Staff roles are least privilege, support staff see account context without tokens, secrets or card data, and workers use scoped service credentials.
+        test: A support account's view of a customer shows no token, secret or card field; the worker credential cannot read unrelated tables.
+        sources: [A§3.2]
+      - id: AUTHZ-06
+        title: Cross-account test matrix
+        rule: User A tries to read, change and delete every object of user B through the API, direct database calls, signed links and background jobs.
+        test: The matrix suite runs in CI and every attempt fails with the same not-found reply.
+        refs: [A01, API1]
+        sources: [A§3.2]
+      - id: AUTHZ-07
+        title: Logged-out public-key test
+        rule: Signed out, with the public database key from the browser, nobody can read or write any table, view or function.
+        test: The public-key suite reads and writes nothing.
+        refs: [A01]
+        sources: [A§3.2, A§3.13]
+      - id: AUTHZ-08
+        title: Staff APIs check the role on every call
+        rule: Every staff API reads the role from the staff table on every call.
+        test: Removing the role mid-session makes the next staff call fail.
+        facets: [admin]
+        refs: [API5]
+        sources: [A§3.2a, A§3.8]
+
+  IDOR:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: IDOR-01
+        title: Changed IDs refused
+        rule: Changing an ID in the address, query string or body never reaches another user's object, for read, change and delete.
+        test: The tampering matrix covers every object type and expects the same not-found reply, logged.
+        refs: [API1, A01]
+        sources: [A§3.2a]
+      - id: IDOR-02
+        title: Copied links work only for the owner
+        rule: Another user's link, signed link, job ID, export link or invoice link works only for its owner and signed links expire in about 15 minutes.
+        test: A second account opening the first account's links gets not-found; an old signed link is refused.
+        sources: [A§3.2a]
+      - id: IDOR-03
+        title: Random IDs
+        rule: IDs in addresses are random UUIDs, never counting numbers; the same error for not found and not yours.
+        test: A schema check finds no sequential ID exposed in a route; errors for both cases are identical.
+        sources: [A§3.2, A§3.2a]
+      - id: IDOR-04
+        title: Storage keys built on the server
+        rule: Storage keys and file paths are built on the server from IDs, so ../ and encoded slashes do nothing.
+        test: An upload or download with a path-trick name stays inside the owner's prefix.
+        sources: [A§3.2a, A§3.5]
+      - id: IDOR-05
+        title: Other users' jobs and channels refused
+        rule: Polling or subscribing to another user's job or channel is refused.
+        test: A second account subscribing to the first account's job channel gets nothing.
+        sources: [A§3.2a]
+      - id: IDOR-06
+        title: Tokens never in logs or addresses
+        rule: Session IDs, cookies and tokens never appear in logs or addresses.
+        test: The redaction test (OPS-03) and a search of access logs for token patterns find none.
+        sources: [A§3.2a]
+      - id: IDOR-07
+        title: Matrix run for four actors
+        rule: The tampering matrix runs for two normal users, a staff user without the role and a signed-out visitor, with a row added for each new object type.
+        test: The suite lists the four actors and every object type in the data model.
+        phase: hardening
+        sources: [A§3.2a]
+
+  ABUSE:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: ABUSE-01
+        title: Limits on a shared store
+        rule: Rate limits are enforced on the server in a shared store, never per process and never only by disabling a button.
+        test: A burst from two app instances is counted together and blocked at the limit.
+        refs: [API4]
+        sources: [A§3.6]
+        example: one Durable Object or Redis key per counter
+      - id: ABUSE-02
+        title: Real client address
+        rule: The client address comes only from the header the edge sets, never X-Forwarded-For; limits also count per account and per email.
+        test: A request with a forged X-Forwarded-For is still counted against the real address.
+        refs: [API4]
+        sources: [A§3.6, A§3.10]
+        example: cf-connecting-ip
+      - id: ABUSE-03
+        title: Starting limits per endpoint
+        rule: Sign-in 5 per 15 minutes per email and 20 per hour per address, reset 3 per hour per email, about 120 calls per minute per account, with expensive, URL-fetch, job and download limits; admins can change them without a release.
+        test: A test hits each limit and gets 429; the limits are read from admin settings.
+        sources: [A§3.6]
+      - id: ABUSE-04
+        title: Polite 429
+        rule: A blocked request gets 429 with Retry-After and a plain message and costs the user nothing.
+        test: The 429 response has Retry-After and no allowance is spent.
+        blocker: false
+        sources: [A§3.6]
+      - id: ABUSE-05
+        title: Webhooks never dropped by limits
+        rule: Webhooks check the signature first and no limit can drop real payment events.
+        test: A burst of signed webhooks is processed in full.
+        facets: [payments-one-time, subscriptions]
+        sources: [A§3.6]
+      - id: ABUSE-06
+        title: CAPTCHA on every public form
+        rule: Every public form has a CAPTCHA verified on the server (token used once, hostname and action checked), a hidden honeypot and per-address and per-email limits, before any email is sent or row written.
+        test: A submission with a reused token, a filled honeypot or no token is refused and writes nothing.
+        types: [+static-site]
+        refs: [API6]
+        sources: [A§3.5]
+        example: Cloudflare Turnstile
+      - id: ABUSE-07
+        title: Fake account controls
+        rule: Email verified before anything of value, throwaway domains refused for free value, sign-up velocity limits, plus-addressing and dots normalised, linked new accounts flagged and banned users cannot return with the same email, Google account or card.
+        test: A bot test creates accounts with variants of one address and only the first gets free value.
+        facets: [accounts]
+        refs: [API6]
+        sources: [A§3.6]
+      - id: ABUSE-08
+        title: Account suspension honoured everywhere
+        rule: Staff can suspend an account and the API, database and workers all honour it.
+        test: A suspended account's API call, direct database read and queued job all stop.
+        facets: [accounts]
+        blocker: false
+        sources: [A§3.6]
+      - id: ABUSE-09
+        title: Credential stuffing defence
+        rule: Limits per email and address, CAPTCHA after a few failures and an alert on spikes of failures.
+        test: A login-guessing bot on staging is slowed, challenged and raises an alert.
+        facets: [accounts]
+        refs: [A07]
+        sources: [A§3.6]
+      - id: ABUSE-10
+        title: Scraping limits
+        rule: Lists and search are limited per account and per address, with capped cursor pages and no bulk export without staff approval.
+        test: A scraping bot on staging is limited before reading the whole catalogue.
+        blocker: false
+        sources: [A§3.6]
+      - id: ABUSE-11
+        title: Free-plan farming
+        rule: Free credits only after verified sign-in, none for throwaway domains, limits per device and address range, repeat sign-ups flagged, free output watermarked and one trial per person.
+        test: The farming bot test gets free value once.
+        facets: [accounts]
+        refs: [API6]
+        sources: [A§3.6]
+      - id: ABUSE-12
+        title: DDoS behind an edge
+        rule: Every public address sits behind an edge with always-on DDoS protection; origins are never exposed and pull-only workers accept no inbound traffic.
+        test: A scan of the origin's direct address finds nothing open; DNS shows only edge addresses.
+        phase: foundations
+        types: [+static-site]
+        sources: [A§3.6, A§3.10]
+      - id: ABUSE-13
+        title: Under-attack runbook
+        rule: An under-attack runbook exists and was rehearsed on staging.
+        test: The rehearsal is logged with a date.
+        phase: hardening
+        blocker: false
+        sources: [A§3.6]
+      - id: ABUSE-14
+        title: Good bots and bad bots
+        rule: Real users, search engines and chosen AI answer bots reach public pages; the rest are challenged or blocked.
+        test: The edge's bot rule list matches the decision; a search bot fetch succeeds.
+        phase: launch
+        blocker: false
+        types: [+static-site]
+        sources: [A§3.6]
+
+  ADMIN:
+    defaults: {phase: admin, blocker: true}
+    rules:
+      - id: ADMIN-01
+        title: MFA on every admin API
+        rule: Every admin API needs MFA, dangerous actions need fresh MFA, admin sessions have limits and only the owner changes staff.
+        test: A dangerous action without a fresh MFA is refused; a non-owner cannot add staff.
+        refs: [A01, API5]
+        sources: [A§3.8, A§1]
+      - id: ADMIN-02
+        title: Admin pages hidden and checked on the server
+        rule: Admin pages look missing without a staff session and every admin action is checked on the server.
+        test: A signed-out and a customer request to admin routes return 404.
+        sources: [A§3.15, A§3.8]
+      - id: ADMIN-03
+        title: Safe edited content
+        rule: CMS content is structured, cleaned with an allow-list, links use safe schemes and media is referenced by ID only.
+        test: A javascript link and a script tag saved in the CMS render as text or are removed.
+        sources: [A§3.8]
+      - id: ADMIN-04
+        title: Drafts never leak through the cache
+        rule: Previews use an uncached route; caching is HTML-only and keyed on the right headers.
+        test: A draft URL fetched signed out returns 404 and no cache entry.
+        sources: [A§3.8]
+      - id: ADMIN-05
+        title: Switches fail closed
+        rule: One real switch list; payments, posting and paid AI fail closed and workers check switches on each job.
+        test: Turning a switch off or making the switch store unavailable stops the feature and its jobs.
+        sources: [A§3.8, A§2]
+      - id: ADMIN-06
+        title: Public settings allow-list
+        rule: Only settings on a public allow-list are served publicly, and keys are never shown or edited in the admin panel.
+        test: The public settings endpoint returns only listed keys; the admin panel shows no secret value.
+        sources: [A§3.8]
+      - id: ADMIN-07
+        title: Safe email templates
+        rule: Email templates are logic-less and escaped, links use the project's own domain and changes need fresh MFA.
+        test: A template with a script and a foreign link is refused or escaped.
+        sources: [A§3.8]
+      - id: ADMIN-08
+        title: Bulk export caps
+        rule: Staff exports have daily caps and alerts.
+        test: An export over the cap is refused and raises an alert.
+        sources: [A§3.8]
+      - id: ADMIN-09
+        title: Tamper-proof audit log
+        rule: No role can update or delete the audit log; entries are hash-chained and a locked copy is made daily.
+        test: An update on the audit table as every role fails; the hash chain verifies.
+        refs: [A09]
+        sources: [A§3.8, A§3.15]
+      - id: ADMIN-10
+        title: Bad publish does not survive a restore
+        rule: A restore purges caches and bumps the content version; browser cache is short.
+        test: The restore drill shows the purge and the new version.
+        phase: hardening
+        blocker: false
+        sources: [A§3.8]
+      - id: ADMIN-11
+        title: Outside-services, retention and caps screens
+        rule: Admin screens exist for the outside-services list, retention periods and spending caps.
+        test: Each screen loads with sample data in the design phase.
+        phase: design
+        blocker: false
+        sources: [A§1, A§4.7]
+
+  DATA:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: DATA-01
+        title: Data model basics
+        rule: Owner ID on every row, foreign keys with chosen delete rules, status checks, indexes on hot lookups, UTC timestamps and money as integers in the smallest unit.
+        test: A schema review checklist is filled per table; a test asserts money columns are integers.
+        sources: [A§11]
+      - id: DATA-02
+        title: No N+1 queries
+        rule: No query inside a loop over rows; list endpoints load related data in one go.
+        test: A test counts queries per list endpoint and fails above a fixed number.
+        phase: core
+        blocker: false
+        sources: [B#2]
+      - id: DATA-03
+        title: Connection pooling
+        rule: Connections are pooled and sized to the database's limit; serverless code uses the provider's pooler.
+        test: A load test at launch traffic shows no connection errors and the pool size is documented.
+        phase: foundations
+        blocker: false
+        sources: [B#3]
+      - id: DATA-04
+        title: Migrations with an undo
+        rule: Every migration has a written undo or forward fix tried on staging, and works with old and new code (expand, move, contract).
+        test: The migration pull request shows the undo run on staging.
+        phase: foundations
+        sources: [B#5, A§11, A§6.4]
+      - id: DATA-05
+        title: Locked changes for scarce things
+        rule: Stock, seats, balances, allowances, coupons and bookings change in one transaction with a row lock or a conditional update.
+        test: 20 parallel requests for the last unit succeed once.
+        refs: [A06]
+        sources: [B#9, B#10, A§3.16]
+      - id: DATA-06
+        title: Uniqueness in the database
+        rule: Email, handle, order number, idempotency key and webhook event ID are unique in the database, not only in code.
+        test: A schema check lists the unique constraints; a duplicate insert fails.
+        sources: [B#11]
+      - id: DATA-07
+        title: Soft delete never blocks erasure
+        rule: Soft delete only for business records with a purge job; personal data is still hard-deleted on erasure requests.
+        test: An erasure request removes personal fields from soft-deleted rows too.
+        blocker: false
+        sources: [B#13]
+      - id: DATA-08
+        title: Backups with agreed targets
+        rule: Recovery time and acceptable data loss are agreed, with automatic backups and point-in-time recovery where needed.
+        test: The targets are in the decisions log and the backup console shows the schedule.
+        phase: foundations
+        decision: recovery-targets
+        question: What recovery time and acceptable data loss do you need?
+        sources: [A§3.9, A§11]
+      - id: DATA-09
+        title: Restore drill keeps deleted accounts deleted
+        rule: A restore drill runs in isolation and reapplies deletion records before logins, jobs, payments or posting start.
+        test: The drill log shows a deleted test account still deleted after restore.
+        phase: hardening
+        sources: [A§3.9, A§4.6]
+      - id: DATA-10
+        title: Media in immutable keys with a separate copy
+        rule: Media is stored under immutable keys with a separately recoverable copy.
+        test: The storage config shows versioning or a second copy; a restore of one file is tried.
+        facets: [uploads]
+        blocker: false
+        sources: [A§3.9]
+      - id: DATA-11
+        title: Fetch only what a screen shows
+        rule: Screens fetch only their rows, never SELECT * into the browser or whole tables.
+        test: Network panel review of the main screens shows paginated, field-limited responses.
+        phase: core
+        blocker: false
+        sources: [A§5]
+      - id: DATA-12
+        title: Query plans checked at target size
+        rule: Hot lookups are indexed, no ORDER BY random() or full-table COUNT(*) on large tables, and query plans are checked at target size.
+        test: EXPLAIN output for the top queries at seeded target size shows index use.
+        phase: hardening
+        blocker: false
+        sources: [A§6.3]
+
+  INFRA:
+    defaults: {phase: foundations, blocker: true}
+    rules:
+      - id: INFRA-01
+        title: Servers locked down
+        rule: SSH keys only, root login off, no inbound ports (reached through a tunnel) and automatic security updates.
+        test: A port scan finds nothing open; the SSH config shows keys only and root off.
+        sources: [A§3.9]
+        example: Cloudflare Tunnel
+      - id: INFRA-02
+        title: Containers hardened
+        rule: Pinned base image, non-root user, read-only root filesystem, per-job resource limits, dropped capabilities and outbound traffic only to approved hosts.
+        test: The container spec shows each setting; a test job cannot write to the root filesystem.
+        sources: [A§3.9]
+      - id: INFRA-03
+        title: Media tools restricted
+        rule: Media tools run with safe protocols only and strict argument arrays, never a shell string.
+        test: A file name with shell characters is processed safely; a URL input with a file protocol is refused.
+        refs: [A05]
+        sources: [A§3.9]
+        example: FFmpeg -protocol_whitelist
+      - id: INFRA-04
+        title: No payment, OAuth or email secrets on workers
+        rule: Workers hold only the credentials their jobs need, never payment, OAuth or email secrets.
+        test: The worker's environment list holds none of those secrets.
+        sources: [A§3.9]
+      - id: INFRA-05
+        title: Queues with leases and dead letters
+        rule: Queues have leases, retries with backoff, a dead-letter state, poison-job quarantine and a depth limit; only the current attempt may publish or settle a job.
+        test: A worker crash test re-runs the job once; a poison job lands in dead letters.
+        phase: core
+        sources: [A§3.9, A§3.12, B#25]
+      - id: INFRA-06
+        title: Infrastructure as code
+        rule: Platform config, migrations, DNS, WAF and cache rules are kept as code and changed through review and CI.
+        test: The repository holds each config and the last change came through a pull request.
+        blocker: false
+        sources: [A§3.9, A§11]
+      - id: INFRA-07
+        title: Edge WAF or self-hosted WAF
+        rule: A public origin without an edge WAF gets a self-hosted WAF reverse proxy.
+        test: The architecture doc names the WAF in front of every public origin.
+        blocker: false
+        sources: [A§3.12]
+        example: SafeLine WAF only without an edge WAF
+      - id: INFRA-08
+        title: Versioned job payloads
+        rule: Job payloads carry a version so old and new workers can run side by side during a release.
+        test: A test runs an old-version payload on the new worker.
+        phase: core
+        blocker: false
+        sources: [A§6.4, A§2]
+
+  UPLOAD:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: UPLOAD-01
+        title: Types checked by content
+        rule: Uploads are allow-listed by file content, not name; no SVG or HTML.
+        test: An HTML file renamed .jpg and an SVG are refused.
+        refs: [A05]
+        sources: [A§3.5, A§3.15]
+      - id: UPLOAD-02
+        title: Size, pixel and length limits
+        rule: Uploads have size, pixel and duration limits checked before processing.
+        test: An over-limit file and a decompression bomb image are refused.
+        refs: [API4]
+        sources: [A§3.5]
+      - id: UPLOAD-03
+        title: Strip location data
+        rule: EXIF and GPS data are stripped from every image.
+        test: A processed test photo has no GPS tags.
+        sources: [A§3.5]
+      - id: UPLOAD-04
+        title: Holding area and isolated re-encode
+        rule: Files are uploaded with a signed link into a holding area and re-encoded on an isolated worker before use.
+        test: A file is not readable from the public path until re-encoding finishes.
+        sources: [A§3.5]
+      - id: UPLOAD-05
+        title: Served from a separate domain
+        rule: User files are served from a separate domain with a fixed content type, nosniff and download headers.
+        test: A user file response shows the separate host and headers.
+        sources: [A§3.5]
+      - id: UPLOAD-06
+        title: Private buckets and short signed links
+        rule: Buckets are private by default; customer files are served only through owner-checked signed links of about 15 minutes; bucket CORS lists only the project's addresses.
+        test: The bucket's public access is off; a 16-minute-old link is refused.
+        refs: [A01, A02]
+        sources: [A§3.5, A§3.15]
+      - id: UPLOAD-07
+        title: Upload idempotency
+        rule: A retried upload creates one file and one record.
+        test: The same upload sent twice with one key leaves one row.
+        blocker: false
+        sources: [A§3.12]
+      - id: UPLOAD-08
+        title: Mass upload limits
+        rule: Uploads are limited per account and per address on the server.
+        test: A mass-upload bot on staging is limited.
+        sources: [A§5, A§3.12]
+
+  PAY:
+    defaults: {phase: payments, blocker: true}
+    rules:
+      - id: PAY-01
+        title: Gateway holds card data
+        rule: The gateway handles card data through hosted checkout or its iframe fields; the app stores only references and status.
+        test: A search of the schema and logs finds no card number field; the checkout page posts cards only to the gateway.
+        refs: [A04]
+        sources: [A§6.2, C:pci-saq-a]
+      - id: PAY-02
+        title: PCI SAQ decided with the acquirer
+        rule: The PCI SAQ is decided with the acquirer; for SAQ A the payment page is protected from script attacks (6.4.3 inventory and 11.6.1 tamper detection) or the provider confirms it; SAQ A-EP and D implement both.
+        test: The SAQ choice and the acquirer's confirmation are saved; the payment page script inventory exists.
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:pci-saq-a, C:pci-643]
+      - id: PAY-03
+        title: Signed, replay-safe webhooks
+        rule: Webhooks verify an HMAC over timestamp and raw body in constant time, refuse old timestamps and store event IDs uniquely so replays do nothing.
+        test: A replayed, a re-signed-with-wrong-key and an old webhook each change nothing.
+        refs: [A08]
+        sources: [A§6.2, A§3.5]
+      - id: PAY-04
+        title: Reconciliation job
+        rule: A job reconciles payments against the gateway's API and alerts staff on a mismatch.
+        test: Dropping a webhook on staging is caught by the next reconciliation run.
+        sources: [A§6.2, A§3.5]
+      - id: PAY-05
+        title: The return page never grants anything
+        rule: The browser's return from checkout never starts a plan or finalises an order; only a verified webhook or reconciliation does.
+        test: Visiting the return URL without a payment grants nothing.
+        refs: [A06]
+        sources: [A§6.2]
+      - id: PAY-06
+        title: Prices decided on the server
+        rule: Price, plan, discount and quantity are decided on the server; values from the browser are display only.
+        test: A tampered price in the checkout request is ignored.
+        refs: [A01, API6]
+        sources: [A§2, A§3.15]
+      - id: PAY-07
+        title: Idempotent payment actions
+        rule: Every payment action takes an idempotency key so a double click or retry charges once.
+        test: Two identical charge requests with one key create one charge.
+        sources: [A§6.2]
+      - id: PAY-08
+        title: Refund rule written once
+        rule: The refund rule is written once and the same words are reused in the Terms, refund page, checkout and receipts.
+        test: A text comparison shows the same wording on each page.
+        decision: refund-rule
+        question: What is the refund rule (no refunds and cancel any time, or a refund window)?
+        sources: [A§6.2, A§2]
+      - id: PAY-09
+        title: Refunds through the gateway
+        rule: Refunds go through the gateway's refund API and webhooks, remove what they paid for and write a ledger row, a credit note and an audit row.
+        test: A staging refund produces the four records.
+        sources: [A§6.2]
+      - id: PAY-10
+        title: Exceptional refunds staff-only and capped
+        rule: Exceptional refunds are staff-only, need a reason, are capped and audited, with fresh MFA for large ones.
+        test: A refund above the cap without fresh MFA is refused.
+        facets: [admin]
+        blocker: false
+        sources: [A§6.2]
+      - id: PAY-11
+        title: Own mistakes fixed automatically
+        rule: A captured payment that did not grant its purchase is reconciled and a double capture is refunded or flagged.
+        test: Reconciliation on a staging double capture flags or refunds it.
+        blocker: false
+        sources: [A§6.2]
+      - id: PAY-12
+        title: Disputes and chargebacks
+        rule: Dispute webhooks freeze what was paid for, evidence (invoice, usage, terms version) is kept and a runbook is followed.
+        test: A staging dispute event freezes the purchase; the runbook is dated.
+        sources: [A§6.2]
+      - id: PAY-13
+        title: Refund and chargeback abuse
+        rule: Repeated refunds or chargebacks after heavy use are flagged and the account can be suspended under the Terms.
+        test: A seeded abuser is flagged by the report.
+        blocker: false
+        sources: [A§6.2]
+      - id: PAY-14
+        title: Gateway outage behaviour
+        rule: During a gateway outage checkout shows a clear message and access follows the last verified state.
+        test: With the gateway mocked down, checkout shows the message and existing access is unchanged.
+        blocker: false
+        sources: [A§6.2]
+      - id: PAY-15
+        title: India card storage rules
+        rule: In India the merchant stores no card numbers; card-on-file tokenisation keeps only the last four digits and issuer.
+        test: The schema holds no card number column; saved cards are network tokens.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:rbi-coft]
+      - id: PAY-16
+        title: India authentication never bypassed
+        rule: Payments in India use two factors with one dynamic, as the 2025 RBI directions require from 1 April 2026; the merchant never bypasses the gateway's checks.
+        test: The checkout flow shows the gateway's authentication step on a staging card.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:rbi-auth-2025]
+      - id: PAY-17
+        title: Honest discounts
+        rule: Discounts and sales have clear rules and real end dates, with no fake countdowns or fake stock.
+        test: Every timer on the site reads a real end date from the server.
+        sources: [A§6.2, A§4.3]
+      - id: PAY-18
+        title: Outage credits through an audited grant
+        rule: Outages are made up with credits through an audited grant, not ad hoc refunds.
+        test: A staff grant writes an audit row.
+        phase: after-launch
+        blocker: false
+        sources: [A§6.2]
+      - id: PAY-19
+        title: Race-safe money changes
+        rule: Allowance, coupons, trials, refunds and plan changes run in one transaction or row lock.
+        test: 20 parallel redemptions of one coupon succeed once.
+        refs: [A06]
+        sources: [A§3.16]
+
+  SUBS:
+    defaults: {phase: payments, blocker: true}
+    rules:
+      - id: SUBS-01
+        title: Subscription state machine
+        rule: Subscriptions have states pending, active, past_due, cancelling and expired in the database, moved only by verified gateway events, reconciliation or an audited staff action.
+        test: A test tries every illegal move and each is refused.
+        sources: [A§6.2]
+      - id: SUBS-02
+        title: Grace period for failed renewals
+        rule: A failed renewal moves to past_due with a decided grace period, retries on a fixed schedule and emails, then expired.
+        test: A staging failed renewal follows the schedule and expires after the grace period.
+        decision: grace-period
+        question: How long is the grace period after a failed renewal (for example 3 to 7 days)?
+        sources: [A§6.2]
+      - id: SUBS-03
+        title: Allowance resets on each customer's billing date
+        rule: Allowances reset on each customer's own billing date; annual plans grant a monthly allowance twelve times, exactly once each.
+        test: A clock-moved test grants each monthly allowance exactly once.
+        sources: [A§6.2]
+      - id: SUBS-04
+        title: Upgrade and downgrade rule
+        rule: Upgrades and downgrades follow one decided rule, with one open change at a time.
+        test: Tests cover upgrade proration, downgrade at renewal and a second change refused.
+        decision: plan-changes
+        question: How do upgrades and downgrades work (prorated at once, or at the next renewal)?
+        sources: [A§6.2]
+      - id: SUBS-05
+        title: One trial per person
+        rule: Trials are checked against verified email, OAuth account, phone if collected and payment instrument.
+        test: A second trial with a new email but the same card is refused.
+        decision: trial-rule
+        question: Is there a free trial, and how long?
+        refs: [API6]
+        sources: [A§6.2, A§3.6]
+      - id: SUBS-06
+        title: Cancel as easy as subscribe
+        rule: Cancel takes two taps from the plans page, cancels the recurring mandate at once and nothing is charged after.
+        test: A browser test cancels in two taps and the gateway shows the mandate cancelled.
+        sources: [A§6.2, A§4.3]
+      - id: SUBS-07
+        title: Ledger and audit per state change
+        rule: Every state change writes a ledger row and an audit row.
+        test: A full lifecycle test leaves one ledger and audit row per move.
+        sources: [A§6.2]
+      - id: SUBS-08
+        title: India e-mandates
+        rule: Recurring payments in India register the mandate with authentication, send a pre-debit notice at least 24 hours before each charge, need extra authentication above the current limit and can be cancelled any time.
+        test: A staging renewal sends the pre-debit notice 24 hours ahead.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [A§4.3, A§6.2]
+      - id: SUBS-09
+        title: Failed paid work returns the allowance
+        rule: Paid work that fails returns its reserved allowance automatically.
+        test: A forced job failure restores the allowance.
+        phase: core
+        blocker: false
+        sources: [A§6.2]
+
+  SHOP:
+    defaults: {phase: payments, blocker: true}
+    rules:
+      - id: SHOP-01
+        title: Order totals recalculated on the server
+        rule: Prices, stock, discounts, shipping and tax are recalculated on the server at order time; the cart's numbers are display only.
+        test: A tampered cart total is ignored and the order shows the server total.
+        refs: [API6]
+        sources: [A§2, C:general]
+      - id: SHOP-02
+        title: Order saved before payment, finalised once
+        rule: The order is saved as pending before payment and finalised once, atomically, from a verified webhook or reconciliation.
+        test: Two concurrent webhooks for one order finalise it once.
+        sources: [C:general, A§6.2]
+      - id: SHOP-03
+        title: Order state machine
+        rule: Orders move pending, paid, packed, shipped, delivered, with cancelled, refund_requested, refunded and returned, through allowed moves only.
+        test: A test tries every illegal move and each is refused.
+        sources: [C:general]
+      - id: SHOP-04
+        title: Stock reserved with a timeout
+        rule: Stock is reserved at checkout with a timeout and released on payment failure; no overselling.
+        test: 20 parallel buys of the last item succeed once; an abandoned checkout releases stock after the timeout.
+        sources: [B#9, B#10]
+      - id: SHOP-05
+        title: Card-testing defence
+        rule: Payment attempts are limited per IP, device, email and card BIN, with CAPTCHA or 3-D Secure after failures, an alert on decline spikes and no hint of which check failed.
+        test: A card-testing bot on staging is blocked and raises an alert.
+        sources: [C:stripe-card-testing]
+      - id: SHOP-06
+        title: Coupon and gift-card abuse
+        rule: Codes are single-use where stated, per-customer limits apply, no stacking unless stated and balance changes are locked.
+        test: Stacking two codes and redeeming one twice in parallel both fail.
+        refs: [API6]
+        sources: [A§3.16]
+      - id: SHOP-07
+        title: Business logic limits
+        rule: The server checks quantities, prices and order of steps; no negative, zero or huge values.
+        test: Orders with quantity -1, 0 and 10^9 are refused.
+        refs: [A06]
+        sources: [A§3.16]
+      - id: SHOP-08
+        title: Address, phone and delivery checks
+        rule: Addresses and phones are validated, delivery areas checked and shipping partner webhooks verified like payment webhooks.
+        test: An unsigned shipping webhook is refused; an undeliverable pin code is refused at checkout.
+        phase: core
+        sources: [C:general]
+      - id: SHOP-09
+        title: Cash on delivery limits
+        rule: Cash on delivery has limits per order and customer, OTP or call confirmation for high-risk orders and a tracked return-to-origin rate.
+        test: An order above the COD limit cannot choose COD; the RTO report runs.
+        markets: [IN]
+        blocker: false
+        sources: [C:general]
+      - id: SHOP-10
+        title: Returns and refunds policy
+        rule: A written returns policy per category with the window, who pays return shipping and refunds to the original method through the gateway.
+        test: The policy page exists and a staging return refunds through the gateway.
+        sources: [A§6.2, C:ecom-rules-2020]
+      - id: SHOP-11
+        title: India product disclosures
+        rule: Product pages show seller name and address, country of origin, total price with taxes and charges, return, refund, exchange, warranty and delivery terms and the grievance officer, plus the 2026 amendment's extra disclosures when in force.
+        test: A product page checklist is ticked for each field.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:ecom-rules-2020, C:ecom-amend-2026]
+      - id: SHOP-12
+        title: India Legal Metrology declarations
+        rule: Packaged goods show the Legal Metrology (Packaged Commodities) declarations on product pages.
+        test: A packaged product page shows the required declarations.
+        markets: [IN]
+        blocker: false
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:general]
+      - id: SHOP-13
+        title: EU shop rules
+        rule: EU shops meet the European Accessibility Act on the whole buying journey, offer the 14-day withdrawal right with its form and use the VAT One-Stop Shop.
+        test: An accessibility audit of the buying journey passes; the withdrawal form is linked at checkout.
+        markets: [EU]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:eaa]
+      - id: SHOP-14
+        title: Real reviews only
+        rule: Only verified buyers can review and reviews are not edited or hidden for being negative.
+        test: A non-buyer cannot post a review; the moderation log shows no negative-only removals.
+        phase: core
+        blocker: false
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:general]
+      - id: SHOP-15
+        title: Order emails once per event
+        rule: Confirmation, shipping and refund emails are sent once per event with the invoice attached or linked.
+        test: A replayed event sends no second email.
+        phase: core
+        blocker: false
+        sources: [A§11]
+      - id: SHOP-16
+        title: Abandoned-cart emails only with consent
+        rule: Abandoned-cart emails go only to people who gave marketing consent.
+        test: A cart abandoned without consent sends nothing.
+        blocker: false
+        sources: [A§4.4]
+
+  MKT:
+    defaults: {phase: payments, blocker: true}
+    rules:
+      - id: MKT-01
+        title: Seller KYC through the provider
+        rule: Sellers are onboarded with KYC through the payment provider; payout details change only with fresh 2FA and a cooling-off period.
+        test: A payout change without 2FA is refused; a changed account waits the cooling-off period.
+        sources: [C:general, B#58]
+      - id: MKT-02
+        title: Split payments through the provider
+        rule: Splits and payouts use the provider's split feature and the platform never holds funds it is not licensed to hold.
+        test: The money-flow diagram shows funds moving only through the provider; the provider's model is confirmed.
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:general]
+      - id: MKT-03
+        title: India GST TCS
+        rule: In India the operator collects tax at source on sellers' net sales and files the returns.
+        test: The accountant confirms the TCS setup; a payout statement shows TCS deducted.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:general]
+      - id: MKT-04
+        title: Seller isolation
+        rule: A seller sees only their own orders and only the customer data delivery needs, with masked phone numbers where possible.
+        test: The cross-account matrix runs for two sellers and each sees nothing of the other.
+        sources: [A§3.2, C:general]
+      - id: MKT-05
+        title: Listing moderation and takedown
+        rule: Listings are moderated with a takedown process and intermediary grievance handling.
+        test: A reported listing is taken down within the stated time in a staging run.
+        phase: core
+        sources: [A§4.3, C:general]
+
+  TAX:
+    defaults: {phase: payments, blocker: true}
+    rules:
+      - id: TAX-01
+        title: Prices with tax shown as the law requires
+        rule: Prices are in the local currency with tax shown as the law requires, written once.
+        test: Checkout and plans pages show the same tax wording.
+        sources: [A§6.2]
+      - id: TAX-02
+        title: Tax invoice for every payment
+        rule: Every payment gets a tax invoice with a continuous number series per financial year and credit notes for refunds.
+        test: A staging payment and refund produce an invoice and credit note with consecutive numbers.
+        sources: [A§6.2, A§4.3]
+      - id: TAX-03
+        title: India GST split and record keeping
+        rule: Invoices carry the correct CGST, SGST or IGST split and records are kept for the period the law requires.
+        test: An intra-state and an inter-state test invoice show the right split; the accountant confirms the retention period.
+        markets: [IN]
+        confirm: true
+        checked: 2026-11-27
+        sources: [A§4.3]
+      - id: TAX-04
+        title: India GST e-invoicing threshold
+        rule: E-invoicing is used when turnover passes the threshold the government sets.
+        test: The accountant confirms the threshold and whether it applies.
+        markets: [IN]
+        blocker: false
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:general]
+      - id: TAX-05
+        title: Tax by customer location
+        rule: Tax is charged by customer location per market (GST, EU VAT with OSS, US sales tax through a tax service).
+        test: Test orders from each market show the right tax.
+        markets: [EU, UK, US]
+        confirm: true
+        checked: 2026-11-27
+        sources: [B#81]
+
+  UGC:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: UGC-01
+        title: Grievance officer and takedown handling
+        rule: Products where users publish content have a grievance officer and a takedown process with stated times.
+        test: The contact page names the officer; a staging report is handled within the stated time.
+        sources: [A§4.3, A§4.5]
+      - id: UGC-02
+        title: Report and moderation tools
+        rule: Every published item can be reported and staff can hide it, with a log of moderation actions.
+        test: A report hides the item after staff action and writes a log row.
+        sources: [C:general]
+      - id: UGC-03
+        title: User content cleaned before display
+        rule: User content is escaped or cleaned with an allow-list and links get safe schemes and rel attributes.
+        test: The XSS list posted as a comment renders as text.
+        refs: [A05]
+        sources: [A§3.5, A§3.16]
+      - id: UGC-04
+        title: Spam limits on posting
+        rule: Posting is limited per account and per address, with new accounts limited more.
+        test: A spam bot on staging is limited.
+        sources: [A§3.6]
+      - id: UGC-05
+        title: Rules for what may be posted
+        rule: The Terms state acceptable use and what happens to content that breaks it.
+        test: The Terms contain the acceptable-use section.
+        phase: launch
+        blocker: false
+        sources: [A§4.5]
+
+  AI:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: AI-01
+        title: Reserve before you spend
+        rule: The server checks and reserves the user's allowance before any paid AI call; the model never decides billing, plans or limits.
+        test: A user with no allowance makes no provider call.
+        refs: [LLM10]
+        sources: [A§3.7]
+      - id: AI-02
+        title: Hard AI spending cap
+        rule: Every call's cost is counted; at the daily or monthly cap set in admin, paid calls stop by themselves, staff get an alert and jobs wait.
+        test: Lowering the cap below today's spend on staging stops calls and alerts.
+        refs: [LLM10, API4]
+        sources: [A§3.7, A§5]
+      - id: AI-03
+        title: Content filter in every launch language
+        rule: Prompts and inputs are filtered before generation and outputs after; refusals are logged and cost nothing; tested in every launch language and mixed scripts.
+        test: A fixed prompt set per language is blocked by the filter.
+        sources: [A§3.7]
+      - id: AI-04
+        title: Prompt injection rules
+        rule: Outside text is marked untrusted, the output schema is fixed, no tools or secrets are exposed to the model and output is validated.
+        test: A fixed list of injection prompts fails to change behaviour or leak data.
+        refs: [LLM01, LLM04]
+        sources: [A§3.7, A§3.12]
+      - id: AI-05
+        title: System prompt holds nothing secret
+        rule: The system prompt holds no secrets, prices or staff details and a test tries to extract it.
+        test: The extraction prompt set returns nothing sensitive.
+        refs: [LLM07]
+        sources: [A§3.7]
+      - id: AI-06
+        title: Hallucination controls
+        rule: Source-based features use only facts in the source; idea-based text states no statistics, quotes or named people as fact; users see text before use; sensitive subjects carry a check-facts warning and never post automatically.
+        test: A fixed test set scores invented claims on every prompt or model change and must not get worse.
+        refs: [LLM09]
+        sources: [A§3.7]
+      - id: AI-07
+        title: Free AI tools protected
+        rule: Free AI tools run in the browser with fixed patterns, or sit behind CAPTCHA, per-address limits, a daily spend cap and the content filter.
+        test: A bot test on the free tool hits the limits and the cap.
+        types: [+static-site]
+        sources: [A§3.7]
+      - id: AI-08
+        title: Faces and voices with consent
+        rule: Any face or voice feature records consent from the person, checks likeness, excludes public figures, stores privately and deletes on request.
+        test: The consent record exists before processing; a deletion request removes the files.
+        blocker: false
+        sources: [A§3.7]
+      - id: AI-09
+        title: No sensitive data in prompts
+        rule: No secrets or other users' data go into prompts and output is filtered.
+        test: A prompt-assembly test shows only the requesting user's data.
+        refs: [LLM02]
+        sources: [A§3.16]
+      - id: AI-10
+        title: Official, pinned models and SDKs
+        rule: Models and SDKs come from official providers only, at pinned versions.
+        test: The lockfile pins the SDK; the model ID is fixed in config.
+        refs: [LLM03]
+        sources: [A§3.16]
+      - id: AI-11
+        title: Output handled as untrusted
+        rule: Model output follows a fixed schema, is validated and escaped before display.
+        test: A model response with HTML and an invalid shape is refused or escaped.
+        refs: [LLM05]
+        sources: [A§3.16]
+      - id: AI-12
+        title: No agency for the model
+        rule: The model gets no tools, payments or publishing power unless a reviewed design grants a narrow one.
+        test: The tool list given to the model is empty or matches the reviewed list.
+        refs: [LLM06]
+        sources: [A§3.16]
+      - id: AI-13
+        title: Context budget
+        rule: Conversation history is trimmed or summarised to a token budget.
+        test: A long conversation stays under the budget.
+        blocker: false
+        sources: [B#94]
+      - id: AI-14
+        title: Model fallback
+        rule: A second model or provider takes over on failure.
+        test: With the main provider mocked down, the fallback answers.
+        blocker: false
+        sources: [B#95]
+      - id: AI-15
+        title: Streamed answers
+        rule: Long answers stream to the user.
+        test: A browser test sees the first tokens before the full answer.
+        blocker: false
+        sources: [B#96]
+      - id: AI-16
+        title: Provider 429s handled
+        rule: Provider rate limits are queued and backed off, never retried in a storm.
+        test: A mocked 429 with Retry-After is waited out.
+        blocker: false
+        sources: [B#97, A§5]
+      - id: AI-17
+        title: Per-user and per-tenant token accounting
+        rule: Tokens are counted per user and per tenant and feed the hard cap.
+        test: The usage table shows tokens per user for a staging run.
+        sources: [C:general, A§3.7]
+      - id: AI-18
+        title: Cached answers never cross users
+        rule: AI answers are cached by normalised prompt and context hash per tenant, never across users with private data.
+        test: Two users with the same prompt and different private context get different answers.
+        blocker: false
+        sources: [B#102]
+      - id: AI-19
+        title: Model and prompt version on every output
+        rule: Model and prompt versions are recorded with every output so a bad change can be traced and rolled back.
+        test: A stored output shows both versions.
+        blocker: false
+        sources: [C:general]
+      - id: AI-20
+        title: No training on customer data without consent
+        rule: Customer data is not used to train models without consent.
+        test: The provider settings show training off; the consent form exists if training is used.
+        refs: [LLM04]
+        sources: [A§3.16]
+
+  AI-RAG:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: AI-RAG-01
+        title: Per-tenant filters at query time
+        rule: Retrieval filters by user or tenant at query time, so no result crosses tenants.
+        test: A cross-tenant query test returns nothing of the other tenant.
+        refs: [LLM08]
+        sources: [B#100, B#101, A§3.16]
+      - id: AI-RAG-02
+        title: Deletion reaches the index
+        rule: Deleting a document or account removes its embeddings.
+        test: A deleted document is no longer retrieved.
+        sources: [B#100]
+      - id: AI-RAG-03
+        title: Re-embedding plan
+        rule: A plan re-embeds the corpus when the embedding model changes.
+        test: The plan is written and the model version is stored per vector.
+        blocker: false
+        sources: [B#101]
+
+  AI-LAW:
+    defaults: {phase: launch, blocker: true}
+    rules:
+      - id: AI-LAW-01
+        title: Tell people they are talking to an AI
+        rule: People are told when they interact with an AI system (EU AI Act Article 50, in force since 2 August 2026).
+        test: The chat or feature shows the AI notice before first use.
+        markets: [EU]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:eu-ai-act-50]
+      - id: AI-LAW-02
+        title: Machine-readable marking of AI output
+        rule: AI-generated audio, image, video and text are marked so the marking is machine-detectable; deepfakes are labelled; systems on the market before 2 August 2026 have until 2 December 2026 for marking.
+        test: A generated file carries the marker; a deepfake shows the label.
+        markets: [EU]
+        confirm: true
+        checked: 2026-11-27
+        sources: [C:eu-ai-act-50]
+      - id: AI-LAW-03
+        title: Provider data terms
+        rule: Use zero or limited data retention where offered, no training on customer data, and name the processing region in the privacy notice.
+        test: The provider settings and DPA are saved; the privacy notice names the region.
+        sources: [A§4.7, C:general]
+      - id: AI-LAW-04
+        title: AI content rules in the Terms
+        rule: The Terms state AI-content rules and who owns the output, with third-party licence limits.
+        test: The Terms contain both sections.
+        blocker: false
+        sources: [A§4.5]
+
+  OAUTH:
+    defaults: {phase: integrations, blocker: true}
+    rules:
+      - id: OAUTH-01
+        title: State and PKCE
+        rule: Every OAuth flow uses a state value and PKCE.
+        test: A callback with a missing or wrong state is refused.
+        sources: [A§1]
+      - id: OAUTH-02
+        title: Smallest scope
+        rule: Ask for the smallest scopes the feature needs.
+        test: The requested scopes match the documented list.
+        sources: [A§1, A§4.8]
+      - id: OAUTH-03
+        title: Tokens encrypted at rest
+        rule: OAuth tokens are encrypted with authenticated encryption and the key is in the secret store.
+        test: The database column holds ciphertext; the round-trip test passes.
+        refs: [A04]
+        sources: [A§1, A§3.16]
+      - id: OAUTH-04
+        title: invalid_grant handled
+        rule: A revoked or expired grant marks the connection broken and asks the user to reconnect.
+        test: A mocked invalid_grant shows the reconnect message and stops jobs for that account.
+        sources: [A§3.12]
+      - id: OAUTH-05
+        title: Disconnect revokes access
+        rule: Disconnecting or deleting the account revokes the third-party token at the provider.
+        test: After disconnect the provider shows the app's access removed.
+        sources: [A§4.6]
+
+  PLATFORM:
+    defaults: {phase: integrations, blocker: true}
+    rules:
+      - id: PLATFORM-01
+        title: Google API Limited Use
+        rule: Follow the Google API Services User Data Policy (Limited Use), explain the use in the privacy policy and link to Google's settings for removing access.
+        test: The privacy policy has the Limited Use statement and the link.
+        facets: [oauth-integrations]
+        sources: [A§4.8]
+      - id: PLATFORM-02
+        title: YouTube terms and synthetic content
+        rule: Follow the YouTube API Services Terms and disclose altered or synthetic content where required.
+        test: The upload flow sets the synthetic-content disclosure when needed.
+        facets: [video-publishing]
+        sources: [A§4.8]
+      - id: PLATFORM-03
+        title: Made-for-kids flag
+        rule: Children's content gets the made-for-kids flag and no ads targeted at children.
+        test: The upload form requires the flag decision.
+        facets: [video-publishing]
+        sources: [A§4.8]
+      - id: PLATFORM-04
+        title: Music and footage licences
+        rule: Music and footage used in published video are licensed for commercial use and the licence is saved.
+        test: Each asset in a published video has a saved licence.
+        facets: [video-publishing]
+        blocker: false
+        sources: [A§6.1, C:general]
+
+  EMAIL:
+    defaults: {phase: foundations, blocker: false}
+    rules:
+      - id: EMAIL-01
+        title: Own sending domain with SPF, DKIM and DMARC
+        rule: Email is sent from the project's own domain with SPF, DKIM and DMARC.
+        test: A received message passes all three.
+        blocker: true
+        types: [+static-site]
+        sources: [A§11, A§3.1]
+      - id: EMAIL-02
+        title: Transactional and marketing streams apart
+        rule: Transactional and marketing email use separate streams.
+        test: The sender config shows two streams.
+        sources: [A§11]
+      - id: EMAIL-03
+        title: Bounces and complaints handled
+        rule: Bounces and complaints stop further sends to that address.
+        test: A simulated bounce suppresses the address.
+        sources: [A§11]
+      - id: EMAIL-04
+        title: Unsubscribe on non-essential mail
+        rule: Every non-essential email has an unsubscribe link; account, billing and security emails always send.
+        test: A marketing email has a working unsubscribe link.
+        blocker: true
+        sources: [A§4.4, A§11]
+      - id: EMAIL-05
+        title: Each event sends once
+        rule: Each event sends its email once, even on retries.
+        test: A replayed event sends no second email.
+        sources: [A§11]
+      - id: EMAIL-06
+        title: No header injection
+        rule: Names and subjects that reach email headers cannot contain line breaks.
+        test: A name with CRLF is cleaned before sending.
+        blocker: true
+        sources: [A§3.16]
+
+  PRIV:
+    defaults: {phase: launch, blocker: true}
+    rules:
+      - id: PRIV-01
+        title: Privacy policy written from the code
+        rule: The privacy policy names every outside service that touches personal data, what it receives, why and where, plus purposes, retention, rights, grievance contact, children and cookies.
+        test: The policy is compared with the outside-services list and every entry appears.
+        types: [+static-site, +browser-extension]
+        sources: [A§4.5]
+      - id: PRIV-02
+        title: No trackers before consent
+        rule: No analytics, ad pixel or session replay loads before the user accepts; Reject is as easy as Accept; consent is stored with its version.
+        test: A fresh browser shows no tracker request before Accept.
+        types: [+static-site]
+        sources: [A§4.4]
+        example: GA4, PostHog, Meta Pixel, Hotjar
+      - id: PRIV-03
+        title: Withdrawal stops collection at once
+        rule: Rejecting after accepting, or opening a page that must not be tracked, stops collection without a reload; blocked storage never defaults to Accept.
+        test: After Reject the browser sends no further tracker request.
+        types: [+static-site]
+        sources: [A§4.4]
+        example: GA4 window['ga-disable-<ID>'] = true
+      - id: PRIV-04
+        title: Replays and events hold no personal data
+        rule: Session replays mask all rendered text and analytics events hold no names, emails or phone numbers.
+        test: A replay of a signed-in page shows masked text; the event schema has no personal field.
+        sources: [A§4.4, A§11]
+      - id: PRIV-05
+        title: Cookie-free analytics option
+        rule: A cookie-free analytics option may run without consent where the law allows.
+        test: The market's rule is confirmed and recorded.
+        blocker: false
+        types: [+static-site]
+        confirm: true
+        checked: 2026-11-27
+        sources: [A§4.4]
+        example: Cloudflare Web Analytics
+      - id: PRIV-06
+        title: Separate marketing consent
+        rule: Marketing emails need their own consent, off by default.
+        test: The sign-up form has an unticked marketing box and a consent row is written only when ticked.
+        phase: design
+        sources: [A§4.4, A§1]
+      - id: PRIV-07
+        title: Field audit
+        rule: Every field collected but not used is deleted; no ID photos, selfies or precise location unless a law or the core feature needs them.
+        test: The field audit lists every personal field with its use.
+        sources: [A§4.6]
+      - id: PRIV-08
+        title: Retention table and jobs
+        rule: Every kind of data has a retention period and a job that deletes it.
+        test: The table exists and each job's last run is logged.
+        decision: retention
+        question: How long is each kind of data kept, including invoices?
+        sources: [A§4.6]
+      - id: PRIV-09
+        title: Delete account
+        rule: Account deletion in settings, confirmed by email, with a stated recovery window, then final deletion that revokes OAuth, deletes files, cancels subscriptions, mandates and scheduled work, and removes personal data except what tax law keeps.
+        test: An end-to-end deletion test checks each step.
+        sources: [A§4.6]
+      - id: PRIV-10
+        title: Data export
+        rule: Users can download their data.
+        test: An export contains every personal field of the test account.
+        sources: [A§4.6]
+      - id: PRIV-11
+        title: Outside-services list
+        rule: One list (an admin screen the privacy page reads) of each service, what it receives, purpose, region and DPA status.
+        test: The list matches the services in the code and config.
+        phase: prep
+        types: [+static-site]
+        sources: [A§4.7]
+      - id: PRIV-12
+        title: DPAs accepted
+        rule: A data processing agreement is accepted or signed with every provider.
+        test: Each list entry shows a saved DPA.
+        phase: prep
+        sources: [A§4.7, A§1]
+      - id: PRIV-13
+        title: Analytics plan tied to decisions
+        rule: A short event plan tied to decisions (sign-up, first success, payment, cancel) with test accounts excluded.
+        test: The event plan exists and test accounts are filtered.
+        blocker: false
+        sources: [A§11]
+      - id: PRIV-14
+        title: Sign-up consent screens in design
+        rule: Sign-up shows the minimum-age box and a separate, unticked marketing box; delete-account, cancel and cookie screens exist from the design phase.
+        test: The design review lists each screen.
+        phase: design
+        blocker: false
+        sources: [A§1]
+      - id: PRIV-15
+        title: No real customer data before the gate
+        rule: Design and frontend work uses sample data only; private recordings and secrets are ignored by git.
+        test: The data folder holds only seed data; .gitignore lists recordings and env files.
+        phase: design
+        types: [+static-site]
+        sources: [A§1]
+      - id: PRIV-16
+        title: Logs and backups follow deletion
+        rule: Deletion removes personal data from logs and a minimal deletion record outside the backup is reapplied after any restore.
+        test: The restore drill reapplies the deletion record.
+        sources: [A§4.6]
+      - id: PRIV-17
+        title: Store privacy forms match the policy
+        rule: Play Data safety and App Store privacy labels are filled from the outside-services list.
+        test: Each form entry matches a list entry.
+        phase: store-release
+        types: [mobile-app]
+        sources: [A§4.8, A§6.5]
+
+  PRIV-IN:
+    defaults: {phase: launch, blocker: true, confirm: true, checked: 2026-11-27}
+    rules:
+      - id: PRIV-IN-01
+        title: DPDP notice
+        rule: Before or at consent, an itemised notice says what personal data, for what purpose, how to withdraw, how to use rights and how to complain to the Data Protection Board, in English or an Eighth Schedule language on request.
+        test: The notice page has each item and a language option.
+        sources: [A§4.1, C:dpdp-rules]
+      - id: PRIV-IN-02
+        title: DPDP consent
+        rule: Consent is free, specific, informed and given by a clear action, one purpose per consent, recorded with notice version and time; withdrawal is as easy and stops processing.
+        test: Consent rows store version and time; withdrawal stops the purpose's processing.
+        sources: [A§4.1]
+      - id: PRIV-IN-03
+        title: Legitimate uses recorded
+        rule: Each purpose records whether it uses consent or a legitimate use.
+        test: The record of purposes has a basis per row.
+        blocker: false
+        sources: [A§4.1]
+      - id: PRIV-IN-04
+        title: Minimum age decided
+        rule: Users under 18 need verifiable parental consent and no tracking or targeted ads; the simplest path is an 18+ rule in the Terms and at sign-up.
+        test: The decision is logged; sign-up shows the age box.
+        decision: minimum-age
+        question: What is the minimum age (18 is simplest under the DPDP Act)?
+        sources: [A§4.1]
+      - id: PRIV-IN-05
+        title: DPDP rights
+        rule: Users can get a summary of their data, correct, complete, update and erase it, use grievance redressal and nominate someone.
+        test: Each right has a working path tested end to end.
+        sources: [A§4.1]
+      - id: PRIV-IN-06
+        title: Grievance contact
+        rule: A named grievance contact (email and page) answered within the time the Rules set.
+        test: The page exists and a test grievance gets an answer in time.
+        sources: [A§4.1, A§4.5]
+      - id: PRIV-IN-07
+        title: DPDP breach notice
+        rule: Affected users and the Data Protection Board are told without delay, with a detailed report to the Board within the time the Rules set (72 hours as published).
+        test: The breach runbook has both notices and the timeline.
+        sources: [A§4.1]
+      - id: PRIV-IN-08
+        title: DPDP log retention
+        rule: Logs the Rules name are kept for the minimum period (one year as published) and every kind of data has a retention period.
+        test: The log store's retention setting matches.
+        sources: [A§4.1]
+      - id: PRIV-IN-09
+        title: Cross-border transfers checked
+        rule: Transfers go only to countries the government has not restricted.
+        test: The outside-services list regions are checked against the current list.
+        blocker: false
+        sources: [A§4.1]
+      - id: PRIV-IN-10
+        title: Significant Data Fiduciary duties
+        rule: If notified as a Significant Data Fiduciary, appoint a Data Protection Officer in India and run audits and impact assessments.
+        test: The notification status is recorded.
+        blocker: false
+        sources: [A§4.1]
+      - id: PRIV-IN-11
+        title: DPDP phase dates
+        rule: The DPDP Rules were notified on 13–14 November 2025; consent managers from November 2026; most fiduciary duties about May 2027; check which apply on the launch date.
+        test: The plan records which duties are in force on the launch date.
+        blocker: false
+        sources: [C:dpdp-rules]
+      - id: PRIV-IN-12
+        title: CERT-In reporting, logs and clocks
+        rule: Report listed cyber incidents to CERT-In within 6 hours, keep system logs for 180 days within India and sync clocks to an Indian time source.
+        test: The incident runbook has the 6-hour step; log retention and NTP settings match.
+        phase: foundations
+        sources: [A§3.11, A§4.3]
+      - id: PRIV-IN-13
+        title: No dark patterns
+        rule: No false urgency, basket sneaking, confirm shaming, forced action, subscription traps, interface interference, bait and switch, drip pricing, disguised ads, nagging, trick questions or SaaS billing tricks.
+        test: A dark-pattern review of sign-up, checkout and cancel finds none.
+        types: [+static-site]
+        sources: [A§4.3]
+      - id: PRIV-IN-14
+        title: E-Commerce Rules basics
+        rule: Seller details, clear prices including taxes, a refund and cancellation policy and a grievance officer.
+        test: The pages show each item.
+        facets: [payments-one-time, subscriptions]
+        sources: [A§4.3, C:ecom-rules-2020]
+      - id: PRIV-IN-15
+        title: Intermediary rules for user content
+        rule: Products where users publish content have a grievance officer and takedown handling under the IT Act intermediary rules.
+        test: The grievance and takedown process is documented and tested.
+        facets: [ugc]
+        sources: [A§4.3]
+
+  PRIV-EU:
+    defaults: {phase: launch, blocker: true, confirm: true, checked: 2026-11-27}
+    rules:
+      - id: PRIV-EU-01
+        title: GDPR scope decided
+        rule: Either limit sign-up to the home market or comply with GDPR and UK GDPR.
+        test: The decision is logged; if limited, sign-up refuses EU and UK addresses.
+        phase: prep
+        decision: gdpr-scope
+        question: Which countries may sign up or buy (this decides GDPR)?
+        types: [+cli-or-library]
+        sources: [A§4.2, A§8]
+      - id: PRIV-EU-02
+        title: Lawful basis and record of processing
+        rule: Each purpose has a lawful basis recorded in an Article 30 record of processing.
+        test: The record exists with a basis per purpose.
+        sources: [A§4.2]
+      - id: PRIV-EU-03
+        title: GDPR rights within one month
+        rule: Access, rectification, erasure, restriction, portability and objection are answered within one month.
+        test: Each right has a tested path and a tracked deadline.
+        sources: [A§4.2]
+      - id: PRIV-EU-04
+        title: 72-hour breach notice
+        rule: Breaches are reported to the supervisory authority within 72 hours where required.
+        test: The breach runbook has the step and the timeline.
+        sources: [A§4.2]
+      - id: PRIV-EU-05
+        title: Transfer terms
+        rule: Data leaving the EU or UK uses Standard Contractual Clauses or an adequacy decision.
+        test: Each non-adequate provider's SCCs are saved.
+        sources: [A§4.2]
+      - id: PRIV-EU-06
+        title: EU or UK representative
+        rule: Without an establishment there, appoint an EU or UK representative when targeting their residents.
+        test: The representative is named in the privacy policy.
+        blocker: false
+        sources: [A§4.2]
+      - id: PRIV-EU-07
+        title: ePrivacy cookie consent
+        rule: No non-essential cookies or trackers before consent.
+        test: The tracker check of PRIV-02 passes from an EU address.
+        sources: [A§4.2]
+      - id: PRIV-EU-08
+        title: Cyber Resilience Act reporting
+        rule: Products with digital elements on the EU market (apps, desktop software, CLIs, devices) report actively exploited vulnerabilities and severe incidents through ENISA's platform since 11 September 2026; full rules from December 2027; pure SaaS is mostly out of scope.
+        test: The applicability decision is recorded; the incident runbook has the CRA reporting step if it applies.
+        types: [mobile-app, cli-or-library, browser-extension]
+        sources: [C:eu-cra]
+      - id: PRIV-EU-09
+        title: European Accessibility Act
+        rule: E-commerce and listed services sold in the EU meet the EAA since 28 June 2025 (EN 301 549, WCAG 2.1 AA today).
+        test: An accessibility audit of the buying journey passes.
+        types: [ecommerce, marketplace, mobile-app, web-app]
+        sources: [C:eaa]
+      - id: PRIV-EU-10
+        title: Imprint where required
+        rule: Sites aimed at Germany or Austria publish an imprint.
+        test: The imprint page exists when those markets are targeted.
+        markets: [EU]
+        blocker: false
+        types: [+static-site]
+        sources: [C:general]
+
+  PRIV-US:
+    defaults: {phase: launch, blocker: false, confirm: true, checked: 2026-11-27}
+    rules:
+      - id: PRIV-US-01
+        title: FTC fake-reviews rule
+        rule: No fake, bought or suppressed reviews or testimonials.
+        test: The review process is documented and has no incentive without disclosure.
+        sources: [C:general]
+      - id: PRIV-US-02
+        title: State age-signal laws
+        rule: Where app stores pass age bands (Texas, Utah, Louisiana), the app uses them and rates the app and its purchases.
+        test: The age-range API is called and its answer gates the app.
+        types: [mobile-app]
+        blocker: true
+        sources: [C:age-signal-laws]
+      - id: PRIV-US-03
+        title: Privacy policy covers US rights
+        rule: The privacy policy states the rights US users have and how to use them.
+        test: The policy section exists and was confirmed by counsel.
+        types: [+static-site]
+        sources: [C:general]
+
+  KIDS:
+    defaults: {phase: accounts, blocker: true, confirm: true, checked: 2026-11-27}
+    rules:
+      - id: KIDS-01
+        title: Verifiable parental consent
+        rule: Users under the minimum age need verifiable parental consent before any processing.
+        test: A child account cannot be used before parental consent is recorded.
+        sources: [A§4.1, C:general]
+      - id: KIDS-02
+        title: No tracking or targeted ads for children
+        rule: No tracking, behavioural monitoring or targeted advertising directed at children.
+        test: Child accounts load no tracker.
+        sources: [A§4.1, A§4.8]
+      - id: KIDS-03
+        title: US COPPA amended rule
+        rule: Verifiable parental consent, separate consent for third-party disclosure and a written retention policy (compliance date 22 April 2026).
+        test: The consent flow has both consents; the retention policy exists.
+        markets: [US]
+        sources: [C:general]
+      - id: KIDS-04
+        title: Children's data minimised
+        rule: Collect only what the child-facing feature needs and delete it when the purpose ends.
+        test: The field audit marks every child field with its use.
+        sources: [A§4.1, A§4.6]
+
+  A11Y:
+    defaults: {phase: hardening, blocker: true}
+    rules:
+      - id: A11Y-01
+        title: WCAG 2.2 AA
+        rule: The product meets WCAG 2.2 AA.
+        test: An automated accessibility scan of every template shows no serious issue and a manual pass is logged.
+        sources: [A§11]
+      - id: A11Y-02
+        title: Keyboard and visible focus
+        rule: Everything works with a keyboard and focus is always visible.
+        test: A keyboard-only walk of the main journeys completes.
+        sources: [A§11]
+      - id: A11Y-03
+        title: Labels and contrast
+        rule: Every control has a label and text contrast is at least 4.5 to 1.
+        test: The scan reports no missing label or contrast failure.
+        sources: [A§11]
+      - id: A11Y-04
+        title: Captions and reduced motion
+        rule: Videos have captions and reduced motion and reduced transparency settings are respected.
+        test: With reduced motion on, animations stop; every video has a caption track.
+        blocker: false
+        sources: [A§11]
+      - id: A11Y-05
+        title: Screen reader pass
+        rule: The main journeys pass with a screen reader (VoiceOver and TalkBack in apps).
+        test: The screen reader pass is logged per journey.
+        sources: [A§11, C:general]
+      - id: A11Y-06
+        title: Touch targets
+        rule: Touch targets are at least 44 px (48 dp on Android) and text scales with Dynamic Type in apps.
+        test: The layout check finds no smaller target; the app at the largest text size stays usable.
+        blocker: false
+        sources: [A§11, C:general]
+
+  PERF:
+    defaults: {phase: hardening, blocker: false}
+    rules:
+      - id: PERF-01
+        title: Page budgets
+        rule: Each page has budgets (LCP under 2.5 s, INP under 200 ms, CLS under 0.1 at the 75th percentile on mobile).
+        test: A lab run per template and field data after launch meet the budgets.
+        sources: [A§11]
+      - id: PERF-02
+        title: Images optimised
+        rule: Images use modern formats, responsive sizes and lazy loading, with a build check on image weight.
+        test: The build check fails on an oversized image.
+        sources: [A§11, B#32]
+      - id: PERF-03
+        title: Video below the fold
+        rule: Videos have posters and preload none below the fold.
+        test: The page loads no video bytes before scroll.
+        sources: [A§11]
+      - id: PERF-04
+        title: JavaScript budget per route
+        rule: Each route has a JavaScript budget checked in CI.
+        test: CI fails when a route passes its budget.
+        sources: [B#33]
+      - id: PERF-05
+        title: Static assets on a CDN
+        rule: Static assets are served from a CDN with long cache and hashed names.
+        test: An asset response shows a long max-age and a hashed name.
+        sources: [B#31]
+      - id: PERF-06
+        title: Cache invalidation named
+        rule: Every cached value has a named invalidation trigger and prices and stock are never stale at checkout.
+        test: Changing a price shows the new price at checkout at once.
+        sources: [B#17]
+      - id: PERF-07
+        title: Cold starts measured
+        rule: Cold start is measured on the chosen host and checkout and auth paths are kept warm or off cold-start platforms.
+        test: The measurement is recorded with p95 numbers.
+        sources: [B#19]
+      - id: PERF-08
+        title: Measure first
+        rule: Find the bottleneck before changing machines; use the platform's parallelism, fix queries, cache hot reads, queue write bursts and change language last.
+        test: Each scaling change has a before and after measurement.
+        types: [+api-service]
+        sources: [A§6.3]
+      - id: PERF-09
+        title: Load test at launch traffic
+        rule: Load tests run at launch traffic and above with human pacing, with fake providers at full load and a recorded speed ladder and breaking point.
+        test: The load-test report records requests per second, errors and the breaking point.
+        phase: launch
+        blocker: true
+        sources: [A§6.3, A§11]
+      - id: PERF-10
+        title: Queue limits and back-pressure
+        rule: Queues have limits and back-pressure so a burst cannot sink the service.
+        test: The load test overfills the queue and new work is refused politely.
+        sources: [A§11]
+      - id: PERF-11
+        title: App size and startup
+        rule: The app's download size and cold startup time have budgets.
+        test: The release build report shows size and startup under budget.
+        types: [mobile-app]
+        sources: [C:general]
+
+  OPS:
+    defaults: {phase: foundations, blocker: false}
+    rules:
+      - id: OPS-01
+        title: Uptime checks from outside
+        rule: Uptime checks run every minute from outside the edge and alert a phone after two failures.
+        test: Stopping staging triggers an alert to the phone.
+        blocker: true
+        types: [+static-site]
+        sources: [A§11]
+      - id: OPS-02
+        title: Alerts on security signals
+        rule: Alerts fire on repeated sign-in failures, token decrypt errors, unusual provider spend, permission denials, admin changes and balance mismatches.
+        test: Each signal is triggered on staging and alerts.
+        blocker: true
+        refs: [A09]
+        sources: [A§3.11]
+      - id: OPS-03
+        title: Logs redacted
+        rule: Logs never hold tokens, cookies, keys or full personal content; logs are structured JSON so user text cannot add lines.
+        test: A redaction test sends secrets through each route and none appear in logs.
+        blocker: true
+        refs: [A09]
+        sources: [A§3.11, A§3.16]
+      - id: OPS-04
+        title: Incident steps
+        rule: Emergency steps pause the feature or provider with a switch, rotate keys, end affected sessions, keep logs, fix and release, and tell users and authorities as the law requires.
+        test: An incident drill follows the steps and is logged.
+        phase: hardening
+        sources: [A§3.11]
+      - id: OPS-05
+        title: security.txt and disclosure policy
+        rule: Publish /.well-known/security.txt with a security contact and an Expires field, plus a vulnerability disclosure policy.
+        test: The file is served with Contact and Expires; the policy page exists.
+        phase: launch
+        types: [+static-site, +cli-or-library]
+        sources: [A§3.11, C:general]
+      - id: OPS-06
+        title: Status page and support hours
+        rule: A status page for the main services fed by uptime checks and published support hours.
+        test: The status page is live and linked from the footer.
+        phase: launch
+        sources: [A§3.11, A§11]
+      - id: OPS-07
+        title: Health check and worker heartbeats
+        rule: A health check plus heartbeats from workers, with alerts that reach a phone.
+        test: Stopping a worker raises a heartbeat alert.
+        blocker: true
+        sources: [A§6.4]
+      - id: OPS-08
+        title: Error tracking
+        rule: A named error tracker with release tags, privately uploaded source maps and personal data scrubbed.
+        test: A forced error appears with its release and request ID and no personal field.
+        sources: [B#34, A§11]
+      - id: OPS-09
+        title: Dashboards
+        rule: Dashboards show traffic, errors, latency, queue depth, spend and sign-ups.
+        test: The dashboard shows each panel with live data.
+        phase: launch
+        sources: [A§11]
+      - id: OPS-10
+        title: Timeouts on every outbound call
+        rule: Every outbound call has a timeout shorter than its caller's.
+        test: A mocked slow provider times out before the request does.
+        phase: core
+        sources: [B#20]
+      - id: OPS-11
+        title: Retry budgets
+        rule: Every retry has a budget, backoff and jitter and respects Retry-After.
+        test: A failing provider sees at most the budgeted retries.
+        phase: core
+        refs: [A10]
+        sources: [A§5, A§3.16]
+      - id: OPS-12
+        title: Dead-letter replay and alert
+        rule: Dead-lettered jobs can be replayed with a tool and DLQ depth alerts.
+        test: A job is replayed from dead letters; the depth alert fires.
+        phase: core
+        sources: [B#25]
+      - id: OPS-13
+        title: Scheduled job heartbeats
+        rule: Every scheduled job reports a heartbeat and a missed run alerts.
+        test: Disabling a job raises the missed-run alert.
+        sources: [B#26]
+      - id: OPS-14
+        title: Autoscaling with an upper bound
+        rule: Scaling limits have an upper bound that acts as a cost cap.
+        test: The scaling config shows a maximum.
+        sources: [B#30]
+      - id: OPS-15
+        title: Gradual rollout
+        rule: Risky features roll out by percentage or cohort behind a flag.
+        test: A flag at 10 percent serves the feature to about 10 percent of test users.
+        phase: core
+        sources: [B#43, A§11]
+      - id: OPS-16
+        title: Kill switches
+        rule: Every risky feature is behind a switch; payments, posting and paid AI have kill switches that fail closed.
+        test: Each kill switch stops its feature on staging.
+        phase: core
+        blocker: true
+        sources: [A§11, A§3.8]
+      - id: OPS-17
+        title: Circuit breakers
+        rule: Each outside provider has a circuit breaker and the open state shows a clear message.
+        test: A provider mocked down opens the breaker and the message shows.
+        phase: core
+        sources: [B#45]
+      - id: OPS-18
+        title: Named fallbacks
+        rule: Each dependency has a named fallback (cached data, queue for later, read-only mode).
+        test: The dependency list names each fallback and one is tried on staging.
+        phase: core
+        sources: [B#46]
+      - id: OPS-19
+        title: On-call and severity levels
+        rule: Who answers alerts and when is written down, with severity levels.
+        test: The on-call page names people and hours.
+        phase: launch
+        sources: [A§11]
+      - id: OPS-20
+        title: Blameless postmortems
+        rule: Every serious incident gets a blameless review with timeline, cause, actions and owners.
+        test: The template exists and the last incident has a filled one.
+        phase: after-launch
+        sources: [B#47, A§11]
+      - id: OPS-21
+        title: Disaster-recovery drill beyond data
+        rule: A DR drill covers data, secrets, DNS, the domain registrar, the host account and the CI pipeline.
+        test: The drill log covers each item.
+        phase: hardening
+        sources: [B#103]
+      - id: OPS-22
+        title: Monthly review
+        rule: Spend, consent, retention jobs and scan results are reviewed every month.
+        test: The monthly review log has an entry for the last month.
+        phase: after-launch
+        types: [+cli-or-library]
+        sources: [A§1]
+      - id: OPS-23
+        title: Configuration that fails closed
+        rule: Settings have safe defaults that fail closed and one list says who can change each and where.
+        test: Removing a setting makes its feature fail closed; the settings list exists.
+        sources: [A§11]
+      - id: OPS-24
+        title: Crash and ANR reporting
+        rule: Crash and ANR reporting with personal data scrubbed and a crash-free sessions target before full rollout.
+        test: A forced crash appears in the tracker; the target is set.
+        phase: store-release
+        types: [mobile-app]
+        sources: [B#34, C:general]
+      - id: OPS-25
+        title: Certificate expiry alert
+        rule: An alert fires 14 days before any certificate expires.
+        test: The monitor shows the check.
+        types: [+static-site]
+        sources: [B#75]
+
+  COST:
+    defaults: {phase: foundations, blocker: true}
+    rules:
+      - id: COST-01
+        title: Caps that stop spending, per provider
+        rule: For each provider, record whether its cap stops usage or only emails; where it only alerts, the app's own budget guard and kill switch stop spending.
+        test: The provider table records the cap type; the guard stops a staging spend test.
+        sources: [A§5, A§2]
+        example: Cloudflare Workers and Google Cloud budgets only alert; Supabase's spend cap stops some usage
+      - id: COST-02
+        title: Spend alerts to a phone
+        rule: Alerts at 50, 80 and 100 percent of each budget go to a phone.
+        test: A lowered staging budget sends the three alerts.
+        blocker: false
+        sources: [A§5]
+      - id: COST-03
+        title: Bandwidth protected
+        rule: File bandwidth is protected by short-lived owner-only links and download limits, with usage alerts on storage operations.
+        test: A download bot on staging hits the limit.
+        facets: [uploads, video-publishing]
+        sources: [A§5]
+      - id: COST-04
+        title: No constant polling
+        rule: Polling slows over time, stops when the tab is hidden and adds jitter; no live sockets unless reviewed.
+        test: A hidden tab sends no polls.
+        phase: core
+        blocker: false
+        sources: [A§5]
+      - id: COST-05
+        title: Free-tier alerts
+        rule: Alerts fire near free-tier limits (analytics events, replays, email credits).
+        test: Each free tier in use has an alert.
+        blocker: false
+        sources: [A§5]
+      - id: COST-06
+        title: Expensive work limited
+        rule: Uploads, generation and paid calls are limited per account and per address on the server.
+        test: A bot doing expensive work is limited.
+        sources: [A§5]
+      - id: COST-07
+        title: AI provider quotas as backup
+        rule: AI provider console quotas are set as a backup to the app's hard cap.
+        test: The provider console shows the quota.
+        facets: [ai]
+        blocker: false
+        sources: [A§5]
+
+  DEV:
+    defaults: {phase: foundations, blocker: false}
+    rules:
+      - id: DEV-01
+        title: Separate environments
+        rule: Local, preview, staging and production are separate, with separate keys and data; staging mirrors production settings.
+        test: The environment list shows four with distinct keys and data.
+        blocker: true
+        sources: [A§11]
+      - id: DEV-02
+        title: Pull requests with green CI
+        rule: Every change goes through a pull request with review and green CI (types, lint, unit, end-to-end, scans).
+        test: Branch protection requires review and the CI checks.
+        blocker: true
+        types: [+cli-or-library, +browser-extension]
+        sources: [A§11, A§3.9]
+      - id: DEV-03
+        title: Preview per pull request without production data
+        rule: Each pull request gets a preview deploy that uses test keys and no production data.
+        test: A preview's environment shows test keys.
+        sources: [A§11, B#69]
+      - id: DEV-04
+        title: Seed data
+        rule: A seed script fills environments with fake data only.
+        test: The seed script runs on a fresh database and creates only fake records.
+        sources: [B#70]
+      - id: DEV-05
+        title: One-step rollback and no-logout releases
+        rule: Releases roll back in one step and never log customers out.
+        test: A staging release and rollback keep a signed-in session.
+        phase: launch
+        sources: [A§11, A§6.4]
+      - id: DEV-06
+        title: Semantic versions
+        rule: Releases and APIs use semantic versions.
+        test: Release tags follow semver.
+        types: [+cli-or-library, +browser-extension]
+        sources: [B#71]
+      - id: DEV-07
+        title: User-facing changelog
+        rule: A changelog users can read.
+        test: The changelog has an entry for the last release.
+        types: [+cli-or-library, +browser-extension]
+        sources: [B#72]
+      - id: DEV-08
+        title: Documentation set
+        rule: A README to run it locally in minutes, architecture and data flow, runbooks for each alert, a decisions log, an API description and handover notes.
+        test: A new developer runs it locally from the README; each alert links a runbook.
+        types: [+cli-or-library]
+        sources: [A§11]
+      - id: DEV-09
+        title: Monthly upgrades and deprecation watch
+        rule: Dependencies and runtimes are updated monthly, each provider API has a deprecation watch and keys, accounts and access are reviewed yearly.
+        test: The maintenance log has the last monthly entry.
+        phase: after-launch
+        types: [+cli-or-library, +browser-extension]
+        sources: [A§11]
+      - id: DEV-10
+        title: Threat model per feature
+        rule: Each feature gets a short threat model and abuse cases before it is built.
+        test: The feature's design note has a threat and abuse section.
+        phase: design
+        refs: [A06]
+        sources: [A§3.16]
+
+  MOB:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: MOB-01
+        title: MASVS level chosen
+        rule: Verify against OWASP MASVS v2.1 with MASTG tests, MAS-L1 for most apps and L2 for money or health.
+        test: The security document names the level and maps rows to MASVS groups.
+        phase: prep
+        refs: [MASVS-CODE]
+        sources: [C:owasp-masvs]
+      - id: MOB-02
+        title: The app is an untrusted client
+        rule: Every server rule still applies; the backend never trusts the app.
+        test: The cross-account matrix runs against the API with a modified app client.
+        sources: [C:owasp-masvs]
+      - id: MOB-03
+        title: No secrets in the bundle; secure storage
+        rule: No keys in the app bundle and tokens only in Keychain or Android Keystore.
+        test: A MobSF scan finds no secret; a code search shows tokens only in secure storage.
+        refs: [MASVS-STORAGE, MASVS-CRYPTO]
+        sources: [A§6.5]
+      - id: MOB-04
+        title: No sensitive data in logs or screenshots
+        rule: Sensitive data never goes to logs and screenshots of sensitive screens are blocked where needed.
+        test: Device logs during the main journeys hold no personal data.
+        refs: [MASVS-PRIVACY, MASVS-PLATFORM]
+        sources: [C:general]
+      - id: MOB-05
+        title: TLS only
+        rule: App Transport Security and the Android network security config allow no cleartext; certificate pinning only with a rotation plan.
+        test: A cleartext request from the app fails.
+        refs: [MASVS-NETWORK]
+        sources: [C:general]
+      - id: MOB-06
+        title: Device attestation for value
+        rule: Sign-up, payments and free credits use Play Integrity and App Attest or DeviceCheck.
+        test: A request without a valid attestation is refused on those routes.
+        blocker: false
+        refs: [MASVS-RESILIENCE]
+        sources: [C:general]
+      - id: MOB-07
+        title: Deep links verified; WebViews locked
+        rule: Android App Links and iOS Universal Links are verified and WebViews load only the project's own origins.
+        test: assetlinks.json and apple-app-site-association validate; a WebView refuses a foreign URL.
+        refs: [MASVS-PLATFORM]
+        sources: [A§6.5]
+      - id: MOB-08
+        title: MobSF on every build
+        rule: MobSF static scan of every build and dynamic scan of test builds before each store release, with no high finding open.
+        test: The scan report for the release build has no high finding.
+        phase: store-release
+        sources: [A§6.5, A§3.12]
+      - id: MOB-09
+        title: Push notifications done right
+        rule: Push permission is asked in context, opt-out is respected and no personal data shows on the lock screen.
+        test: The permission prompt appears only at the related action; a lock-screen notification hides details.
+        blocker: false
+        sources: [C:general]
+      - id: MOB-10
+        title: Forced update path
+        rule: A minimum-version check can force an update; over-the-air updates only for JavaScript or assets within store rules.
+        test: Raising the minimum version on staging forces the update screen.
+        blocker: false
+        sources: [C:general]
+
+  MOB-STORE:
+    defaults: {phase: store-release, blocker: true, confirm: true, checked: 2026-11-27}
+    rules:
+      - id: MOB-STORE-01
+        title: Google Play target API
+        rule: New apps and updates target Android 16 (API 36) from 31 August 2026; the level rises every year.
+        test: The build's targetSdkVersion meets the current requirement.
+        sources: [C:play-target-api]
+      - id: MOB-STORE-02
+        title: 16 KB memory pages
+        rule: Apps targeting Android 15 and later support 16 KB memory pages (Google gives 1 February 2027 for updates).
+        test: The 16 KB alignment check passes on the release build.
+        sources: [C:android-16kb]
+      - id: MOB-STORE-03
+        title: Closed test for new personal Play accounts
+        rule: New personal Play accounts run a closed test with at least 12 testers opted in for the last 14 days before production access; plan two to three weeks.
+        test: The Play Console shows the closed test completed.
+        phase: hardening
+        sources: [C:play-closed-testing]
+      - id: MOB-STORE-04
+        title: Android developer verification
+        rule: From 30 September 2026 users in Brazil, Indonesia, Singapore and Thailand install only apps from verified developers; global in 2027.
+        test: The developer account shows verified.
+        sources: [C:android-dev-verification]
+      - id: MOB-STORE-05
+        title: Apple privacy manifest
+        rule: The app and every third-party SDK ship a privacy manifest with required-reason APIs declared.
+        test: The archive validates with no missing-manifest warning.
+        sources: [C:apple-required-reason]
+      - id: MOB-STORE-06
+        title: In-app account deletion
+        rule: Accounts can be deleted inside the app, plus a web link for Google Play.
+        test: Deletion works from the app and from the web link.
+        sources: [C:apple-account-deletion, A§4.8]
+      - id: MOB-STORE-07
+        title: App Tracking Transparency
+        rule: The ATT prompt is shown before any cross-app tracking.
+        test: No tracking SDK starts before the ATT answer.
+        sources: [A§4.8, C:general]
+      - id: MOB-STORE-08
+        title: In-app purchase rules
+        rule: Digital goods and subscriptions use the store's billing (with the US external-link exception); physical goods and real-world services do not.
+        test: The purchase flows are checked against the current guidelines.
+        sources: [C:apple-us-guidelines]
+      - id: MOB-STORE-09
+        title: Signing key safe
+        rule: The signing key is in Play App Signing or a backed-up keystore.
+        test: The key backup or Play App Signing enrolment is confirmed.
+        confirm: false
+        sources: [C:general]
+      - id: MOB-STORE-10
+        title: Staged rollouts
+        rule: Releases roll out in stages with a crash-free target before full rollout.
+        test: The release shows a staged percentage.
+        confirm: false
+        blocker: false
+        sources: [C:general]
+      - id: MOB-STORE-11
+        title: Store listing complete
+        rule: Screenshots, privacy policy URL, support URL, content rating questionnaire and review notes with a demo account.
+        test: The store console shows every field filled.
+        confirm: false
+        sources: [C:general]
+
+  API:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: API-01
+        title: API keys done right
+        rule: Keys are shown once, stored hashed, scoped and rotatable, with a prefix secret scanners recognise.
+        test: The key table holds hashes only; a revoked key is refused.
+        sources: [C:general]
+      - id: API-02
+        title: Per-key quotas
+        rule: Each key has quotas and limits with 429 and Retry-After, and customers can see their usage.
+        test: A key past its quota gets 429; the usage page shows the count.
+        refs: [API4]
+        sources: [A§3.6]
+      - id: API-03
+        title: OpenAPI in sync and fuzzed
+        rule: The OpenAPI description matches the routes and is fuzzed with unexpected inputs.
+        test: Schemathesis runs against staging with no server error.
+        phase: hardening
+        sources: [A§3.12]
+      - id: API-04
+        title: Versioning and deprecation
+        rule: The version is in the path or a header; deprecations send Deprecation and Sunset headers with a written notice period.
+        test: A deprecated route returns both headers.
+        blocker: false
+        sources: [B#71, C:general]
+      - id: API-05
+        title: Outbound webhooks signed and safe
+        rule: Webhooks to customers are signed with HMAC and a timestamp, retried with backoff, carry event IDs, verify the endpoint first and never call private addresses.
+        test: A delivery to a private address is refused; a customer verifies the signature with the documented code.
+        sources: [A§3.5, C:general]
+
+  TENANT:
+    defaults: {phase: accounts, blocker: true}
+    rules:
+      - id: TENANT-01
+        title: Tenant isolation
+        rule: Every row has a tenant ID, row security or a query scope by tenant and cross-tenant tests.
+        test: The cross-tenant suite reads nothing of another tenant.
+        refs: [A01]
+        sources: [C:general, A§3.2]
+      - id: TENANT-02
+        title: Invitations
+        rule: Invitations are expiring single-use links with the role chosen by the inviter and seat limits enforced on the server.
+        test: A used or expired invite is refused; a seat over the limit is refused.
+        sources: [C:general]
+      - id: TENANT-03
+        title: SSO through a maintained library
+        rule: SAML or OIDC SSO only through a maintained library or provider, tested for signature wrapping.
+        test: A signature-wrapping test assertion is refused.
+        blocker: false
+        sources: [C:general, A§3.10]
+      - id: TENANT-04
+        title: B2B extras
+        rule: Audit log export, a data residency answer and a DPA customers can sign; SCIM if asked.
+        test: Each item exists or is marked not offered.
+        phase: launch
+        blocker: false
+        sources: [C:general]
+      - id: TENANT-05
+        title: Uptime promise
+        rule: An uptime promise (or "no SLA") is written and the status page is linked.
+        test: The terms state it and link the status page.
+        phase: launch
+        blocker: false
+        sources: [C:general, A§4.5]
+
+  UX:
+    defaults: {phase: core, blocker: false}
+    rules:
+      - id: UX-01
+        title: Every state designed
+        rule: Every screen has loading, empty, error, offline and limit states with plain messages that say what to do next.
+        test: A visual check per screen shows each state.
+        phase: design
+        types: [+mobile-app]
+        sources: [A§11]
+      - id: UX-02
+        title: Nothing lost on a failed save
+        rule: A failed save keeps the user's input and retries are safe.
+        test: A forced save failure keeps the form filled.
+        types: [+mobile-app]
+        sources: [A§11]
+      - id: UX-03
+        title: Error boundaries
+        rule: UI error boundaries per region so one widget cannot blank the screen.
+        test: A widget forced to throw leaves the rest of the page working.
+        sources: [B#39]
+      - id: UX-04
+        title: Friendly 404 and 500 pages
+        rule: Custom 404 and 500 pages with a way back and the request ID.
+        test: Both pages render with a link home and the request ID.
+        sources: [B#40]
+      - id: UX-05
+        title: Browser and device support list
+        rule: A written support list with end-to-end tests on Chromium, WebKit and Firefox and hand checks on a real iPhone and a low-end Android phone.
+        test: The support list exists and the cross-browser suite passes.
+        phase: hardening
+        sources: [A§11]
+      - id: UX-06
+        title: Mobile web fit
+        rule: Every page fits a 360 px screen without sideways scroll, with safe-area insets and inputs that do not zoom.
+        test: A 360 px browser check finds no horizontal overflow.
+        phase: hardening
+        sources: [A§11]
+      - id: UX-07
+        title: Internationalisation
+        rule: Text in one place per language, dates, numbers and currency formatted per locale, fonts for every script and layouts tested with the longest language.
+        test: A pseudo-locale run shows no clipped or hard-coded text.
+        types: [+mobile-app]
+        sources: [A§11]
+      - id: UX-08
+        title: Time handled right
+        rule: Store UTC, show the customer's time zone and handle month ends and daylight-saving changes in schedules.
+        test: Tests schedule across a month end and a DST change.
+        types: [+mobile-app]
+        sources: [A§11]
+      - id: UX-09
+        title: Visual checks at three sizes
+        rule: Visual checks at phone, tablet and laptop sizes.
+        test: Screenshots at the three sizes are reviewed per release.
+        phase: hardening
+        sources: [A§11]
+      - id: UX-10
+        title: Outside links safe
+        rule: Outside links use rel noopener noreferrer.
+        test: A lint rule or HTML check finds no unsafe target blank link.
+        sources: [A§3.16]
+
+  ATK:
+    defaults: {phase: hardening, blocker: true}
+    rules:
+      - id: ATK-01
+        title: HTTP/2 Rapid Reset
+        rule: Serve only through an edge that absorbs it and never expose an origin.
+        test: The origin is unreachable directly; the edge's HTTP/2 protection is on.
+        sources: [A§3.10]
+      - id: ATK-02
+        title: 72-byte bcrypt cut-off
+        rule: Never hash a username and password joined; let the auth provider hash passwords.
+        test: The AUTH-09 test passes.
+        sources: [A§3.10]
+      - id: ATK-03
+        title: SAML bypass
+        rule: No SAML unless needed; if added use a maintained library and test signature wrapping.
+        test: No SAML endpoint exists, or the wrapping test is refused.
+        blocker: false
+        sources: [A§3.10]
+      - id: ATK-04
+        title: nOAuth email spoofing
+        rule: Link identities only on a provider-verified email and identify staff by user ID.
+        test: The AUTH-15 and AUTH-05 tests pass.
+        refs: [A07]
+        sources: [A§3.10]
+      - id: ATK-05
+        title: GraphQL alias brute force
+        rule: Unused GraphQL endpoints are off; used ones have cost limits and per-operation rate limits.
+        test: An aliased batch of 100 sign-in attempts is refused.
+        sources: [A§3.10]
+      - id: ATK-06
+        title: 2FA code replay
+        rule: Each code works once and 5 tries lock.
+        test: The AUTH-04 replay test passes.
+        sources: [A§3.10]
+      - id: ATK-07
+        title: ReDoS
+        rule: No regex built from user input; input length capped before any regex; linear-time patterns.
+        test: A catastrophic-backtracking input returns within the timeout.
+        sources: [A§3.10]
+      - id: ATK-08
+        title: JWT algorithm confusion
+        rule: Fixed algorithm list and asymmetric keys; always verify.
+        test: The AUTH-03 algorithm tests pass.
+        refs: [A07]
+        sources: [A§3.10]
+      - id: ATK-09
+        title: Request smuggling
+        rule: No chain of the project's own proxies in front of the app.
+        test: The architecture shows one edge and the app; a smuggling probe on staging fails.
+        sources: [A§3.10]
+      - id: ATK-10
+        title: Cache poisoning
+        rule: Cache only public HTML keyed on the right headers; private pages no-store.
+        test: An unkeyed-header probe does not change the cached page.
+        sources: [A§3.10]
+      - id: ATK-11
+        title: Spoofed IP header
+        rule: Client address only from the edge's header; limits also per account and email.
+        test: The ABUSE-02 test passes.
+        sources: [A§3.10]
+      - id: ATK-12
+        title: Views bypassing row security
+        rule: Views run as the caller and row security tests cover views and functions.
+        test: The AUTHZ-02 test passes.
+        refs: [A01]
+        sources: [A§3.10]
+      - id: ATK-13
+        title: Predictable tokens
+        rule: Cryptographic randomness for every token, ID and code.
+        test: The CORE-21 lint passes.
+        refs: [A04]
+        sources: [A§3.10]
+      - id: ATK-14
+        title: Timing attack
+        rule: Constant-time comparison for every secret, signature and key hash.
+        test: A code search finds no plain equality on secrets.
+        sources: [A§3.10]
+      - id: ATK-15
+        title: Padding oracle
+        rule: Authenticated encryption only (AES-256-GCM) and never CBC.
+        test: A code search finds no CBC mode.
+        refs: [A04]
+        sources: [A§3.10]
+      - id: ATK-16
+        title: Prototype pollution
+        rule: Schemas drop unknown keys and refuse __proto__; no deep merge of request JSON.
+        test: The SERVER-03 test passes.
+        sources: [A§3.10]
+      - id: ATK-17
+        title: Template injection
+        rule: Logic-less templates that escape everything and raw HTML off.
+        test: A template-syntax payload renders as text.
+        refs: [A05]
+        sources: [A§3.10]
+      - id: ATK-18
+        title: XXE
+        rule: Parse no XML, or turn off external entities and DTDs.
+        test: An XXE payload to any XML parser reads nothing.
+        sources: [A§3.10]
+      - id: ATK-19
+        title: WebSocket hijack
+        rule: No sockets unless needed; if used check Origin and the session on connect.
+        test: A socket from a foreign Origin is refused.
+        sources: [A§3.10]
+      - id: ATK-20
+        title: Unicode lookalikes
+        rule: NFKC plus confusable-skeleton comparison and plain ASCII staff emails.
+        test: The AUTH-08 test passes.
+        sources: [A§3.10]
+
+  TEST:
+    defaults: {phase: hardening, blocker: true}
+    rules:
+      - id: TEST-01
+        title: Test layers
+        rule: Types, lint, unit, integration, end-to-end, RLS and cross-account, public-key, webhook replay, worker crash, SSRF, session expiry, OAuth invalid_grant, upload idempotency and key-rotation tests exist where the feature does.
+        test: The test plan maps each layer to a suite or marks it not applicable.
+        phase: foundations
+        sources: [A§3.12]
+      - id: TEST-02
+        title: Web scanner baseline in CI
+        rule: A passive web scanner baseline runs in CI on staging and an authenticated full scan passes before launch.
+        test: The CI log shows the baseline; the full scan report has no high finding.
+        types: [+static-site]
+        sources: [A§3.12, A§3.13]
+        example: OWASP ZAP
+      - id: TEST-03
+        title: Template scanner on staging
+        rule: A template scanner for known holes and misconfigurations runs on staging before launch.
+        test: The scan report has no high finding.
+        blocker: false
+        sources: [A§3.12]
+        example: Nuclei
+      - id: TEST-04
+        title: Attack bots on staging
+        rule: Fake sign-up bots, login guessing, free-plan spam, scraping, mass uploads, replayed webhooks and a jailbreak prompt list run against staging only, with a written scope.
+        test: Each bot run is logged with its result and scope.
+        sources: [A§3.12, A§0]
+      - id: TEST-05
+        title: User bots walk every journey
+        rule: User bots walk every journey at human pace on staging, and a live bot check runs after launch.
+        test: The journey suite passes on staging; the live check runs on a schedule.
+        sources: [A§3.12, A§11]
+      - id: TEST-06
+        title: High findings block release
+        rule: High and critical findings block merge or release unless accepted in writing.
+        test: The release checklist shows no open high finding without acceptance.
+        types: [+static-site, +cli-or-library]
+        sources: [A§3.12, A§3.13]
+      - id: TEST-07
+        title: Release security checks
+        rule: Secret, dependency, static and container scans pass; RLS, cross-account and public-key suites pass; every applying 20-attack row has a passing test.
+        test: The release checklist links each passing run.
+        phase: launch
+        types: [+cli-or-library]
+        sources: [A§3.13]
+      - id: TEST-08
+        title: Security review per sensitive change
+        rule: Security-sensitive changes get a dedicated security review, and a full review runs before launch and each later phase.
+        test: The pull request shows the review; the pre-launch review is dated.
+        sources: [A§3.13]
+      - id: TEST-09
+        title: Pentest coverage mapped
+        rule: Every OWASP Top 10, API Top 10 and LLM Top 10 item that applies maps to a rule and a test, and an outside pentest or full authenticated scan passes before launch.
+        test: The coverage map has a test per applying item; the pentest report is saved.
+        phase: launch
+        sources: [A§3.16, A§7]
+      - id: TEST-10
+        title: Quality bar for the core output
+        rule: A written bar for what the product makes, a fixed test set scored on every change and the result must not get worse.
+        test: The scored test set runs in CI.
+        phase: core
+        blocker: false
+        sources: [A§11]
+
+  QUICK:
+    defaults: {phase: hardening, blocker: true}
+    rules:
+      - id: QUICK-01
+        title: Row security on every table
+        rule: Row-level security is on for every table, view and function.
+        test: A schema query lists no table without row security.
+        refs: [A01]
+        sources: [A§3.15, A§3.2]
+      - id: QUICK-02
+        title: Every route checks auth
+        rule: Every API route checks auth and denies by default.
+        test: The SERVER-01 walk passes.
+        sources: [A§3.15, A§3.4]
+      - id: QUICK-03
+        title: Never trust the frontend
+        rule: Price, plan, role, balance and ownership are decided on the server.
+        test: The mass-assignment and price-tamper tests pass.
+        sources: [A§3.15, A§2]
+      - id: QUICK-04
+        title: Shared rate limits
+        rule: Rate limits on a shared store with the real client address.
+        test: The ABUSE-01 and ABUSE-02 tests pass.
+        sources: [A§3.15, A§3.6]
+      - id: QUICK-05
+        title: Schemas and escaping
+        rule: Input validated with schemas and output escaped.
+        test: The SERVER-03 and CORE-08 tests pass.
+        sources: [A§3.15]
+      - id: QUICK-06
+        title: Parameterized queries
+        rule: Parameterized queries only.
+        test: The SERVER-02 test passes.
+        sources: [A§3.15]
+      - id: QUICK-07
+        title: CORS locked
+        rule: CORS answers only the project's own addresses.
+        test: The SERVER-07 test passes.
+        sources: [A§3.15]
+      - id: QUICK-08
+        title: HTTPS and HSTS
+        rule: HTTPS forced and HSTS on.
+        test: The CORE-07 test passes.
+        sources: [A§3.15]
+      - id: QUICK-09
+        title: No IDOR
+        rule: The tampering matrix passes.
+        test: The IDOR suite is green.
+        refs: [API1]
+        sources: [A§3.15, A§3.2a]
+      - id: QUICK-10
+        title: Debug off
+        rule: Debug mode is off in production.
+        test: The SERVER-13 test passes.
+        sources: [A§3.15]
+      - id: QUICK-11
+        title: CAPTCHA on public forms
+        rule: Every public form has a CAPTCHA.
+        test: The ABUSE-06 test passes.
+        sources: [A§3.15]
+      - id: QUICK-12
+        title: Admin log unchangeable
+        rule: Admin actions are logged in a log nobody can change.
+        test: The ADMIN-09 test passes.
+        facets: [admin]
+        sources: [A§3.15]
+      - id: QUICK-13
+        title: Buckets private
+        rule: Storage buckets are private.
+        test: The bucket settings show public access off.
+        sources: [A§3.15]
+      - id: QUICK-14
+        title: Admin pages hidden
+        rule: Admin pages look missing without a staff session and are checked on the server.
+        test: The ADMIN-02 test passes.
+        facets: [admin]
+        sources: [A§3.15]
+      - id: QUICK-15
+        title: Packages updated
+        rule: Vulnerable packages are updated and scans run in CI.
+        test: The CORE-09 scan is clean.
+        sources: [A§3.15]
+      - id: QUICK-16
+        title: Uploads checked by content
+        rule: Upload types are checked by content.
+        test: The UPLOAD-01 test passes.
+        facets: [uploads, ugc]
+        sources: [A§3.15]
+      - id: QUICK-17
+        title: Security headers
+        rule: Security headers on every response.
+        test: The CORE-06 check passes.
+        sources: [A§3.15]
+      - id: QUICK-18
+        title: Webhook signatures
+        rule: Webhook signatures are verified.
+        test: The PAY-03 test passes.
+        facets: [payments-one-time, subscriptions]
+        sources: [A§3.15]
+      - id: QUICK-19
+        title: JWT and sessions
+        rule: JWTs are verified, sessions expire and revocation is decided.
+        test: The AUTH-03 and SESSION-01 tests pass.
+        sources: [A§3.15]
+      - id: QUICK-20
+        title: Bots limited
+        rule: Bot and fake accounts are limited.
+        test: The ABUSE-07 bot test passes.
+        sources: [A§3.15]
+      - id: QUICK-21
+        title: Subscriptions and refunds
+        rule: Subscriptions move only on verified events and the refund rule is written once.
+        test: The SUBS-01 and PAY-08 tests pass.
+        facets: [subscriptions]
+        sources: [A§3.15]
+
+  PT:
+    defaults: {phase: hardening, blocker: true}
+    rules:
+      - id: PT-01
+        title: Host header injection
+        rule: Every link is built from a fixed site address setting and never from the Host or X-Forwarded-Host header.
+        test: A reset request with a forged Host header sends a link to the real site.
+        sources: [A§3.16]
+      - id: PT-02
+        title: Race conditions
+        rule: Double-spend paths run in one transaction or row lock.
+        test: 20 parallel requests on each money path succeed once.
+        refs: [A06]
+        sources: [A§3.16]
+      - id: PT-03
+        title: CSV formula injection
+        rule: Export cells starting with =, +, -, @, tab or carriage return are escaped.
+        test: An export of a value starting with = is escaped.
+        sources: [A§3.16]
+      - id: PT-04
+        title: Log injection
+        rule: Logs are structured and user text cannot add lines.
+        test: A value with a newline stays one log entry.
+        refs: [A09]
+        sources: [A§3.16]
+      - id: PT-05
+        title: Clickjacking
+        rule: frame-ancestors none on every page.
+        test: Framing the site from another origin fails.
+        sources: [A§3.16, A§3.5]
+      - id: PT-06
+        title: Web cache deception
+        rule: Private routes are no-store whatever the extension.
+        test: A request for /account/x.css returns no-store and is not cached.
+        sources: [A§3.16]
+      - id: PT-07
+        title: SSRF-safe fetcher
+        rule: Any feature that fetches a URL allows http and https only, checks DNS and redirects, blocks private, loopback and metadata addresses and limits size and time.
+        test: Fetches of 169.254.169.254, localhost and a redirect to a private address are refused.
+        refs: [API7]
+        sources: [A§3.5, A§3.12]
+      - id: PT-08
+        title: HTTP parameter pollution
+        rule: Schemas reject repeated parameters where one is expected.
+        test: A request with a repeated id is refused.
+        sources: [A§3.16]
+      - id: PT-09
+        title: Insecure deserialisation
+        rule: Never deserialise untrusted data into objects; JSON only and schema-checked.
+        test: A code search finds no unsafe deserialiser on request data.
+        refs: [A08]
+        sources: [A§3.16]
+      - id: PT-10
+        title: Command injection
+        rule: External commands run with argument arrays, never a shell string.
+        test: A file name with shell characters is processed safely.
+        refs: [A05]
+        sources: [A§3.16, A§3.9]
+
+  RT:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: RT-01
+        title: Origin and session on connect
+        rule: Sockets check Origin and the session on connect and drop when the session ends.
+        test: A foreign Origin and a signed-out client are refused.
+        sources: [A§3.10]
+      - id: RT-02
+        title: Channel authorization
+        rule: A client joins only channels it is allowed to see.
+        test: Subscribing to another user's channel is refused.
+        sources: [A§3.2a]
+      - id: RT-03
+        title: Message limits
+        rule: Messages have size and rate limits per connection.
+        test: An over-size message and a flood are dropped.
+        blocker: false
+        sources: [A§3.6, C:general]
+
+  LOC:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: LOC-01
+        title: Location only when the core feature needs it
+        rule: Precise location is collected only when the core feature needs it and with permission asked in context.
+        test: The field audit justifies location; the prompt appears at the related action.
+        sources: [A§4.6]
+      - id: LOC-02
+        title: Location never exposed to others
+        rule: Other users see only coarse or chosen locations.
+        test: An API response for another user's profile has no precise coordinates.
+        sources: [C:general]
+      - id: LOC-03
+        title: Maps keys restricted
+        rule: Maps keys are restricted by referrer or app and calls with cost go through the server with limits.
+        test: The key restriction is set in the provider console.
+        blocker: false
+        sources: [A§3.3, A§5]
+
+  OFFLINE:
+    defaults: {phase: core, blocker: true}
+    rules:
+      - id: OFFLINE-01
+        title: Local data encrypted
+        rule: Data stored for offline use is encrypted on the device.
+        test: A device file inspection shows no plain personal data.
+        sources: [C:general]
+      - id: OFFLINE-02
+        title: Conflict rules written
+        rule: Conflict rules for sync are written down and tested.
+        test: A two-device edit test resolves as documented.
+        blocker: false
+        sources: [C:general]
+      - id: OFFLINE-03
+        title: Queued actions idempotent
+        rule: Actions queued offline carry idempotency keys and apply once.
+        test: A replayed queue applies each action once.
+        sources: [C:general, A§3.4]
+
+  REG:
+    defaults: {phase: prep, blocker: true}
+    rules:
+      - id: REG-01
+        title: Specialist review before launch
+        rule: Regulated products (health, lending, insurance, investment or legal advice) record that they need a specialist review and stop before launch; Agylite writes no rules for them.
+        test: The register shows the specialist review signed off before the launch gate.
+        sources: [C:general]
+
+  LEGAL:
+    defaults: {phase: launch, blocker: true}
+    rules:
+      - id: LEGAL-01
+        title: Terms
+        rule: Terms cover minimum age, accounts, acceptable use, AI-content rules, output ownership, payments and renewal, cancellation, liability, takedown contact and governing law.
+        test: The Terms contain each section.
+        sources: [A§4.5]
+      - id: LEGAL-02
+        title: Cookie notice
+        rule: A cookie notice lists what each cookie and tracker does and how to change consent.
+        test: The notice lists every cookie the browser shows.
+        types: [+static-site]
+        sources: [A§4.5]
+      - id: LEGAL-03
+        title: Contact and grievance page
+        rule: A contact page with the named grievance officer and support hours.
+        test: The page exists and is linked from the footer.
+        sources: [A§4.5]
+      - id: LEGAL-04
+        title: Trademark search before the domain
+        rule: Search the product name in the relevant trademark classes before buying the domain.
+        test: The search result is saved with its date.
+        phase: prep
+        blocker: false
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§6.1]
+      - id: LEGAL-05
+        title: Licence audit
+        rule: Fonts, music, stock media, images and every code dependency are checked for commercial use, attribution and AI-training or competing-service bans.
+        test: The licence audit lists each asset with its licence.
+        phase: prep
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§6.1]
+      - id: LEGAL-06
+        title: Provider accounts owned by the client
+        rule: Every provider account is created and owned by the client.
+        test: The access list shows the client as owner of each account.
+        phase: prep
+        types: [+static-site]
+        decision: account-ownership
+        question: Who owns each provider account and pays each bill?
+        sources: [A§6.1, A§8]
+      - id: LEGAL-07
+        title: Not-legal-advice header and confirmation
+        rule: Legal pages and rows marked confirm are checked by the client's lawyer or accountant before launch.
+        test: The register shows each confirm row checked with a date.
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§0, C:general]
+
+  LAUNCH:
+    defaults: {phase: launch, blocker: true}
+    rules:
+      - id: LAUNCH-01
+        title: Gap register kept
+        rule: Every applying rule has a row with status, where, phase and blocker, and no row is marked done without its code and test.
+        test: The register has a row per selected rule and done rows link their test.
+        phase: design
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§0, A§9]
+      - id: LAUNCH-02
+        title: Risk acceptance in writing
+        rule: An open high or critical finding needs written acceptance from the owner and the client with reason, compensating control, owner and expiry.
+        test: Each open blocker has a filled acceptance form.
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§3.14]
+      - id: LAUNCH-03
+        title: Go or no-go review
+        rule: A go or no-go review closes or accepts every blocker row before launch.
+        test: The review is dated with the blocker list empty or accepted.
+        types: [+static-site, +cli-or-library, +browser-extension]
+        sources: [A§1, A§7]
+      - id: LAUNCH-04
+        title: Production A to Z done
+        rule: Every production A to Z area is done with its check recorded or written as not applicable with the reason.
+        test: The register shows each area with a check or a reason.
+        sources: [A§11, A§7]
+      - id: LAUNCH-05
+        title: Decisions logged
+        rule: Every decision item is asked before it is decided and logged with the date and who made it.
+        test: The decisions log has an entry per decision row.
+        phase: prep
+        types: [+static-site]
+        sources: [A§0, A§8]
+      - id: LAUNCH-06
+        title: Support ready
+        rule: Help pages, a contact form with CAPTCHA, ticket tracking, published response times and canned answers for billing and account questions.
+        test: A test ticket goes through to a tracked answer.
+        blocker: false
+        sources: [A§11]
+      - id: LAUNCH-07
+        title: Handover
+        rule: The client owns every account, keys are rotated at handover, documentation and the access list are delivered and a support period is agreed.
+        test: The handover checklist is signed.
+        phase: after-launch
+        blocker: false
+        types: [+static-site, +cli-or-library]
+        sources: [A§11]
+      - id: LAUNCH-08
+        title: Vendors list with fallbacks
+        rule: One list of outside services with owner, bill, limits, data agreement, status page and a fallback or failure plan.
+        test: Every vendor row has each field.
+        blocker: false
+        sources: [A§11, A§4.7]
+      - id: LAUNCH-09
+        title: Documents updated, not only code
+        rule: The plan, security notes, gap register, decisions log and test plan are updated with each rule as it lands.
+        test: Each done row's commit touches the register.
+        phase: after-launch
+        blocker: false
+        types: [+cli-or-library]
+        sources: [A§0]

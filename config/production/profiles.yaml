@@ -1,0 +1,169 @@
+# Production profiles: product types, facets, markets, phases and the module matrix (plan PP1, D-054).
+# Source: docs/research/production/production-readiness-gaps.md §2 and §4 (the matrix), playbook §1 (phases).
+# Read by agylite/production/catalogue.py; the rules themselves live in requirements.yaml.
+#
+# Matrix cells, one per type in `types` order:
+#   ●  always for this type        ○  when one of the module's `facets` is present
+#   ◐  only rules that name this type in their `types`
+#   M  when one of the module's `markets` is a project market (`global` counts as every market)
+#   –  not applicable: the module's `na` gives the reason and the recheck trigger
+# A product has one base type, an `also` list (a web app with mobile apps), facets and markets. A rule applies when
+# its module's cell applies for one of the product's types, its own `types`/`facets`/`markets` (if any) match.
+
+version: 1
+
+types:
+  static-site:
+    title: Website people only read (landing page, portfolio, brochure, docs site)
+    words: [landing page, portfolio, brochure, one-pager, website for my business, docs site, personal site]
+    markers: [astro.config.mjs, astro.config.ts, hugo.toml, config.toml, _config.yml, .eleventy.js, "next.config.js:output: 'export'"]
+  content-site:
+    title: Blog, news or content site with a CMS
+    words: [blog, cms, articles, newsletter, news site, magazine]
+    markers: [wp-config.php, "package.json:ghost", "package.json:sanity", "package.json:contentful", "package.json:payload"]
+  web-app:
+    title: Web app people sign in to (SaaS, dashboard, internal tool, booking system)
+    words: [saas, dashboard, users can sign in, web app, internal tool, booking system, portal]
+    markers: ["package.json:next-auth", "package.json:@supabase/supabase-js", "package.json:prisma", manage.py, "requirements.txt:django"]
+  ecommerce:
+    title: Own online store selling physical or digital goods
+    words: [store, shop, sell, cart, checkout, products, orders, online store]
+    markers: ["package.json:@medusajs/medusa", "package.json:@shopify/hydrogen", "package.json:saleor", woocommerce]
+  marketplace:
+    title: Marketplace with many sellers where the platform takes a cut
+    words: [marketplace, vendors, sellers, commission, like etsy, like amazon for]
+    markers: ["package.json:stripe:connect", razorpay route, cashfree split]
+  mobile-app:
+    title: Android and/or iOS app (native, React Native, Flutter, Expo)
+    words: [android, ios, play store, app store, mobile app, iphone app]
+    markers: [android/, ios/, app.json, pubspec.yaml, "*.xcodeproj", build.gradle]
+  api-service:
+    title: Public or partner API, a backend for others
+    words: [api, sdk, developers can call, webhooks for customers, rest api, graphql api]
+    markers: [openapi.yaml, openapi.json, swagger.yaml]
+  cli-or-library:
+    title: CLI, package or plugin
+    words: [cli, library, package, npm package, pip package, command-line tool, plugin]
+    markers: [bin/, "pyproject.toml:[project.scripts]", setup.py, Cargo.toml]
+  browser-extension:
+    title: Browser extension (rules added when a project needs them, gaps doc §6)
+    words: [extension, chrome add-on, firefox add-on, browser extension]
+    markers: ["manifest.json:manifest_version"]
+
+facets:
+  accounts: {words: [sign in, log in, users, profiles, accounts, signup]}
+  payments-one-time: {words: [buy, checkout, pay, payment, order]}
+  subscriptions: {words: [plans, monthly, yearly, trial, subscription, recurring]}
+  admin: {words: [admin panel, staff, cms, back office, moderators]}
+  ugc: {words: [users post, comments, reviews, community, public uploads, forum]}
+  uploads: {words: [upload, images, video, files, attachments, photos]}
+  ai: {words: [ai, chatbot, llm, generate, summarize, gpt, claude, gemini], markers: ["package.json:openai", "package.json:@anthropic-ai/sdk", "requirements.txt:anthropic"]}
+  rag: {words: [search my documents, embeddings, vector search, knowledge base, chat with your docs]}  # added to gaps doc §2.2 for the AI-RAG rows
+  oauth-integrations: {words: [connect google, connect youtube, connect instagram, post for the user, sign in with]}
+  realtime: {words: [chat, live, multiplayer, websocket, real-time]}
+  email-sending: {words: [sends email, newsletter, notifications, email updates]}
+  children: {words: [kids, children, school, under 18, family, students]}
+  regulated: {words: [health, medical, finance, lending, insurance, legal advice, investment]}
+  video-publishing: {words: [youtube, video publishing, upload to youtube, shorts]}
+  b2b: {words: [teams, organisations, organizations, workspaces, sso, companies]}
+  location: {words: [maps, gps, nearby, location, geolocation]}
+  offline: {words: [works offline, pwa, offline mode]}
+  public-api: {words: [public api, api for customers, developer api]}  # added: the API module's ○ cells for web apps and shops
+
+markets:
+  IN: {title: India, words: [india, indian, inr, gst, upi, ₹, rupee, razorpay, cashfree]}
+  EU: {title: European Union, words: [europe, eu, euro, €, germany, france, spain, italy, netherlands]}
+  UK: {title: United Kingdom, words: [uk, united kingdom, britain, £, pound]}
+  US: {title: United States, words: [usa, united states, us customers, america, $]}
+  global: {title: Worldwide (every market's rules apply), words: [worldwide, global, anywhere, international]}
+
+# Playbook §1, plus Store release for mobile apps and the Payments gate (playbook §7 "Before taking payments").
+phases:
+  - {id: design, title: Design and frontend (sample data only)}
+  - {id: prep, title: Prep (before money is spent)}
+  - {id: foundations, title: Foundations}
+  - {id: accounts, title: Accounts, data, billing}
+  - {id: payments, title: Payments gate (before taking payments), gate: true}
+  - {id: core, title: Core features}
+  - {id: integrations, title: Integrations (OAuth, posting)}
+  - {id: admin, title: Admin}
+  - {id: hardening, title: Hardening}
+  - {id: store-release, title: Store release (mobile apps)}
+  - {id: launch, title: Load test and launch}
+  - {id: after-launch, title: After launch}
+
+matrix_types: [static-site, content-site, web-app, ecommerce, marketplace, mobile-app, api-service, cli-or-library, browser-extension]
+
+_ext: &ext_na {reason: "browser-extension and other rare cells: rules are added when a project needs them (gaps doc §6)", recheck: a project of this type needs the module}
+
+modules:
+  CORE:     {title: Secrets, HTTPS, headers, scans and supply chain, matrix: "● ● ● ● ● ● ● ◐ ◐", na: *ext_na}
+  SERVER:   {title: API baseline for server routes, matrix: "– ● ● ● ● ● ● – –",
+             na: {reason: no server routes of its own (forms go through the SITE rules), recheck: server routes or a database are added}}
+  SITE:     {title: Forms, hosting config, domain, DNS and search setup, matrix: "● ● ● ● ● – – – –",
+             na: {reason: no website is published, recheck: a website or landing page is added}}
+  AUTH:     {title: Authentication, facets: [accounts], matrix: "– ○ ● ● ● ● ◐ – –",
+             na: {reason: nobody signs in, recheck: accounts, staff or a members area are added}}
+  SESSION:  {title: Sessions, facets: [accounts], matrix: "– ○ ● ● ● ● – – –",
+             na: {reason: no browser or app sessions, recheck: people sign in}}
+  AUTHZ:    {title: Authorization, facets: [accounts], matrix: "– ○ ● ● ● ● ● – –",
+             na: {reason: no per-user data, recheck: accounts or per-user data are added}}
+  IDOR:     {title: IDOR and tampering, facets: [accounts], matrix: "– ○ ● ● ● ● ● – –",
+             na: {reason: no per-user objects, recheck: accounts or per-user objects are added}}
+  ABUSE:    {title: Rate limits, bots and abuse, matrix: "◐ ● ● ● ● ● ● – –", na: {reason: no network service, recheck: a server or form is added}}
+  ADMIN:    {title: Admin panel and CMS, facets: [admin], matrix: "– ○ ○ ● ● ○ – – –",
+             na: {reason: no staff or admin screens, recheck: an admin panel, CMS or staff role is added}}
+  DATA:     {title: Data model, migrations and transactions, facets: [accounts, ugc], matrix: "– ○ ● ● ● ● ● – –",
+             na: {reason: no database, recheck: a database is added}}
+  INFRA:    {title: Workers, servers and infrastructure, facets: [uploads, ai], matrix: "– ○ ● ● ● ● ● – –",
+             na: {reason: only a managed static host, recheck: servers, containers, queues or workers are added}}
+  UPLOAD:   {title: Uploads and file links, facets: [uploads, ugc], matrix: "– ○ ○ ○ ● ○ ○ – –",
+             na: {reason: no file uploads, recheck: users can upload files}}
+  PAY:      {title: Payments and refunds, facets: [payments-one-time, subscriptions], matrix: "– – ○ ● ● ○ ○ – –",
+             na: {reason: no payments, recheck: anything is sold}}
+  SUBS:     {title: Subscriptions, facets: [subscriptions], matrix: "– ○ ○ ○ ○ ○ ○ – –",
+             na: {reason: no recurring billing, recheck: plans, trials or recurring payments are added}}
+  SHOP:     {title: E-commerce store, matrix: "– – – ● ● – – – –",
+             na: {reason: not a store, recheck: physical or digital goods are sold through a cart or checkout}}
+  MKT:      {title: Marketplace, matrix: "– – – – ● – – – –", na: {reason: one seller only, recheck: other sellers can list goods}}
+  TAX:      {title: Tax and invoices, facets: [payments-one-time, subscriptions], matrix: "– – ○ ● ● ○ ○ – –",
+             na: {reason: nothing is sold, recheck: payments are added}}
+  UGC:      {title: User content and moderation, facets: [ugc], matrix: "– ○ ○ ○ ● ○ – – –",
+             na: {reason: users publish nothing others see, recheck: comments, reviews, posts or public uploads are added}}
+  AI:       {title: AI features, facets: [ai], matrix: "○ ○ ○ ○ ○ ○ ○ ○ ○", na: {reason: no AI feature, recheck: an AI feature is added}}
+  AI-RAG:   {title: Retrieval, embeddings and vector search, facets: [rag], matrix: "○ ○ ○ ○ ○ ○ ○ ○ ○",
+             na: {reason: no retrieval or embeddings, recheck: search over documents or embeddings is added}}
+  AI-LAW:   {title: AI transparency law and provider terms, facets: [ai], matrix: "○ ○ ○ ○ ○ ○ ○ ○ ○",
+             na: {reason: no AI feature, recheck: an AI feature is added}}
+  OAUTH:    {title: OAuth integrations, facets: [oauth-integrations], matrix: "– ○ ○ ○ ○ ○ ○ – –",
+             na: {reason: no connected third-party accounts, recheck: the product connects to a user's Google, YouTube or social account}}
+  PLATFORM: {title: Platform policies (Google API data, YouTube), facets: [oauth-integrations, video-publishing], matrix: "– ○ ○ ○ ○ ○ ○ – –",
+             na: {reason: no platform APIs used for users, recheck: Google, YouTube or social APIs are used for users}}
+  EMAIL:    {title: Email and notifications, facets: [email-sending, accounts], matrix: "○ ● ● ● ● ○ ○ – –",
+             na: {reason: sends no email, recheck: the product sends email}}
+  PRIV:     {title: Privacy, consent and the data lifecycle, matrix: "◐ ● ● ● ● ● ● – ◐", na: {reason: handles no personal data, recheck: personal data, telemetry or crash reports are collected}}
+  PRIV-IN:  {title: India privacy and app law (DPDP, CERT-In, dark patterns), markets: [IN], matrix: "M M M M M M M – M", na: *ext_na}
+  PRIV-EU:  {title: GDPR, UK GDPR and EU product law, markets: [EU, UK], matrix: "M M M M M M M ◐ M", na: *ext_na}
+  PRIV-US:  {title: United States consumer and privacy rules, markets: [US], matrix: "M M M M M M M – M", na: *ext_na}
+  KIDS:     {title: Children, facets: [children], matrix: "– ○ ○ ○ ○ ○ ○ – –", na: {reason: no audience under 18, recheck: the product is aimed at or used by children}}
+  A11Y:     {title: Accessibility, matrix: "● ● ● ● ● ● – – –", na: {reason: no user interface, recheck: a user interface is added}}
+  PERF:     {title: Speed and scale, matrix: "● ● ● ● ● ● ● – –", na: {reason: no service to load-test, recheck: a hosted service is added}}
+  OPS:      {title: Monitoring, reliability and incidents, matrix: "◐ ● ● ● ● ● ● ◐ –", na: *ext_na}
+  COST:     {title: Cost protection, facets: [ai, uploads, video-publishing], matrix: "○ ○ ● ● ● ● ● – –",
+             na: {reason: no paid usage-based resources, recheck: a usage-billed provider is added}}
+  DEV:      {title: Environments, CI and releases, matrix: "● ● ● ● ● ● ● ● ●", na: *ext_na}
+  MOB:      {title: Mobile app security (MASVS), matrix: "– – – – – ● – – –", na: {reason: no mobile app, recheck: an Android or iOS app is added}}
+  MOB-STORE: {title: App store release, matrix: "– – – – – ● – – –", na: {reason: no mobile app, recheck: an Android or iOS app is added}}
+  API:      {title: Public API, facets: [public-api], matrix: "– – ○ ○ ○ – ● – –", na: {reason: no API offered to others, recheck: customers or partners call the API}}
+  TENANT:   {title: Teams, tenants and B2B, facets: [b2b], matrix: "– – ○ – ○ – ○ – –", na: {reason: no teams or organisations, recheck: workspaces, teams or SSO are added}}
+  UX:       {title: Error states, devices, languages and time, matrix: "● ● ● ● ● ◐ – – –", na: {reason: no user interface, recheck: a user interface is added}}
+  ATK:      {title: The 20-attack checklist, facets: [accounts], matrix: "– ○ ● ● ● ● ● – –", na: {reason: no server with accounts, recheck: accounts or server routes are added}}
+  TEST:     {title: Security testing and release checks, matrix: "◐ ● ● ● ● ● ● ◐ –", na: *ext_na}
+  QUICK:    {title: Quick checklist for quickly built apps, facets: [accounts], matrix: "– ○ ● ● ● ● ● – –", na: {reason: no server with accounts, recheck: accounts or server routes are added}}
+  PT:       {title: Common pentest findings, facets: [accounts], matrix: "– ○ ● ● ● ● ● – –", na: {reason: no server with accounts, recheck: accounts or server routes are added}}
+  RT:       {title: Realtime and sockets, facets: [realtime], matrix: "– ○ ○ ○ ○ ○ ○ – –", na: {reason: no live connections, recheck: chat, live updates or sockets are added}}
+  LOC:      {title: Location data, facets: [location], matrix: "– ○ ○ ○ ○ ○ ○ – –", na: {reason: no location data, recheck: maps, GPS or nearby search are added}}
+  OFFLINE:  {title: Offline and sync, facets: [offline], matrix: "– – ○ ○ ○ ○ – – –", na: {reason: works online only, recheck: offline use or a PWA is added}}
+  REG:      {title: Regulated domains, facets: [regulated], matrix: "○ ○ ○ ○ ○ ○ ○ – –", na: {reason: not a regulated domain, recheck: health, lending, insurance, investment or legal advice is added}}
+  LEGAL:    {title: Legal pages, licences and trademark, matrix: "◐ ● ● ● ● ● ● ◐ ◐", na: *ext_na}
+  LAUNCH:   {title: Launch, support, gates and handover, matrix: "◐ ● ● ● ● ● ● ◐ ◐", na: *ext_na}

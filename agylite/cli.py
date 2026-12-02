@@ -138,8 +138,10 @@ def _registry(args):
               f"{'valid' if not problems else f'{len(problems)} problems'}")
         return 1 if problems else 0
     if args.registry_cmd == "cards":
+        from .production import catalogue
         changed = generate.write_card_docs()
-        print(f"CARD.md rendered: {len(changed)} changed")
+        pages = catalogue.write_pages()
+        print(f"CARD.md rendered: {len(changed)} changed; production rule pages: {len(pages)} changed")
         return 0
     if args.registry_cmd == "build":
         if bundle is None or not (bundle / "provenance.json").is_file():
