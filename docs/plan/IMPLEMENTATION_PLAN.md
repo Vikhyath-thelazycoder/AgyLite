@@ -580,6 +580,15 @@ Still to do:
         A stopped suite prints its own `--resume` line in the log. No engine or code change between suites (the
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
+  - [ ] **SP — Single plugin (owner 2026-12-02, D-055), NOW, before PP1.** Everything ships inside the Agylite plugin:
+        - [ ] SP1 engine self-setup: the first session start runs `scripts/install` from the plugin's own source in the
+              background (same lock and log as the auto-update); the launcher's "not set up yet" message becomes "setting
+              up, ready next session"; the curl line stays as a manual fallback. Test: fresh HOME, plugin only → engine.
+        - [ ] SP2 gstack inside Agylite: `/qa` and `browse` install into `$AGYLITE_HOME/runtimes/gstack` (pinned commit,
+              telemetry and update check off, no global hooks) and `testing/browser-qa` points there; no skills land in
+              `~/.claude/skills`. Removing the old `~/.claude/skills/gstack` install: ask the owner first.
+        - [ ] SP3 one install command in README and CLAUDE.md; `doctor` warns when a separate gstack install remains.
+        - [ ] SP4 release 2.2.1 after tests, validate, doctor and a scratch-HOME plugin-only install pass (ask first).
   - [ ] **Production profiles (PP) — widened from "Security profiles" (owner 2026-11-19; widened by the owner
         2026-11-27, D-054), right after Step 5b.** Goal: the user describes a product idea, says "make the plan", and
         Agylite works out the product type (static site, content site, web app, e-commerce, marketplace, Android/iOS
