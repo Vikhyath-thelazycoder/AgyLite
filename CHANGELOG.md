@@ -4,8 +4,33 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
-Skill and workflow quality upgrade (`docs/plan/SKILL_QUALITY_PLAN.md`). Agylite's own files only; upstream skills
-are unchanged and the bundle ID does not move.
+## [2.2.0] - 2026-12-02
+
+Everything built since 2.1.6: the MP1 critical fixes, whole-skill loading, the prompt hook, eleven new upstreams,
+design, research, YouTube and diagram domains, browser verification, the update-review workflow, and the skill and
+workflow quality upgrade (`docs/plan/SKILL_QUALITY_PLAN.md`). Measured in the Step 5 paid suites
+(`docs/plan/IMPLEMENTATION_PLAN.md`). Rollback: `agylite bundle` lists bundles; activate the previous one, or install
+2.1.6 from its tag.
+
+### Added (2.2.0 overview)
+- New upstreams: pocock, designlang, agentreach, ytagent, archify, elaya, cfsecurity (Cloudflare security-audit),
+  tob (Trail of Bits), astryx, caldo, egm — one owner per job (D-051, D-052).
+- Every prompt is routed by a `UserPromptSubmit` hook (D-048) that carries the whole primary skill within a size cap;
+  `agylite skill load`, `agylite skills search/get`.
+- Domains: design (Taste v2.1 runtime, designlang `agylite design extract`, DESIGN.md approval gate, lint + inspect
+  as the finish line), research, YouTube, Archify diagrams (`agylite diagram`).
+- Browser verification for UI work (`agylite verify --browser`, D-049); Unlazy completion gate and Stop hook;
+  Ponytail lite always on; spec review with EGM's eight lenses and a merged review.
+- Update workflow: review → benchmark → owner approval (`agylite-update-review`).
+- Quality benchmarks (`agylite benchmark --quality`) with resumable suites.
+
+### Fixed (2.2.0 overview)
+- Routing: URLs masked, over-broad keywords made phrases, BM25 fallback stays in its domain, unmatched requests say
+  so, lead + partner only, explicit source priority (F1–F5).
+- Taste content removed upstream is no longer served; update checks record current pins; doctor pin age by policy.
+- The prompt hook ignores `<task-notification>` prompts from finished background tasks.
+
+The skill and workflow quality upgrade in detail:
 
 ### Added
 - A written standard for entry skills and agents in `CONTRIBUTING.md`, and a free check for it
