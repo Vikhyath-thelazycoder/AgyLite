@@ -1,6 +1,6 @@
 # Production requirement catalogue: one entry per rule, the single source of truth (plan PP1, D-054).
 # Modules, types, facets, markets and phases: profiles.yaml. Agent pages are generated from this file into
-# config/production/rules/<MODULE>.md by `agylite registry cards`; `agylite validate` fails when they are stale.
+# capabilities/engineering/production-readiness/references/<MODULE>.md by `agylite registry cards`; `agylite validate` fails when they are stale.
 #
 # Rule fields: id (<MODULE>-<nn>), title, rule (one or two plain sentences), test (how it is proved), phase,
 # blocker, sources (A§<section> playbook, B#<n> 103-item checklist cited by number only, C:<key> below),

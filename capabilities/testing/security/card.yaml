@@ -14,9 +14,9 @@ security_class: local-exec
 cache_strategy: run
 activation_conditions:
   when: [request matches intent_tags or a routing rule selects this capability]
-verification_requirements: [authn/authz and input-validation checks executed with results]
+verification_requirements: [authn/authz and input-validation checks executed with results, 'with a production register, tests are picked by row (`agylite production rules --module PT`, ATK, QUICK) and each names its row id']
 dependencies: [engineering/security]
-related_capabilities: [engineering/security]
+related_capabilities: [engineering/security, engineering/production-readiness]
 conflicts: []
 fallback_capability: null
 web_qa_class: CORE

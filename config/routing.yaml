@@ -159,11 +159,24 @@ rules:
     regex: *new_product_rx
     require_any: [saas, web, website, web app, webapp, api, server, backend, users, user accounts, account, accounts, login, log in, sign in, signup, sign up, auth, authentication, payment, payments, checkout, multi-tenant, cloud, online, marketplace, booking, bookings, mobile, admin]
     # A static page (MP4 Tier 1: "Static HTML/CSS/JS") has no users, accounts or network exposure to secure.
-    unless: [build a test, build a component, build fails, build failing, build error, video, launch video, promo video, deck, slides, presentation, seo, audit, youtube, shorts, my channel, diagram, mind map,
+    unless: &exposed_unless [build a test, build a component, build fails, build failing, build error, video, launch video, promo video, deck, slides, presentation, seo, audit, youtube, shorts, my channel, diagram, mind map,
              static html, static site, static page, static website, plain html, html/css/js, html/css]
     project: [new, unknown]
     select: [engineering/security]
     weight: 3
+
+  - id: new-product-production
+    description: PP4 — a new product with users, money or personal data gets its production rules in the plan. Bare
+      "web", "website", "server" or "backend" are not enough (a React website keeps its build capabilities under the cap).
+    any: *new_product
+    regex: *new_product_rx
+    require_any: [saas, web app, webapp, users, user accounts, account, accounts, login, log in, sign in, signup, sign up, auth,
+                  authentication, payment, payments, checkout, subscription, subscriptions, multi-tenant, marketplace, booking,
+                  bookings, mobile, android, ios, admin, store, shop, online store, e-commerce, ecommerce, customers, members]
+    unless: *exposed_unless
+    project: [new, unknown]
+    select: [engineering/production-readiness]
+    weight: 2
 
   - id: existing-feature
     description: Feature work on an existing project (spec §19.4, scenario B)
@@ -469,6 +482,21 @@ rules:
     # Phase 9: "slower in release 2.3.0" names when a regression appeared, not release work
     unless: [in release, since release, after release, before release, from release, introduced in release]
     select: [engineering/release, testing/release-verification]
+    weight: 3
+
+  # PP4 (D-054): readiness, launch, policy, cost, store and incident requests read the product's production register.
+  - id: production-readiness
+    description: Production readiness and launch rules for the stored product (register, gate per phase); also the
+      policy, cloud-cost, store-release and incident prompts the catalogue covers
+    any: [production ready, production-ready, production readiness, ready for production, ready to launch, ready for launch,
+          pre-launch checklist, prelaunch checklist, pre-launch, launch checklist, go live, going live, make the plan,
+          privacy policy, terms of service, terms and conditions, refund policy, cookie banner, cookie consent,
+          cloud bill, cloud costs, cloud cost, reduce our cloud, into the app store, app store review, play store,
+          incident runbook, incident response, on-call runbook]
+    regex: ['\bplan\s+(?:for\s+)?my\s+(?:\w+\s+){0,2}?(?:store|shop|app|site|website|saas|product|marketplace)\b',
+            '\bis\s+(?:it|this|my\s+\w+)\s+(?:production|launch)[ -]ready\b']
+    unless: [youtube, video, deck, slides, presentation, seo]
+    select: [engineering/production-readiness]
     weight: 3
 
   - id: large-feature

@@ -28,17 +28,21 @@ a person needs to ship and to roll back. It takes no deploy step without the use
 1. **Plan completion.** `agylite plan show <phase>` for each phase the release claims. Expect: every task with its
    status. A task is done only when it is VERIFIED or COMPLETED with an evidence file. Move on when: each claimed
    task is on one of two lists, done or blocker.
-2. **Accepted risks.** A task that is not done blocks the release unless the user accepts the risk. Record each
+2. **Production rules.** When `docs/PRODUCTION_READINESS.md` exists: `agylite production status`. Expect: the open
+   blocker rows per phase, exit 0 only when none is open. Each open row is a blocker. A row counts as accepted only
+   with a complete line in that file's "Risk acceptance" table (reason, compensating control, owner, expiry not
+   passed), written by the owner. No register → say so and move on.
+3. **Accepted risks.** A task that is not done blocks the release unless the user accepts the risk. Record each
    acceptance: `agylite decide add --kind process --topic "risk acceptance" --decision "<what ships unverified>"
    --reason "<who accepted, when, why>"`.
-3. **Verify the release candidate.** `agylite verify --all` (the full suites: tests, types, lint, build, security
+4. **Verify the release candidate.** `agylite verify --all` (the full suites: tests, types, lint, build, security
    checks; policy: `config/verification.yaml`), with `--browser` when the release changes UI. Expect: every check
    PASSED and a new evidence file. Evidence from an earlier commit does not count.
-4. **Changelog.** Write it from the commit list, in terms of what changes for users. Every user-visible commit has
+5. **Changelog.** Write it from the commit list, in terms of what changes for users. Every user-visible commit has
    a line; nothing is listed that is not in the range.
-5. **Migration and rollback.** For every schema, data or config change: the steps to apply it, and the steps to
+6. **Migration and rollback.** For every schema, data or config change: the steps to apply it, and the steps to
    undo it, written before anything is deployed. A change that cannot be undone is stated as such.
-6. **Operate.** New config and secrets are documented (names, not values); the changed paths can be observed in
+7. **Operate.** New config and secrets are documented (names, not values); the changed paths can be observed in
    the logs or monitoring the project has.
 
 ## Output
@@ -51,6 +55,7 @@ Accepted risks: <what ships unverified — who accepted it, decision id>, or "No
 
 Plan: <n> of <n> claimed tasks done (list any that are not, with their status)
 Evidence: `agylite verify --all` → <counts per check> (<evidence file>, commit <sha>)
+Production register: `agylite production status` → <n open blockers, ids>, or "no register"
 
 Changelog
 - <user-visible change>
@@ -68,6 +73,7 @@ Check each line before you answer:
 
 - The verdict follows from the lists: any blocker means NOT READY; an unverified item that ships needs a recorded
   acceptance.
+- With a production register, an open blocker row from `agylite production status` means NOT READY.
 - The verify run is on the commit that will ship, in this session, with counts and an evidence file.
 - Every claimed task has a status you read from the plan, not from memory or from a commit message.
 - Each changelog line matches a commit in the range; no invented or "various improvements" lines.
@@ -88,6 +94,7 @@ Check each line before you answer:
 | No plan or no task ids | Say that plan completion could not be checked, and judge from the commit range and the verify run. It cannot be plain READY. |
 | A check is FAILED or BLOCKED | It is a blocker. Name the check and give its output. |
 | A task says VERIFIED but has no evidence file | Treat it as not done. |
+| `agylite production status` exits 1 | NOT READY: list its open rows as blockers, unless the owner accepts each in writing. |
 | There is no previous tag | Ask for the commit the release starts from. |
 | The changelog and the commits disagree | The commits win. Fix the changelog. |
 

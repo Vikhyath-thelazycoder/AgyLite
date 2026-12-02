@@ -23,7 +23,7 @@ seats:
   - {id: security, name: Security, room: engineering, x: 178, y: 56, caps: [engineering/security, engineering/secure-coding]}
   - {id: planner, name: Planner, room: engineering, x: 236, y: 56, caps: [engineering/planning, engineering/documentation]}
   - {id: reviewer, name: Reviewer, room: engineering, x: 22, y: 106, caps: [engineering/review, engineering/spec-review]}
-  - {id: release, name: Release, room: engineering, x: 74, y: 106, caps: [engineering/release, testing/release-verification]}
+  - {id: release, name: Release, room: engineering, x: 74, y: 106, caps: [engineering/release, testing/release-verification, engineering/production-readiness]}
   - {id: debugger, name: Debugger, room: engineering, x: 126, y: 106, caps: [engineering/debugging]}
   - {id: mapper, name: Mapper, room: engineering, x: 178, y: 106, caps: [codebase/repository-understanding, codebase/impact-analysis, codebase/code-search]}
   - {id: gate, name: Gatekeeper, room: engineering, x: 236, y: 106, caps: [engineering/completion]}

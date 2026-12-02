@@ -170,6 +170,8 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
                        f'agylite context --request "{_quote(prompt)}" ' + " ".join(ids))
         if skills:
             out.append(ANNOUNCE)
+        if "engineering/production-readiness" in ids:   # PP4: one product line and the command, never the catalogue
+            out.append(production_line(project))
         out += review_lines(route, host)
         # D-053 (owner 2026-11-14): with a skill in hand the cards are not sent (C1-3), so the lead capability's
         # finish line rides here; without a skill the cards below carry their own.
@@ -225,6 +227,21 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
         loader.cache.save()
     return {"text": "\n".join(lines) + "\n", "ids": ids, "change_type": route["change_type"], "cards": cards,
             "cached": cached, "skills": skills + ([pair["partner"]] if pair else [both["partner"]] if both else [])}
+
+
+def production_line(project) -> str:
+    """PP4: the stored product in one line and the next production command."""
+    from ..production.detect import line
+    from ..project.state import load_state
+    try:
+        product = (load_state(project) or {}).get("product")
+    except Exception:   # no readable state: say so rather than block the prompt
+        product = None
+    if product and product.get("type"):
+        return (f"Production rules for this product ({line(product)}): `agylite production plan --write` (or "
+                "`--refresh`) writes them, `agylite production status` lists open blockers.")
+    return ('Production rules: no product stored yet; run `agylite product detect "<the pitch>"`, confirm it with the '
+            "user, then `agylite production plan --write`.")
 
 
 def primary_skill_ids(loader, cids, query, hints=None) -> list:

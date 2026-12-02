@@ -13,9 +13,9 @@ security_class: read-only
 cache_strategy: static
 activation_conditions:
   when: [request matches intent_tags or a routing rule selects this capability]
-verification_requirements: [CI green on the release commit, rollback path documented]
+verification_requirements: [CI green on the release commit, rollback path documented, 'no open production blocker (`agylite production status`) when the project has a production register']
 dependencies: []
-related_capabilities: [testing/release-verification]
+related_capabilities: [testing/release-verification, engineering/production-readiness]
 conflicts: []
 fallback_capability: null
 enabled: true

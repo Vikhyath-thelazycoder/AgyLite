@@ -78,7 +78,7 @@ def _product_line(product):
     return line(product)
 
 
-def register(product, sel, phases, old_rows, today):
+def register(product, sel, phases, old_rows, today, accepted=()):
     """The PRODUCTION_READINESS.md block: gap register, not-applicable modules, gates, decisions, risk acceptance."""
     order = {p["id"]: i for i, p in enumerate(phases)}
     title = {p["id"]: p["title"].split(" (")[0] for p in phases}
@@ -122,7 +122,8 @@ def register(product, sel, phases, old_rows, today):
         lines += [f"| {k} | {_cell(r['question'])} | {r['id']} |" for k, r in decisions.items()]
     lines += ["", "## Risk acceptance", "",
               "A blocker left open needs written acceptance from the owner (and the client): set its Status to ACCEPTED "
-              "and add a row here.", "", "| ID | Reason | Compensating control | Owner | Expiry |", "|---|---|---|---|---|", ""]
+              "and add a row here.", "", "| ID | Reason | Compensating control | Owner | Expiry |", "|---|---|---|---|---|"]
+    lines += ["| " + " | ".join(_cell(v) for v in (rid, *row.values())) + " |" for rid, row in accepted] + [""]   # kept
     return "\n".join(lines)
 
 
@@ -178,7 +179,8 @@ def blocks(product, today=None, cat=None, old_register=""):
     sel = catalogue.select(product, cat)
     today = today or date.today().isoformat()
     shared = nfr(product, sel, profiles)
-    return {"PRODUCTION_READINESS.md": register(product, sel, profiles["phases"], _rows_of(old_register), today),
+    return {"PRODUCTION_READINESS.md": register(product, sel, profiles["phases"], _rows_of(old_register), today,
+                                                  _acceptances(old_register)),
             "SECURITY.md": security(product, sel, profiles), "PRD.md": shared, "TRD.md": shared,
             "LEGAL_AND_POLICIES.md": legal(product, sel)}, sel
 
@@ -265,3 +267,42 @@ def write(project, state, product, *, write=True, today=None):
     phases = catalogue.load()["profiles"]["phases"]
     return {"docs": changed, "plan": plan_rows(project, state, sel, phases, write),
             "rules": len(sel["rules"]), "blockers": sum(r["blocker"] for r in sel["rules"])}
+
+
+def _acceptances(block: str):
+    """[(ID, {reason, control, owner, expiry})] from the Risk acceptance table (A §3.14); a row may be accepted again."""
+    part = block.split("## Risk acceptance", 1)[1] if "## Risk acceptance" in block else ""
+    out = []
+    for line in part.splitlines():
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+        if len(cells) == 5 and re.fullmatch(r"[A-Z0-9-]+-\d{2,3}", cells[0]):
+            out.append((cells[0], dict(zip(("reason", "control", "owner", "expiry"), cells[1:]))))
+    return out
+
+
+def status(project, today=None):
+    """PP4 gate: open blocker rows per phase from docs/PRODUCTION_READINESS.md; None when there is no register.
+    A blocker is closed when DONE or N/A, or accepted in writing with every field filled and the expiry not passed."""
+    path = project.root / "docs" / "PRODUCTION_READINESS.md"
+    block = _block(path.read_text(encoding="utf-8")) if path.is_file() else ""
+    rows = _rows_of(block)
+    if not rows:
+        return None
+    today = today or date.today().isoformat()
+    accepted, open_, by_phase = [], 0, {}
+    for rid, row in _acceptances(block):
+        if rid not in rows:
+            continue
+        filled = all(v not in ("", "—") for v in row.values())
+        valid = filled and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", row["expiry"])) and row["expiry"] >= today
+        accepted.append({"id": rid, **row, "valid": valid})
+    good = {a["id"] for a in accepted if a["valid"]}
+    for rid, row in rows.items():
+        if row["blocker"] != "Yes" or row["status"] in ("DONE", "N/A") or rid in good:
+            continue
+        why = row["status"] if row["status"] != "ACCEPTED" else "ACCEPTED without a complete, unexpired acceptance line"
+        by_phase.setdefault(row["phase"], []).append(f"{rid} {row['requirement']} ({why})")
+        open_ += 1
+    return {"open_blockers": open_, "ready_to_launch": open_ == 0, "phases": by_phase,
+            "accepted": [f"{a['id']} — {a['owner']}, expires {a['expiry']}" + ("" if a["valid"] else " (NOT VALID)")
+                         for a in accepted]}

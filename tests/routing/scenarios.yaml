@@ -535,3 +535,27 @@ scenarios:
     expect: [engineering/debugging]
     change_type: BUG_FIX
 
+
+  # ── PP4 (D-054): production readiness — new products, readiness and launch, and the Step 6 prompts ──────────────
+  - {id: pp4-new-store, request: "Build an online store for my handmade candles, India only, COD and UPI", stage: new,
+     expect: [engineering/production-readiness, engineering/planning, engineering/security]}
+  - {id: pp4-new-saas, request: "Build me a SaaS for invoicing with user accounts", stage: new,
+     expect: [engineering/production-readiness, engineering/planning]}
+  - {id: pp4-cli-stays-lean, request: "Build me a Python CLI todo app", stage: new, expect: [engineering/planning],
+     forbid: [engineering/production-readiness]}
+  - {id: pp4-make-the-plan, request: "Make the plan for my candle store", stage: new,
+     expect: [engineering/production-readiness, engineering/planning]}
+  - {id: pp4-plan-my-app, request: "Plan my subscription app", stage: new, expect: [engineering/production-readiness]}
+  - {id: pp4-production-ready, request: "Is it production ready?", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-prelaunch, request: "Give me a pre-launch checklist", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-go-live, request: "We want to go live next week", stage: existing,
+     expect: [engineering/production-readiness, engineering/release]}
+  - {id: pp4-launch, request: "Is my store launch-ready?", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-privacy-policy, request: "Write a privacy policy for the app", stage: existing,
+     expect: [engineering/production-readiness]}
+  - {id: pp4-cookie-banner, request: "Add a cookie banner", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-cloud-bill, request: "Reduce our cloud bill", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-app-store, request: "Get the app into the App Store", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-incident-runbook, request: "Write an incident runbook", stage: existing, expect: [engineering/production-readiness]}
+  - {id: pp4-release-unchanged, request: "Prepare the release", stage: existing, expect: [engineering/release],
+     forbid: [engineering/production-readiness]}

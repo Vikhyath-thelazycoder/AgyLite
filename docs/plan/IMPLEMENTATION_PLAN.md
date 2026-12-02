@@ -582,8 +582,9 @@ Still to do:
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
   - [x] **PP1 — requirement catalogue DONE 2026-12-02.**
   - [x] **PP2 — product detector and intake DONE 2026-12-02.**
-  - [x] **PP3 — plan and documents from the profile DONE 2026-12-02. ▶ Next: PP4 capability, routing and the release
-        gate** (details in "Production profiles (PP) — detailed").
+  - [x] **PP3 — plan and documents from the profile DONE 2026-12-02.**
+  - [x] **PP4 — capability, routing and the release gate DONE 2026-12-02. ▶ Next: PP6 close** (PP5 is done inside
+        Step 7; details in "Production profiles (PP) — detailed").
   - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
@@ -1506,22 +1507,37 @@ golden summaries in `tests/fixtures/production/`, regenerate with `UPDATE_GOLDEN
       modules present or absent, every row has phase and test, second run changes nothing, text outside the markers
       survives, a row marked done stays done after `--refresh`.
 
-### PP4 — Capability, routing and the release gate (after Step 5b)
-- [ ] New capability `engineering/production-readiness` (house guide in the `CONTRIBUTING.md` standard, core
+### PP4 — Capability, routing and the release gate · DONE 2026-12-02
+Result: `capabilities/engineering/production-readiness` (os-native, `GUIDE.md` 4,971 bytes, the 49 module pages moved
+to its `references/`, `PAGES_DIR` changed), rules `production-readiness` (readiness, launch, policy, cloud cost, App
+Store, incident prompts; `plan my <store|app|site…>`, `is it launch-ready`) and `new-product-production`, the hook's
+product line (`prompt_hook.production_line`), `agylite production status` (exit 1 while a blocker is open), the gate
+step in `agylite-production`, finish lines on `engineering/release` and `testing/security`. Deviations: no
+`--product` flag (`agylite production rules` with no module already lists the product's rules); the new-product rule
+has its own trigger list (users, money, accounts, stores, apps), because bare "website" pushed `engineering/frontend`
+over the 8-capability cap for "Build a React website" (strong rules outrank weak tags, so a lower weight did not
+help); "go live" now leads with this guide, `engineering/release` still joins. Bug fixed in PP3 code: a refresh
+rewrote the register block and dropped the Risk acceptance lines; they are now kept. A blocker is closed by DONE,
+N/A, or any acceptance line with all four fields and an unexpired ISO date; ACCEPTED alone is not enough. Hook: no
+Step 5 prompt routes here; largest Step 5 hook 9,498 ≤ 9,600 characters. Tests: 15 routing scenarios, gate (open →
+refused, ACCEPTED without a line / expired / incomplete → refused, accepted → allowed, kept after refresh), hook line,
+guide size. 591 tests, validate 25/25, doctor 64/0, adapters current. The cards hash changed: the next release
+rebuilds the bundle (PP6).
+- [x] New capability `engineering/production-readiness` (house guide in the `CONTRIBUTING.md` standard, core
       `SKILL.md`/`GUIDE.md` at most 6,500 bytes; the module pages from PP1 load on demand with
       `agylite production rules --module SHOP` or `--product`). It tells the agent to read the stored product, run
       `agylite production plan`, fill the register as work lands, and never mark a row done without its test.
-- [ ] Routing: new-product and plan requests ("build me…", "make the plan", "plan my store/app/site"), readiness and
+- [x] Routing: new-product and plan requests ("build me…", "make the plan", "plan my store/app/site"), readiness and
       launch requests ("is it production ready", "pre-launch checklist", "go live", "launch"), and the Step 6 prompts
       now covered here ("privacy policy", "cookie banner", "reduce our cloud bill", "get the app into the App Store",
       "incident runbook") add this capability; a scenario test for each. The hook sends one product line and the
       command, never the catalogue; hook size checked against the 9,600-character limit on the Step 5 prompts.
-- [ ] Gate: `agylite production status` lists open blocker rows per phase from the register. The `agylite-production`
+- [x] Gate: `agylite production status` lists open blocker rows per phase from the register. The `agylite-production`
       entry skill and the `engineering/release` finish line refuse "ready to launch" while a blocker row is open and
       not accepted in writing (reason, compensating control, owner, expiry: A §3.14). `agylite verify` is unchanged:
       Agylite runs no scanners itself; the rows name the project's own tools (Gitleaks, Semgrep, Trivy, ZAP, MobSF…).
-- [ ] `testing/security` card: link the pentest coverage map (A §3.16 as `refs`) so security tests are chosen by row.
-- [ ] Tests: routing scenarios, the gate (open blocker → refused; accepted risk → allowed), skill check, adapters
+- [x] `testing/security` card: link the pentest coverage map (A §3.16 as `refs`) so security tests are chosen by row.
+- [x] Tests: routing scenarios, the gate (open blocker → refused; accepted risk → allowed), skill check, adapters
       re-rendered for the new capability.
 
 ### PP5 — Step 7 hookup (done inside Step 7)
@@ -1605,3 +1621,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-12-02 | Release | SP single plugin (D-055) done and published as v2.2.1 (bundle ff771c6004f8): the plugin sets up its own engine; gstack /qa and browse install inside `~/.agylite/runtimes/gstack`; one install command; doctor warns about a separate gstack install. ▶ Next: PP1 requirement catalogue. |
 | 2026-12-02 | PP2 | Product detector and intake: `agylite/production/detect.py` (request words + repository markers → type, also, facets, markets, confidence, evidence, unknown; offline), state `product` + `agylite product detect/set/show` + session line, intake (`product` BLOCKING question with best guess, 6 type questions, the catalogue's 12 decision rules as questions answered through `agylite decide add`), `tests/test_production_detect.py` (22 tests, 43 pitches). ▶ Next: PP3. |
 | 2026-12-02 | PP3 | Plan and documents from the profile: `agylite production plan [--write|--refresh]` writes the gap register (`docs/PRODUCTION_READINESS.md`), SECURITY.md rules by section, PRD/TRD non-functional rows and `docs/LEGAL_AND_POLICIES.md`, each inside `agylite:production` markers, and one `[production]` task row per production phase in the living plan; refresh keeps Status, Where and Note and marks rows that no longer apply N/A. `agylite production rules`. CORE-20 and ABUSE-06 corrected. 12 tests with golden files for four products. ▶ Next: PP4. |
+| 2026-12-02 | PP4 | Capability `engineering/production-readiness` (guide + 49 rule pages in `references/`), routing (`production-readiness`, `new-product-production`; 15 scenarios), hook product line, `agylite production status` launch gate, gate step in `agylite-production`, release and security-test finish lines; risk-acceptance lines now survive `--refresh`. ▶ Next: PP6. |

@@ -219,6 +219,64 @@ class ProjectFlow(unittest.TestCase):
         self.ok("product", "set", "--type", "static-site", "--market", "IN")
         self.assertIn("SITE-01", self.ok("production", "rules"))
 
+    # ── PP4: the launch gate ────────────────────────────────────────────────────────────────────────────────────
+    def accept(self, rid, expiry, owner="Asha (owner)"):
+        path = self.docs / "PRODUCTION_READINESS.md"
+        text = path.read_text(encoding="utf-8")
+        head = "| ID | Reason | Compensating control | Owner | Expiry |\n|---|---|---|---|---|\n"
+        path.write_text(text.replace(head, head + f"| {rid} | launch first | manual review daily | {owner} | {expiry} |\n"),
+                        encoding="utf-8")
+
+    def test_status_gate(self):
+        self.assertEqual(run_cli("production", "status", *self.p)[0], 1)              # no register yet
+        self.ok("product", "set", "--type", "static-site", "--market", "IN")
+        self.ok("production", "plan", "--write")
+        rows = plan._rows_of((self.docs / "PRODUCTION_READINESS.md").read_text(encoding="utf-8"))
+        blockers = [rid for rid, r in rows.items() if r["blocker"] == "Yes"]
+        self.assertGreater(len(blockers), 1)
+        code, out, _ = run_cli("production", "status", "--json", *self.p)
+        self.assertEqual(code, 1)                                                     # open blockers → refused
+        self.assertEqual(json.loads(out)["open_blockers"], len(blockers))
+        for rid in blockers[1:]:
+            self.edit_row(rid, "DONE", "T-1.1", "test passed")
+        last = blockers[0]
+        self.edit_row(last, "ACCEPTED", "—", "—")
+        self.assertEqual(run_cli("production", "status", *self.p)[0], 1)              # ACCEPTED without the written line
+        self.accept(last, "2020-01-01")
+        code, out, _ = run_cli("production", "status", "--json", *self.p)
+        self.assertEqual(code, 1)                                                     # expired acceptance
+        self.assertIn("NOT VALID", out)
+        self.accept(last, "2099-12-31", owner="—")
+        self.assertEqual(run_cli("production", "status", *self.p)[0], 1)              # incomplete acceptance
+        self.accept(last, "2099-12-31")
+        code, out, _ = run_cli("production", "status", "--json", *self.p)
+        self.assertEqual(code, 0, out)                                                # accepted in writing → allowed
+        self.assertTrue(json.loads(out)["ready_to_launch"])
+        self.ok("production", "plan", "--refresh")                                    # a refresh keeps the acceptance
+        self.assertEqual(run_cli("production", "status", *self.p)[0], 0)
+
+    def test_hook_sends_one_product_line_not_the_catalogue(self):
+        from agylite.context import prompt_hook
+        from agylite.project.identity import detect
+        from agylite.context.budget import load_budgets
+        project = detect(self.root)
+        text = prompt_hook.compose("Is it production ready?", project, load_budgets(), root=None)["text"]
+        self.assertIn("no product stored yet", text)
+        self.ok("product", "set", "--type", "ecommerce", "--facet", "accounts", "--market", "IN")
+        text = prompt_hook.compose("Is it production ready?", project, load_budgets(), root=None)["text"]
+        self.assertEqual(sum("Production rules for this product (ecommerce · IN" in ln for ln in text.splitlines()), 1)
+        self.assertIn("agylite production status", text)
+        self.assertNotIn("SHOP-01", text)                                             # no rule text rides along
+        self.assertLessEqual(len(text), load_budgets()["prompt_hook"]["max_chars"])
+
+
+class Capability(unittest.TestCase):
+    def test_guide_size_and_rule_pages_live_in_the_capability(self):
+        base = Path(__file__).resolve().parents[1] / "capabilities" / "engineering" / "production-readiness"
+        self.assertLessEqual(len((base / "GUIDE.md").read_bytes()), 6500)
+        self.assertEqual(catalogue.PAGES_DIR, Path("capabilities/engineering/production-readiness/references"))
+        self.assertTrue((base / "references" / "SHOP.md").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

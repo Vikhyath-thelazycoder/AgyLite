@@ -12,8 +12,7 @@ import yaml
 from ..paths import repo_root
 
 CONFIG_DIR = Path("config/production")
-# shortcut: pages live here until PP4 adds the engineering/production-readiness capability; then point this at its references/
-PAGES_DIR = CONFIG_DIR / "rules"
+PAGES_DIR = Path("capabilities/engineering/production-readiness/references")   # PP4: the capability loads them on demand
 STALE_DAYS = 183  # laws move: a `checked` date older than this is a warning
 REQUIRED = ("id", "title", "rule", "test", "phase", "blocker", "sources")
 OPTIONAL = ("types", "facets", "markets", "refs", "decision", "question", "confirm", "checked", "example")

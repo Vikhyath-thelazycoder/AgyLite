@@ -644,6 +644,13 @@ def _production_cmd(args):
                args.json)
         return 0
     project = _project_ref(args)
+    if args.production_cmd == "status":   # PP4 gate: exit 1 while a blocker row is open
+        result = plan.status(project)
+        if result is None:
+            print("no register: run `agylite production plan --write` first", file=sys.stderr)
+            return 1
+        _print(result, args.json)
+        return 0 if result["ready_to_launch"] else 1
     st = pstate.load_state(project)
     if not st or not st.get("product"):
         print("no product stored (run `agylite product detect \"<pitch>\"` or `agylite product set …`)", file=sys.stderr)
@@ -1689,7 +1696,7 @@ def build_parser():
     project_arg(psub.add_parser("show", help="Print the stored product"))
     p.set_defaults(func=_guarded(_product_cmd))
 
-    p = sub.add_parser("production", help="Production rules for the stored product: plan and documents (PP3), rule pages")
+    p = sub.add_parser("production", help="Production rules for the stored product: plan and documents (PP3), rule pages, launch gate (PP4)")
     psub = p.add_subparsers(dest="production_cmd", required=True)
     q = psub.add_parser("plan", help="Preview, or with --write add the rules to docs/ and the living plan")
     q.add_argument("--write", action="store_true", help="Write the documents and plan rows (inside markers only)")
@@ -1698,6 +1705,7 @@ def build_parser():
     q = psub.add_parser("rules", help="One module's rule page (--module SHOP), or the rules selected for the product")
     q.add_argument("--module", help="Module id, e.g. AUTH, SHOP, PRIV-IN")
     project_arg(q)
+    project_arg(psub.add_parser("status", help="Open blocker rows per phase from the register; exit 1 while any is open"))
     p.set_defaults(func=_guarded(_production_cmd))
 
     p = sub.add_parser("state", help="Compact project state (cheap read)")
