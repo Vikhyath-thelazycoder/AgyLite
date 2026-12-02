@@ -581,7 +581,8 @@ Still to do:
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
   - [ ] **SP — Single plugin (owner 2026-12-02, D-055), NOW, before PP1.** Everything ships inside the Agylite plugin:
-        - [ ] SP1 engine self-setup: the first session start runs `scripts/install` from the plugin's own source in the
+        - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
+              session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
               background (same lock and log as the auto-update); the launcher's "not set up yet" message becomes "setting
               up, ready next session"; the curl line stays as a manual fallback. Test: fresh HOME, plugin only → engine.
         - [ ] SP2 gstack inside Agylite: `/qa` and `browse` install into `$AGYLITE_HOME/runtimes/gstack` (pinned commit,

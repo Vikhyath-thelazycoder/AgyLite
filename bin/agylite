@@ -8,20 +8,24 @@ HOME_DIR="${AGYLITE_HOME:-$HOME/.agylite}"
 SETUP='curl -fsSL https://raw.githubusercontent.com/Vikhyath-thelazycoder/AgyLite/main/install.sh | bash'
 export AGYLITE_CLI="${BASH_SOURCE[0]}"
 
-# Keep the engine at the plugin's version: when Claude Code has auto-updated the plugin to a newer release, the first
-# session start refreshes $AGYLITE_HOME in the background (never a downgrade; AGYLITE_NO_AUTO_UPDATE=1 turns it off).
-if [ "${1:-}" = "bootstrap" ] && [ -z "${AGYLITE_NO_AUTO_UPDATE:-}" ] && [ -x "$HOME_DIR/core/bin/agylite" ] \
+# Keep the engine at the plugin's version: the first session start sets up $AGYLITE_HOME from this plugin's own source
+# when there is no engine yet (D-055: the plugin is the only install), and refreshes it when Claude Code has
+# auto-updated the plugin to a newer release; in the background, never a downgrade; AGYLITE_NO_AUTO_UPDATE=1 turns it off.
+if [ "${1:-}" = "bootstrap" ] && [ -z "${AGYLITE_NO_AUTO_UPDATE:-}" ] && [ -z "${AGYLITE_PLUGIN_SOURCE:-}" ] \
     && [ -f "$HERE/VERSION" ] && [ -x "$HERE/scripts/install" ]; then
   WANT="$(tr -d '[:space:]' < "$HERE/VERSION")"
-  HAVE="$(tr -d '[:space:]' < "$HOME_DIR/src/VERSION" 2>/dev/null || echo 0)"
+  HAVE="$(tr -d '[:space:]' 2>/dev/null < "$HOME_DIR/src/VERSION" || echo 0)"
   LOCK="$HOME_DIR/.updating"
+  mkdir -p "$HOME_DIR"   # a fresh machine has no home yet, and the lock lives in it
   [ -d "$LOCK" ] && [ -n "$(find "$LOCK" -maxdepth 0 -mmin +30 2>/dev/null)" ] && rmdir "$LOCK" 2>/dev/null || true
   if [ "$WANT" != "$HAVE" ] && [ "$(printf '%s\n%s\n' "$HAVE" "$WANT" | sort -V | tail -1)" = "$WANT" ] \
       && mkdir "$LOCK" 2>/dev/null; then
     mkdir -p "$HOME_DIR/logs"
     ( AGYLITE_HOME="$HOME_DIR" "$HERE/scripts/install" > "$HOME_DIR/logs/auto-update.log" 2>&1; rmdir "$LOCK" ) \
       < /dev/null > /dev/null 2>&1 &
-    echo "Agylite engine updating in the background: $HAVE → $WANT (log: $HOME_DIR/logs/auto-update.log)."
+    if [ -x "$HOME_DIR/core/bin/agylite" ]; then
+      echo "Agylite engine updating in the background: $HAVE → $WANT (log: $HOME_DIR/logs/auto-update.log)."
+    fi
   fi
 fi
 
@@ -43,7 +47,11 @@ for PY in "${AGYLITE_PYTHON:-}" python3.15 python3.14 python3.13 python3.12 pyth
 done
 MSG="Agylite plugin is installed but not set up yet. Finish setup once (needs git and Python 3.10+), then start a new session:
   $SETUP"
-if [ "${1:-}" = "bootstrap" ]; then
+if [ "${1:-}" = "bootstrap" ] && [ -d "$HOME_DIR/.updating" ]; then
+  echo "Agylite is setting itself up in the background (first run, a few minutes; log: $HOME_DIR/logs/auto-update.log).
+Its skills work from the next session. If it fails (it needs git and Python 3.10+), run once: $SETUP"
+  exit 0
+elif [ "${1:-}" = "bootstrap" ]; then
   echo "$MSG"   # session start: shown to the agent, which can tell the user; never fails the session
   exit 0
 fi

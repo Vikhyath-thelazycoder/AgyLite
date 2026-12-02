@@ -125,7 +125,8 @@ class TestStatusAndInstall(unittest.TestCase):
         (self.home / "bundles" / "b1").mkdir(parents=True)          # the source fallback needs a built bundle
         (self.home / "bundles" / "current").symlink_to("b1")
         env = {**os.environ, "AGYLITE_HOME": str(self.home), "HOME": str(self.user),
-               "AGYLITE_PYTHON": sys.executable, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"}
+               "AGYLITE_PYTHON": sys.executable, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+               "AGYLITE_NO_AUTO_UPDATE": "1"}   # no engine here: without this the launcher would set one up (D-055)
         p = subprocess.run([str(Path(ROOT_DIR, "bin", "agylite")), "bootstrap", "--host", "claude-code"],
                            cwd=ROOT_DIR, env=env, capture_output=True, text=True, timeout=60)
         self.assertEqual(p.returncode, 0, p.stderr)
@@ -178,6 +179,19 @@ class TestStatusAndInstall(unittest.TestCase):
         self.assertNotIn("updating", start("2.1.4", "2.1.5"))                               # never a downgrade
         self.assertNotIn("updating", start("2.2.0", "2.1.5", AGYLITE_NO_AUTO_UPDATE="1"))   # opted out
         self.assertFalse(marker.exists())
+
+        # D-055: plugin only, no engine yet → the first session start sets it up from the plugin's own source
+        shutil.rmtree(self.home)
+        (plugin / "scripts" / "install").write_text(f"#!/bin/sh\nsleep 1; touch '{marker}'\n", encoding="utf-8")
+        p = subprocess.run([str(plugin / "bin" / "agylite"), "bootstrap"], env={**env, "PATH": "/usr/bin:/bin"},
+                           capture_output=True, text=True, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("setting itself up in the background", p.stdout)
+        for _ in range(50):
+            if marker.exists():
+                break
+            time.sleep(0.1)
+        self.assertTrue(marker.exists())
 
     def test_cli(self):
         out = io.StringIO()
