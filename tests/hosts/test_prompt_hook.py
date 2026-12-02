@@ -215,6 +215,8 @@ class TestPromptHook(unittest.TestCase):
     def test_silent_cases(self):
         for stdin in ({"prompt": "Translate my grandmother's recipe into Italian"},   # unmatched
                       {"prompt": "yes"}, {"prompt": "go on please"}, {"prompt": "/help me with the review"},
+                      {"prompt": "<task-notification>\n<task-id>b1</task-id>\n<status>completed</status>\n"
+                                 "<summary>Fix the login bug in the payment webhook</summary>\n</task-notification>"},
                       "not json", "", {"no_prompt": 1}):
             with self.subTest(stdin):
                 self.assertEqual(self.hook(stdin), (0, ""))

@@ -66,7 +66,8 @@ def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, bu
     cfg = load_discipline(root)
     if str(cfg.get("prompt_hook", "on")).lower() in ("off", "false") or not prompt.strip():
         return ""
-    if prompt.lstrip().startswith("/") or is_followup(prompt, cfg):
+    # S5-5: a background task's completion arrives as a <task-notification> prompt; it is not the user's work
+    if prompt.lstrip().startswith(("/", "<task-notification>")) or is_followup(prompt, cfg):
         return ""
     project = detect(Path(cwd) if cwd else None)
 

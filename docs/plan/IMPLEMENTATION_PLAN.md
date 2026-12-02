@@ -556,8 +556,13 @@ Still to do:
           there. **(S5-4)** 6 of 9 original cells (tasks 5 and 10) never used their skill. **(S5-5)** the prompt hook
           still routes task-notification events as work (17–41 KB per event this session); extend 5c to skip them.
           Report `~/.agylite/benchmarks/quality/20261122T065009Z-design/report.json`.
+          **Step 5b triage (2026-12-02):** S5-5 FIXED — `prompt_hook.build` skips prompts that start with
+          `<task-notification>` (test in `test_silent_cases`). S5-3 RECORDED — the 25 min had no hung step: the agent ran
+          its own headless-Chrome screenshot loop ~8 times (100–200 s each) and never used `agylite verify --browser` or
+          Taste inspect; a fix is skill text and needs a paid re-measure, so it moves to the Hallmark/design work. S5-4
+          RECORDED — an upstream-arm property (the original skill is optional to the agent), not an AgyLite defect.
         - [ ] eng-ecc 54 (≈ $11 on Opus) · [ ] diagram-archify 45 (≈ $21) · [ ] spec-review re-run — all on Sonnet 5.5
-          (`--model claude-sonnet-5-5 --judge-model claude-sonnet-5-5`). **ON HOLD (owner 2026-11-27): do not start eng-ecc or the other remaining suites until the owner picks them up again; ask first.**
+          (`--model claude-sonnet-5-5 --judge-model claude-opus-5-5`; owner 2026-12-02: Sonnet runs, Opus judges, so judge scores are not comparable with the Sonnet-judged design suite). **ON HOLD (owner 2026-11-27): do not start eng-ecc or the other remaining suites until the owner picks them up again; ask first.**
         **Owner 2026-11-15: the token may live in the macOS Keychain** (item `agylite-bench`, stored once by the owner
         with `security add-generic-password -a "$USER" -s agylite-bench -w`), so the agent can start each suite:
         `export CLAUDE_CODE_OAUTH_TOKEN=$(security find-generic-password -s agylite-bench -w)` in the same command,
