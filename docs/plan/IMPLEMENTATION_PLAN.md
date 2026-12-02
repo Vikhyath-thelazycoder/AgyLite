@@ -579,7 +579,7 @@ Still to do:
         ```
         A stopped suite prints its own `--resume` line in the log. No engine or code change between suites (the
         earlier owner rule for paid chunks), so the suites measure the same thing.
-  - [ ] Then Step 5b (release).
+  - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
   - [ ] **Production profiles (PP) — widened from "Security profiles" (owner 2026-11-19; widened by the owner
         2026-11-27, D-054), right after Step 5b.** Goal: the user describes a product idea, says "make the plan", and
         Agylite works out the product type (static site, content site, web app, e-commerce, marketplace, Android/iOS
@@ -829,7 +829,11 @@ Still to do:
         original / AgyLite), a new security suite (Cloudflare), `spec-review` (EGM, doc 24 §6; Astryx joins the
         combined `design` suite as React-app tasks; owner 2026-11-10: dry run + cost estimate first), diagram-archify (deferred from Step 3, 45 cells ≈ $21, needs the owner's token), and the Step 3 suites (Open Design + UI UX Pro Max
         `design`, ECC, beyondseo if approved). Not before the Step 3 fixes: they would measure the known bugs
-  - [ ] Step 5b (owner 2026-11-15, after Step 5) — **release what is built.** The installed plugin is 2.1.6 on bundle
+  - [x] Step 5b (owner 2026-11-15, after Step 5) — **release what is built. DONE 2026-12-02:** S5-5 fixed, S5-3/S5-4
+        recorded; VERSION 2.2.0 and CHANGELOG; clean-checkout install into a scratch HOME rebuilt bundle 983bee4b2e54,
+        doctor 63/0, validate 24/24, session start shows v2.2.0; rollback = previous bundle or tag v2.1.6; owner approved;
+        pushed with tag `v2.2.0`. Suites eng-ecc, diagram-archify and spec-review stay on hold (not in 2.2.0's numbers).
+        The installed plugin is 2.1.6 on bundle
         6c8821eb00b7; the new upstreams and skills of Steps 3–4b and the skill quality upgrade exist only as candidate
         bundle 983bee4b2e54. Do: read the Step 5 results and fix or record what they show; bump `VERSION` (one version
         for the upstreams and the upgrade) and move "Unreleased" in `CHANGELOG.md` under it; install from a clean
@@ -1550,3 +1554,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-11-15 | Plan | Owner approved all research proposals A–L. Gap programme added: G1 (5c + A–D) before the Step 5 paid run, G2 (E, F) after the release, G and H inside Step 6, J and K inside Step 7, G3 (I, L) before the second release. ▶ Next: G1. |
 | 2026-11-15 | G1 | Built: Step 5c (questions and chat are not work), `agylite next`, small-change path, `agylite handoff`, announce line. All checks green; bundle ID unchanged; Step 5 dry run still 180 sessions; hook +57 characters, closest prompt 9,579 / 9,600. ▶ Next: Step 5 on the owner's word. |
 | 2026-11-27 | Plan | Owner request: plans for new products must carry the security, privacy, reliability, cost and launch rules of their product type. "Security profiles" widened into **Production profiles (PP0–PP6)**, D-054. PP0 done: owner's playbook stored (`docs/research/production/security-privacy-playbook.md`); 103-item checklist and web research compared (`docs/research/production/production-readiness-gaps.md`: 31 items the playbook lacked, type-specific gaps for e-commerce, marketplaces, mobile, static sites, APIs and AI, dated legal facts). Step 6 legal/cost/app-store/runbook gaps moved into the catalogue; Step 7 takes stages and skips from the stored product type. ▶ Next: PP1 after Step 5b, or earlier on the owner's word. |
+| 2026-12-02 | Release | Step 5b: v2.2.0 published (tag, bundle 983bee4b2e54, scratch install doctor 63/0, validate 24/24). S5-5 fixed (task-notification prompts not routed), S5-3/S5-4 recorded. Paid runs from now on: agent Sonnet 5.5, judge Opus 5.5 (owner). ▶ Next: PP1 requirement catalogue. |
