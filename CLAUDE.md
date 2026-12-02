@@ -15,10 +15,9 @@ This repository is Agylite, a local engineering OS for coding agents (one CLI, o
 
 ```text
 /plugin marketplace add Vikhyath-thelazycoder/AgyLite
-/plugin install agylite@agylite-marketplace
+/plugin install agylite@agylite-marketplace   # the only install: the first session start sets up ~/.agylite
 ```
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Vikhyath-thelazycoder/AgyLite/main/install.sh | bash   # engine, once
-scripts/install          # from a checkout: central install into ~/.agylite and the local bundle
-```
+Everything ships inside this one plugin (D-055); optional runtimes (gstack, designlang, graphify, browser) install
+into `~/.agylite`, never next to it. Manual fallback: `curl -fsSL …/install.sh | bash`; from a checkout:
+`scripts/install`.

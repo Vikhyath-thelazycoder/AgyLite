@@ -590,7 +590,7 @@ Still to do:
               default ones; gstack's data folder stays ~/.gstack, data only; TRANSFORM_VERSION 11, so a new bundle id): `/qa` and `browse` install into `$AGYLITE_HOME/runtimes/gstack` (pinned commit,
               telemetry and update check off, no global hooks) and `testing/browser-qa` points there; no skills land in
               `~/.claude/skills`. Removing the old `~/.claude/skills/gstack` install: ask the owner first.
-        - [ ] SP3 one install command in README and CLAUDE.md; `doctor` warns when a separate gstack install remains.
+        - [x] SP3 (DONE 2026-12-02; README FAQ on browser verification corrected to D-049 too) one install command in README and CLAUDE.md; `doctor` warns when a separate gstack install remains.
         - [ ] SP4 release 2.2.1 after tests, validate, doctor and a scratch-HOME plugin-only install pass (ask first).
   - [ ] **Production profiles (PP) — widened from "Security profiles" (owner 2026-11-19; widened by the owner
         2026-11-27, D-054), right after Step 5b.** Goal: the user describes a product idea, says "make the plan", and

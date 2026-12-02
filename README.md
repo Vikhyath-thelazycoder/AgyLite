@@ -34,29 +34,31 @@ local tests, types and builds pass and the evidence is recorded.
 
 ## Quick start
 
-**1. Add the plugin** (in Claude Code)
+**1. Install the plugin** (in Claude Code). This is the only install.
 
 ```text
 /plugin marketplace add Vikhyath-thelazycoder/AgyLite
 /plugin install agylite@agylite-marketplace
 ```
 
-**2. Install the engine** (once, in a terminal)
+**2. Start a session.** The first session start sets Agylite up by itself in the background: it downloads the pinned
+upstream projects once (a few minutes), builds the capability bundle in `~/.agylite`, and says so. From the next
+session on it works offline. It needs macOS or Linux, `git` and Python 3.10 or newer (on macOS:
+`brew install python@3.12`). You never clone the upstream projects yourself, and nothing else is installed next to
+Agylite: optional runtimes such as gstack's browser QA (`agylite runtime install gstack`) also live in `~/.agylite`.
+
+If the background setup fails, or you want `agylite` on your PATH in a terminal, run the installer once:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/Vikhyath-thelazycoder/AgyLite/main/install.sh | bash
 ```
-
-This needs macOS or Linux, `git` and Python 3.10 or newer (on macOS: `brew install python@3.12`). It downloads the 15
-pinned upstream projects once (about 2 minutes), builds the capability bundle in `~/.agylite`, and puts `agylite` on
-your PATH. After that Agylite works offline. You never clone the upstream projects yourself.
 
 **Optional: turn on auto-update.** In Claude Code run `/plugin`, open **Marketplaces → agylite-marketplace** and enable
 auto-update (or add `"autoUpdate": true` to its entry under `extraKnownMarketplaces` in `~/.claude/settings.json`).
 Claude Code then updates the plugin by itself, and the plugin brings the engine in `~/.agylite` up to the same version
 in the background at the next session start.
 
-**3. Start a new session and work as usual.** Ask for something like *"Build a small Python CLI todo app with tests"*:
+**3. Work as usual.** Ask for something like *"Build a small Python CLI todo app with tests"*:
 the agent routes the request, writes a plan task, implements it test-first and verifies it before calling it done.
 Run `agylite doctor` at any time to check the install.
 
@@ -213,8 +215,8 @@ you can decide whether to remove them.
 <details>
 <summary><b>Is the plugin alone enough?</b></summary>
 
-The plugin is the host integration; the engine is installed once with the one-line installer above. Without the engine,
-the plugin tells you how to finish setup at session start instead of failing.
+Yes. The plugin sets up its engine in `~/.agylite` at the first session start, from its own files. If that cannot run
+(no `git` or Python 3.10+), the session start says what to install instead of failing.
 </details>
 
 <details>
@@ -227,8 +229,8 @@ during install or update, and by SEO commands you run against a live site.
 <details>
 <summary><b>Does it use MCP servers or browser automation?</b></summary>
 
-No MCP servers. Browser, Chrome DevTools and screenshot verification are disabled by policy; work is verified with
-local tests ([policy](docs/architecture/VERIFICATION_POLICY.md)).
+No MCP servers. UI and website work is verified with local tests **and** `agylite verify --browser` (a pinned
+headless browser; a screenshot alone never counts) ([policy](docs/architecture/VERIFICATION_POLICY.md)).
 </details>
 
 <details>

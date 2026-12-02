@@ -198,6 +198,11 @@ def host_and_supply_checks(r, root: Path, user_home: Path, bundle_dir):
 
     from .benchmark import NAME, installed_plugins, measure_plugin
     r.section("🧩 Host Environment")
+    from ..runtimes.gstack import legacy_dir
+    if (legacy_dir(user_home) / "setup").is_file():   # D-055: gstack now lives in Agylite's home
+        r.warn(f"gstack is installed separately in {legacy_dir(user_home)} (its skills sit next to Agylite's); Agylite "
+               "uses its own copy (`agylite runtime install gstack`). Remove the old one with its `bin/gstack-uninstall` once "
+               "you no longer use it directly")
     seen = set()
     for name, version, path in installed_plugins(user_home / ".claude" / "plugins"):
         if name in seen or name.startswith(NAME + "@"):

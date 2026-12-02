@@ -37,6 +37,9 @@ class TestDoctorHost(unittest.TestCase):
             fake_plugin(user, "leaky@x", "ghp_" + "a" * 36)          # a secret-looking value must not be printed
             (user / ".claude.json").write_text(json.dumps({"mcpServers": {"github": {"env": {"TOKEN": "s3cret"}}}}),
                                                encoding="utf-8")
+            legacy = user / ".claude" / "skills" / "gstack"            # D-055: a separate gstack install remains
+            legacy.mkdir(parents=True)
+            (legacy / "setup").write_text("#!/bin/sh\n", encoding="utf-8")
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 code = doctor.run(Path(ROOT_DIR), user_home=user)
@@ -45,6 +48,7 @@ class TestDoctorHost(unittest.TestCase):
         self.assertIn("ecc@ecc 2.2.3 is installed separately", text)
         self.assertIn("host MCP server 'chrome-devtools' enabled by plugin ecc@ecc — browser automation", text)
         self.assertIn("host MCP server 'github' configured in ~/.claude.json", text)
+        self.assertIn("gstack is installed separately", text)
         self.assertNotIn("ghp_" + "a" * 36, text)
         self.assertNotIn("s3cret", text)
 

@@ -4,6 +4,16 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+### Changed
+- Single plugin (D-055): the Agylite plugin is the only install. The first session start sets up the engine in
+  `~/.agylite` from the plugin's own files (the `install.sh` line is now a manual fallback).
+- gstack's `/qa` and `browse` install inside `~/.agylite/runtimes/gstack` (gstack's own setup, rendered for that
+  folder), so no gstack skills appear next to Agylite's. Run `agylite runtime install gstack` once for browser QA;
+  `agylite doctor` warns while a separate `~/.claude/skills/gstack` install remains.
+
+### Fixed
+- The README said browser verification was off; it is on for UI work (D-049).
+
 ## [2.2.0] - 2026-12-02
 
 Everything built since 2.1.6: the MP1 critical fixes, whole-skill loading, the prompt hook, eleven new upstreams,
