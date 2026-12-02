@@ -754,7 +754,7 @@ def _runtime_cmd(args):
         _print({"runtimes": [graphify.health(home, bundle), unlazy.health(home), uiux.health(bundle),
                              taste.health(bundle, home), designlang.health(home), seo.health(home, bundle),
                              brag.health(home, bundle), archify.health(bundle), youtube.health(bundle, home),
-                             research.health(home, bundle), browser_rt.health(home), gstack.health()]}, args.json)
+                             research.health(home, bundle), browser_rt.health(home), gstack.health(home)]}, args.json)
         return 0
     if args.runtime_cmd == "unlazy-hook":
         before = unlazy.stop_hook_commands()

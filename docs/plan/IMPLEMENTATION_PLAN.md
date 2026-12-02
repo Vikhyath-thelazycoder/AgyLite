@@ -585,7 +585,9 @@ Still to do:
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
               background (same lock and log as the auto-update); the launcher's "not set up yet" message becomes "setting
               up, ready next session"; the curl line stays as a manual fallback. Test: fresh HOME, plugin only → engine.
-        - [ ] SP2 gstack inside Agylite: `/qa` and `browse` install into `$AGYLITE_HOME/runtimes/gstack` (pinned commit,
+        - [x] SP2 gstack inside Agylite (DONE 2026-12-02: real install into a scratch home → ready, pinned b04cc35, 59
+              skills in the private folder, ~/.claude/skills and settings.json unchanged, qa/SKILL.md 26 private paths and 0
+              default ones; gstack's data folder stays ~/.gstack, data only; TRANSFORM_VERSION 11, so a new bundle id): `/qa` and `browse` install into `$AGYLITE_HOME/runtimes/gstack` (pinned commit,
               telemetry and update check off, no global hooks) and `testing/browser-qa` points there; no skills land in
               `~/.claude/skills`. Removing the old `~/.claude/skills/gstack` install: ask the owner first.
         - [ ] SP3 one install command in README and CLAUDE.md; `doctor` warns when a separate gstack install remains.

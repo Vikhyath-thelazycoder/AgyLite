@@ -6,7 +6,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from ....paths import agylite_home, repo_root
-from ....runtimes import browser
+from ....runtimes import browser, gstack as gstack_rt
 from .. import harness
 
 METRICS = {"defects_reported": False, "defects_fixed": False}
@@ -48,7 +48,7 @@ def _workspace(label: str) -> Path:
     return ws
 
 
-GSTACK_SKILLS = Path.home() / ".claude" / "skills"
+GSTACK_SKILLS = gstack_rt.root() / "skills"   # D-055: gstack's setup output inside Agylite's home
 GSTACK_READS = (str(GSTACK_SKILLS / "gstack"), str(GSTACK_SKILLS / "qa"),   # C3-2: both arms run gstack's install
                 # and, in a session's own HOME, still need gstack's state and Playwright's browsers (linked in)
                 str(Path.home() / ".gstack"), str(Path.home() / "Library" / "Caches" / "ms-playwright"),
@@ -56,8 +56,8 @@ GSTACK_READS = (str(GSTACK_SKILLS / "gstack"), str(GSTACK_SKILLS / "qa"),   # C3
 
 
 def _upstream_arm() -> harness.ArmSetup:
-    """gstack the way its users run it: the generated `qa` skill from gstack's own install (its browse daemon and
-    paths point back into that install), invoked as /qa."""
+    """gstack the way its users run it: the `qa` skill its own setup rendered (its browse daemon and paths point back
+    into that install, which lives in Agylite's home since D-055), invoked as /qa."""
     return harness.ArmSetup("upstream", project_skills=(str(GSTACK_SKILLS / "qa"),), reads=GSTACK_READS)
 
 
@@ -81,7 +81,7 @@ def run_cell(cell, ctx):
     elif ctx["arm"] == "baseline":
         arm, prompt = harness.ArmSetup("baseline"), PROMPT
     else:
-        # AgyLite's own browser-qa runs gstack from its documented install (agylite/runtimes/gstack.py)
+        # AgyLite's own browser-qa runs gstack from its install in Agylite's home (agylite/runtimes/gstack.py)
         arm, prompt = replace(harness.agylite_arm(ctx["run_dir"], ctx.get("python")), reads=GSTACK_READS), PROMPT
     rec = harness.run_session(prompt, ws, arm, model=ctx["model"], allowed_tools=TOOLS, timeout=1500,
                               out_dir=ctx["run_dir"] / "traces", label=ctx["label"])

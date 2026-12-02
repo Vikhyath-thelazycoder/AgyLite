@@ -1,16 +1,17 @@
 ---
 name: testing-browser-qa
-description: QA a site with gstack's own /qa skill and browse daemon (installed whole by agylite runtime install gstack); report every defect with evidence, fix, re-verify.
+description: QA a site with gstack's /qa skill and browse daemon (installed whole inside Agylite by agylite runtime install gstack); report every defect with evidence, fix, re-verify.
 ---
 
-<!-- Agylite-authored. gstack /qa runs from gstack's own install, as gstack ships it. -->
+<!-- Agylite-authored. gstack /qa runs from its own setup, as gstack ships it, inside Agylite's home. -->
 
 # Browser QA (gstack /qa)
 
 1. Check the install: `agylite runtime status` (row `gstack`). Missing: `agylite runtime install gstack` (needs Bun;
    telemetry is set to off, optional global hooks are skipped — owner decision 2026-10-22).
-2. Run gstack's **/qa** skill on the target URL, exactly as it instructs (it lives in `~/.claude/skills/gstack/qa/`;
-   read its `SKILL.md` if the host does not list it). Its browse daemon runs only while the QA task uses it; gstack's
+2. Run gstack's **/qa** skill on the target URL, exactly as it instructs: read `qa/SKILL.md` in the `skills` folder
+   that `agylite runtime status` prints for gstack (inside Agylite's home, not `~/.claude/skills`); gstack rendered
+   it for that install, so its paths already point there. Its browse daemon runs only while the QA task uses it; gstack's
    `browse` stop command ends it at the end of the task.
 3. gstack drives Aside (the owner's real browser) only when Aside is installed; otherwise its own headless browser.
    No other logged-in session is used.

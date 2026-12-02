@@ -150,7 +150,7 @@ class TestTransformVersion(unittest.TestCase):
     """The bundle id hashes rules, pins, licenses and TRANSFORM_VERSION, not transform code: an edited transform with
     the same version reuses the old bundle and its old text (Phase 9: the gstack review rewrite did not reach the
     bundle). Editing a transform therefore needs a version bump; record the new sources hash here."""
-    SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a"}
+    SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib
@@ -179,9 +179,9 @@ class TestRewrites(unittest.TestCase):
                 out = rewrites.apply("gstack", "review/SKILL.md", head + tail + army)
                 self.assertTrue(out.endswith(merged))   # Step 4b: the merge owns multi-reviewer dispatch
                 out = out[: -len(merged)]
-                self.assertEqual(out, ("1. " if head.startswith("1. ") else "") + "From the directory of gstack's own installed /review skill (set up by "
-                                 "`agylite runtime install gstack`; this bundled copy has no QA sections), choose one "
-                                 "path:\n" + tail)
+                self.assertEqual(out, ("1. " if head.startswith("1. ") else "") + "From the `review` folder under the gstack `skills` path that "
+                                 "`agylite runtime status` prints (set up by `agylite runtime install gstack`; this "
+                                 "bundled copy has no QA sections), choose one path:\n" + tail)
                 self.assertNotIn("never open a browser", out)
 
     def test_each_rewrite_applies(self):

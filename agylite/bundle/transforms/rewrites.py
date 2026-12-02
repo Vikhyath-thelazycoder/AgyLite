@@ -314,14 +314,14 @@ REWRITES = {
          "# Agylite activates these rule packs for the detected stack; no install step is needed.\n"),
     ],
     # D-049 (browser on; supersedes the D-035 rewrite that replaced this step with "never open a browser"): gstack
-    # review's exploratory QA reads gstack /qa's sections, which are not bundled — `/qa` runs from gstack's own install
-    # (`agylite runtime install gstack`). Only the anchor line changes; it names no home path, which the domain
+    # review's exploratory QA reads gstack /qa's sections, which are not bundled — `/qa` runs from gstack's own setup
+    # inside Agylite's home (`agylite runtime install gstack`, D-055). Only the anchor line changes; it names no home path, which the domain
     # transform would map into the bundle, so upstream's wording below it stays verbatim
     # (Phase 9: the old multi-line pattern drifted when upstream numbered the step and reworded its last line).
     ("gstack", "review/SKILL.md"): [
         (re.compile(r"^(\d+\. )?From the installed /review SKILL\.md's directory, choose one path:$", re.M),
-         r"\1From the directory of gstack's own installed /review skill (set up by `agylite runtime install gstack`; "
-         r"this bundled copy has no QA sections), choose one path:"),
+         r"\1From the `review` folder under the gstack `skills` path that `agylite runtime status` prints (set up by "
+         r"`agylite runtime install gstack`; this bundled copy has no QA sections), choose one path:"),
         # Step 4b (plan 4b.2 B): one owner per job — the merge (egm-synthesizer) owns multi-reviewer dispatch.
         (re.compile(r"^> \*\*Section: Review Army[^\n]*\n", re.M),
          "> **Agylite (one owner per job):** skip the Review Army dispatch here. When the route lists several reviewers, "

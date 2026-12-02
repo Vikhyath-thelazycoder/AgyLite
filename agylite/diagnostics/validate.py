@@ -46,7 +46,7 @@ def _routing_problems(root: Path):
 # Files that must never be planned into a bundle (D-034 Appllama exclusions, D-035 browser verification).
 FORBIDDEN_BUNDLE_PATHS = ("appllama:skills/appllama-usage/", "appllama:.mcp.json", "appllama:mcp.json",
                           "appllama:skills/appllama-app-design-skill/references/simulator-loop.md",
-                          # D-049: gstack's browser skills run from gstack's own install, never from the bundle
+                          # D-049/D-055: gstack's browser skills run from its own setup in Agylite's home, never from the bundle
                           "gstack:qa/sections/browser-", "gstack:design-review/")
 
 
