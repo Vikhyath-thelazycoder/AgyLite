@@ -1,6 +1,9 @@
 # Requirements question bank (spec §19.3, §53). Read by agylite/project/questions.py.
 # priority: BLOCKING (cannot plan without it) · IMPORTANT (changes architecture/scope) · OPTIONAL (nice to know).
 # new_project: asked for every new project · ask_when: asked when the request mentions any of these.
+# ask_when_product (PP2): `unknown` when the product detector left type, markets or payments open; or {types, facets}
+#   of the stored or detected product. The catalogue's decision rules are added as questions by agylite/production/intake.py.
+# answer_with: the command that records the answer, when it is not `agylite project answer`.
 # inferable_from: stack tags (agylite/project/lifecycle.py detect_stack) that already answer the question.
 # affects: what the answer changes — a question that changes nothing is not asked (spec §53).
 
@@ -11,6 +14,58 @@ questions:
     question: Is the DESIGN.md extracted from the inspiration sites approved as the basis for the UI (or what must change)?
     affects: every UI decision; no UI code is written before it is approved (MP4 §2.3, §3.2)
     ask_when_capability: [design/inspiration-extract]
+
+  - id: product
+    priority: BLOCKING
+    question: >-
+      Is this (1) a website people only read, (2) a web app people sign in to, (3) an online store, (4) a marketplace,
+      (5) a mobile app, (6) an API for developers, or a mix? Who pays, for what, and in which countries may people sign up
+      or buy?
+    affects: which production rules apply (security, privacy, tax, store release), the plan's phases, legal pages
+    ask_when_product: unknown
+    answer_with: agylite product set --type … [--also …] [--facet …] [--market IN|EU|UK|US|global]
+
+  - id: launch-basics
+    priority: IMPORTANT
+    question: >-
+      What are the support hours, who are the named grievance and security contacts, and has the product name passed a
+      trademark search?
+    affects: support and contact pages, grievance officer (India), security.txt, naming
+    ask_when_product: {types: [static-site, content-site, web-app, ecommerce, marketplace, mobile-app, api-service]}
+
+  - id: shop-setup
+    priority: IMPORTANT
+    question: >-
+      Physical goods, digital goods or both? Cash on delivery? Which shipping partner? Return window and who pays return
+      shipping? GST (or VAT) registration and invoice series? Where stock comes from (own warehouse, dropship, sellers)?
+    affects: checkout, order and refund flows, tax invoices, stock model, legal pages
+    ask_when_product: {types: [ecommerce, marketplace]}
+
+  - id: marketplace-setup
+    priority: IMPORTANT
+    question: Who is the seller of record, what is the commission model, how often are sellers paid, and which KYC provider?
+    affects: split payments, seller onboarding and KYC, tax liability, payout jobs
+    ask_when_product: {types: [marketplace]}
+
+  - id: mobile-setup
+    priority: IMPORTANT
+    question: >-
+      Android, iOS or both; native or cross-platform? Play developer account personal or organisation (and created before
+      or after 13 November 2023)? Digital goods sold inside the app? Push notifications, offline use, tracking or ads (ATT)?
+    affects: store release phase, in-app billing rules, store privacy forms, closed-testing time
+    ask_when_product: {types: [mobile-app]}
+
+  - id: api-setup
+    priority: IMPORTANT
+    question: Is the API public or for partners only, how do customers get keys, and what versioning promise do you make?
+    affects: key issuance, rate limits per customer, deprecation policy, API docs
+    ask_when_product: {types: [api-service], facets: [public-api]}
+
+  - id: site-setup
+    priority: IMPORTANT
+    question: Which forms does the site have and where do they go? Which analytics? Who is the domain registrar? Does it replace an old site (redirects)?
+    affects: form spam protection, consent banner, DNS and email records, redirects and search setup
+    ask_when_product: {types: [static-site, content-site]}
 
   - id: product-goal
     priority: BLOCKING
@@ -50,6 +105,7 @@ questions:
     question: Are payments taken in the product? Which provider, currencies and refund rules?
     affects: payment integration, webhook verification, PCI scope
     ask_when: [payment, payments, checkout, subscription, billing, pricing, booking, bookings, marketplace, saas]
+    ask_when_product: {types: [ecommerce, marketplace], facets: [payments-one-time, subscriptions]}
     inferable_from: [stripe]
 
   - id: maps
@@ -60,9 +116,12 @@ questions:
 
   - id: ai
     priority: IMPORTANT
-    question: Which AI features are needed, which model provider is allowed, and what data may be sent to it?
-    affects: AI system design, data-handling security, cost limits, evaluation
+    question: >-
+      Which AI features are needed, which model provider is allowed, and what data may be sent to it? Are outputs shown
+      to other people or published, and can EU users use it (AI Act Article 50)?
+    affects: AI system design, data-handling security, cost limits, evaluation, AI transparency duties
     ask_when: [ai, llm, gpt, assistant, chatbot, trip planning, recommendation, recommendations, agent]
+    ask_when_product: {facets: [ai]}
 
   - id: deployment
     priority: IMPORTANT

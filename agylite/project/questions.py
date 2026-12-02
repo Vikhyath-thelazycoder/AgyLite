@@ -29,8 +29,8 @@ def validate_bank(bank):
             p.append(f"{qid}: priority must be one of {PRIORITIES}")
         if not q.get("question") or not q.get("affects"):
             p.append(f"{qid}: needs question text and `affects` (what the answer changes)")
-        if not q.get("new_project") and not q.get("ask_when") and not q.get("ask_when_capability"):
-            p.append(f"{qid}: needs new_project: true, ask_when keywords or ask_when_capability")
+        if not any(q.get(k) for k in ("new_project", "ask_when", "ask_when_capability", "ask_when_product")):
+            p.append(f"{qid}: needs new_project: true, ask_when keywords, ask_when_capability or ask_when_product")
     return p
 
 
@@ -45,16 +45,31 @@ def inferred(bank, stack):
     return out
 
 
-def next_questions(bank, request, *, stage, answers=None, stack=(), limit=5, capabilities=()):
+def _product_applies(cond, product):
+    """`ask_when_product`: `unknown` (the detector left fields open), or {types, facets, any} matched by the product."""
+    if not cond or not product:
+        return False
+    if cond == "unknown":
+        return bool(product.get("unknown"))
+    if not product.get("type"):
+        return False
+    types = {product["type"], *(product.get("also") or [])}
+    return bool(cond.get("any") or types & set(cond.get("types") or ())
+                or set(product.get("facets") or ()) & set(cond.get("facets") or ()))
+
+
+def next_questions(bank, request, *, stage, answers=None, stack=(), limit=5, capabilities=(), product=None):
     """The questions to ask now, highest priority first; returns (questions, skipped {id: reason}). A question with
-    `ask_when_capability` applies when the request's route selects one of them (MP4 §3.2: DESIGN.md approval)."""
+    `ask_when_capability` applies when the request's route selects one of them (MP4 §3.2: DESIGN.md approval);
+    one with `ask_when_product` when the product (PP2: stored or detected) matches it."""
     text = normalize(request or "")
     answers = answers or {}
     known = inferred(bank, stack)
     open_qs, skipped = [], {}
     for q in bank.get("questions") or []:
         applies = ((q.get("new_project") and stage == "new") or bool(find_phrases(text, q.get("ask_when") or []))
-                   or bool(set(q.get("ask_when_capability") or []) & set(capabilities)))
+                   or bool(set(q.get("ask_when_capability") or []) & set(capabilities))
+                   or _product_applies(q.get("ask_when_product"), product))
         if not applies:
             continue
         if q["id"] in answers:
@@ -73,5 +88,6 @@ def next_questions(bank, request, *, stage, answers=None, stack=(), limit=5, cap
         chosen = sorted(open_qs, key=lambda q: PRIORITIES.index(q["priority"]))
     for q in chosen[limit:]:
         skipped[q["id"]] = "over the per-turn limit"
-    return [{"id": q["id"], "priority": q["priority"], "question": q["question"], "affects": q["affects"]}
+    return [{"id": q["id"], "priority": q["priority"], "question": q["question"], "affects": q["affects"],
+             **({"answer_with": q["answer_with"]} if q.get("answer_with") else {})}
             for q in chosen[:limit]], skipped

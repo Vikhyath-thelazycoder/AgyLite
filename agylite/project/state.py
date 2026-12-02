@@ -121,6 +121,9 @@ def record_verification(project, task: str | None, result: str, evidence: str | 
 def summary_lines(state, index=None, pending=()):
     """Compact lines for L0 (spec §19.1): stage/stack, phase + active tasks, pending questions, last verification."""
     lines = [f"{state['project']['stage']} project · stack {', '.join(state.get('stack') or []) or 'unknown'}"]
+    if state.get("product"):
+        from ..production.detect import line
+        lines.append(f"product: {line(state['product'])}")
     if index:
         cur = next((p for p in index["phases"] if p["phase_id"] == index.get("current_phase")), None)
         if cur:

@@ -7,6 +7,10 @@
 #   ◐  only rules that name this type in their `types`
 #   M  when one of the module's `markets` is a project market (`global` counts as every market)
 #   –  not applicable: the module's `na` gives the reason and the recheck trigger
+# Detection (PP2, agylite/production/detect.py): `words` match the request (longest phrase first, so "app store" is not
+# a shop), `markers` the repository ("path", "dir/", "*.glob", "file:text"; for package.json the text is a dependency).
+# `covers`: a type whose rules already include another's drops it from `also`. `not_words`: phrases that are no signal.
+# `exact_words`: matched case-sensitively in the request ("US", not the pronoun "us").
 # A product has one base type, an `also` list (a web app with mobile apps), facets and markets. A rule applies when
 # its module's cell applies for one of the product's types, its own `types`/`facets`/`markets` (if any) match.
 
@@ -16,30 +20,34 @@ types:
   static-site:
     title: Website people only read (landing page, portfolio, brochure, docs site)
     words: [landing page, portfolio, brochure, one-pager, website for my business, docs site, personal site]
-    markers: [astro.config.mjs, astro.config.ts, hugo.toml, config.toml, _config.yml, .eleventy.js, "next.config.js:output: 'export'"]
+    markers: [astro.config.mjs, astro.config.ts, hugo.toml, _config.yml, .eleventy.js, "next.config.js:output: 'export'"]
   content-site:
     title: Blog, news or content site with a CMS
-    words: [blog, cms, articles, newsletter, news site, magazine]
+    words: [blog, cms, articles, newsletter, news site, magazine, forum, community site]
+    covers: [static-site]
     markers: [wp-config.php, "package.json:ghost", "package.json:sanity", "package.json:contentful", "package.json:payload"]
   web-app:
     title: Web app people sign in to (SaaS, dashboard, internal tool, booking system)
-    words: [saas, dashboard, users can sign in, web app, internal tool, booking system, portal]
+    words: [saas, dashboard, users can sign in, web app, webapp, internal tool, booking system, portal]
+    covers: [static-site]
     markers: ["package.json:next-auth", "package.json:@supabase/supabase-js", "package.json:prisma", manage.py, "requirements.txt:django"]
   ecommerce:
     title: Own online store selling physical or digital goods
-    words: [store, shop, sell, cart, checkout, products, orders, online store]
-    markers: ["package.json:@medusajs/medusa", "package.json:@shopify/hydrogen", "package.json:saleor", woocommerce]
+    words: [store, shop, sell, cart, checkout, products, orders, online store, d2c]
+    markers: ["package.json:@medusajs/medusa", "package.json:@shopify/hydrogen", "package.json:@saleor/sdk", wp-content/plugins/woocommerce/]
+    covers: [static-site]
   marketplace:
     title: Marketplace with many sellers where the platform takes a cut
     words: [marketplace, vendors, sellers, commission, like etsy, like amazon for]
-    markers: ["package.json:stripe:connect", razorpay route, cashfree split]
+    markers: []   # split payouts are configured at the gateway, not visible in manifests
+    covers: [ecommerce, static-site]
   mobile-app:
     title: Android and/or iOS app (native, React Native, Flutter, Expo)
     words: [android, ios, play store, app store, mobile app, iphone app]
     markers: [android/, ios/, app.json, pubspec.yaml, "*.xcodeproj", build.gradle]
   api-service:
     title: Public or partner API, a backend for others
-    words: [api, sdk, developers can call, webhooks for customers, rest api, graphql api]
+    words: [api for developers, sdk, developers can call, webhooks for customers, rest api, graphql api, public api, partner api]
     markers: [openapi.yaml, openapi.json, swagger.yaml]
   cli-or-library:
     title: CLI, package or plugin
@@ -63,7 +71,7 @@ facets:
   realtime: {words: [chat, live, multiplayer, websocket, real-time]}
   email-sending: {words: [sends email, newsletter, notifications, email updates]}
   children: {words: [kids, children, school, under 18, family, students]}
-  regulated: {words: [health, medical, finance, lending, insurance, legal advice, investment]}
+  regulated: {words: [health, telehealth, medical, doctors, patients, finance, lending, insurance, legal advice, investment]}
   video-publishing: {words: [youtube, video publishing, upload to youtube, shorts]}
   b2b: {words: [teams, organisations, organizations, workspaces, sso, companies]}
   location: {words: [maps, gps, nearby, location, geolocation]}
@@ -71,11 +79,15 @@ facets:
   public-api: {words: [public api, api for customers, developer api]}  # added: the API module's ○ cells for web apps and shops
 
 markets:
-  IN: {title: India, words: [india, indian, inr, gst, upi, ₹, rupee, razorpay, cashfree]}
+  IN: {title: India, words: [india, indian, inr, gst, upi, ₹, rupee, razorpay, cashfree, cod, cash on delivery],
+       markers: ["package.json:razorpay", "package.json:cashfree-pg", "requirements.txt:razorpay"]}
   EU: {title: European Union, words: [europe, eu, euro, €, germany, france, spain, italy, netherlands]}
   UK: {title: United Kingdom, words: [uk, united kingdom, britain, £, pound]}
-  US: {title: United States, words: [usa, united states, us customers, america, $]}
+  US: {title: United States, words: [usa, united states, us customers, us users, america, $], exact_words: [US]}
   global: {title: Worldwide (every market's rules apply), words: [worldwide, global, anywhere, international]}
+
+not_words: [store my, store your, store their, store the, store data, store files, store notes, store it, shop window,
+            store and, sell my data, stores data, sells nothing, sell nothing, open source library]
 
 # Playbook §1, plus Store release for mobile apps and the Payments gate (playbook §7 "Before taking payments").
 phases:

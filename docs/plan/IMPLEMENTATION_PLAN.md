@@ -580,8 +580,9 @@ Still to do:
         A stopped suite prints its own `--resume` line in the log. No engine or code change between suites (the
         earlier owner rule for paid chunks), so the suites measure the same thing.
   - [x] Then Step 5b (release). **DONE 2026-12-02: v2.2.0 published** (tag `v2.2.0`, bundle 983bee4b2e54). ▶ Next: PP1.
-  - [x] **PP1 — requirement catalogue DONE 2026-12-02. ▶ Next: PP2 product detector and intake** (details in
-        "Production profiles (PP) — detailed").
+  - [x] **PP1 — requirement catalogue DONE 2026-12-02.**
+  - [x] **PP2 — product detector and intake DONE 2026-12-02. ▶ Next: PP3 plan and documents from the profile** (details
+        in "Production profiles (PP) — detailed").
   - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
               session 2 L0 on v2.2.0; skipped under AGYLITE_PLUGIN_SOURCE so benchmark cells never install): the first session start runs `scripts/install` from the plugin's own source in the
@@ -1438,20 +1439,29 @@ two facets added to gaps doc §2.2 (`rag` for AI-RAG, `public-api` for the API m
       test that every A section heading of §3–6 and §11 and every B item number 1–103 is referenced by at least one rule
       or listed in an explicit "covered by" map.
 
-### PP2 — Product detector and intake
-- [ ] `agylite/production/detect.py` `classify(request, root) → {type, also, facets, markets, confidence, evidence,
+### PP2 — Product detector and intake · DONE 2026-12-02
+Result: `agylite/production/detect.py` (longest phrase wins, so "app store" is not a shop; `not_words` for traps such
+as "store my notes", "shop-window", "sells nothing"; `covers` drops a type another already includes; `exact_words`
+matches "US" but not the pronoun), `agylite product detect|set|show`, the session line, `agylite/production/intake.py`
+(the catalogue's 12 *decision* rules become questions answered with `agylite decide add`), 6 new bank questions plus
+`ask_when_product` on `payments` and `ai`. Deviations: the BLOCKING product question is asked for new projects or a
+stored product with open fields, never for a change to an existing codebase with no product stored (it would block
+every task); `unknown` also holds `payments` when who pays is unclear (gaps doc §2.4 "money facet"); `product detect`
+never overwrites a product the user set; `product set` replaces a list it is given (no flag to empty one).
+`tests/test_production_detect.py`: 43 pitches, 7 repository-marker fixtures, intake and CLI (22 tests).
+- [x] `agylite/production/detect.py` `classify(request, root) → {type, also, facets, markets, confidence, evidence,
       unknown}`: deterministic, offline, no model call. Signals from `profiles.yaml`: request words, and repository
       markers (`package.json` dependencies such as payment SDKs, Expo, React Native, Next static export; `pubspec.yaml`;
       `android/`, `ios/`, `*.xcodeproj`; `manifest.json` with `manifest_version`; OpenAPI files; AI SDKs; currency and
       gateway hints for markets). Unknown or low confidence → the missing fields go in `unknown`.
-- [ ] Project state: `state.yaml` gains `product: {type, also, facets, markets, source: detected|user, decided}`;
+- [x] Project state: `state.yaml` gains `product: {type, also, facets, markets, source: detected|user, decided}`;
       `agylite product detect "<request>"`, `agylite product set --type … --facet … --market …`, `agylite product
       show`; a change emits `STATE_UPDATED`. The session start shows one line (`product: ecommerce · IN · …`).
-- [ ] Intake through the existing question bank (`config/questions.yaml`, `agylite/project/questions.py`): add the
+- [x] Intake through the existing question bank (`config/questions.yaml`, `agylite/project/questions.py`): add the
       product question (gaps doc §2.4, best guess first) as BLOCKING when `unknown` is not empty, and the per-type
       questions of gaps doc §5 and A §8 as IMPORTANT with `ask_when` on type or facet. A question already answered in
       state is never asked again; A's *decision* items become questions, answers go to `agylite decide add`.
-- [ ] Tests `tests/test_production_detect.py`: at least 40 pitches (every type, facet and market; mixes such as "web
+- [x] Tests `tests/test_production_detect.py`: at least 40 pitches (every type, facet and market; mixes such as "web
       app with Android and iOS apps"; traps: "store my notes" is not e-commerce, "a shop-window portfolio" is a static
       site, "an app for my gym" asks web or mobile); repository-marker tests on small fixture folders; the question
       appears only when needed and only once.
@@ -1578,3 +1588,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-12-02 | Release | Step 5b: v2.2.0 published (tag, bundle 983bee4b2e54, scratch install doctor 63/0, validate 24/24). S5-5 fixed (task-notification prompts not routed), S5-3/S5-4 recorded. Paid runs from now on: agent Sonnet 5.5, judge Opus 5.5 (owner). ▶ Next: PP1 requirement catalogue. |
 | 2026-12-02 | PP1 | Requirement catalogue: `config/production/{profiles,requirements}.yaml` (479 rules, 49 modules, matrix for 9 types), `agylite/production/catalogue.py` (load, validate, select, pages), 49 generated module pages in `config/production/rules/` (written by `agylite registry cards`), validate check `production-catalogue`, `tests/test_production_catalogue.py` (18 tests: real file, A §3–6/§11 and B 1–103 coverage, OWASP Top 10/API/LLM refs, broken fixtures, selection). ▶ Next: PP2. |
 | 2026-12-02 | Release | SP single plugin (D-055) done and published as v2.2.1 (bundle ff771c6004f8): the plugin sets up its own engine; gstack /qa and browse install inside `~/.agylite/runtimes/gstack`; one install command; doctor warns about a separate gstack install. ▶ Next: PP1 requirement catalogue. |
+| 2026-12-02 | PP2 | Product detector and intake: `agylite/production/detect.py` (request words + repository markers → type, also, facets, markets, confidence, evidence, unknown; offline), state `product` + `agylite product detect/set/show` + session line, intake (`product` BLOCKING question with best guess, 6 type questions, the catalogue's 12 decision rules as questions answered through `agylite decide add`), `tests/test_production_detect.py` (22 tests, 43 pitches). ▶ Next: PP3. |

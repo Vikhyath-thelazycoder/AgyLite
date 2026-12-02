@@ -497,17 +497,31 @@ def _project_cmd(args):
     if cmd == "questions":
         st = pstate.load_state(project) or {}
         stage = (st.get("project") or {}).get("stage") or lifecycle.detect_stage(project.root)
+        from .production import detect, intake
+        from .project import decisions
         from .routing import Router, capability_ids
         route = Router().route(" ".join(args.request), project=_facts(project))
-        qs, skipped = questions.next_questions(questions.load_bank(), " ".join(args.request), stage=stage,
+        # PP2: the stored product, else what the request and repository show (not stored: `agylite product detect`)
+        product = st.get("product") or detect.classify(" ".join(args.request), project.root)
+        if not st.get("product") and stage != "new":   # a change to an existing codebase is not held up by the intake
+            product = {**product, "unknown": []}
+        bank = questions.load_bank()
+        decided = {d["topic"] for d in decisions.find(project)} if st else set()
+        bank = {**bank, "questions": (bank.get("questions") or []) + intake.decision_questions(product, decided)}
+        qs, skipped = questions.next_questions(bank, " ".join(args.request), stage=stage,
                                                answers=st.get("answers"), stack=st.get("stack") or
-                                               lifecycle.detect_stack(project.root), capabilities=capability_ids(route))
+                                               lifecycle.detect_stack(project.root), capabilities=capability_ids(route),
+                                               product=product)
+        for q in qs:
+            if q["id"] == "product" and product.get("type"):   # gaps doc §2.4: the detector's best guess first
+                q["question"] = f"Best guess: {detect.line(product)}. " + q["question"]
         blocking = [q["id"] for q in qs if q["priority"] == "BLOCKING"]
         if st and blocking:   # recorded: `plan set-status <task> IN_PROGRESS` refuses until they are answered
             pstate.update_state(project, lambda s: s.__setitem__(
                 "pending_questions", sorted(set(s.get("pending_questions") or []) | set(blocking))))
         _print({"ask": qs, "not_asked": skipped,
-                **({"answer_with": "agylite project answer <id> \"<answer>\""} if qs else {})}, args.json)
+                **({"answer_with": "agylite project answer <id> \"<answer>\" (unless the question names its own command)"}
+                   if qs else {})}, args.json)
         return 0
     if cmd == "answer":
         bank = {q["id"] for q in questions.load_bank().get("questions") or []}
@@ -545,6 +559,59 @@ def _project_cmd(args):
         print(f"relinked {args.old_id} → {project.project_id}")
         return 0
     return 2
+
+
+def _product_cmd(args):
+    """PP2: detect, set and show the product (type, also, facets, markets) stored in state.yaml `product`."""
+    from datetime import date
+
+    from .events import emit
+    from .production import catalogue, detect
+    from .project import state as pstate
+    project = _project_ref(args)
+    st = pstate.load_state(project)
+    stored = (st or {}).get("product")
+    if args.product_cmd == "show":
+        _print({"product": stored, "line": detect.line(stored) or None}, args.json)
+        return 0
+    if st is None:
+        if args.product_cmd == "detect":   # still useful before `project init`; nothing to store into
+            _print({"detected": detect.classify(" ".join(args.request), project.root), "stored": False}, args.json)
+            return 0
+        print("no project state yet (run `agylite project init`)", file=sys.stderr)
+        return 1
+    if args.product_cmd == "detect":
+        found = detect.classify(" ".join(args.request), project.root)
+        keep = bool(stored and stored.get("source") == "user")   # the user's own answer is never overwritten
+        product = None if keep else {k: found[k] for k in ("type", "also", "facets", "markets", "unknown")}
+        if product:
+            product.update(source="detected", decided=date.today().isoformat())
+    else:
+        base = dict(stored or {})
+        for key, val in (("type", args.type), ("also", args.also), ("facets", args.facet), ("markets", args.market)):
+            if val is not None:
+                base[key] = val
+        product = {"type": base.get("type"), "also": base.get("also") or [], "facets": base.get("facets") or [],
+                   "markets": base.get("markets") or [], "unknown": [], "source": "user",
+                   "decided": date.today().isoformat()}
+        bad = detect.check(product, catalogue.load()["profiles"])
+        if bad:
+            print("\n".join(bad), file=sys.stderr)
+            return 2
+    if product:
+        def apply(s):
+            s["product"] = product
+            if product["source"] == "user":   # answers the intake's product question for good
+                s.setdefault("answers", {})["product"] = detect.line(product)
+                s["pending_questions"] = [q for q in s.get("pending_questions") or [] if q != "product"]
+        pstate.update_state(project, apply)
+        emit(project, "STATE_UPDATED", details={"change": "product_" + args.product_cmd, "product": detect.line(product)})
+    out = {"product": product or stored, "line": detect.line(product or stored)}
+    if args.product_cmd == "detect":
+        out = {"detected": found, "stored": bool(product),
+               **({"kept": "the stored product was set by the user; change it with `agylite product set`"} if keep else {})}
+    _print(out, args.json)
+    return 0
 
 
 def _state_cmd(args):
@@ -1562,6 +1629,20 @@ def build_parser():
     q.add_argument("--from", dest="old_id", required=True, help="Previous project id")
     project_arg(q)
     p.set_defaults(func=_guarded(_project_cmd))
+
+    p = sub.add_parser("product", help="The product type, facets and markets that pick the production rules (PP2)")
+    psub = p.add_subparsers(dest="product_cmd", required=True)
+    q = psub.add_parser("detect", help="Detect the product from a request and the repository; stores it unless the user set it")
+    q.add_argument("request", nargs="*", help="The product pitch or request")
+    project_arg(q)
+    q = psub.add_parser("set", help="Set the product yourself (omitted fields keep their stored value)")
+    q.add_argument("--type", help="Base type, e.g. ecommerce, web-app, mobile-app")
+    q.add_argument("--also", action="append", help="Another type it also is (repeat)")
+    q.add_argument("--facet", action="append", help="A facet such as accounts, subscriptions, ai (repeat)")
+    q.add_argument("--market", action="append", help="IN, EU, UK, US or global (repeat)")
+    project_arg(q)
+    project_arg(psub.add_parser("show", help="Print the stored product"))
+    p.set_defaults(func=_guarded(_product_cmd))
 
     p = sub.add_parser("state", help="Compact project state (cheap read)")
     project_arg(p)
