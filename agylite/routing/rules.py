@@ -12,7 +12,7 @@ from .classify import CHANGE_TYPES, find_phrases
 PROJECT_STAGES = ("new", "existing", "unknown")
 RULE_KEYS = {"id", "description", "any", "regex", "require_any", "unless", "project", "select", "suppress",
              "pipeline", "explicit", "weight", "requires_urls", "url_hosts", "skill", "only", "only_domains", "change_type",
-             "stack", "stack_unless"}   # Step 4b: project stack tags every one of `stack` / none of `stack_unless`
+             "stack", "stack_unless", "unless_regex"}   # Step 4b: project stack tags every one of `stack` / none of `stack_unless`
 
 
 @dataclass
@@ -105,7 +105,7 @@ def validate_routing(cfg, cards, hierarchy):
             p.append(f"rule {rid}: url_hosts must be a list of host names")
         if "requires_urls" in rule and not isinstance(rule["requires_urls"], bool):
             p.append(f"rule {rid}: requires_urls must be true or false")
-        for rx in rule.get("regex") or []:
+        for rx in (rule.get("regex") or []) + (rule.get("unless_regex") or []):
             try:
                 re.compile(rx)
             except re.error as exc:
@@ -186,6 +186,8 @@ def match_rules(text: str, cfg, stage: str, has_urls=False, urls=(), stack=()):
         if rule.get("require_any") and not find_phrases(text, rule["require_any"]):
             continue
         if rule.get("unless") and find_phrases(text, rule["unless"]):
+            continue
+        if any(re.search(rx, text) for rx in rule.get("unless_regex") or []):
             continue
         hits.append(RuleHit(rule=rule["id"], select=list(rule["select"]), weight=rule.get("weight", 1),
                             matched=matched, suppress=list(rule.get("suppress") or []),

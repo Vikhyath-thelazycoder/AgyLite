@@ -46,6 +46,34 @@ class TestRoutingConfig(unittest.TestCase):
         self.assertIn("spec §54", problems)
 
 
+class TestLeadSkill(unittest.TestCase):
+    """O57-1 (D-057): the capability whose whole skill loads is the job itself, not a word in the request."""
+
+    def lead(self, request):
+        return (Router().route(request, project=ProjectFacts(stage="existing"))["whole_skills"] or [None])[0]
+
+    def test_lead_is_the_job(self):
+        for request, lead in {
+            "Add a dark mode toggle to the settings page": "engineering/implementation",
+            "Refactor the payment module": "engineering/implementation",
+            "Design a landing page for my candle shop": "design/design-direction",
+            "Redesign the settings page": "design/design-direction",
+            "Do a security review of the auth code": "engineering/security",
+            "Review the auth code, don't change anything": "engineering/security",
+        }.items():
+            self.assertEqual(self.lead(request), lead, request)
+
+    def test_like_next_to_a_link_is_not_inspiration(self):
+        route = Router().route("https://example.com/blog/post go through this blog and make a plan, like how you did with "
+                               "the previous one", project=ProjectFacts(stage="existing"))
+        self.assertFalse([c for c in capability_ids(route) if c.startswith("design/")])
+
+    def test_impact_analysis_never_leads_when_something_else_is_routed(self):
+        route = Router().route("Add security headers and extend the auth check", project=ProjectFacts(stage="existing"))
+        self.assertIn("codebase/impact-analysis", capability_ids(route))
+        self.assertNotIn("codebase/impact-analysis", route["whole_skills"][:1])
+
+
 class TestClassify(unittest.TestCase):
     def setUp(self):
         self.cfg = Router().cfg["change_types"]

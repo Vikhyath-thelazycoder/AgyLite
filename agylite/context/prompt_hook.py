@@ -14,6 +14,7 @@ from pathlib import Path
 import yaml
 
 from ..paths import agylite_home, current_bundle, repo_root
+from ..routing.classify import normalize
 from .sections import est_tokens, nbytes
 
 LOAD_REQUEST_CHARS = 200
@@ -24,6 +25,18 @@ PONYTAIL_OFF = ("Ponytail lite is off for this task (creative work): its least-c
 def load_discipline(root: Path | None = None) -> dict:
     path = (root or repo_root()) / "config" / "discipline.yaml"
     return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+# O56-1: what the host adds around the user's words (seen in real hook input, 2026-12-22); never the request.
+_HOST_TEXT = re.compile(r"<(browser_instruction|system-reminder|ide_selection|ide_opened_file)\b[^>]*>.*?</\1>", re.S)
+_PASTE = re.compile(r"<pasted_content(?P<id>[^>]*)>.*?</pasted_content(?P=id)>", re.S)
+
+
+def split_prompt(prompt: str) -> tuple[str, str]:
+    """(the request without host text, the user's own words outside pasted blocks; "" when nothing was pasted)."""
+    text = _HOST_TEXT.sub(" ", prompt).strip()
+    own = _PASTE.sub(" ", text).strip()
+    return text, "" if own == text else own
 
 
 def is_followup(prompt: str, cfg: dict) -> bool:
@@ -37,15 +50,26 @@ def is_followup(prompt: str, cfg: dict) -> bool:
 
 def is_conversation(prompt: str, cfg: dict, strong) -> bool:
     """Step 5c: a question about the plan, or a question or acknowledgement no routing rule matches, is not a new
-    task, so nothing is injected. `strong()` says whether a routing rule matched (called only when needed)."""
+    task, so nothing is injected. `strong()` gives the domains routing rules matched (called only when needed).
+    O56-1: "do not do anything" is never a task; "can you tell me …" and "explain …" are questions."""
     conv = cfg.get("prompt_hook_conversation") or {}
-    text = " ".join(prompt.lower().split())
-    if not conv or any(re.search(rx, text) for rx in conv.get("task_patterns") or []):
+    text = normalize(prompt)
+
+    def has(key):
+        return any(re.search(rx, text) for rx in conv.get(key) or [])
+    if not conv:
+        return False
+    if has("answer_only"):
+        return True
+    explain = has("explain_patterns") and not has("explain_and_do")
+    if not explain and has("task_patterns"):
         return False
     first = text.split(" ", 1)[0].strip(",.!:;")
-    question = text.endswith("?") or first in (conv.get("question_words") or [])
+    question = explain or text.endswith("?") or first in (conv.get("question_words") or [])
     if question and any(re.search(rx, text) for rx in conv.get("about_the_plan") or []):
         return True
+    if explain:   # explaining code changes nothing; research, a video, a diagram or a codebase tour is still a job
+        return not set(strong()) & set(conv.get("explain_routes") or [])
     return (question or first in (conv.get("acknowledgements") or [])) and not strong()
 
 
@@ -67,16 +91,23 @@ def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, bu
     if str(cfg.get("prompt_hook", "on")).lower() in ("off", "false") or not prompt.strip():
         return ""
     # S5-5: a background task's completion arrives as a <task-notification> prompt; it is not the user's work
-    if prompt.lstrip().startswith(("/", "<task-notification>")) or is_followup(prompt, cfg):
+    prompt, own = split_prompt(prompt)
+    if not prompt or prompt.startswith(("/", "<task-notification>")) or (not own and is_followup(prompt, cfg)):
         return ""
     project = detect(Path(cwd) if cwd else None)
 
-    def strong():
+    def strong(text=None):
+        """What the routing rules (not stray tags) matched: domains and capability ids; empty when none did."""
         from ..cli import _facts
         from ..routing import Router
-        return Router(root).route(prompt, project=_facts(project))["method"].startswith("rules")
-    if is_conversation(prompt, cfg, strong):
+        route = Router(root).route(text or own or prompt, project=_facts(project))
+        if not route["method"].startswith("rules"):
+            return []
+        return route["domains"] + [c["id"] for c in route["capabilities"]]
+    if is_conversation(own or prompt, cfg, strong):
         return ""
+    if own and strong(own):   # the user's words say what the job is; the paste is material for it
+        prompt = own
     meta = {"prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()[:16], "length": len(prompt)}
     hook = compose(prompt, project, budgets, root=root, session_id=session_id, host=host)
     if hook is None:

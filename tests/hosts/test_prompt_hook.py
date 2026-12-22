@@ -234,6 +234,33 @@ class TestPromptHook(unittest.TestCase):
                        "Okay, now add a login page with Google auth", PROMPT):
             self.assertTrue(self.hook({"prompt": prompt})[1].startswith("Agylite route: "), prompt)
 
+    def test_do_nothing_and_explain_are_not_work(self):
+        """O56-1: an explicit "do not do anything" and a request to explain inject nothing; a review that must not edit,
+        a mixed request and explanations that are a job of their own (a video, a diagram) still route."""
+        for prompt in ("First tell me how this prompt helps in this project. Just don't do anything, just say me",
+                       "Fix the login bug? No, don’t do anything yet, tell me the cause",
+                       "Explain how the router works", "Can you explain how login works?",
+                       "Can you say me what is in the implementation plan along with the next phase? Just say me."):
+            self.assertEqual(self.hook({"prompt": prompt}), (0, ""), prompt)
+        for prompt in ("Review the auth code, don't change anything", "Fix the login bug and don't do anything else",
+                       "Explain why the login test fails and fix it", "Can you fix the login bug?",
+                       "Explain this YouTube video https://youtu.be/xyz", "Explain the login flow with a sequence diagram"):
+            self.assertTrue(self.hook({"prompt": prompt})[1].startswith("Agylite route: "), prompt)
+
+    def test_the_users_own_words_decide_not_the_paste_or_host_text(self):
+        """O56-1: text the host adds never routes; a paste routes only when the user's words name no job."""
+        paste = '<pasted_content id="a1">\nHarden authentication, rotate secrets, write security tests\n</pasted_content id="a1">'
+        browser = "<browser_instruction># Browser\nDebug the site, take a screenshot of the page</browser_instruction>"
+
+        def route(prompt):
+            return self.hook({"prompt": prompt})[1].split("\n")[0]
+        self.assertEqual(route(f"{browser}\n{paste}\nHow does this help? Just don't do anything"), "")
+        self.assertEqual(route(browser), "")
+        self.assertEqual(route(f"{browser}\nyes"), "")
+        self.assertIn("REFACTOR", route(f"{paste}\nRefactor the parser module"))
+        self.assertIn("SECURITY_CHANGE", route(paste))
+        self.assertIn("SECURITY_CHANGE", route(f"{paste}\ndo this"))
+
     def test_a_small_change_gets_three_lines_and_no_skill(self):
         """G1 B: a typo is not sized like a feature: no skill, no cards, three lifecycle steps, no completion gate."""
         from agylite.routing import ProjectFacts, Router

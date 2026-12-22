@@ -17,6 +17,10 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   Store and incident-runbook requests route to it, and new products with users or payments get it in their plan.
 
 ### Changed
+- Fewer wrong skill loads (D-057): questions, "explain …" and "don't do anything" load no skill; text added by the host
+  (browser or IDE instructions) is ignored and the user's own words decide over pasted text. A small edit inside an
+  existing page no longer loads the full design skill but keeps its browser check; "refactor the payment module" leads
+  with implementation; "like" next to a link is no longer read as design inspiration.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
   are picked by register row.
 

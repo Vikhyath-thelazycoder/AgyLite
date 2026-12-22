@@ -306,6 +306,12 @@ rules:
     any: &ui_build [landing page, launch page, homepage, home page, portfolio, website, web page, webpage, one-page, one page, main screen, app screen, dashboard, settings page, settings screen, workspace settings, static html, html/css/js]
     regex: &ui_build_rx ['\b\w+\s+screens?\s+(?:of|for)\b']
     unless: &ui_build_unless [seo, audit, rank, ranking, visible, visibility, ai search, ai-generated answers, ai generated answers, answer engine, sitemap, robots, schema markup, backlinks, api, backend, endpoint, database, migration, webhook, video, deck, slides, presentation]
+    # O57-1: a page that is only where the work happens ("add a toggle to the settings page"), or one kind of product in
+    # a list ("if it is a normal website, …"), is not a page to design.
+    unless_regex: &ui_build_unless_rx
+      - &ui_edit '^(?!.*\b(?:sections?|hero|banner|layout|landing|launch)\b).*\b(?:add|put|insert|move|remove|hide|show|fix|change|update|rename)\b[^.]*\b(?:to|on|in|into|from|of)\s+(?:the|my|our|this|that)\s+(?:\w+\s+){0,2}(?:page|screen|homepage|dashboard|website|portfolio|settings)\b'
+      - "\\b(?:if|whether)\\s+(?:it\\s+is|it's|its|this\\s+is)\\s+(?:just\\s+)?an?\\b"
+      - "\\bor\\s+it\\s+is\\s+an?\\b"
     select: [design/design-direction]
     weight: 5
 
@@ -330,8 +336,19 @@ rules:
     any: *ui_build
     regex: *ui_build_rx
     unless: *ui_build_unless
+    unless_regex: *ui_build_unless_rx
     select: [design/frontend]
     weight: 3
+
+  # O57-1: the edit above is still UI work: frontend craft stays in the route, and with it the browser check (D-049).
+  - id: ui-edit
+    description: A small change inside an existing page or screen (implementation leads, the browser check stays)
+    any: *ui_build
+    unless: *ui_build_unless
+    require_any: [toggle, switch, button, link, icon, dropdown, menu, field, input, checkbox, label, tooltip, badge, tab, tabs, modal, dialog, card, table, form, filter, dark mode, theme, color, colour, image, text, component]
+    regex: [*ui_edit]
+    select: [design/frontend]
+    weight: 1
 
   # Step 4b (doc 24 §2.1): hero and landing work also queries UI UX Pro Max's landing/hero patterns (landing.csv).
   - id: hero-patterns
@@ -467,7 +484,7 @@ rules:
     description: Behaviour-preserving restructuring (simplicity stays explicit-only)
     any: [refactor, restructure, reorganize, clean up, cleanup, modernize]
     select: [engineering/implementation, codebase/impact-analysis, testing/regression]
-    weight: 2
+    weight: 4   # O57-1: the job is the refactor; what the module is about ("payment") must not pick the lead skill
 
   - id: simplicity-review
     description: Explicit simplicity / over-engineering review (Ponytail-derived; never implied by refactor)
@@ -509,7 +526,10 @@ rules:
   - id: design-inspiration
     description: The request names sites to take a look, style or design system from
     requires_urls: true
-    any: [inspiration, inspired, like, extract, design system, design tokens, look, style, vibe, feel, clone the look, same style]
+    # O57-1: bare "like", "look", "feel" and "extract" matched any link ("go through this blog … like how you did").
+    any: [inspiration, inspired, design system, design tokens, style, vibe, look and feel, clone the look, same style, extract the design, extract design]
+    regex: ['\b(?:looks?|feels?|styled?|designed?|page|site|website|ui|app|dashboard|something|it|one)\s+(?:\w+\s+){0,2}?like\s+(?:\w+\s+){0,3}?(?:urlref|this|that|these)\b',
+            '\blike\s+(?:\w+\s+){0,3}?urlref\b', '\b(?:the|same|its|their)\s+(?:look|feel)\b', '\bextract\b[^.]*\b(?:colou?rs?|fonts?|typography|tokens|palette|layout)\b']
     select: [design/inspiration-extract, design/design-system, design/design-direction]
     suppress: [engineering/security, engineering/backend, seo, media]
     weight: 5

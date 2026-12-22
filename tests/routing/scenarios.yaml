@@ -559,3 +559,17 @@ scenarios:
   - {id: pp4-incident-runbook, request: "Write an incident runbook", stage: existing, expect: [engineering/production-readiness]}
   - {id: pp4-release-unchanged, request: "Prepare the release", stage: existing, expect: [engineering/release],
      forbid: [engineering/production-readiness]}
+
+  # ── O57-1 (D-057): the audit's wrong loads. A page or site that is only where the work happens is not a design job ──
+  - {id: o57-toggle-in-settings-page, request: "Add a dark mode toggle to the settings page", stage: existing,
+     expect: [engineering/implementation, design/frontend], forbid: [design/design-direction], browser: required}
+  - {id: o57-landing-section-stays-design, request: "Add a pricing section to the landing page", stage: existing,
+     expect: [design/design-direction, design/landing-conversion], browser: required}
+  - {id: o57-new-settings-page-stays-design, request: "Build a settings page with a theme switch", stage: existing,
+     expect: [design/design-direction]}
+  - {id: o57-refactor-payment, request: "Refactor the payment module", stage: existing,
+     expect: [engineering/implementation, engineering/security, testing/regression], change_type: REFACTOR}
+  - {id: o57-product-kinds-are-not-a-page, request: "Add security rules to the plan: if it is an e-commerce site, what do we need? If it is a normal website, what do we need?",
+     stage: existing, expect: [engineering/security], forbid: [design/]}
+  - {id: o57-look-like-a-link-stays-design, request: "Make our dashboard look like https://stripe.com", stage: existing,
+     expect: [design/inspiration-extract, design/design-direction]}

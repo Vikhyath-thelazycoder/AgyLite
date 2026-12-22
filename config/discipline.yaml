@@ -29,12 +29,23 @@ prompt_hook_followups:
 prompt_hook_conversation:
   question_words: [what, "what's", whats, why, how, is, are, am, does, did, which, when, where, who, should]
   acknowledgements: [ok, okay, yes, yeah, yep, yup, sure, good, great, fine, nice, perfect, cool, thanks, approved, agreed, right, see]
+  # O56-1 (owner 2026-12-22): "Just don't do anything, just say me" got an implementation skill and a todo list.
+  # Nothing is injected for these, whatever else the prompt mentions. Only "do": "review it, don't change anything" is a job.
+  answer_only:
+    - "\\b(?:do not|don't|dont)\\s+(?:just\\s+)?do\\s+anything(?!\\s+(?:else|other|in|to|on|outside|except|that|until|unless|before))"
+  # Read and explain: a question however it is phrased, unless it also asks for work (`explain_and_do`) or a rule for
+  # one of `explain_routes` matches (a video summary, a diagram, a tour of the codebase).
+  explain_patterns:
+    - '^(?:(?:ok|okay|bro|so|now|first|please|just)[,.]?\s+)*(?:(?:can|could|would|will)\s+you\s+)?(?:please\s+)?(?:just\s+)?(?:explain|describe|tell me|say me)\b'
+  explain_and_do:
+    - '\b(?:and|then|also|,)\s+(?:then\s+|please\s+)?(?:fix|add|build|create|implement|write|make|update|change|remove|run|deploy|refactor|rewrite)\b'
+  explain_routes: [research, youtube, media, seo, codebase/repository-understanding, engineering/diagrams]
   about_the_plan:
     - '\bsteps?\s+\d'
     - '\bphase\s+\d'
     - '\b(?:steps?|phases?|tasks?)\s+(?:are\s+|is\s+)?(?:remaining|left|missed|missing|pending)\b'
     - '\b(?:how many|which|what)\s+(?:\w+\s+){0,2}(?:steps?|phases?|tasks?)\b'
-    - '\b(?:the|current|our|this)\s+plan\b'
+    - '\b(?:the|current|our|this)\s+(?:implementation\s+)?plan\b'
     - "\\bwhat(?:'s| is)\\s+(?:next|the status|the progress)\\b"
     - '\bnext step\b'
   task_patterns:

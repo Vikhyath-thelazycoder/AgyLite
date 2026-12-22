@@ -177,7 +177,8 @@ class Router:
         # Plan B (IMPLEMENTATION_PLAN §2.1): the first capability's primary skill loads whole; a second one only when
         # the task clearly spans two jobs (strong rule signals in two domains). The rest are index only.
         # "Highest-ranked" is the score; the lifecycle order only breaks ties (security is listed first, not ranked first).
-        ranked = sorted(selected, key=lambda c: -c.score)
+        # O57-1: impact analysis is a command with no skill; when it led, the hook asked for every routed capability.
+        ranked = sorted([c for c in selected if c.cid != "codebase/impact-analysis"] or selected, key=lambda c: -c.score)
         whole = [ranked[0].cid] if ranked else []
         if ranked and ranked[0].strong:
             second = next((c.cid for c in ranked[1:] if c.strong and domain_of(c.cid) != domain_of(ranked[0].cid)), None)

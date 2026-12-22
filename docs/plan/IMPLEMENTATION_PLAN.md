@@ -613,12 +613,12 @@ Still to do:
         Step 5b. The 2026-11-19 items (core, +auth, +e-commerce, +admin/CMS, +AI, +public API, infra, monitoring, the
         owner's two shipped projects distilled generically, no client or project names) are all inside the catalogue.
         Report after each PP step; report before Step 7 uses it.
-  - [ ] **O56 — Opus 5.6 working rules (owner 2026-12-22, D-056). ▶ NEXT, before the Hallmark audit.** Goal: the same
+  - [ ] **O56 — Opus 5.6 working rules (owner 2026-12-22, D-056), before the Hallmark audit.** Goal: the same
         quality with less time and fewer tokens. Steps O56-0 to O56-5 in "Opus 5.6 (O56) — detailed" below.
-        **O56-0 done 2026-12-22** (the rules are in `CLAUDE.md`).
+        **O56-0 (rules in `CLAUDE.md`) and O56-1 done 2026-12-22**; O56-2 onwards after O57.
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
-        O57-6 in "Context diet (O57) — detailed" below. **O57-0 done 2026-12-22** (audit). O57-3 needs the owner's yes.
+        O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. ▶ NEXT: O57-2.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1581,7 +1581,11 @@ Every step ends with the free checks green, each run once.
 
 - [x] **O56-0 — rules for this repository. DONE 2026-12-22.** `CLAUDE.md` "Working rules (Opus 5.6)": scope, testing cap,
       whole problem, speed work, images, changed requirements, second round, fresh review, agents, tokens, updates.
-- [ ] **O56-1 — questions and pasted text.** On 2026-12-22 a pasted prompt followed by "Just don't do anything, just say
+- [x] **O56-1 — questions and pasted text. DONE 2026-12-22.** The hook drops text the host adds (`<browser_instruction>`,
+      `<system-reminder>`, IDE selection), which it was routing as if the user had typed it. The user's own words decide;
+      a paste routes only when they name no job. "Do not do anything" and "explain / tell me …" inject nothing;
+      "review it, don't change anything", "explain … and fix it", video summaries and diagrams still route. Original
+      note: on 2026-12-22 a pasted prompt followed by "Just don't do anything, just say
       me" was routed `SECURITY_CHANGE` with an implementation skill and a todo list. The question alone, without the
       paste, still routes (`FEATURE_CHANGE`, `engineering/ai-systems`). Do: an explicit "do not do anything / just tell
       me" injects nothing, and the user's own words outside `<pasted_content>` decide the route; a message that is only
@@ -1641,14 +1645,18 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
 ### Steps
 - [x] **O57-0b — `CLAUDE.md` conflict fixed 2026-12-22.** It told the agent to run `agylite route` and `agylite context`,
       while the session start says not to, because the hook has already done it.
-- [ ] **O57-1 — stop wrong loads (free, no quality trade-off; do this first).** Fix the misroutes in the table. "Website",
+- [x] **O57-1 — stop wrong loads. DONE 2026-12-22.** Rules `ui-build` (new key `unless_regex`), `ui-edit` (keeps the
+      browser check for a small edit), `refactor` (weight 4), `design-inspiration` (bare "like" removed); impact analysis,
+      a command without a skill, no longer leads. Replay of the 39 prompts in this repository's local transcripts:
+      skill text ≈ 32,500 → 15,900 tokens (−51%); dark mode toggle ≈ 9,800 → 2,500; refactor payment 3,500 → 2,500;
+      explain 2,150 → 0. The rules were tuned on those same prompts, so expect less elsewhere. Original task: fix the misroutes in the table. "Website",
       "page" or "settings" alone must not select the design lead; it needs a design request. Add a "read and explain"
       class with no skill. Judged on: a scenario for every row above and for the real misroutes in this repository's
       events; existing scenarios stay green.
 - [ ] **O57-2 — small design work gets a small skill (free).** A toggle, one component or a style fix uses a lighter skill
       already in the bundle; Taste stays for new pages and redesigns. Judged on: "add a dark mode toggle" at most 2,500
       tokens, landing page route unchanged.
-- [ ] **O57-3 — core plus references for the largest skills (needs the owner's yes: it changes Plan B, whole skills).**
+- [ ] **O57-3 — core plus references for the largest skills (owner approved 2026-12-22; it changes Plan B, whole skills).**
       Start with Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO. Each gets a core of at most 9,600
       characters that rides in the hook: the rules, the finish line and a list of when to read each section. The
       sections stay word for word in reference files, built by the bundle transform, so nothing is deleted. Security and
@@ -1744,3 +1752,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-02 | PP6 | Close: `docs/architecture/PRODUCTION_PROFILES.md` + architecture link, README and TRY_AGYLITE paragraphs, CHANGELOG "Unreleased"; scratch bundle still ff771c6004f8 (0 errors); all free checks green; no paid run. ▶ Next: Hallmark audit, then G2. |
 | 2026-12-22 | O56 (plan) | Opus 5.6 phase added from the owner's guide (D-056): rules live in `CLAUDE.md` (O56-0 done); O56-1 to O56-5 planned before the Hallmark audit. ▶ Next: O56-1. |
 | 2026-12-22 | O57 (plan) | Context diet phase added (D-057): audit done (O57-0), `CLAUDE.md` route conflict fixed; main cost is large lead skills (up to ≈ 10,300 tokens) and misroutes. O57-3 waits for the owner. ▶ Next: O56-1, then O57-1. |
+| 2026-12-22 | O56-1, O57-1 | Host text, pastes, "don't do anything" and "explain …" no longer load a skill; five routing fixes; replayed skill text −51% on 39 local prompts. O57-3 approved by the owner. Reaches installed copies with the next release. ▶ Next: O57-2. |
