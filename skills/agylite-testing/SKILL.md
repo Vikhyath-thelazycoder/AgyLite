@@ -29,8 +29,8 @@ file. It never calls something verified because the code reads correctly or a pa
 2. **Write the missing tests first.** Every changed behaviour needs a test that fails without the change. For a
    bug fix, write the failing regression test before the fix. Move on when: each new test has been seen failing
    for the right reason.
-3. **Run.** `agylite verify --task <T-id>` (or `agylite test` for tests only; `--all` runs the full suites, which is
-   for releases). Expect: each check PASSED, FAILED, NOT_TESTED or BLOCKED, and an evidence file
+3. **Run.** `agylite verify --task <T-id>` (or `agylite test` for tests only; `--all` runs the full suites: once, at
+   the end, and for releases). Expect: each check PASSED, FAILED, NOT_TESTED or BLOCKED, and an evidence file
    `.agylite/evidence/<time>.json`. A failed test is rerun once; a pass on the rerun is reported as flaky and
    still counts as FAILED. A missing tool is BLOCKED, not passed.
 4. **UI work.** `agylite verify --browser [--url <page>] [--flows .agylite/flows.yaml]` (it runs by itself for style

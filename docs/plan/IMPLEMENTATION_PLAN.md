@@ -615,7 +615,7 @@ Still to do:
         Report after each PP step; report before Step 7 uses it.
   - [ ] **O56 — Opus 5.6 working rules (owner 2026-12-22, D-056), before the Hallmark audit.** Goal: the same
         quality with less time and fewer tokens. Steps O56-0 to O56-5 in "Opus 5.6 (O56) — detailed" below.
-        **O56-0 (rules in `CLAUDE.md`) and O56-1 done 2026-12-22**; O56-2 onwards after O57.
+        **O56-0 to O56-4 done 2026-12-22**; O56-5 (paid) runs together with the paid part of O57-6.
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
@@ -1594,17 +1594,27 @@ Every step ends with the free checks green, each run once.
       me" injects nothing, and the user's own words outside `<pasted_content>` decide the route; a message that is only
       a paste still routes on the paste. Files: `agylite/context/prompt_hook.py`, `config/discipline.yaml`.
       Judged on: scenario tests for both sides, and "can you fix the login bug?" still routes.
-- [ ] **O56-2 — testing cap for Agylite users.** `agylite verify` already picks impacted tests; the hook does not say how
+- [x] **O56-2 — testing cap for Agylite users. DONE 2026-12-22.** One startup line on every host: "`agylite verify`, then `--all`
+      once at the end; more only for security, data or release work"; the testing skill says the same. Hosts with the prompt
+      hook no longer get the "say which skill" habit twice. Startup text 3,729 → 3,742 B. No other Agylite-written skill
+      asks for repeat runs; no gate changed. Original note: `agylite verify` already picks impacted tests; the hook does not say how
       often to run them. Do: one line in the hook or L0 (changed tests once, full suite once at the end, more for risky
       changes) and remove text that asks for repeat runs. No security, browser or release gate gets weaker.
       Judged on: hook and L0 stay within their size limits, no larger than today if possible.
-- [ ] **O56-3 — fresh review and second round.** Reuse the existing reviewer agents: one fresh critique for work people
+- [x] **O56-3 — fresh review and second round. DONE 2026-12-22.** Design, documentation and media work gets one line: one
+      fresh subagent critiques the result, two rounds at most (`fresh_review` in `config/routing.yaml`). None for small
+      edits, diagrams, code changes, work that already has merged reviewers, or hosts without a subagent tool. "make it
+      better" and similar (`vague_followup`) get the skill menu plus "first list the 3 to 5 changes". No new agent.
+      Original note: Reuse the existing reviewer agents: one fresh critique for work people
       will see, two rounds at most, none for `small_change`. A vague follow-up ("make it better") becomes named changes
       first. Judged on: routing scenarios, and no new agent.
-- [ ] **O56-4 — prompt audit and templates.** (Audit done 2026-12-22 with O57-5; the templates page is left.) Run
+- [x] **O56-4 — prompt audit and templates. DONE 2026-12-22** (audit with O57-5; `docs/PROMPT_TEMPLATES.md`, linked from the
+      README). Original note: run
       `/doctor prompt-audit` once and remove outdated or duplicate rules from
       the entry skills, L0 and `CLAUDE.md`. Add one short page with four templates (bug, speed, feature, visible
       work), each with goal, measure, what must not change, and check. Judged on: L0 and skill bytes go down.
+      Follow-up to O56-1, same day: the hook also drops host text whose closing tag carries an id, and notices that start
+      with "[SYSTEM NOTIFICATION"; both had loaded skills for a subagent's report.
 - [ ] **O56-5 — measure (paid, only on the owner's word).** Dry run and cost estimate first. A small set of tasks, before
       and after O56-1 to O56-4 on Opus 5.6: score, time, tokens, cost. Keep a change only if quality holds and time or
       tokens drop. Until the owner decides otherwise, the paid-run models stay Sonnet 5.5 (agent) and Opus 5.5 (judge),
@@ -1760,8 +1770,8 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         6, eng-ecc 24), Sonnet 5.5 agent, Opus 5.5 judge. Estimate about $28 ($22–40), about 4 hours, most of it design.
         `eng-ecc` has never been run, so its share is a guess from the other engineering suites. The harness does not
         record judge cost. Needs the owner's `CLAUDE_CODE_OAUTH_TOKEN`, and one design judge over old and new pages.
-      - **Found (open, fix before the paid run):** "Verify this branch is ready for a PR." now gets nothing from the
-        hook (`unsure.work` is false for "verify"); 2.2.1 sent a review skill. "Check that this branch…" does get the menu.
+      - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
+        ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
 **Targets, not results:** ordinary prompts at most 2,500 tokens of skill text; new page design at most 5,000; questions 0.
 
@@ -1845,3 +1855,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-4, O57-5 | Five block rules in the owner's personal Claude settings. `./scripts/validate` is the one check command: the suite went from 130 s to about 25 s (YAML parsed once per process, one process per test file, four at a time) and CI runs it once. The size test passes alone; its cause was a leaked `AGYLITE_HOME`. ▶ Next: `/doctor prompt-audit` (owner types it), then O57-6. |
 | 2026-12-22 | O57-5 done | Prompt audit applied: one wording for what the prompt hook sends in `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text; the effort line removed from `CLAUDE.md`. ▶ Next: O57-6. |
 | 2026-12-22 | O57-6 | Free part: the token report shows skill text per prompt (hook + named files); `skill_text` budget and a test that fails on growth. Median 2,414 → 1,802 tokens, largest 11,545 → 4,541; 27 of 105 scenarios still over 2,500. The five open prompt-audit findings are decided. No paid run. |
+| 2026-12-22 | O56-2, O56-3, O56-4 done | Testing cap in the startup text; one fresh review (two rounds at most) for work people see; a vague follow-up names its changes first; four prompt templates; "ready for a PR" requests get the verification loop. ▶ Next: the paid runs (O57-6 with O56-5), `security` and `eng-ecc` first. |

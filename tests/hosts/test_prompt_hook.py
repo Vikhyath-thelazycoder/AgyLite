@@ -304,6 +304,11 @@ class TestPromptHook(unittest.TestCase):
         self.assertEqual(route(f"{browser}\n{paste}\nHow does this help? Just don't do anything"), "")
         self.assertEqual(route(browser), "")
         self.assertEqual(route(f"{browser}\nyes"), "")
+        report = '<system-reminder id="8d">\nFix the slow orders page and review it\n</system-reminder id="8d">'
+        notice = ("[SYSTEM NOTIFICATION - NOT USER INPUT]\nThis is an automated event.\n\n<task-notification>\n"
+                  "<summary>Fix the login bug</summary>\n</task-notification>")
+        self.assertEqual(route(f"{report}\n{notice}"), "")
+        self.assertIn("REFACTOR", route(f"{notice}\nRefactor the parser module"))
         self.assertIn("REFACTOR", route(f"{paste}\nRefactor the parser module"))
         self.assertIn("SECURITY_CHANGE", route(paste))
         self.assertIn("SECURITY_CHANGE", route(f"{paste}\ndo this"))

@@ -28,7 +28,9 @@ def load_discipline(root: Path | None = None) -> dict:
 
 
 # O56-1: what the host adds around the user's words (seen in real hook input, 2026-12-22); never the request.
-_HOST_TEXT = re.compile(r"<(browser_instruction|system-reminder|ide_selection|ide_opened_file)\b[^>]*>.*?</\1>", re.S)
+# The closing tag may repeat the opening tag's id; a background task's notice may start with a heading.
+_HOST_TEXT = re.compile(r"<(browser_instruction|system-reminder|ide_selection|ide_opened_file)\b([^>]*)>.*?</\1(?:\2)?>"
+                        r"|(?:\[SYSTEM NOTIFICATION\b[^<]*)?<task-notification>.*?</task-notification>", re.S)
 _PASTE = re.compile(r"<pasted_content(?P<id>[^>]*)>.*?</pasted_content(?P=id)>", re.S)
 
 
@@ -76,6 +78,12 @@ def is_conversation(prompt: str, cfg: dict, strong) -> bool:
 ANNOUNCE = "Say which skill you are using, and make a todo per step."   # G1 D (Superpowers: announce, a todo per item)
 SMALL = ("Small change ({what}): read what it touches, make the edit, run `agylite verify`. No plan task, no new test "
          "and no skill to load. If it touches more than one file or changes behaviour, stop and say so.")
+
+
+# O56-3: the author of a page or a text is a poor judge of it; two rounds is the cap, so the review cannot loop.
+FRESH = ("People will see this: before you call it done, one fresh subagent{via} critiques the result against the request; "
+         "fix what holds up, two rounds at most.")
+VAGUE = "The request names no change: first list the 3 to 5 changes you will make, then make only those."
 
 
 def _quote(text: str) -> str:
@@ -138,6 +146,10 @@ def review_lines(route, host=None) -> list:
         else:
             out.append(f"This host has no subagent tool: do the {merge['reviewers'][0]} review only and tell the user "
                        "the other reviewers need a fresh context (a review in the same context is not independent).")
+    if route.get("vague"):
+        out.append(VAGUE)
+    if route.get("fresh_review") and (tool or not known):
+        out.append(FRESH.format(via=f" (`{tool}`)" if tool else ""))
     out += [s["note"] for s in route.get("suggest") or []]
     return out
 
@@ -164,7 +176,8 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     if unsure:
         menu = _skill_menu(ContextLoader(project, session_id, current_bundle()), router, unsure, prompt)
         if menu or not unsure["work"]:
-            return menu and {"text": menu[0], "ids": [], "change_type": route["change_type"], "cards": [], "cached": [],
+            more = "".join(line + "\n" for line in review_lines(route, host))
+            return menu and {"text": menu[0] + more, "ids": [], "change_type": route["change_type"], "cards": [], "cached": [],
                              "skills": [], "choice": menu[1], "reads": [], "one_of": menu[2]}
         if route["unmatched"]:   # no bundle, so nothing to choose from
             return None

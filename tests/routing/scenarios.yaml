@@ -582,3 +582,8 @@ scenarios:
   # ── O57-3: "vulnerabilities" (plural) and "pentest" are security work; they matched no rule before ──
   - {id: o57-3-vulnerabilities, request: "Audit this codebase for vulnerabilities", stage: existing, expect: [engineering/security, testing/security]}
   - {id: o57-3-pentest, request: "Run a pentest on the API", stage: existing, expect: [engineering/security]}
+
+  # ── O56: "is it ready for a PR" leads with the verification loop; "review my changes" is a code review ──
+  - {id: o56-verify-ready-for-pr, request: "Verify this branch is ready for a PR.", stage: existing, expect: [testing/release-verification], change_type: TESTING_CHANGE}
+  - {id: o56-make-sure-ready-for-pr, request: "Make sure this is ready for a pull request", stage: existing, expect: [testing/release-verification], change_type: TESTING_CHANGE}
+  - {id: o56-review-my-changes, request: "review my changes", stage: existing, expect: [engineering/review]}

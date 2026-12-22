@@ -35,6 +35,13 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - `agylite benchmark --compare` shows the skill text each prompt costs: the hook plus the files it tells the agent to read.
 - `agylite validate` and `agylite doctor` print which copy they check, and warn when you stand in another checkout.
 - Shorter descriptions for eight entry skills; each still names the same tasks.
+- The startup text says how often to test: the affected tests, then the full suite once at the end; more only for
+  security, data or release work.
+- Pages, documents and media get one fresh review before "done", two rounds at most, on hosts with a subagent tool. A
+  follow-up that names no change ("make it better") starts with a list of the changes to make.
+- "Verify this branch is ready for a PR" loads the release verification skill; "review my changes" loads code review.
+- Reports from subagents and background-task notices no longer load a skill in the newer forms Claude Code writes them.
+- Four prompt templates in `docs/PROMPT_TEMPLATES.md`: a bug, a speed problem, a feature, something people will see.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
   are picked by register row.
 

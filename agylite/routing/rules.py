@@ -75,6 +75,15 @@ def validate_routing(cfg, cards, hierarchy):
     merge = cfg.get("review_merge") or {}
     p += [f"review_merge.partners: unknown capability {c}" for c in merge.get("partners") or {} if c not in cards]
     p += [f"suggest: unknown capability {s.get('capability')}" for s in cfg.get("suggest") or [] if s.get("capability") not in cards]
+    fresh = cfg.get("fresh_review") or {}
+    rule_ids = {r.get("id") for r in cfg.get("rules") or []}
+    p += [f"fresh_review: unknown change type {t}" for t in fresh.get("change_types") or [] if t not in CHANGE_TYPES]
+    p += [f"fresh_review: unknown rule {r}" for r in fresh.get("unless_rules") or [] if r not in rule_ids]
+    for rx in cfg.get("vague_followup") or []:
+        try:
+            re.compile(rx)
+        except re.error as exc:
+            p.append(f"vague_followup: bad regex {rx!r}: {exc}")
     small = cfg.get("small_change")
     if small is not None and not (small.get("any") and small.get("steps")):
         p.append("small_change needs `any` (phrases) and `steps` (lifecycle step names)")

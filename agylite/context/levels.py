@@ -41,7 +41,8 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
         f"phase: {phase or '—'}",
         f"plan: {plan_pointer or '—'}",
     ]
-    if host in PROMPT_HOOK_HOSTS and str(load_discipline(root).get("prompt_hook", "on")).lower() not in ("off", "false"):
+    hooked = host in PROMPT_HOOK_HOSTS and str(load_discipline(root).get("prompt_hook", "on")).lower() not in ("off", "false")
+    if hooked:
         # C1-3 / C1-4 (Step 3 part 5): the hook routes every prompt and brings its skill, so the capability list (~1 KB
         # on every turn) only invited `agylite route` / `context` calls that repeat what the hook already did.
         index = ["capabilities: each prompt arrives routed (an `Agylite route:` line); do not route it again. "
@@ -52,9 +53,11 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
                  "`agylite context <id>…` · rare needs: `agylite skills search \"<words>\"`):"]
         index += [f"  {d}: " + ", ".join(c.split("/", 1)[1] for c in m["capabilities"]) for d, m in domains.items()]
 
-    # G1 A, C, D: one line on every host (the prompt hook repeats the first half next to the skill on Claude Code).
-    index.append("habits: say which skill you are using and keep one todo per step · `agylite next` names the project's "
-                 "next step · before you pause or near a limit: `agylite handoff write --done \"…\" --left \"…\" --next \"…\"`")
+    # G1 A, C, D: one line on every host; where the prompt hook runs it says the first half next to the skill.
+    # O56-2: how often to test, said once per session.
+    index.append(("" if hooked else "habits: say which skill you are using and keep one todo per step\n")
+                 + "tests: `agylite verify`, then `--all` once at the end; more only for security, data or release work\n"
+                 "next step: `agylite next` · before you pause or near a limit: `agylite handoff write --done \"…\" --left \"…\" --next \"…\"`")
     discipline = discipline_lines(bundle_dir)
 
     def assemble(state_part):

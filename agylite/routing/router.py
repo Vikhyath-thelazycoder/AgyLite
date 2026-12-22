@@ -25,7 +25,7 @@ from .select import ROUTABLE_MODES, Candidate, dependency_closure, domain_of, se
 # 7: skill_hints (D-050) — {capability: bundle path} of the skill a matched rule names; it leads that capability's
 #    sources_priority (e.g. "into tickets" → Pocock to-tickets, not the planning capability's first skill).
 # 10: unsure (O57-2b) — None when a rule matched; else {work, hints}: the agent chooses the skill, or no skill is needed.
-ROUTE_SCHEMA_VERSION = 10  # 9: small_change (G1 B) · 8: review_merge, suggest (Step 4b)
+ROUTE_SCHEMA_VERSION = 11  # 11: fresh_review, vague (O56-3) · 9: small_change (G1 B) · 8: review_merge, suggest (Step 4b)
 
 
 @dataclass
@@ -219,6 +219,8 @@ class Router:
                             if h.skill and h.select[0] in ids},
             "fallback_guidance": list(UNMATCHED_GUIDANCE) if unmatched else [],
             "review_merge": self._review_merge(ids),
+            "fresh_review": not small and self._fresh_review(change_type, hits, ids),
+            "vague": self._vague(text),
             "suggest": [s for s in self.cfg.get("suggest") or [] if s["capability"] not in ids
                         and set(s.get("after_rules") or ()) & {h.rule for h in hits}
                         and change_type in (s.get("change_types") or [change_type])],
@@ -235,9 +237,19 @@ class Router:
         hinted = sorted((c for c in selected if c.score > 0), key=lambda c: -c.score)   # BM25-only hits score 0
         if any(c.cid in (cfg.get("protected") or []) for c in hinted):
             return None
-        work = any(re.search(rx, text) for rx in cfg.get("work_signals") or [])
+        work = self._vague(text) or any(re.search(rx, text) for rx in cfg.get("work_signals") or [])
         strong_hint = bool(hinted) and hinted[0].score >= cfg.get("tag_min_score", 2)
         return {"work": work or strong_hint, "hints": [c.cid for c in hinted]}
+
+    def _vague(self, text):
+        """O56-3: a follow-up that names no change ("make it better")."""
+        return any(re.search(rx, text) for rx in self.cfg.get("vague_followup") or [])
+
+    def _fresh_review(self, change_type, hits, ids):
+        """O56-3: work people will see, not already read by merged reviewers."""
+        cfg = self.cfg.get("fresh_review") or {}
+        return (change_type in (cfg.get("change_types") or []) and not self._review_merge(ids)
+                and not {h.rule for h in hits} & set(cfg.get("unless_rules") or []))
 
     def _review_merge(self, ids):
         """Step 4b: {reviewers, merge, resolve} when engineering/review runs with at least one partner reviewer."""

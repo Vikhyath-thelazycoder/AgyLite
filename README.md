@@ -254,6 +254,7 @@ again). `agylite update --review` shows what newer upstream commits change; `agy
 
 - [Architecture](docs/architecture/TARGET_ARCHITECTURE.md) and the component docs in [`docs/architecture/`](docs/architecture/)
 - [Try it on a real build](docs/TRY_AGYLITE.md): a hands-on trial an agent runs and reports on
+- [Prompt templates](docs/PROMPT_TEMPLATES.md): copy one for a bug, a slow page, a feature or something people will see
 - [Benchmarks](docs/benchmarks/RESULTS.md) · [Changelog](CHANGELOG.md) · [Migrating from v1](docs/migration/V1_TO_V2.md)
 
 ## Contributing

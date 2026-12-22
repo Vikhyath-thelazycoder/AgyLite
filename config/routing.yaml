@@ -36,7 +36,7 @@ change_types:
     - {type: NEW_FEATURE, keywords: [add, build, create, implement, new, introduce, support, integrate, make]}
   # How the work is delivered is not what the work is: "build X with unit tests" is a feature, not a testing change.
   # These patterns are removed from the request before the change type is chosen (capability matching still sees them).
-  ignore: ['\b(?:with|including|includes|plus|and)\s+(?:(?:unit|integration|automated)\s+)?tests?\b', '\b(?:(?:unit|integration|automated)\s+)?tests?\s+(?:included|too|as well)\b',
+  ignore: ['\bmake sure\b', '\b(?:with|including|includes|plus|and)\s+(?:(?:unit|integration|automated)\s+)?tests?\b', '\b(?:(?:unit|integration|automated)\s+)?tests?\s+(?:included|too|as well)\b',
            # MP4 Tier 1: product content is not project work. "the spending plan", "current plan", "the plan's limits"
            # describe what the page shows; "no screenshots" describes missing assets, not a request to take any.
            '\b(?:spending|pricing|price|payment|meal|budget|savings|subscription|billing|data|current|paid|free)\s+plans?\b',
@@ -125,6 +125,19 @@ review_merge:
   partners: {engineering/security: agylite:security-reviewer, engineering/architecture: agylite:engineering-architect, engineering/release: agylite:production-reviewer}
   merge: agylite:egm-synthesizer
   resolve: egm/egm-resolve
+
+# O56-3: work people will see gets one fresh critique before it is called done; never for small changes, small UI edits,
+# diagrams (their own check covers them) or a route that already runs merged reviewers.
+fresh_review:
+  change_types: [DESIGN_CHANGE, DOCUMENTATION_CHANGE, MEDIA_CHANGE]
+  unless_rules: [ui-small-edit, diagram, diagram-kinds, diagram-repo]
+
+# O56-3: a follow-up that names no change ("make it better", "polish it", "do another round"): the agent names the
+# changes first. It counts as work even when no other signal does.
+vague_followup:
+  - '^(?:(?:now|so|and|please|pls|just|ok|okay|yes|can you|could you|let''s)[\s,]+)*(?:make|get)\s+(?:it|this|that|them|everything|(?:the|my|our)(?:\s+[\w-]+){1,3}?)\s+(?:(?:much|even|way|look|feel|a (?:bit|little|lot))\s+)*(?:better|nicer|cooler|great|good|awesome|perfect|pop)(?:\s+(?:please|pls|now|again))*[\s.!?]*$'
+  - '^(?:(?:now|so|and|please|pls|just|ok|okay|yes|can you|could you|let''s)[\s,]+)*(?:improve|polish|refine|enhance)\s+(?:it|this|that|them|everything)(?:\s+(?:please|pls|now|again|more|further|a bit))*[\s.!?]*$'
+  - '^(?:(?:now|so|and|please|pls|just|ok|okay|yes|can you|could you|let''s)[\s,]+)*(?:do|give it|run)\s+(?:another|one more|a second)\s+(?:round|pass)(?:\s+(?:please|pls|now|on (?:it|this)))*[\s.!?]*$'
 
 # Step 4b (plan 4b.2 cost rule): capabilities the route suggests (never loads) after a rule matched. The spec review is
 # offered after a spec is written and runs only when the owner says yes (one pass since 2026-11-20).
@@ -603,9 +616,18 @@ rules:
   # review tags, so Addy's review eval loaded the implementation skill.
   - id: code-review
     description: Review of a diff, PR or change (Ponytail review leads; Addy code-review-and-quality alongside, D-050)
-    any: [review the diff, review this diff, review the provided diff, review my diff, review this pr, review the pr, review my pr, review this pull request, code review, structured review, review this change, review the change, review my code, review this code]
+    any: [review the diff, review this diff, review the provided diff, review my diff, review this pr, review the pr, review my pr, review this pull request, code review, structured review, review this change, review the change, review my code, review this code, review my changes, review my branch, review this branch, review the branch]
     select: [engineering/review]
     weight: 4
+
+  # O57-6: "Verify this branch is ready for a PR." matched nothing and got no skill. A statement ("the PR is ready to
+  # merge, thanks") is not a request.
+  - id: pr-ready
+    description: Check that finished work is ready for a pull request or a merge
+    regex: ['(?:\b(?:verify|check|confirm|make sure|ensure|see if|get|prepare)\b|^(?:is|are)\b)[^.]*\bready\s+(?:for|to)\s+(?:be\s+)?(?:(?:a|the)\s+)?(?:pr|pull request|merged?|(?:code )?review)\b']
+    select: [testing/release-verification]
+    change_type: TESTING_CHANGE
+    weight: 6
 
   # Phase 9: "Fix it test-first" had no rule (unmatched); test-first work leads with Pocock tdd (Addy TDD alongside).
   - id: tdd
