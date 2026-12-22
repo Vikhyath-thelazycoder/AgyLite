@@ -1786,6 +1786,19 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         failed the dry run, so it shows the fix works, not a general gain. In the 6 sessions with a core (security-audit,
         ship) no section file was opened; no planted hole or bug was missed. Open: `ai-regression-testing` expects a fix
         although the prompt says "run a bug check", and it routes to gstack ship, on both versions.
+      - **Fix list from the paid runs (owner 2026-12-22: finish every paid stage first, then fix):**
+        1. `ai-regression-testing` 0.25, the only task below 1.00 in `eng-ecc` (the average is (1 + 1 + 0.25 + 1) / 4 = 0.81).
+           "before we release" matches the release rule (its exception lists only "before release"), so gstack ship leads and the agent sets it aside; ECC
+           ai-regression-testing (run the tests first, review, a regression test per fix) never loads. Fix: a "bug check" rule that leads
+           with it, with release words not deciding.
+           Without the release words, Pocock diagnosing-bugs leads instead, and "Check for regressions in the profile API" gets
+           nothing from the hook; cover all three wordings.
+        2. Same task, the test: the prompt asks for a check, two of the four expectations want the bug fixed and a test
+           written. All 6 runs found the bug and changed nothing. Decide: change the prompt to "check and fix", or grade the offer.
+        3. `security` 0.95: one run gave an unconfirmed concern a Medium severity. The core already forbids it; if it
+           happens again, make unconfirmed items a separate list without severity in the core's report format.
+        4. The ECC original has never been run in `eng-ecc`, so there is no score to compare with. Running it (and no skill)
+           on the four tasks is 24 sessions; not in the approved stages.
       - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
         ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
