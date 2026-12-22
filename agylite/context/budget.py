@@ -6,7 +6,8 @@ from ..paths import repo_root
 from ..yamlcache import safe_load
 
 LEVEL_KEYS = {"L0": "max_tokens", "L1": "max_tokens_per_domain", "L2": "max_tokens_per_task", "L3": "max_tokens_per_fetch"}
-OTHER_KEYS = ("reference_depth", "code_files_per_task", "project_doc_sections_per_turn", "semantic_results")
+OTHER_KEYS = ("reference_depth", "code_files_per_task", "project_doc_sections_per_turn", "semantic_results",
+              "skill_text")
 
 
 def load_budgets(root: Path | None = None):

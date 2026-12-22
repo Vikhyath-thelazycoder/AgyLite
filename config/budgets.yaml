@@ -64,3 +64,20 @@ prompt_hook:
     hook output over about 10,000 chars to a file the agent may never open (eng-pocock diagnosing-bugs 0.46 vs 0.79), so
     the whole hook stays under it: lead skill first, its partner only if it still fits, cards in what is left; a lead
     over the cap (archify, Taste) becomes one Read of its file. 9,600 fits Pocock diagnosing-bugs with the route lines.
+
+# O57-6: skill text per prompt = the hook + the files it tells the agent to read (a skill menu counts its largest offer).
+skill_text:
+  value: 2500
+  ceilings:   # by skill id; every other prompt stays under `value`
+    elaya/landing-page-design: 5000       # the target for new page design (Taste core + Elaya)
+    # Above the 2,500 target today: held at today's size (measured 2026-12-22), so they can shrink but not grow.
+    addy/security-and-hardening: 4600
+    tob/semgrep: 4100
+    ecc/backend-patterns: 3500
+    tob/sharp-edges: 3250
+    uiuxpromax/ui-styling: 2950
+    addy/incremental-implementation: 2650
+    menu: 2650
+  why: >-
+    Owner 2026-12-22 (D-057): a prompt should load about 2,000-2,500 tokens of skill text, not 10,000-12,000.
+    tests/context/test_skill_text.py checks every routing scenario against these numbers.

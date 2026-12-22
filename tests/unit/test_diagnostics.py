@@ -65,10 +65,10 @@ class TestBenchmark(unittest.TestCase):
 
     def _report(self, old_bytes, new_bytes):
         row = {"id": "x", "capabilities": ["engineering/review"], "routing_ok": True, "old_task": 1, "new_task": 2,
-               "old_bytes": old_bytes, "new_bytes": new_bytes}
+               "old_bytes": old_bytes, "new_bytes": new_bytes, "skill_text": 12000}
         return {"routing_accuracy": (1, 1), "bundle": "b", "plugins": [], "old_always": 0, "new_always": 0,
                 "own": {}, "l0_bytes": 400, "rows": [row], "route_p50": 0.1, "route_p95": 0.2, "l0_ms": 1,
-                "context_p50": 1, "context_p95": 2, "hook_p50": 600, "hook_max": 700}
+                "context_p50": 1, "context_p95": 2, "hook_p50": 600, "hook_max": 700, "skill_text_target": 2500}
 
     def test_totals_say_more_when_new_is_larger(self):
         """IMPLEMENTATION_PLAN §2.1: whole skills can make NEW larger than OLD; the report must say so, not "-96% less"."""
@@ -82,6 +82,8 @@ class TestBenchmark(unittest.TestCase):
         self.assertIn("Per message: L0 bootstrap ≈ 100 tokens (once per session) · prompt hook p50 ≈ 150 · max ≈ 175 "
                       "tokens", out)
         self.assertIn("whole primary skill", out)
+        self.assertIn("p50 ≈ 3,000 · max ≈ 3,000 tokens · over the 2,500 target: 1 of 1", out)   # O57-6
+        self.assertIn("| x | engineering/review | ✔ | 3,000 |", out)
 
     def test_no_plugins_is_not_an_error(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -32,6 +32,7 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - "Audit this codebase for vulnerabilities" and "pen test this app" now route to security.
 - `./scripts/validate` runs the whole test suite in parallel (about 25 s instead of 130 s) and CI runs it once. The
   engine parses each YAML file once per process, so the prompt hook also does less work.
+- `agylite benchmark --compare` shows the skill text each prompt costs: the hook plus the files it tells the agent to read.
 - `agylite validate` and `agylite doctor` print which copy they check, and warn when you stand in another checkout.
 - Shorter descriptions for eight entry skills; each still names the same tasks.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests

@@ -620,7 +620,8 @@ Still to do:
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
         (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) and O57-5 (one check command, about 25 s; prompt audit) done 2026-12-22.
-        ▶ NEXT: O57-6 (measure; the free part first).
+        O57-6 free part done 2026-12-22 (median 2,414 → 1,802
+        tokens, largest 11,545 → 4,541). ▶ NEXT: O57-6 paid part with O56-5, on the owner's word.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1727,11 +1728,30 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
       - **Launcher:** `validate` and `doctor` print which copy they check and warn when you stand in another checkout.
       - **Prompt audit (owner ran it 2026-12-22):** `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text said the
         hook always brings the skill or always a load command; all four now say what the hook really sends. The effort
-        line left `CLAUDE.md` (effort is a Claude Code setting). Open for the owner: finding 4 (when to push), 5 and 6
-        (paid runs), 9 (gstack scope) and 10 (CodeRabbit trigger).
-- [ ] **O57-6 — measure.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
+        line left `CLAUDE.md` (effort is a Claude Code setting). The owner decided the five open findings the
+        same day: push every green commit; small Sonnet or Haiku test runs need no question; Opus 5.5 judges paid runs;
+        the scope rule also covers gstack skills; CodeRabbit runs only when it is named.
+- [ ] **O57-6 — measure. Free part DONE 2026-12-22; the paid part waits for the owner's word.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
       a budget test, so growth fails a test. Paid, only on the owner's word, together with O56-5: `design`, `security`
       and one engineering suite, before and after O57-3. Keep a smaller skill only if its score holds.
+      - **Measured (105 routing scenarios, bytes ÷ 4; hook + files it tells the agent to read, largest offer of a menu):**
+
+        | | Release 2.2.1 bundle | This checkout's bundle (cores) |
+        |---|---:|---:|
+        | Median | 2,414 | 1,802 |
+        | Largest | 11,545 | 4,541 |
+        | Over 5,000 | 31 | 0 |
+        | Over 2,500 | 52 | 27 |
+
+        Same hook code on both, so the difference is the bundle. Installed users get the cores with the next release.
+      - **Page design** is within its target (landing page 3,613; largest 3,771). **Ordinary prompts are not all within
+        2,500:** addy `security-and-hardening` 4,541, tob `semgrep` 4,051, ecc `backend-patterns` 3,471, tob
+        `sharp-edges` 3,199, uiuxpromax `ui-styling` 2,889; addy `incremental-implementation` and the skill menu about
+        2,530–2,610.
+      - **Guard:** `skill_text` in `config/budgets.yaml` holds the target and a ceiling per skill above it;
+        `tests/context/test_skill_text.py` builds this checkout's bundle and fails when a scenario passes its ceiling. It
+        needs `.staging/upstream`, so it runs locally and in the upstream-updates workflow; normal CI skips it.
+      - **Paid part must also count** whether agents open the section files a core names (see Risk).
 
 **Targets, not results:** ordinary prompts at most 2,500 tokens of skill text; new page design at most 5,000; questions 0.
 
@@ -1814,3 +1834,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-3 | Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO ship as a core (≈ 1,500–2,000 tokens in the hook) plus word-for-word section files (D-059). Small live check on Haiku and Sonnet: same planted bugs found, landing pages comparable. Two security phrasings now route. Reaches installed copies with the next release. ▶ Next: O57-4 (show the deny list to the owner first). |
 | 2026-12-22 | O57-4, O57-5 | Five block rules in the owner's personal Claude settings. `./scripts/validate` is the one check command: the suite went from 130 s to about 25 s (YAML parsed once per process, one process per test file, four at a time) and CI runs it once. The size test passes alone; its cause was a leaked `AGYLITE_HOME`. ▶ Next: `/doctor prompt-audit` (owner types it), then O57-6. |
 | 2026-12-22 | O57-5 done | Prompt audit applied: one wording for what the prompt hook sends in `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text; the effort line removed from `CLAUDE.md`. ▶ Next: O57-6. |
+| 2026-12-22 | O57-6 | Free part: the token report shows skill text per prompt (hook + named files); `skill_text` budget and a test that fails on growth. Median 2,414 → 1,802 tokens, largest 11,545 → 4,541; 27 of 105 scenarios still over 2,500. The five open prompt-audit findings are decided. No paid run. |

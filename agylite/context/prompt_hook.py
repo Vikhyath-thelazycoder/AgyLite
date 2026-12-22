@@ -8,6 +8,7 @@ It never blocks a prompt: any error prints nothing.
 import fnmatch
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -158,12 +159,13 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
         text = "\n".join([f"Agylite route: {' · '.join(filter(None, [route['change_type'], ', '.join(ids)]))} (small change)",
                           SMALL.format(what=route["small_change"]),
                           "Done means: agylite verify passes (tests, types, lint, build)."]) + "\n"
-        return {"text": text, "ids": ids, "change_type": route["change_type"], "cards": [], "cached": [], "skills": []}
+        return {"text": text, "ids": ids, "change_type": route["change_type"], "cards": [], "cached": [], "skills": [],
+                "reads": []}
     if unsure:
         menu = _skill_menu(ContextLoader(project, session_id, current_bundle()), router, unsure, prompt)
         if menu or not unsure["work"]:
             return menu and {"text": menu[0], "ids": [], "change_type": route["change_type"], "cards": [], "cached": [],
-                             "skills": [], "choice": menu[1]}
+                             "skills": [], "choice": menu[1], "reads": [], "one_of": menu[2]}
         if route["unmatched"]:   # no bundle, so nothing to choose from
             return None
     limit = budgets["prompt_hook"]["max_tokens"]
@@ -268,7 +270,25 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     if loader.cache:
         loader.cache.save()
     return {"text": "\n".join(lines) + "\n", "ids": ids, "change_type": route["change_type"], "cards": cards,
-            "cached": cached, "skills": skills + ([pair["partner"]] if pair else [both["partner"]] if both else [])}
+            "cached": cached, "skills": skills + ([pair["partner"]] if pair else [both["partner"]] if both else []),
+            "reads": ([lead["path"]] if lead and not inline else []) + ([both["source"]] if both else [])}
+
+
+def skill_text_bytes(out) -> int:
+    """O57-6: what one prompt costs in skill text: the hook, the files it tells the agent to read (`reads`), and for a
+    menu the largest skill offered (the agent reads one or none). Files a skill names itself are read on demand: not
+    counted."""
+    if out is None:
+        return 0
+    return nbytes(out["text"]) + sum(map(os.path.getsize, out["reads"])) + max(
+        map(os.path.getsize, out.get("one_of") or []), default=0)
+
+
+def skill_text_ceiling(out, budgets) -> int:
+    """The most tokens of skill text this prompt may cost (`skill_text` in config/budgets.yaml)."""
+    cfg = budgets["skill_text"]
+    keys = ["menu"] if out.get("one_of") else out["skills"]
+    return max([cfg["value"], *(cfg["ceilings"][k] for k in keys if k in cfg["ceilings"])])
 
 
 MENU_HEAD = ("Agylite route: no clear match, so you choose. If this is work, read the one skill below that fits before the "
@@ -277,8 +297,8 @@ MENU_DONE = "Done means: `agylite verify` passes; for UI changes `agylite verify
 
 
 def _skill_menu(loader, router, unsure, prompt):
-    """O57-2b: (text, [skill ids]) for a prompt no rule matched, within `unsure.max_tokens`; None when it is not work
-    or no bundle is installed. The skills the prompt's own words hint at come first, then the everyday jobs."""
+    """O57-2b: (text, [skill ids], [their files]) for a prompt no rule matched, within `unsure.max_tokens`; None when
+    it is not work or no bundle is installed. The skills the prompt's own words hint at come first, then the everyday jobs."""
     from . import levels
     if not unsure["work"]:
         return None
@@ -289,7 +309,7 @@ def _skill_menu(loader, router, unsure, prompt):
         offers += [(m["for"], loader.bundle_entry(m["skill"])) for m in cfg["menu"]]
     except Exception:   # no bundle or an unreadable index: today's route applies
         return None
-    root, lines, ids = None, [], []
+    root, lines, ids, files = None, [], [], []
     for what, entry in offers:
         if not entry or levels.skill_id(entry) in ids:
             continue
@@ -301,7 +321,8 @@ def _skill_menu(loader, router, unsure, prompt):
             break
         lines.append(line)
         ids.append(levels.skill_id(entry))
-    return ("\n".join([MENU_HEAD, *lines, MENU_DONE]) + "\n", ids) if ids else None
+        files.append(str(loader.source(entry)))
+    return ("\n".join([MENU_HEAD, *lines, MENU_DONE]) + "\n", ids, files) if ids else None
 
 
 def production_line(project) -> str:
