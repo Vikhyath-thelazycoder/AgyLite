@@ -42,8 +42,10 @@ Run commands from the project's root. The scripts need Node 22+ and Chrome.
    **At least four real pictures, usually 6–12, also when the client has none and when the direction works without
    them.** Use the project's own, or generated ones, or find the world around the client (its coast, street, trade,
    material): `agylite design taste assets "<query>"`, the same command with `--get <ref>` saves one to `assets/`, with
-   `--credits` prints the footer credit. That is honest as long as no picture is presented as the client's own room, product or people.
-   SVG drawings do not count.
+   `--credits` prints the footer credit. Choose pictures of this place or trade, not a look-alike from elsewhere, and
+   never present one as the client's own room, product or people. A caption says what the picture shows, the credit
+   sits small in the footer. The page itself never says what a picture is not, that photos are missing or that text is a
+   placeholder: that goes in the report. SVG drawings do not count.
 7. **Gate.** Fix every FAIL; an explanation does not close one (`few-pictures`: go and find pictures). Defend each WARN
    in one sentence or fix it. Never hide things from the inspector.
    ```bash

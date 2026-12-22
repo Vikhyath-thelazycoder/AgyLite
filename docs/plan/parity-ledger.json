@@ -4501,6 +4501,85 @@
    "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T181030Z-design",
    "fix_applied": "",
    "next_step": ""
+  },
+  {
+   "date": "20261222T200331Z",
+   "suite": "design",
+   "n": 3,
+   "bundle": "6645425b2962",
+   "agylite_commit": "69327250697852ac5d9370080e1307daa3c66792",
+   "upstream_shas": {},
+   "model": "claude-sonnet-5-5",
+   "metrics": {
+    "inspector_fail": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": 0.0,
+     "retained": null,
+     "verdict": "missing"
+    },
+    "lint_fail": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": 0.0,
+     "retained": null,
+     "verdict": "missing"
+    },
+    "judge_overall": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": null,
+     "retained": null,
+     "verdict": "missing"
+    }
+   },
+   "verdict": "missing",
+   "cost_usd": {
+    "baseline": 0,
+    "upstream": 0,
+    "agylite": 3.5945
+   },
+   "agent_seconds": {
+    "baseline": 0.0,
+    "upstream": 0.0,
+    "agylite": 1534.5
+   },
+   "agylite_usage": [
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T200331Z-design/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T200331Z-design/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T200331Z-design/agylite-plugin"
+     ]
+    }
+   ],
+   "errors": [],
+   "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T200331Z-design",
+   "fix_applied": "",
+   "next_step": ""
   }
  ],
  "notes": [
@@ -4515,6 +4594,7 @@
   "20261120T151644Z design-elaya: resumed 2026-11-22 and finished 18/18 (resume re-ran ledgerly run 1, missing from records.json, and tandem run 2).",
   "20261122T065009Z design (Sonnet 5.5): stopped by the owner 2026-11-22 after 20/27 cells, $9.74 recorded. Valid cells, mean inspector_fail / lint_fail: no skill 4.71 / 3.29 (n 7), original 5.83 / 3.83 (n 6), AgyLite 0.2 / 0 (n 5). Missing: 10__upstream__0 (wrote its page outside the workspace and tried to publish to claude.ai), 10__agylite__0 (cut off at the 1,500 s timeout, S5-1 caught it). No judge score, no report.json, so no ledger row. Resume: agylite benchmark --quality --tier 1 --suite design --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --yes-spend --resume /Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261122T065009Z-design",
   "20261122T065009Z design: resumed 2026-11-27 on Sonnet 5.5 and finished; 10__agylite__0 timed out again (n = 2 for AgyLite on task 10). Total $15.02.",
-  "20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2."
+  "20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2.",
+  "20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6."
  ]
 }

@@ -621,7 +621,7 @@ Still to do:
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
         (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) and O57-5 (one check command, about 25 s; prompt audit) done 2026-12-22.
         O57-6 free part done 2026-12-22 (median 2,414 → 1,802
-        tokens, largest 11,545 → 4,541). O57-6 paid stages 1 and 2 done and the findings fixed 2026-12-23. ▶ NEXT: page 5 again (3 sessions, 3 judge calls), on the owner's word, before a release.
+        tokens, largest 11,545 → 4,541). O57-6 paid stages 1 and 2 done and the findings fixed 2026-12-23. Page 5 measured again 2026-12-23 (see O57-6). ▶ NEXT: the owner decides on the release.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1810,9 +1810,15 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
            comparable with a new score.
         4. Security core: unconfirmed concerns go in their own list, "Needs validation", without a severity.
         5. Benchmark: session time and turns add up when a session waits for a background agent (stage 1 was not affected).
-      - **Open:** ▶ page 5 again, new version only, 3 sessions (about $2–3) plus 3 judge calls, before a release with the
-        Taste core; owner's word. The harness misses a page saved outside the workspace. The ECC original was never run in
-        `eng-ecc` (24 sessions with no skill, not approved).
+      - **Page 5 again, 2026-12-23** (bundle `6645425b2962`, 3 sessions $3.59, 3 judge calls against the same 2.2.1 pages;
+        runs `20261222T200331Z-design`, `203244Z-design-judge`): `few-pictures` passes 3 of 3 (was 0 of 3), inspector and
+        lint 0. Judge 2.2.1 → new 6.98 → 6.63 (7.10 → 6.85, 7.15 → 6.00, 6.70 → 7.05); before the fix 6.68 → 5.63 on the
+        same 2.2.1 pages, so the gap went from 1.05 to 0.35. $1.20 and 8.5 min a run against $1.00 and 7.8: no saving here.
+        The 6.00 was capped for "Room descriptions are placeholders …" on the page; all 3 pages carry such a note, which
+        the original skill forbids and the core had left out. Rule put back the same day (transforms 14), not measured.
+        One page used look-alike coasts from elsewhere because the open archives were rate-limited.
+      - **Open:** the harness misses a page saved outside the workspace. The ECC original was never run in `eng-ecc`
+        (24 sessions with no skill, not approved). ▶ Owner decides: release with the Taste core as it is now, or page 5 once more.
       - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
         ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
