@@ -40,6 +40,8 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261119T171128Z | security | 3 | 983bee4b2e54 | 1bf3ec10 | claude-opus-5-5 | expectations_passed: 1 / 1 / 1 (—, same) | **same** | $1.36 / $1.35 / $1.77 | — | — |
 | 20261120T151644Z | design-elaya | 3 | 983bee4b2e54 | 3d7d0607 | claude-opus-5-5 | conversion_passed: 1 / 1 / 1 (—, same)<br>inspector_fail: 10.3 / 12.2 / 0.833 (-5.18, inconclusive)<br>lint_fail: 14 / 14.7 / 0 (-21, inconclusive) | **inconclusive** | $2.77 / $6.15 / $13.74 | — | AgyLite lint 0 in 6/6 and inspector 0 in 5/6 (no skill 10.3/14, Elaya 12.2/14.7); conversion 1 on every arm (at ceiling). 'inconclusive' is the retention formula: Elaya is worse than no skill, so there is no upstream gain to retain. The 6th AgyLite cell (ledgerly run 2, inspector 5, no cost) was cut off mid-session with no result event and still scored: runner bug, count it as missing. Cost AgyLite $13.74 for 5 costed cells (~$2.75/cell, 2.2x Elaya, 5x no skill); time 4,494 s vs 2,147 / 817 |
 | 20261122T065009Z | design | 3 | 983bee4b2e54 | b1dd8e64 | claude-sonnet-5-5 | inspector_fail: 4.44 / 5 / 0.5 (-7.1, inconclusive)<br>lint_fail: 2.67 / 3.33 / 0 (-4, inconclusive)<br>judge_overall: 6.61 / 6.52 / 7.66 (-11.8, inconclusive) | **inconclusive** | $2.80 / $3.01 / $9.21 | — | — |
+| 20261222T162818Z | security | 3 | caad919afe1f | 7b0c651b | claude-sonnet-5-5 | expectations_passed: — / — / 0.952 (—, missing) | **missing** | $0.00 / $0.00 / $0.38 | — | — |
+| 20261222T163121Z | eng-ecc | 3 | caad919afe1f | 7b0c651b | claude-sonnet-5-5 | expectations_passed: — / — / 0.812 (—, missing) | **missing** | $0.00 / $0.00 / $1.08 | — | — |
 
 ## Notes
 

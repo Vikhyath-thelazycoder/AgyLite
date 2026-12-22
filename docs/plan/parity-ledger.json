@@ -4140,6 +4140,228 @@
    "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261122T065009Z-design",
    "fix_applied": "",
    "next_step": ""
+  },
+  {
+   "date": "20261222T162818Z",
+   "suite": "security",
+   "n": 3,
+   "bundle": "caad919afe1f",
+   "agylite_commit": "7b0c651bb3607b310be6f2dfe0b46c0bf0e89942",
+   "upstream_shas": {},
+   "model": "claude-sonnet-5-5",
+   "metrics": {
+    "expectations_passed": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": 0.9523809523809524,
+     "retained": null,
+     "verdict": "missing"
+    }
+   },
+   "verdict": "missing",
+   "cost_usd": {
+    "baseline": 0,
+    "upstream": 0,
+    "agylite": 0.3815
+   },
+   "agent_seconds": {
+    "baseline": 0.0,
+    "upstream": 0.0,
+    "agylite": 133.1
+   },
+   "agylite_usage": [
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 7,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T162818Z-security/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 7,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T162818Z-security/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 7,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T162818Z-security/agylite-plugin"
+     ]
+    }
+   ],
+   "errors": [],
+   "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T162818Z-security",
+   "fix_applied": "",
+   "next_step": ""
+  },
+  {
+   "date": "20261222T163121Z",
+   "suite": "eng-ecc",
+   "n": 3,
+   "bundle": "caad919afe1f",
+   "agylite_commit": "7b0c651bb3607b310be6f2dfe0b46c0bf0e89942",
+   "upstream_shas": {
+    "ECC": "90606c8315ee09cafc303515c5f33024db6b9882"
+   },
+   "model": "claude-sonnet-5-5",
+   "metrics": {
+    "expectations_passed": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": 0.8125,
+     "retained": null,
+     "verdict": "missing"
+    }
+   },
+   "verdict": "missing",
+   "cost_usd": {
+    "baseline": 0,
+    "upstream": 0,
+    "agylite": 1.0753
+   },
+   "agent_seconds": {
+    "baseline": 0.0,
+    "upstream": 0.0,
+    "agylite": 213.8
+   },
+   "agylite_usage": [
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 6,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 6,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 0,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 6,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc/agylite-plugin"
+     ]
+    }
+   ],
+   "errors": [],
+   "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261222T163121Z-eng-ecc",
+   "fix_applied": "",
+   "next_step": ""
   }
  ],
  "notes": [

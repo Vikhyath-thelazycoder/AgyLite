@@ -1770,6 +1770,22 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         6, eng-ecc 24), Sonnet 5.5 agent, Opus 5.5 judge. Estimate about $28 ($22–40), about 4 hours, most of it design.
         `eng-ecc` has never been run, so its share is a guess from the other engineering suites. The harness does not
         record judge cost. Needs the owner's `CLAUDE_CODE_OAUTH_TOKEN`, and one design judge over old and new pages.
+      - **Stage 1 result 2026-12-22** (30 sessions, all valid; login-based `AGYLITE_BENCH_HOME=real`, no token; agent cost
+        $3.23, judge not recorded). Runs `20261222T162813Z` / `162818Z-security`, `163129Z` / `163121Z-eng-ecc` (old / new):
+
+        | Task (3 runs each) | Score 2.2.1 → new | Agent cost per run |
+        |---|---|---|
+        | security `api-review` | 1.00 → 0.95 | $0.163 → $0.127 |
+        | `codebase-onboarding` | 1.00 → 1.00 | $0.139 → $0.124 |
+        | `backend-patterns` | 1.00 → 1.00 | $0.089 → $0.080 |
+        | `ai-regression-testing` | 0.25 → 0.25 | $0.124 → $0.084 |
+        | `verification-loop` | 0.67 → 1.00 | $0.076 → $0.069 |
+
+        Total: cost -18%, input tokens -17%, session time -15%. The one lost security check is a false alarm in one run, not
+        a missed hole. `verification-loop` rose because of the `pr-ready` rule, which was written after this very prompt
+        failed the dry run, so it shows the fix works, not a general gain. In the 6 sessions with a core (security-audit,
+        ship) no section file was opened; no planted hole or bug was missed. Open: `ai-regression-testing` expects a fix
+        although the prompt says "run a bug check", and it routes to gstack ship, on both versions.
       - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
         ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
@@ -1856,3 +1872,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-5 done | Prompt audit applied: one wording for what the prompt hook sends in `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text; the effort line removed from `CLAUDE.md`. ▶ Next: O57-6. |
 | 2026-12-22 | O57-6 | Free part: the token report shows skill text per prompt (hook + named files); `skill_text` budget and a test that fails on growth. Median 2,414 → 1,802 tokens, largest 11,545 → 4,541; 27 of 105 scenarios still over 2,500. The five open prompt-audit findings are decided. No paid run. |
 | 2026-12-22 | O56-2, O56-3, O56-4 done | Testing cap in the startup text; one fresh review (two rounds at most) for work people see; a vague follow-up names its changes first; four prompt templates; "ready for a PR" requests get the verification loop. ▶ Next: the paid runs (O57-6 with O56-5), `security` and `eng-ecc` first. |
+| 2026-12-22 | O57-6 stage 1 | 30 paid sessions, 2.2.1 against the new version: scores held on 3 of 5 tasks, one up (`verification-loop`), one down by a single false alarm (`api-review`); cost -18%, tokens -17%, time -15%. ▶ Next: stage 2 (`design`, 18 sessions, about $23) on the owner's word, after the judge change. |
