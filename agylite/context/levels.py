@@ -44,8 +44,8 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
     if host in PROMPT_HOOK_HOSTS and str(load_discipline(root).get("prompt_hook", "on")).lower() not in ("off", "false"):
         # C1-3 / C1-4 (Step 3 part 5): the hook routes every prompt and brings its skill, so the capability list (~1 KB
         # on every turn) only invited `agylite route` / `context` calls that repeat what the hook already did.
-        index = ["capabilities: each prompt arrives routed (an `Agylite route:` line and its skill); do not run "
-                 "`agylite route` or `agylite context` for it again. Rare needs: `agylite skills search \"<words>\"`."]
+        index = ["capabilities: each prompt arrives routed (an `Agylite route:` line); do not route it again. "
+                 "It brings the skill or names what to load. Rare needs: `agylite skills search \"<words>\"`."]
     else:
         domains = registry.load_domains(root)
         index = ["capabilities (route: `agylite route \"<request>\"` · load: `agylite skill load <upstream>/<skill>` or "

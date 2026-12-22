@@ -2,8 +2,9 @@
 
 This repository is Agylite, a local engineering OS for coding agents (one CLI, one curated bundle, no MCP).
 
-- The prompt hook already sends the route and its skill; do not run `agylite route` or `agylite context` again, because
-  that loads the same text twice. If the routed skill clearly does not fit the request, say so and skip it.
+- The prompt hook already routes each prompt; do not run `agylite route` again. Follow what it sends before the first
+  edit: the skill text itself, or the one file or load command it names. When it lists several skills, read the one that
+  fits, or none. If the routed skill clearly does not fit the request, say so and skip it.
 - Follow the route's lifecycle; verify with `agylite verify` and record evidence. UI work also needs
   `agylite verify --browser`; a screenshot alone is never evidence.
 - Do not suggest or enable MCP servers.
@@ -27,8 +28,7 @@ This repository is Agylite, a local engineering OS for coding agents (one CLI, o
 - **Fresh review:** for something people will see (README, page, release notes, media), have one fresh subagent critique
   it, fix what holds up, two rounds at most. Not for internal code or small edits.
 - **Agents:** check what other agents report; do not just obey it.
-- **Tokens:** narrow searches, print only the lines needed, do not re-read unchanged files. Medium effort by default,
-  low for quick checks.
+- **Tokens:** narrow searches, print only the lines needed, do not re-read unchanged files.
 - **Updates:** say the plan in a sentence or two, then a short update only on a new major part, a changed plan or a slow
   command. Final answer short, with everything the owner needs in it.
 

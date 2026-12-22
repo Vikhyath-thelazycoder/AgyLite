@@ -12,8 +12,9 @@ by the OS core, not by reading this file: do not pick capabilities by hand and d
 
 - Use when: the prompt has no `Agylite route:` line (a host without the prompt hook, or the hook is off), or the
   task changed and needs a new route.
-- Not for: a prompt that already carries `Agylite route: …`. Claude Code's prompt hook prints that line and the
-  load command. Load the listed context before the first edit, also on small tasks, and do not route again.
+- Not for: a prompt that already carries `Agylite route: …`. Claude Code's prompt hook prints that line with
+  the skill text, or with the one file or load command to use. Follow it before the first edit, also on small tasks,
+  and do not route again.
 
 ## Steps
 

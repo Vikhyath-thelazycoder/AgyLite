@@ -619,8 +619,8 @@ Still to do:
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
-        (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) done and O57-5 (one check command, about 25 s) built 2026-12-22.
-        ▶ NEXT: owner types `/doctor prompt-audit` (last part of O57-5), then O57-6.
+        (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) and O57-5 (one check command, about 25 s; prompt audit) done 2026-12-22.
+        ▶ NEXT: O57-6 (measure; the free part first).
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1600,7 +1600,8 @@ Every step ends with the free checks green, each run once.
 - [ ] **O56-3 — fresh review and second round.** Reuse the existing reviewer agents: one fresh critique for work people
       will see, two rounds at most, none for `small_change`. A vague follow-up ("make it better") becomes named changes
       first. Judged on: routing scenarios, and no new agent.
-- [ ] **O56-4 — prompt audit and templates.** Run `/doctor prompt-audit` once and remove outdated or duplicate rules from
+- [ ] **O56-4 — prompt audit and templates.** (Audit done 2026-12-22 with O57-5; the templates page is left.) Run
+      `/doctor prompt-audit` once and remove outdated or duplicate rules from
       the entry skills, L0 and `CLAUDE.md`. Add one short page with four templates (bug, speed, feature, visible
       work), each with goal, measure, what must not change, and check. Judged on: L0 and skill bytes go down.
 - [ ] **O56-5 — measure (paid, only on the owner's word).** Dry run and cost estimate first. A small set of tasks, before
@@ -1712,7 +1713,7 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
       `.env.local` and `.env.production`, reading `~/.ssh`. Tried live in a throwaway repo: all refused, while
       `.env.example` and ordinary git still work. They stop the usual forms, not every workaround
       (`--force-with-lease` stays allowed). Not a repository file, so nothing ships to users. Sandbox: not switched on.
-- [ ] **O57-5 — one faster check command. Built 2026-12-22; only the prompt audit is left.**
+- [x] **O57-5 — one faster check command. Done 2026-12-22.**
       - **Command:** `./scripts/validate` runs all checks and the whole suite, one process per test file, at most four at a
         time (`agylite/diagnostics/suite.py`; alone: `python -m agylite.diagnostics.suite`). A second run on the same
         checkout waits for the first. CI and the upstream-updates workflow run the suite once, through this command.
@@ -1724,7 +1725,10 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         measures `claude-code`: 10,301 bytes. Eight entry-skill descriptions trimmed by 350 bytes → 9,951, ceiling
         unchanged at 10,000. Little room is left: the next description that grows fails the test.
       - **Launcher:** `validate` and `doctor` print which copy they check and warn when you stand in another checkout.
-      - **Left (owner types it):** `/doctor prompt-audit` for `CLAUDE.md` and the entry skills (shared with O56-4).
+      - **Prompt audit (owner ran it 2026-12-22):** `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text said the
+        hook always brings the skill or always a load command; all four now say what the hook really sends. The effort
+        line left `CLAUDE.md` (effort is a Claude Code setting). Open for the owner: finding 4 (when to push), 5 and 6
+        (paid runs), 9 (gstack scope) and 10 (CodeRabbit trigger).
 - [ ] **O57-6 — measure.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
       a budget test, so growth fails a test. Paid, only on the owner's word, together with O56-5: `design`, `security`
       and one engineering suite, before and after O57-3. Keep a smaller skill only if its score holds.
@@ -1809,3 +1813,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-2, O57-2b | Small visual edits lead with a ≈ 900-token polish skill; when no rule matches, the agent chooses from a list of at most 200 tokens or uses none. Unseen test prompts −17% skill text. Found: `bin/agylite validate` checks the installed engine; use `scripts/validate`. ▶ Next: O57-3. |
 | 2026-12-22 | O57-3 | Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO ship as a core (≈ 1,500–2,000 tokens in the hook) plus word-for-word section files (D-059). Small live check on Haiku and Sonnet: same planted bugs found, landing pages comparable. Two security phrasings now route. Reaches installed copies with the next release. ▶ Next: O57-4 (show the deny list to the owner first). |
 | 2026-12-22 | O57-4, O57-5 | Five block rules in the owner's personal Claude settings. `./scripts/validate` is the one check command: the suite went from 130 s to about 25 s (YAML parsed once per process, one process per test file, four at a time) and CI runs it once. The size test passes alone; its cause was a leaked `AGYLITE_HOME`. ▶ Next: `/doctor prompt-audit` (owner types it), then O57-6. |
+| 2026-12-22 | O57-5 done | Prompt audit applied: one wording for what the prompt hook sends in `CLAUDE.md`, `AGENTS.md`, the routing skill and the startup text; the effort line removed from `CLAUDE.md`. ▶ Next: O57-6. |
