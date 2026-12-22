@@ -578,3 +578,7 @@ scenarios:
   - {id: o57-2-toggle, request: "Add a dark mode toggle", stage: existing, expect: [design/frontend, engineering/implementation], forbid: [design/design-direction], browser: required}
   - {id: o57-2-spacing, request: "Improve the spacing in the table", stage: existing, expect: [design/frontend], browser: required}
   - {id: o57-2-navbar, request: "Make the navbar sticky", stage: existing, expect: [design/frontend], browser: required}
+
+  # ── O57-3: "vulnerabilities" (plural) and "pentest" are security work; they matched no rule before ──
+  - {id: o57-3-vulnerabilities, request: "Audit this codebase for vulnerabilities", stage: existing, expect: [engineering/security, testing/security]}
+  - {id: o57-3-pentest, request: "Run a pentest on the API", stage: existing, expect: [engineering/security]}

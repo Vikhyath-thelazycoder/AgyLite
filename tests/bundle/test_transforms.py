@@ -150,13 +150,15 @@ class TestTransformVersion(unittest.TestCase):
     """The bundle id hashes rules, pins, licenses and TRANSFORM_VERSION, not transform code: an edited transform with
     the same version reuses the old bundle and its old text (Phase 9: the gstack review rewrite did not reach the
     bundle). Editing a transform therefore needs a version bump; record the new sources hash here."""
-    SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41"}
+    SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
+               "12": "2a51c6fee81a2485"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib
         from agylite.bundle.transforms import TRANSFORM_VERSION
         h = hashlib.sha256()
-        for path in sorted((Path(ROOT_DIR) / "agylite" / "bundle" / "transforms").glob("*.py")):
+        folder = Path(ROOT_DIR) / "agylite" / "bundle" / "transforms"
+        for path in sorted(folder.glob("*.py")) + sorted((folder / "cores").glob("*.md")):
             h.update(path.name.encode())
             h.update(path.read_bytes())
         self.assertEqual(self.SOURCES.get(TRANSFORM_VERSION), h.hexdigest()[:16],

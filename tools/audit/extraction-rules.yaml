@@ -522,6 +522,7 @@ repos:
     rules:
       - {paths: ["LICENSE"], decision: COPY, capability: engineering/security, reason: LICENSE}
       - {paths: ["skills/security-audit/*.test.cjs"], decision: EXCLUDE, reason: UPSTREAM_DEV}
+      - {paths: ["skills/security-audit/SKILL.md"], decision: ADAPT, capability: engineering/security, reason: "Same text, cut into a core and section files (D-059)"}
       - {paths: ["skills/security-audit/**"], decision: COPY, capability: engineering/security, reason: "Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)"}
       - {paths: ["README.md"], decision: REFERENCE, reason: "Attribution and usage notes"}
 

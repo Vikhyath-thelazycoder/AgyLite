@@ -619,7 +619,7 @@ Still to do:
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
-        (Claude chooses the skill when the script is unsure, D-058) done 2026-12-22. ▶ NEXT: O57-3.
+        (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. ▶ NEXT: O57-4.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1687,11 +1687,25 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         replayed prompts goes down, also on prompts that were not used to tune the rules.
       - **Risk:** Claude may skip a skill it needed (C1-2 saw agents leave files unopened). O57-6 counts how often a
         listed skill is opened; if needed skills are skipped, narrow what counts as unsure.
-- [ ] **O57-3 — core plus references for the largest skills (owner approved 2026-12-22; it changes Plan B, whole skills).**
+- [x] **O57-3 — core plus references for the largest skills (owner approved 2026-12-22; it changes Plan B, whole skills). DONE 2026-12-22 (D-059).**
       Start with Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO. Each gets a core of at most 9,600
       characters that rides in the hook: the rules, the finish line and a list of when to read each section. The
       sections stay word for word in reference files, built by the bundle transform, so nothing is deleted. Security and
       release gates stay in the core. Judged on: every original section reachable, provenance checks green, then O57-6.
+      - **Built:** `agylite/bundle/transforms/split.py` and five hand-written cores in `transforms/cores/` (at most 8,000
+        characters). The sections joined in order equal the original text byte for byte. A core is tied to one upstream
+        file version: if upstream changes, the build stops until the core is reviewed.
+      - **Result (bytes ÷ 4):** the hook sends about 1,500–2,000 tokens for these skills; the files alone were about
+        4,200–9,700. Landing pages also name Elaya's file, which the agent reads as before.
+      - **Small live check (Haiku and Sonnet, one run each, old against new):** all four security reviews found all six
+        planted bugs; all four landing pages passed the Taste lint and look comparable. Cost: security $0.007 → $0.007
+        (Haiku) and $0.083 → $0.106 (Sonnet, longer answer); landing page $0.019 → $0.018 and $0.266 → $0.162. One run
+        each is not proof; O57-6 decides. Haiku opened the core a second time, so the hook now says not to; that line
+        was not run live again.
+      - **Also fixed:** "audit this codebase for vulnerabilities" and "pen test this app" matched no rule and now route to
+        security; the transform version test now covers the core files too.
+      - **Not in this step:** other large lead skills still sent as a file path (for example addy
+        `security-and-hardening`, agency `marketing-seo-specialist`, opendesign `form-validation`).
 - [ ] **O57-4 — hard rules in settings, not text.** This repository and the owner's user settings have no deny rules.
       Propose a short `permissions.deny` list for what cannot be undone (`git reset --hard`, `git clean`, reading
       `.env` and SSH keys) and show it to the owner before writing it. Sandbox: explain and offer, do not switch on.
@@ -1788,3 +1802,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O56-1, O57-1 | Host text, pastes, "don't do anything" and "explain …" no longer load a skill; five routing fixes; replayed skill text −51% on 39 local prompts. O57-3 approved by the owner. Reaches installed copies with the next release. ▶ Next: O57-2. |
 | 2026-12-22 | O57-2b (plan) | New step (D-058): the script sends the skill when the match is clear; when unsure it sends 3–5 candidates and Claude opens one or none. Security, release and browser checks stay with the script. ▶ Next: O57-2, then O57-2b. |
 | 2026-12-22 | O57-2, O57-2b | Small visual edits lead with a ≈ 900-token polish skill; when no rule matches, the agent chooses from a list of at most 200 tokens or uses none. Unseen test prompts −17% skill text. Found: `bin/agylite validate` checks the installed engine; use `scripts/validate`. ▶ Next: O57-3. |
+| 2026-12-22 | O57-3 | Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO ship as a core (≈ 1,500–2,000 tokens in the hook) plus word-for-word section files (D-059). Small live check on Haiku and Sonnet: same planted bugs found, landing pages comparable. Two security phrasings now route. Reaches installed copies with the next release. ▶ Next: O57-4 (show the deny list to the owner first). |

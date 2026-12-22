@@ -23,7 +23,7 @@ from .provenance import FIELDS, validate
 from .rules import BUNDLED, classify, compile_rules, evidence_dir, load_capabilities, load_rules, \
     load_yaml, read_inventory
 from .store import git_blob_sha1, sha256
-from .transforms import TRANSFORM_VERSION, Transformer
+from .transforms import TRANSFORM_VERSION, Transformer, split
 from .transforms.ponytail import GenerateError
 from .transforms.rewrites import RewriteDrift
 
@@ -212,31 +212,33 @@ def build(home: Path, staging: Path | None = None, *, rules_path: Path | None = 
             try:
                 dest_rel, out, file_notes = transformer.apply(repo, path, data, rule["decision"], rule.get("capability", ""),
                                                               rule=rule, pin=pins[repo])
+                pieces = split.apply(repo, path, data, dest_rel, out)   # a large skill: its core, then its sections
             except (RewriteDrift, GenerateError) as exc:
                 raise BuildError(str(exc)) from exc
-            # Plain single-link files (D-026): Unlazy refuses multi-link ledgers as tampering, so no hardlink dedup.
-            digest = sha256(out)
-            dest = f"files/{repo}/{dest_rel}"
-            target = work / dest
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(out)
             cap = rule["capability"]
             domain, subdomain = cap.split("/", 1)
-            records.append({
-                "repository": pins[repo]["repo"], "commit_sha": pins[repo]["head"], "tag": None,
-                "source_path": path, "destination_path": dest, "domain": domain, "subdomain": subdomain,
-                "capability": cap, "license": licenses[repo]["license"], "attribution": licenses[repo]["attribution"],
-                "integration_type": rule["decision"], "original_hash": sha, "bundled_hash": digest,
-                "dependencies": [], "runtime": caps[cap]["runtime_type"], "last_verified": created[:10],
-                "update_status": "pinned"})
-            index_files[dest] = {"sha256": digest, "bytes": len(out), "capability": cap, "repo": repo,
-                                 "source_path": path, "decision": rule["decision"], "transformed": out != data}
-            capabilities.setdefault(cap, []).append(dest)
-            hard += checks.hard_violations(repo, path, dest, out)
-            for kind, where in checks.soft_debts(dest, rule["decision"], out):
-                debts.setdefault(kind, []).append(where)
-            if file_notes:
-                notes[dest] = file_notes
+            for piece_rel, piece in pieces:
+                # Plain single-link files (D-026): Unlazy refuses multi-link ledgers as tampering, so no hardlink dedup.
+                digest = sha256(piece)
+                dest = f"files/{repo}/{piece_rel}"
+                target = work / dest
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(piece)
+                records.append({
+                    "repository": pins[repo]["repo"], "commit_sha": pins[repo]["head"], "tag": None,
+                    "source_path": path, "destination_path": dest, "domain": domain, "subdomain": subdomain,
+                    "capability": cap, "license": licenses[repo]["license"], "attribution": licenses[repo]["attribution"],
+                    "integration_type": rule["decision"], "original_hash": sha, "bundled_hash": digest,
+                    "dependencies": [], "runtime": caps[cap]["runtime_type"], "last_verified": created[:10],
+                    "update_status": "pinned"})
+                index_files[dest] = {"sha256": digest, "bytes": len(piece), "capability": cap, "repo": repo,
+                                     "source_path": path, "decision": rule["decision"], "transformed": piece != data}
+                capabilities.setdefault(cap, []).append(dest)
+                hard += checks.hard_violations(repo, path, dest, piece)
+                for kind, where in checks.soft_debts(dest, rule["decision"], piece):
+                    debts.setdefault(kind, []).append(where)
+                if file_notes:
+                    notes[dest] = file_notes
             if os.path.splitext(path)[1].lower() in TEXT_EXT and len(out) <= MAX_TRACE_BYTES:
                 outputs[path] = out.decode("utf-8", errors="ignore")
         gaps += trace_gaps(repo, decided, outputs.get, BUNDLED)

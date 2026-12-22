@@ -102,6 +102,25 @@ class TestPromptHook(unittest.TestCase):
         self.assertNotIn("[cached]", again)
         self.assertIn("read the whole skill alpha/hardening", again)
 
+    def test_a_core_rides_in_the_hook_and_names_the_partner_that_does_not_fit(self):
+        """O57-3 (D-059): a skill cut into a core arrives without frontmatter or file list; the hook says to open its
+        sections, and a rule-scoped partner (Taste + Elaya) too big to join it is one Read."""
+        from agylite.context import prompt_hook
+        from tests.context import fixtures
+        lead, also = "files/alpha/skills/hardening/SKILL.md", "files/beta/skills/test-security/SKILL.md"
+        part = lead[:-3] + "-rules.md"
+        caps = {**fixtures.CAPABILITIES, "engineering/security": [*fixtures.CAPABILITIES["engineering/security"], part]}
+        with mock.patch.dict(fixtures.FILES, {part: "## Rules\n"}), mock.patch.object(fixtures, "CAPABILITIES", caps), \
+                mock.patch.object(prompt_hook, "_scoped_pair", lambda pair, root=None: pair):
+            out = self.with_cap(9000, [(lead, also)])
+        self.assertIn("The core of the skill alpha/hardening follows", out)
+        self.assertIn("not its SKILL.md", out)   # live run: Haiku opened the core a second time
+        self.assertIn("(skill alpha/hardening, core)\n# hardening", out)
+        self.assertIn("## Cookies", out)
+        self.assertNotIn("Files of this skill", out)
+        self.assertRegex(out, r"Also read the whole skill beta/test-security before the first edit .*" + also)
+        self.assertLessEqual(len(out), 9000)
+
     def overlap(self, pairs, max_chars=20000):
         """The hook output with `skill_overlaps` replaced by `pairs`; fixture skills are ~6k chars each, so the pairing
         tests lift the cap."""

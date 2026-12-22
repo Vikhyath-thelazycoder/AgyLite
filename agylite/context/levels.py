@@ -12,7 +12,7 @@ from ..registry import loader as registry
 from ..routing.fallback_bm25 import BM25
 from .budget import Budget
 from .loader import ContextError, sections_from
-from .sections import est_tokens, nbytes, pick_sections, render
+from .sections import est_tokens, frontmatter, nbytes, pick_sections, render
 
 L2_KINDS = ("skill", "doc")
 L2_LISTING_RESERVE = 0.15
@@ -219,21 +219,31 @@ def skill_unit(loader, entry) -> dict:
     return {"folder": folder, "files": files}
 
 
+def is_core(loader, entry) -> bool:
+    """O57-3 (D-059): the bundle cut this skill into a core and `SKILL-<part>.md` files next to it."""
+    return entry["path"].endswith("/SKILL.md") and any(
+        e["path"].startswith(entry["path"][:-len(".md")] + "-") for e in skill_unit(loader, entry)["files"])
+
+
 def whole_skill(loader, entry, level="L2") -> tuple:
     """(text, sent tokens): one skill's SKILL.md in full — no section picking, no truncation (Plan B) — followed by
-    its folder and file list. A file already sent in this session becomes a `[cached]` marker."""
+    its folder and file list. A core (D-059) names its own files, so it comes without its frontmatter and the list. A
+    file already sent in this session becomes a `[cached]` marker."""
     unit = skill_unit(loader, entry)
+    core = is_core(loader, entry)
     bundle = loader.require_bundle()
-    head = f"### {entry['path']} — {entry.get('name', '')} (skill {skill_id(entry)}, whole)\n"
+    head = f"### {entry['path']} — {entry.get('name', '')} (skill {skill_id(entry)}, {'core' if core else 'whole'})\n"
     if loader.cached(entry["path"], sha256=entry["sha256"], sections=["all"]):
         loader.note_hit(entry["path"], level, ["all"])
         body = _cached_marker(entry["path"], ["all"])
     else:
         body = loader.read(loader.source(entry), display=entry["path"], level=level).rstrip() + "\n"
+        if core:
+            body = body[frontmatter(body)[1]:].lstrip()
         loader.record(entry["path"], level=level, sha256=entry["sha256"], sections=["all"], sent_bytes=nbytes(body))
     where = Path(entry["file"]).parent if entry.get("file") else bundle / unit["folder"]
     tail = f"Skill folder: {where} (this skill's relative paths resolve here)\n"
-    if unit["files"]:
+    if unit["files"] and not core:
         tail += ("Files of this skill (read when the skill says so, e.g. `agylite context --file <path>`): "
                  + ", ".join(f"{e['path']} (~{e['tokens']})" for e in unit["files"][:40])
                  + (" …" if len(unit["files"]) > 40 else "") + "\n")

@@ -26,6 +26,10 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - When no routing rule matches (D-058), the prompt hook no longer guesses: work gets a list of at most 200 tokens and the
   agent opens the skill that fits or none; questions and chat get nothing. Security, release and browser checks are
   never left to choice.
+- Five large skills (landing pages and redesigns, shipping, security audit, architecture diagrams, SEO audit) arrive as a
+  core of about 1,500–2,000 tokens instead of a file of up to about 9,700 (D-059). The full original text stays next
+  to it in section files the agent opens when needed.
+- "Audit this codebase for vulnerabilities" and "pen test this app" now route to security.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
   are picked by register row.
 

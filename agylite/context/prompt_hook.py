@@ -195,7 +195,12 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
             out.append(f"The whole skills {pair['lead']} and {pair['other']} follow (one job, two upstreams); follow "
                        f"both before the first edit, and where they disagree follow {pair['lead']}.")
         elif inline:
-            out.append(f"The whole skill {skills[0]} follows; follow it before the first edit.")
+            out.append(f"The core of the skill {skills[0]} follows; follow it before the first edit, and open the section "
+                       "files it names when you reach them (not its SKILL.md: that is the text below)." if inline["core"] else
+                       f"The whole skill {skills[0]} follows; follow it before the first edit.")
+            if both:   # Step 4: the lead's partner (another job) does not fit, so it is one Read
+                out.append(f"Also read the whole skill {both['partner']} before the first edit and follow both; where they "
+                           f"disagree follow {both['lead']}: {both['source']}")
         elif lead and both:   # Step 4: the lead is too big to ride along; its partner is named next to it
             first, second = (lead["path"], both["source"]) if both["lead"] == skills[0] else (both["source"], lead["path"])
             out.append(f"Before the first edit, read the whole skills {both['lead']} and {both['other']} (one task, two "
@@ -227,11 +232,10 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     if pair and size(head(lead, pair), [lead["text"], pair["text"]]) > cap:
         loader.forget(pair["path"])
         pair = None
-    inline = lead if lead and size(head(lead, None), [lead["text"]]) <= cap else None
-    both = None
+    both = None if pair else _scoped_pair(lead_pair, root)
+    inline = lead if lead and size(head(lead, None, both), [lead["text"]]) <= cap else None
     if lead and not inline:
         loader.forget(lead["key"])
-        both = _scoped_pair(lead_pair, root)
     lines = head(inline, pair, both)
     texts = ([] if not inline else [inline["text"], pair["text"]] if pair else [inline["text"]])
     if pair and pair["lead"] != skills[0]:
@@ -341,7 +345,7 @@ def _inline_skill(loader, sid: str):
         entry = levels.find_skill(loader, sid)
         if entry is None:
             return None
-        return {"key": entry["path"], "path": str(loader.source(entry)),
+        return {"key": entry["path"], "path": str(loader.source(entry)), "core": levels.is_core(loader, entry),
                 "text": levels.whole_skill(loader, entry, level="L2")[0]}
     except Exception:   # no bundle or an unreadable file: fall back to the load command
         return None

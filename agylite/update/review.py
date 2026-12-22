@@ -401,6 +401,7 @@ def review(home: Path, *, repos=None, only_due=False, tracks=None, to: str | Non
         from ..context.levels import source_priorities
         priorities = source_priorities()
     from ..bundle.transforms.rewrites import REWRITES
+    from ..bundle.transforms.split import SPLITS
     cur_bundle = (home / "bundles" / "current").resolve() if (home / "bundles" / "current").exists() else None
     bundle_index = _bundle_caps(cur_bundle)
     bm25 = _cards_bm25()
@@ -437,7 +438,7 @@ def review(home: Path, *, repos=None, only_due=False, tracks=None, to: str | Non
             continue
         log(f"reviewing {name} {base[:7]} → {target[:7]} …")
         try:
-            r = _review_one(home, name, pins, base, target, pol, rules_doc["repos"][name], priorities, REWRITES,
+            r = _review_one(home, name, pins, base, target, pol, rules_doc["repos"][name], priorities, {*REWRITES, *SPLITS},
                             licenses.get(name, {}), bundle_index, bm25, out, staging=staging, evidence=evidence,
                             rules_path=rules_path, licenses_path=licenses_path, check_registry=check_registry, log=log)
         except (UpdateError, subprocess.SubprocessError, OSError) as exc:
@@ -553,15 +554,20 @@ def _is_ancestor(home, upstream, older, newer) -> bool:
 
 
 def _rewrite_drift(mp, repo, target, paths) -> dict:
-    """{path: the RewriteDrift message} for REWRITES entries that no longer match the new upstream text."""
-    from ..bundle.transforms.rewrites import RewriteDrift, apply
+    """{path: the RewriteDrift message} for REWRITES entries that no longer match the new upstream text, and
+    for split skills (D-059) whose core was written from another version of the file."""
+    from ..bundle.transforms.rewrites import RewriteDrift, applies, apply
+    from ..bundle.transforms.split import SPLITS, check_source
     bad = {}
     for p in paths:
         text = show(mp, target, p)
         if text is None:
             continue
         try:
-            apply(repo, p, text)
+            if applies(repo, p):
+                apply(repo, p, text)
+            if (repo, p) in SPLITS:
+                check_source(repo, p, text.encode("utf-8"))
         except RewriteDrift as exc:
             bad[p] = str(exc)
     return bad
@@ -790,7 +796,7 @@ def render(report: dict) -> str:
             if r.get("patch"):
                 L.append(f"Patch: `{r['repo']}-proposed-rules.patch` in this folder")
         if r.get("rewrite_drift"):
-            L += ["", "Rewrite drift (update the REWRITES entry in agylite/bundle/transforms/rewrites.py, compare the "
+            L += ["", "Rewrite drift (update the REWRITES entry in agylite/bundle/transforms/rewrites.py or the core named by split.py, compare the "
                       "region in the upstream file):"]
             L += [f"- `{p}`: {msg}" for p, msg in sorted(dict(r["rewrite_drift"]).items())]
         if r.get("verdict") not in ("HOLD", "NEEDS_RULES"):

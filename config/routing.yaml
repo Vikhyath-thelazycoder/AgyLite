@@ -15,7 +15,7 @@ version: 2
 # `default_by_domain` applies when no keyword matches (by the top-scoring domain).
 change_types:
   order:
-    - {type: SECURITY_CHANGE, keywords: [security, secure, vulnerability, auth, authentication, authorization, csrf, xss, injection, secret, owasp, harden, hardening, permission]}
+    - {type: SECURITY_CHANGE, keywords: [security, secure, vulnerability, vulnerabilities, pentest, pen test, auth, authentication, authorization, csrf, xss, injection, secret, owasp, harden, hardening, permission]}
     # MP5 §1.5 / §2.4: research before SEO, YouTube before SEO and media. YouTube keeps only unambiguous words: bare
     # `channel`, `thumbnail`, `retention` and `subscribers` (MP5's list) also name app features (a notifications
     # channel, image thumbnails, data retention, newsletter subscribers), so they count only in YouTube phrases.
@@ -252,7 +252,7 @@ rules:
   # ── Security (scenario C, spec §14 "Improve checkout security") ───────────────────────────────────────────────
   - id: security-change
     description: Security fixes and hardening
-    any: [security, secure, vulnerability, vulnerable, harden, hardening, csrf, xss, sql injection, injection, owasp, webhook verification, signature verification, auth bypass]
+    any: [security, secure, vulnerability, vulnerabilities, vulnerable, pentest, pen test, penetration test, harden, hardening, csrf, xss, sql injection, injection, owasp, webhook verification, signature verification, auth bypass]
     select: [engineering/security, codebase/impact-analysis, testing/security]
     suppress: [design, media, seo, testing/local-verification]
     weight: 4

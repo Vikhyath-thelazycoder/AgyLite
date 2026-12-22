@@ -1,0 +1,87 @@
+# tasteskill v2 (core)
+
+This core is enough to start. The full text of every step is in the section files at the end: open one when you reach
+that step. Taking ornaments away is half the job; the other half is substance: large type, whole fields of colour, real
+pictures of this subject's world, and full content in every section.
+
+**Which work is this?**
+- **A page** (landing, marketing, portfolio, product, event) follows the run below.
+- **An app screen** (dashboard, admin, settings, inbox, editor) does not: read `references/app-screens.md` whole and
+  follow its own run, draw (`--app`), rules and `inspect --app`.
+- **One component or section:** skip the draw, match the design around it, apply the house rules, inspect the result.
+- **Redesign, restyle, review, or an existing brand:** read `SKILL-special-cases.md` first. A review stops at findings.
+  Keep the stack, routes, forms, data and content.
+
+Run commands from the project's root. The scripts need Node 22+ and Chrome.
+
+## The run
+
+1. **Read the brief and the project.** Find what is real: audience, the one action, stack, brand, and which pictures
+   exist. List 8–12 things that belong to this client and to no competitor (name, street, numbers, limits, materials,
+   rituals). If the brief is vague, state your reading in one line; ask only when a missing fact blocks the work.
+2. **Argue.** One claim with its proof per section. Delete a section that has no claim.
+3. **Draw the direction, do not invent it.** `agylite design taste draw --list sectors` and `--list roles` give the values:
+   ```bash
+   agylite design taste draw --sector <sector> --brief "<one line>" --sections <roles in order> \
+     [--tone <tone>] [--have <assets that exist>] [--keep palette,type] --options 3
+   agylite design taste draw <same arguments, without --options> --direction <chosen id>
+   ```
+   Choose the one that can carry something only this client has, and adopt its sheet. Redraw a slot (`--redraw <slot>`)
+   only for a reason you can state. An existing brand: `--keep palette,type`.
+4. **Find the idea.** "On this page, [something of the subject] becomes [the device the direction calls for]." If the
+   nearest competitor fits the sentence, it is not an idea yet. Add one live thing the visitor can do: real content,
+   works with a thumb, plain fallback without script.
+5. **Write all the words first.** One supporting sentence under the headline, one primary action as a real button on the
+   first screen. The first screen says what this is (event: when and where; product: what it costs or does). Every
+   section carries its full information. Sample details are listed in the report. Never invent customers, quotes,
+   reviews, press, logos or statistics.
+6. **Build it still, without motion.** Tokens, then the hero at desktop and phone width, then each section from its
+   blueprint, with the idea in every one. At least four real pictures, usually 6–12: the project's own, generated,
+   or found with `agylite design taste assets "<query>"` (credit them; never present one as the client's own). SVG
+   drawings do not count. Then the live thing, dealt scroll scenes, links, focus, alt text and a real phone layout.
+7. **Gate.** Fix every FAIL; defend each WARN in one sentence or fix it. Never hide things from the inspector.
+   ```bash
+   agylite design taste lint <source files or folder>
+   agylite design taste inspect <url or path/to/index.html>
+   agylite design taste scenes <url or path>     # only with scroll scenes
+   ```
+8. **Look.** Open every screenshot it lists, critique with `references/critique.md`, fix the top three problems, inspect
+   again. Three rounds at most.
+9. **Move.** One signature move, a staggered entrance for the parts of every section, feedback on every control, one
+   moving picture. Transform and opacity only, with a `prefers-reduced-motion` fallback; content never stays hidden if
+   the script fails. The inspector fails a page with under eight moving elements. Inspect again.
+10. **Report** the direction and redraws, the idea, the live thing, the last critique scores, what still falls short,
+    picture credits and sample content to replace. Do not claim a check you did not run.
+
+## House rules (the inspector measures them)
+
+- Headlines two lines or fewer at every width: cut words, then widen, size last. A longer statement is a `<p>` or
+  `<blockquote>` of 36px or less.
+- One `h1` on the first screen that says what this is; a heading on every section.
+- Equal outer margins; no section huddled on one side; no blank stretch over half a screen; sections 120–240px apart on
+  desktop; neighbouring sections never share a layout.
+- One ground, one ink, one accent: the dealt palette. Never cream with terracotta or rust, never violet or indigo. Text
+  in full ink, 16–20px, 45–75 characters a line.
+- Two typefaces at most, five sizes at most, left-aligned.
+- None of these: labels or pills above headings; monospace outside code; 01/02/03 numbering; hairlines or outlined
+  boxes; gradients (except a neutral scrim under text on a photo); shadows on things at rest; glows; glass; tiny
+  uppercase labels; icon-topped cards or rows of identical cards; emoji; blobs; fake dashboards; a styled accent word.
+  Real code, tables, form fields and interface fragments marked `data-ui` keep their own conventions.
+- Fill the space with scale, content, a picture of this subject or flat colour, never with another ornament.
+- Nothing on top of a headline. Buttons flat, square or fully round. Never fake a payment form.
+
+## Finish line
+
+`agylite design taste inspect` shows 0 FAIL at 1440, 768 and 390 on the final version; every screenshot was opened after the
+last change; a stranger can say in five seconds what this is and what to do; the last critique is written down;
+`agylite verify` passes. If Chrome, Node 22 or the network is missing, do what is left and say so in the report.
+
+## Sections (same folder; open one when you reach it)
+
+- `SKILL-overview.md`: why the method works; a page or an app screen; a product page that shows its app.
+- `SKILL-decide.md`: steps 1–5 in full. Read before the draw on a new page.
+- `SKILL-build.md`: step 6 in full: picture sources, scenes, fullness, the frame. Read before building a new page.
+- `SKILL-finish.md`: steps 7–10 in full. Read when the gate or a critique round gives you trouble.
+- `SKILL-rules.md`: every house rule with what to do instead, and the laws of type, space, colour, imagery, components.
+- `SKILL-special-cases.md`: brand, redesign, restyle, review, component, no backend, no Chrome, no network; and the list
+  of all reference files, scripts and assets.

@@ -26,4 +26,4 @@ version = {file = "VERSION"}
 include = ["agylite*"]
 
 [tool.setuptools.package-data]
-agylite = ["dashboard/static/*", "dashboard/demo_events.json"]
+agylite = ["dashboard/static/*", "dashboard/demo_events.json", "bundle/transforms/cores/*.md"]
