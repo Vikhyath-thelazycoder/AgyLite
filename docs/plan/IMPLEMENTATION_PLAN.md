@@ -1752,6 +1752,16 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         `tests/context/test_skill_text.py` builds this checkout's bundle and fails when a scenario passes its ceiling. It
         needs `.staging/upstream`, so it runs locally and in the upstream-updates workflow; normal CI skips it.
       - **Paid part must also count** whether agents open the section files a core names (see Risk).
+      - **Dry run 2026-12-22 (free, nothing started):** every task prompt went through release 2.2.1 and this checkout.
+        Only tasks whose skill text changed are worth paying for: `design` 5, 8, 10 (9,800 → 1,870 tokens), `security`
+        `api-review` (5,772 → 1,926), `eng-ecc` `codebase-onboarding`, `backend-patterns`, `ai-regression-testing`,
+        `verification-loop`. `eng-pocock`, `eng-addy` and `security` `webhook` load the same text before and after, so
+        `eng-ecc` is the engineering suite. Agylite arm only, old against new, 3 runs: 48 sessions (design 18, security
+        6, eng-ecc 24), Sonnet 5.5 agent, Opus 5.5 judge. Estimate about $28 ($22–40), about 4 hours, most of it design.
+        `eng-ecc` has never been run, so its share is a guess from the other engineering suites. The harness does not
+        record judge cost. Needs the owner's `CLAUDE_CODE_OAUTH_TOKEN`, and one design judge over old and new pages.
+      - **Found (open, fix before the paid run):** "Verify this branch is ready for a PR." now gets nothing from the
+        hook (`unsure.work` is false for "verify"); 2.2.1 sent a review skill. "Check that this branch…" does get the menu.
 
 **Targets, not results:** ordinary prompts at most 2,500 tokens of skill text; new page design at most 5,000; questions 0.
 
