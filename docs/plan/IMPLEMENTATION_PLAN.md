@@ -616,6 +616,9 @@ Still to do:
   - [ ] **O56 — Opus 5.6 working rules (owner 2026-12-22, D-056). ▶ NEXT, before the Hallmark audit.** Goal: the same
         quality with less time and fewer tokens. Steps O56-0 to O56-5 in "Opus 5.6 (O56) — detailed" below.
         **O56-0 done 2026-12-22** (the rules are in `CLAUDE.md`).
+  - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
+        about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
+        O57-6 in "Context diet (O57) — detailed" below. **O57-0 done 2026-12-22** (audit). O57-3 needs the owner's yes.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1602,6 +1605,78 @@ Every step ends with the free checks green, each run once.
 **Left out:** mouse control and animation tips (not this project's work) and the API settings (they apply only to a
 harness that calls the API itself).
 
+## Context diet (O57) — detailed (owner 2026-12-22, D-057)
+
+**Source:** <https://claude.dev/blog/rethinking-claude-code-best-practices/> (Lydia Hallie, 2026-12-16). Useful here: remove
+instructions the model does not need, give the reason for each rule kept, enforce hard rules with settings instead of
+text, and give Claude one check command. The article has **no token figures and almost nothing on skill loading**; the
+numbers below are Agylite's own. About half of the page was read word for word and the rest as a summary, so check
+exact settings syntax against the official docs before using it.
+
+**Where it sits:** O56-1 first (it stops questions and pastes from loading a skill), then O57, then O56-2 onwards.
+
+### O57-0 — Audit · DONE 2026-12-22
+Tokens are estimates (bytes ÷ 4), on bundle ff771c6004f8.
+
+| What loads | Today | Verdict |
+|---|---|---|
+| Session start (L0) | ≈ 970 | fine |
+| Entry skills in the skill list | 1 of 14 listed, 262 characters | fine |
+| 12 agent descriptions | ≈ 540 | fine |
+| Hook text per routed prompt (463 events) | median 1,711, mean 2,859 | fine; the events span older versions |
+| Lead skill the agent is told to read as a file | ≈ 2,400–10,300 | **the main cost** |
+| Lead skills over 9,600 bytes (too big for the hook) | 21 of 58 | **the main cost** |
+
+| Prompt | Skill text | Problem |
+|---|---|---|
+| "add a dark mode toggle to the settings page" | ≈ 10,300 (Taste) | whole design system for one toggle |
+| "design a landing page for my candle shop" | ≈ 12,000 (Taste + Elaya) | right skills, very large |
+| "do a security review of the auth code" | ≈ 5,900 (Cloudflare) | right skill, large |
+| "refactor the payment module" | ≈ 3,400 (ECC backend patterns) | wrong job |
+| "explain how the router works" | ≈ 2,150 (ECC click-path audit) | a question; needs no skill |
+| "go through this blog … what can we change in this website" | ≈ 10,300 (Taste) on the live prompt | wrong job |
+
+Taste led 19 of the 89 routed prompts recorded in this repository, which has little design work.
+
+### Steps
+- [x] **O57-0b — `CLAUDE.md` conflict fixed 2026-12-22.** It told the agent to run `agylite route` and `agylite context`,
+      while the session start says not to, because the hook has already done it.
+- [ ] **O57-1 — stop wrong loads (free, no quality trade-off; do this first).** Fix the misroutes in the table. "Website",
+      "page" or "settings" alone must not select the design lead; it needs a design request. Add a "read and explain"
+      class with no skill. Judged on: a scenario for every row above and for the real misroutes in this repository's
+      events; existing scenarios stay green.
+- [ ] **O57-2 — small design work gets a small skill (free).** A toggle, one component or a style fix uses a lighter skill
+      already in the bundle; Taste stays for new pages and redesigns. Judged on: "add a dark mode toggle" at most 2,500
+      tokens, landing page route unchanged.
+- [ ] **O57-3 — core plus references for the largest skills (needs the owner's yes: it changes Plan B, whole skills).**
+      Start with Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO. Each gets a core of at most 9,600
+      characters that rides in the hook: the rules, the finish line and a list of when to read each section. The
+      sections stay word for word in reference files, built by the bundle transform, so nothing is deleted. Security and
+      release gates stay in the core. Judged on: every original section reachable, provenance checks green, then O57-6.
+- [ ] **O57-4 — hard rules in settings, not text.** This repository and the owner's user settings have no deny rules.
+      Propose a short `permissions.deny` list for what cannot be undone (`git reset --hard`, `git clean`, reading
+      `.env` and SSH keys) and show it to the owner before writing it. Sandbox: explain and offer, do not switch on.
+- [ ] **O57-5 — one faster check command.** The suite took 130 s on 2026-12-22, and `scripts/validate` runs it again. Run
+      independent test groups in parallel, once, from one command also used by CI. Judged on: the same tests, under
+      60 s, same result three times in a row. **Fix first:** `tests/unit/test_p25.py`
+      `test_compare_reports_routing_and_lower_new_baseline` fails when run alone (11,403 bytes against the 10,000
+      ceiling; the pushed commit before O57 measures 11,371) and passes only inside the full suite, so another test
+      hides it (cause not found yet). Find the cause, then bring the size under the ceiling or ask the owner to change
+      it. Six test processes next to `validate` overloaded the machine on 2026-12-22 (load about 40), so cap the
+      workers and never run the suite twice at once. Then trim `CLAUDE.md` and entry skills with `/doctor prompt-audit` (shared
+      with O56-4, done once).
+- [ ] **O57-6 — measure.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
+      a budget test, so growth fails a test. Paid, only on the owner's word, together with O56-5: `design`, `security`
+      and one engineering suite, before and after O57-3. Keep a smaller skill only if its score holds.
+
+**Targets, not results:** ordinary prompts at most 2,500 tokens of skill text; new page design at most 5,000; questions 0.
+
+**Left out:** cloud sessions, coordinator threads and Claude Ship (beta or billed, not needed here); a Stop hook that runs
+tests on every stop (it adds time to every reply, and `agylite verify` already covers this).
+
+**Risk:** in the Phase 9 paid run, agents often did not open files they were pointed to (C1-2). So the core must be
+enough to do the job by itself, and O57-6 must count whether the references were opened.
+
 ## Change history
 
 | Date | Phase | Change |
@@ -1668,3 +1743,4 @@ harness that calls the API itself).
 | 2026-12-02 | PP4 | Capability `engineering/production-readiness` (guide + 49 rule pages in `references/`), routing (`production-readiness`, `new-product-production`; 15 scenarios), hook product line, `agylite production status` launch gate, gate step in `agylite-production`, release and security-test finish lines; risk-acceptance lines now survive `--refresh`. ▶ Next: PP6. |
 | 2026-12-02 | PP6 | Close: `docs/architecture/PRODUCTION_PROFILES.md` + architecture link, README and TRY_AGYLITE paragraphs, CHANGELOG "Unreleased"; scratch bundle still ff771c6004f8 (0 errors); all free checks green; no paid run. ▶ Next: Hallmark audit, then G2. |
 | 2026-12-22 | O56 (plan) | Opus 5.6 phase added from the owner's guide (D-056): rules live in `CLAUDE.md` (O56-0 done); O56-1 to O56-5 planned before the Hallmark audit. ▶ Next: O56-1. |
+| 2026-12-22 | O57 (plan) | Context diet phase added (D-057): audit done (O57-0), `CLAUDE.md` route conflict fixed; main cost is large lead skills (up to ≈ 10,300 tokens) and misroutes. O57-3 waits for the owner. ▶ Next: O56-1, then O57-1. |

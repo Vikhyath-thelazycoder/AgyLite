@@ -2,8 +2,8 @@
 
 This repository is Agylite, a local engineering OS for coding agents (one CLI, one curated bundle, no MCP).
 
-- Start from `agylite route "<request>"` and load only the routed capabilities with
-  `agylite context --request "<request>" <ids>` (or `agylite context --route "<request>"`).
+- The prompt hook already sends the route and its skill; do not run `agylite route` or `agylite context` again, because
+  that loads the same text twice. If the routed skill clearly does not fit the request, say so and skip it.
 - Follow the route's lifecycle; verify with `agylite verify` and record evidence. UI work also needs
   `agylite verify --browser`; a screenshot alone is never evidence.
 - Do not suggest or enable MCP servers.
