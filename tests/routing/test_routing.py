@@ -15,6 +15,7 @@ from agylite.routing import ProjectFacts, Router, RoutingError, capability_ids  
 from agylite.routing.classify import CHANGE_TYPES, classify_change, normalize  # noqa: E402
 from agylite.routing.fallback_bm25 import BM25  # noqa: E402
 from agylite.routing.rules import validate_routing  # noqa: E402
+from agylite.routing.select import Candidate  # noqa: E402
 
 
 class TestRoutingConfig(unittest.TestCase):
@@ -54,7 +55,9 @@ class TestLeadSkill(unittest.TestCase):
 
     def test_lead_is_the_job(self):
         for request, lead in {
-            "Add a dark mode toggle to the settings page": "engineering/implementation",
+            "Add a dark mode toggle to the settings page": "design/frontend",
+            "Fix the button colour on the homepage": "design/frontend",
+            "Migrate the user settings page from class components to hooks": "engineering/frontend",
             "Refactor the payment module": "engineering/implementation",
             "Design a landing page for my candle shop": "design/design-direction",
             "Redesign the settings page": "design/design-direction",
@@ -62,6 +65,27 @@ class TestLeadSkill(unittest.TestCase):
             "Review the auth code, don't change anything": "engineering/security",
         }.items():
             self.assertEqual(self.lead(request), lead, request)
+
+    def test_the_small_ui_rule_leaves_behaviour_data_and_pages_alone(self):
+        """O57-2: the polish skill is for how one existing part looks, nothing else."""
+        for request in ("The save button doesn't work when the form has an error, fix it",
+                        "Move the email header parsing to a background job and list the failed rows",
+                        "Build a pricing page with rounded cards", "Redesign the sidebar with darker colours",
+                        "Add a border to the table in the PDF export", "Add a modal to confirm delete"):
+            self.assertNotIn("ui-small-edit", Router().route(request, project=ProjectFacts(stage="existing"))["rules"], request)
+
+    def test_unsure_only_without_a_rule_and_never_for_protected_work(self):
+        """O57-2b (D-058): a matched rule or a hint at security, release or browser work stays with the script."""
+        def unsure(request):
+            return Router().route(request, project=ProjectFacts(stage="existing"))["unsure"]
+        self.assertEqual(unsure("Can we make the notifications less annoying"), {"work": True, "hints": []})
+        self.assertFalse(unsure("use the Sonnet model for the runs")["work"])
+        for request in ("Fix the login bug", "Do a security review of the auth code", "Add a tooltip to the save button"):
+            self.assertIsNone(unsure(request), request)
+        router = Router()
+        for cid in router.cfg["unsure"]["protected"]:
+            self.assertIsNone(router._unsure("make it", [Candidate(cid, 1)], "tags", None), cid)
+            self.assertIsNotNone(router._unsure("make it", [Candidate(cid, 0)], "bm25", None), cid)   # a BM25 guess only
 
     def test_like_next_to_a_link_is_not_inspiration(self):
         route = Router().route("https://example.com/blog/post go through this blog and make a plan, like how you did with "

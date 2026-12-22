@@ -21,6 +21,11 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   (browser or IDE instructions) is ignored and the user's own words decide over pasted text. A small edit inside an
   existing page no longer loads the full design skill but keeps its browser check; "refactor the payment module" leads
   with implementation; "like" next to a link is no longer read as design inspiration.
+- Small visual edits (colour, spacing, font, a toggle, a tooltip) load a short polish skill of about 900 tokens instead
+  of the full design skill or none; new pages and redesigns are unchanged.
+- When no routing rule matches (D-058), the prompt hook no longer guesses: work gets a list of at most 200 tokens and the
+  agent opens the skill that fits or none; questions and chat get nothing. Security, release and browser checks are
+  never left to choice.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
   are picked by register row.
 

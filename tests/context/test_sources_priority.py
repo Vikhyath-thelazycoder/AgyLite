@@ -54,6 +54,7 @@ class TestValidation(unittest.TestCase):
         from agylite.routing.rules import load_routing
         files = {p: {} for pair in skill_overlaps() for p in pair}
         files.update({r["skill"]: {} for r in load_routing()["rules"] if r.get("skill")})
+        files.update({m["skill"]: {} for m in load_routing()["unsure"]["menu"]})
         (self.bundle / "index.json").write_text(json.dumps({"files": files}), encoding="utf-8")
         self.assertEqual(skill_path_problems(self.bundle), [])
 

@@ -89,6 +89,10 @@ def validate_routing(cfg, cards, hierarchy):
             p.append(f"roles: {r.get('match')} → unknown hierarchy role {r.get('role')!r}")
     if not any(r.get("match") == "*" for r in cfg.get("roles") or []):
         p.append("roles: needs a final catch-all `*` entry")
+    unsure = cfg.get("unsure") or {}
+    p += [f"unsure.protected: unknown capability {c}" for c in unsure.get("protected") or [] if c not in cards]
+    p += [f"unsure.menu: {m} needs `for` and a bundle path files/…/SKILL.md" for m in unsure.get("menu") or []
+          if not m.get("for") or not re.fullmatch(r"files/.+/SKILL\.md", str(m.get("skill")))]
     seen = set()
     for rule in cfg.get("rules") or []:
         rid = rule.get("id")

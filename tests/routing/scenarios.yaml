@@ -573,3 +573,8 @@ scenarios:
      stage: existing, expect: [engineering/security], forbid: [design/]}
   - {id: o57-look-like-a-link-stays-design, request: "Make our dashboard look like https://stripe.com", stage: existing,
      expect: [design/inspiration-extract, design/design-direction]}
+
+  # ── O57-2 (D-057): a change to how one existing part looks leads with a small skill; pages, behaviour and data do not ──
+  - {id: o57-2-toggle, request: "Add a dark mode toggle", stage: existing, expect: [design/frontend, engineering/implementation], forbid: [design/design-direction], browser: required}
+  - {id: o57-2-spacing, request: "Improve the spacing in the table", stage: existing, expect: [design/frontend], browser: required}
+  - {id: o57-2-navbar, request: "Make the navbar sticky", stage: existing, expect: [design/frontend], browser: required}

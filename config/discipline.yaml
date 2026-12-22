@@ -33,6 +33,8 @@ prompt_hook_conversation:
   # Nothing is injected for these, whatever else the prompt mentions. Only "do": "review it, don't change anything" is a job.
   answer_only:
     - "\\b(?:do not|don't|dont)\\s+(?:just\\s+)?do\\s+anything(?!\\s+(?:else|other|in|to|on|outside|except|that|until|unless|before))"
+    # O57-2b: "Just say me, okay? Don't do it, just say me" loaded a 700-token skill.
+    - "\\b(?:do not|don't|dont)\\s+do\\s+(?:it|this|that)\\b[^a-z]*(?:just\\s+)?(?:say|tell|answer|explain)\\b"
   # Read and explain: a question however it is phrased, unless it also asks for work (`explain_and_do`) or a rule for
   # one of `explain_routes` matches (a video summary, a diagram, a tour of the codebase).
   explain_patterns:

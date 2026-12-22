@@ -247,6 +247,34 @@ class TestPromptHook(unittest.TestCase):
                        "Explain this YouTube video https://youtu.be/xyz", "Explain the login flow with a sequence diagram"):
             self.assertTrue(self.hook({"prompt": prompt})[1].startswith("Agylite route: "), prompt)
 
+    def test_unsure_work_gets_a_short_list_and_the_rest_nothing(self):
+        """O57-2b (D-058): no rule matched → the agent chooses from at most 200 tokens, never a guessed skill; questions,
+        chat and instructions about the run get nothing; a typo gets the small-change lines."""
+        from tests.context.fixtures import make_bundle
+        make_bundle(self.home)
+        menu = [{"for": "add or change behaviour", "skill": "files/x/skills/a/SKILL.md"},
+                {"for": "not in this bundle", "skill": "files/x/skills/none/SKILL.md"}]
+        entry = {"path": menu[0]["skill"], "name": "a", "kind": "skill"}
+        with mock.patch("agylite.context.loader.ContextLoader.bundle_entry",
+                        lambda _self, path: entry if path == entry["path"] else None):
+            from agylite.routing.rules import load_routing
+            cfg = load_routing()
+            cfg["unsure"]["menu"] = menu
+            with mock.patch("agylite.routing.router.load_routing", return_value=cfg):
+                for prompt in ("Can we make the notifications less annoying", "We need a new 404 page that matches the site",
+                               "the modal doesn't close when I click outside it"):
+                    out = self.hook({"prompt": prompt})[1]
+                    self.assertTrue(out.startswith("Agylite route: no clear match, so you choose."), out)
+                    self.assertIn("- add or change behaviour: x/skills/a/SKILL.md", out)
+                    self.assertNotIn("not in this bundle", out)
+                    self.assertIn("agylite verify --browser", out)
+                    self.assertLessEqual(len(out.encode()) // 4, 200)
+                for prompt in ("use the Sonnet model for the runs", "Looks good to me, nice work on the tests.",
+                               "Why is the skill picked by names only? Just say me, okay? Don't do it, just say me.",
+                               "start O57-2 then O57-2b And if any tests are there, use Sonnet or Haiku models"):
+                    self.assertEqual(self.hook({"prompt": prompt}), (0, ""), prompt)
+        self.assertIn("(small change)", self.hook({"prompt": "fix the typo on the settings page"})[1])
+
     def test_the_users_own_words_decide_not_the_paste_or_host_text(self):
         """O56-1: text the host adds never routes; a paste routes only when the user's words name no job."""
         paste = '<pasted_content id="a1">\nHarden authentication, rotate secrets, write security tests\n</pasted_content id="a1">'

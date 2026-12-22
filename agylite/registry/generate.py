@@ -281,6 +281,7 @@ def route_excluded_problems(cards, root=None):
     named = [(f"{cid}: sources_priority", g) for cid, card in cards.items() for g in card.get("sources_priority") or []]
     named += [("skill_overlaps", p) for pair in skill_overlaps(root) for p in pair]
     named += [(f"rule {r['id']} skill", r["skill"]) for r in load_routing(root).get("rules") or [] if r.get("skill")]
+    named += [("unsure.menu", m["skill"]) for m in (load_routing(root).get("unsure") or {}).get("menu") or []]
     return [f"{where}: {path} is route_excluded (config/priorities.yaml)" for where, path in named
             if any(fnmatch.fnmatchcase(x, path) for x in excluded)]
 
@@ -293,4 +294,5 @@ def skill_path_problems(bundle_dir: Path, root=None):
     files = json.loads((bundle_dir / "index.json").read_text(encoding="utf-8")).get("files") or {}
     named = [("skill_overlaps", p) for pair in skill_overlaps(root) for p in pair]
     named += [(f"rule {r['id']} skill", r["skill"]) for r in load_routing(root).get("rules") or [] if r.get("skill")]
+    named += [("unsure.menu", m["skill"]) for m in (load_routing(root).get("unsure") or {}).get("menu") or []]
     return [f"{where}: {path} is not in bundle {bundle_dir.name}" for where, path in named if path not in files]

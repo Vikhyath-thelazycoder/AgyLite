@@ -3,6 +3,7 @@
 Pipeline: normalize → rule/path match → intent-tag match → suppression and project stage → selection limit →
 conflicts → dependency/impact closure → fallbacks → (only if not confident) BM25 over CARD.md.
 """
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -23,7 +24,8 @@ from .select import ROUTABLE_MODES, Candidate, dependency_closure, domain_of, se
 #    whole_skills (Plan B) — the capabilities whose primary skill loads whole (one, or two across domains).
 # 7: skill_hints (D-050) — {capability: bundle path} of the skill a matched rule names; it leads that capability's
 #    sources_priority (e.g. "into tickets" → Pocock to-tickets, not the planning capability's first skill).
-ROUTE_SCHEMA_VERSION = 9   # 9: small_change (G1 B) · 8: review_merge, suggest (Step 4b)
+# 10: unsure (O57-2b) — None when a rule matched; else {work, hints}: the agent chooses the skill, or no skill is needed.
+ROUTE_SCHEMA_VERSION = 10  # 9: small_change (G1 B) · 8: review_merge, suggest (Step 4b)
 
 
 @dataclass
@@ -143,8 +145,9 @@ class Router:
         # G1 B: a typo, a comment or a version bump is not sized like a feature: three steps, no completion gate.
         small_cfg = self.cfg.get("small_change") or {}
         small = None
-        if ids and not find_phrases(text, small_cfg.get("unless") or []):
+        if not find_phrases(text, small_cfg.get("unless") or []):
             small = (find_phrases(text, small_cfg.get("any") or []) or [None])[0]
+        unsure = self._unsure(text, selected, method, small)
         if ids and not small and change_type in (adds.get("types") or []):   # MP3 §3.1: completion gate on multi-step changes
             have = set(ids) | {d["id"] for d in deps}
             deps += [{"id": cid, "required_by": f"change type {change_type} (completion gate, MP3 §3.1)"}
@@ -210,6 +213,7 @@ class Router:
             "confidence": confidence,
             "unmatched": unmatched,
             "whole_skills": whole,
+            "unsure": unsure,
             # the heaviest rule's hint is written last, so it wins a capability two rules name
             "skill_hints": {h.select[0]: h.skill for h in sorted(hits, key=lambda h: h.weight)
                             if h.skill and h.select[0] in ids},
@@ -221,6 +225,19 @@ class Router:
             "duration_ms": round((time.perf_counter() - start) * 1000, 3),
         }
 
+
+    def _unsure(self, text, selected, method, small):
+        """O57-2b (D-058): None when the script decides (a rule matched, a small change, or a protected capability is
+        hinted at); else {work: the prompt reads like work, hints: capabilities its own words point to}."""
+        cfg = self.cfg.get("unsure")
+        if not cfg or small or method.startswith("rules"):
+            return None
+        hinted = sorted((c for c in selected if c.score > 0), key=lambda c: -c.score)   # BM25-only hits score 0
+        if any(c.cid in (cfg.get("protected") or []) for c in hinted):
+            return None
+        work = any(re.search(rx, text) for rx in cfg.get("work_signals") or [])
+        strong_hint = bool(hinted) and hinted[0].score >= cfg.get("tag_min_score", 2)
+        return {"work": work or strong_hint, "hints": [c.cid for c in hinted]}
 
     def _review_merge(self, ids):
         """Step 4b: {reviewers, merge, resolve} when engineering/review runs with at least one partner reviewer."""

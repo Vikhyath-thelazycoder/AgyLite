@@ -116,7 +116,7 @@ def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, bu
     emit(project, "PROMPT_ROUTED", session_id=session_id, host=host, capabilities=hook["ids"],
          est_tokens=est_tokens(nbytes(hook["text"])),
          details={**meta, "change_type": hook["change_type"], "cards": hook["cards"], "cached_cards": hook["cached"],
-                  "skills": hook["skills"]})
+                  "skills": hook["skills"], **({"choice": hook["choice"]} if hook.get("choice") else {})})
     _mark_fired(host)
     return hook["text"]
 
@@ -150,15 +150,23 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     from ..cli import _facts   # the same project facts `agylite route` uses
     router = Router(root)
     route = router.route(prompt, project=_facts(project))
-    if route["unmatched"]:
+    unsure = route.get("unsure")
+    if route["unmatched"] and not route.get("small_change") and not (unsure and unsure["work"]):
         return None
     ids = [c["id"] for c in route["capabilities"]]
     deps = [d["id"] for d in route["dependencies"]]
     if route.get("small_change"):   # G1 B: three lines, no skill and no cards
-        text = "\n".join([f"Agylite route: {route['change_type']} · {', '.join(ids)} (small change)",
+        text = "\n".join([f"Agylite route: {' · '.join(filter(None, [route['change_type'], ', '.join(ids)]))} (small change)",
                           SMALL.format(what=route["small_change"]),
                           "Done means: agylite verify passes (tests, types, lint, build)."]) + "\n"
         return {"text": text, "ids": ids, "change_type": route["change_type"], "cards": [], "cached": [], "skills": []}
+    if unsure:
+        menu = _skill_menu(ContextLoader(project, session_id, current_bundle()), router, unsure, prompt)
+        if menu or not unsure["work"]:
+            return menu and {"text": menu[0], "ids": [], "change_type": route["change_type"], "cards": [], "cached": [],
+                             "skills": [], "choice": menu[1]}
+        if route["unmatched"]:   # no bundle, so nothing to choose from
+            return None
     limit = budgets["prompt_hook"]["max_tokens"]
     # C1-2 (Step 3 part 2): Claude Code saves hook output over ≈ 10,000 chars to a file the agent may never open, so
     # the whole hook stays within `prompt_hook.max_chars`: lead skill first, its partner if it still fits, cards last.
@@ -258,6 +266,39 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
         loader.cache.save()
     return {"text": "\n".join(lines) + "\n", "ids": ids, "change_type": route["change_type"], "cards": cards,
             "cached": cached, "skills": skills + ([pair["partner"]] if pair else [both["partner"]] if both else [])}
+
+
+MENU_HEAD = ("Agylite route: no clear match, so you choose. If this is work, read the one skill below that fits before the "
+             "first edit and say which; if none fits, or it is a question or chat, use none.")
+MENU_DONE = "Done means: `agylite verify` passes; for UI changes `agylite verify --browser`."
+
+
+def _skill_menu(loader, router, unsure, prompt):
+    """O57-2b: (text, [skill ids]) for a prompt no rule matched, within `unsure.max_tokens`; None when it is not work
+    or no bundle is installed. The skills the prompt's own words hint at come first, then the everyday jobs."""
+    from . import levels
+    if not unsure["work"]:
+        return None
+    cfg = router.cfg["unsure"]
+    try:
+        offers = [(router.cards[cid]["description"].split(";")[0].split(" (")[0], levels.find_skill(loader, sid))
+                  for cid in unsure["hints"][:1] for sid in primary_skill_ids(loader, [cid], prompt)]
+        offers += [(m["for"], loader.bundle_entry(m["skill"])) for m in cfg["menu"]]
+    except Exception:   # no bundle or an unreadable index: today's route applies
+        return None
+    root, lines, ids = None, [], []
+    for what, entry in offers:
+        if not entry or levels.skill_id(entry) in ids:
+            continue
+        if root is None:
+            root = str(loader.source(entry))[:-len(entry["path"])]
+            lines.append(f"Skills are in {root}files/")
+        line = f"- {what}: {entry['path'].removeprefix('files/')}"
+        if est_tokens(nbytes("\n".join([MENU_HEAD, *lines, line, MENU_DONE]) + "\n")) > cfg["max_tokens"]:
+            break
+        lines.append(line)
+        ids.append(levels.skill_id(entry))
+    return ("\n".join([MENU_HEAD, *lines, MENU_DONE]) + "\n", ids) if ids else None
 
 
 def production_line(project) -> str:

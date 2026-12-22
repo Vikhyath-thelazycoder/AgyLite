@@ -83,6 +83,26 @@ limits:
   bm25_min_terms: 2              # one shared word ("video", "copy", "map") is coincidence, not a domain signal
   bm25_stopwords: [plan, build, make, create, write, project, product, app, thing, help, want, need, please, me, my, this, that]
 
+# O57-2b (D-058): no routing rule matched, only stray words (tags or BM25) or nothing. The hook then sends no skill: a
+# prompt that reads like work gets a short list and the agent opens the one that fits, or none; the rest gets nothing.
+# BM25 hits are not listed: for "fix the typo" the loosened search offered YouTube analytics and SEO (2026-12-22).
+unsure:
+  max_tokens: 200                # the whole list, est. tokens; what does not fit is left out
+  tag_min_score: 2               # without a work signal, only a hint this strong still gets the list
+  # Never left to choice: when one of these is hinted at by the request's own words, the route stays as it was.
+  protected: [engineering/security, engineering/secure-coding, engineering/release, engineering/production-readiness,
+              engineering/migration, testing/security, testing/browser-verification, testing/browser-qa]
+  work_signals:
+    - '(?:^|[.,;:!?]\s*|\b(?:and|then|now|so|bro|please|pls|just|also|to|must|should|can you|could you|can we|could we|can u|let''s|lets)\s+)(?:fix|add|build|create|implement|write|make|update|change|remove|delete|refactor|rename|move|replace|improve|optimi[sz]e|clean up|set up|convert|split|merge|migrate|debug|investigate|debounce|handle|support|show|hide|allow|stop|prevent|keep|speed up|look into|sort out|take a look)\b'
+    - '\b(?:we|i|users?|customers?)\s+(?:need|want)\s+(?:a|an|the|some|to (?:be able|add|have|see))\b'
+    - '\bnew\s+(?:[\w-]+\s+){0,3}(?:page|screen|component|endpoint|feature|form|table)\b'
+    - "\\b(?:doesn't|does not|isn't|won't|can't|cannot|not working|broken|crash(?:es|ed|ing)?|loses|lost|stuck|fails?|failing|errors?|does nothing|do something about|(?:can|could) (?:you|u) check|something(?:'s| is) (?:off|wrong))\\b"
+  menu:                          # the everyday jobs, in the order they are listed
+    - {for: something is broken or slow, skill: files/pocock/skills/engineering/diagnosing-bugs/SKILL.md}
+    - {for: add or change behaviour, skill: files/addy/skills/incremental-implementation/SKILL.md}
+    - {for: small visual change, skill: files/opendesign/skills/impeccable-design-polish/SKILL.md}
+    - {for: new page or redesign, skill: files/taste/skills/taste-skill/SKILL.md}
+
 # Project-stage behaviour (spec §19.2): existing projects get codebase understanding before change work; new
 # projects never route to codebase capabilities.
 project:
@@ -305,7 +325,7 @@ rules:
     description: Build a page, site or app screen (Taste leads)
     any: &ui_build [landing page, launch page, homepage, home page, portfolio, website, web page, webpage, one-page, one page, main screen, app screen, dashboard, settings page, settings screen, workspace settings, static html, html/css/js]
     regex: &ui_build_rx ['\b\w+\s+screens?\s+(?:of|for)\b']
-    unless: &ui_build_unless [seo, audit, rank, ranking, visible, visibility, ai search, ai-generated answers, ai generated answers, answer engine, sitemap, robots, schema markup, backlinks, api, backend, endpoint, database, migration, webhook, video, deck, slides, presentation]
+    unless: &ui_build_unless [migrate, seo, audit, rank, ranking, visible, visibility, ai search, ai-generated answers, ai generated answers, answer engine, sitemap, robots, schema markup, backlinks, api, backend, endpoint, database, migration, webhook, video, deck, slides, presentation]
     # O57-1: a page that is only where the work happens ("add a toggle to the settings page"), or one kind of product in
     # a list ("if it is a normal website, …"), is not a page to design.
     unless_regex: &ui_build_unless_rx
@@ -349,6 +369,27 @@ rules:
     regex: [*ui_edit]
     select: [design/frontend]
     weight: 1
+
+  # O57-2 (D-057): a change to how one existing part looks (colour, spacing, font, a toggle, a tooltip) leads with a
+  # small polish skill (≈ 735 tokens, rides in the hook) instead of Taste (≈ 9,700). New pages, redesigns, behaviour,
+  # data and long briefs keep their own rules. The browser check stays, because design/frontend is routed.
+  - id: ui-small-edit
+    description: A small visual change to an existing part of the UI (a light polish skill leads)
+    regex:
+      - '^(?=.*\b(?:colou?rs?|shade|contrast|spacing|padding|margins?|fonts?|bold|italic|underlined?|shadows?|borders?|border[- ]radius|corners?|round(?:ed|er)|align(?:ed|ment)?|cent(?:er|re)(?:ed)?|sticky|hover|dark(?:er)?|light(?:er)?|opacity|cramped|(?:text|icon|button) size|bigger|smaller|wider|narrower|background(?!\s+(?:job|task|sync|worker|process)))\b)(?=.*\b(?:nav ?bar|side ?bar|header|footer|headings?|titles?|buttons?|links?|icons?|cards?|badges?|chips?|tooltips?|tables?|lists?|rows?|menus?|dropdowns?|modals?|dialogs?|forms?|inputs?|text|logo|avatars?|images?|checkbox(?:es)?|tabs?|hero|sections?)\b)'
+      - '\b(?:add|put|make|create|build|include|need)\b(?:\s+[\w-]+){0,4}\s+(?:(?:dark|light)[- ]mode\s+(?:toggle|switch|button)|theme\s+(?:toggle|switch|switcher)|tooltips?|badges?|hover\s+(?:states?|effects?)|breadcrumbs?|spinners?|dividers?)\b'
+      - '\b(?:style|restyle)\s+(?:the|our|my|this|that)\s+(?:[\w-]+\s+){0,2}(?:nav ?bar|side ?bar|header|footer|buttons?|links?|cards?|table|list|menu|dropdown|modal|dialog|form|inputs?|tabs?)\b'
+    unless: [redesign, revamp, from scratch, landing page, launch page, premium, generic, polished, slop, bland, look like, looks like, overlap, overlaps, urlref, design system,
+             seo, audit, review, rank, ranking, api, backend, endpoint, database, migration, schema, query, webhook, csv, stripe, checkout flow, payment, payments,
+             xss, sanitize, sanitization, security, permission, permissions, test, tests, refactor, slow, performance, crash, crashes, broken, not working,
+             chart, diagram, video, deck, slides, presentation, email, pdf, poster, react native, react-native, expo, ios app, android app, mobile app, native app, swiftui]
+    unless_regex:
+      - '\b(?:build|create|design|make|need|new)\s+(?:(?:a|an|the|our|my|new|simple|modern)\s+){0,3}(?:[\w-]+\s+){0,2}(?:page|site|website|screen|dashboard|app|portfolio|homepage)\b(?!\s+(?:header|footer|title|buttons?|links?|cards?|background|text|font|table|sidebar))'
+      - "\\b(?:doesn't|does not|don't|won't|isn't|can't)\\s+(?:work|close|open|submit|save|load|fire|update|respond|do)\\b"
+      - '^(?:\S+\s+){45,}'   # a long prompt is a brief, not one small edit
+    select: [design/frontend]
+    skill: files/opendesign/skills/impeccable-design-polish/SKILL.md
+    weight: 8
 
   # Step 4b (doc 24 §2.1): hero and landing work also queries UI UX Pro Max's landing/hero patterns (landing.csv).
   - id: hero-patterns

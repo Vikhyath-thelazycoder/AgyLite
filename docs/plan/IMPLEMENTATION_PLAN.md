@@ -618,8 +618,8 @@ Still to do:
         **O56-0 (rules in `CLAUDE.md`) and O56-1 done 2026-12-22**; O56-2 onwards after O57.
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
-        O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. ▶ NEXT: O57-2, then
-        O57-2b (Claude chooses the skill when the script is unsure, D-058).
+        O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
+        (Claude chooses the skill when the script is unsure, D-058) done 2026-12-22. ▶ NEXT: O57-3.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1654,10 +1654,23 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
       "page" or "settings" alone must not select the design lead; it needs a design request. Add a "read and explain"
       class with no skill. Judged on: a scenario for every row above and for the real misroutes in this repository's
       events; existing scenarios stay green.
-- [ ] **O57-2 — small design work gets a small skill (free).** A toggle, one component or a style fix uses a lighter skill
+- [x] **O57-2 — small design work gets a small skill. DONE 2026-12-22.** Rule `ui-small-edit`: a change to how one existing
+      part looks (colour, spacing, font, a toggle, a tooltip) leads with `opendesign/impeccable-design-polish` (≈ 900
+      tokens with the route lines, inside the hook). Dark mode toggle 2,537 → 927, "improve the spacing in the table"
+      9,771 → 900; landing page unchanged at 11,525. The browser check stays. Original task: a toggle, one component or a style fix uses a lighter skill
       already in the bundle; Taste stays for new pages and redesigns. Judged on: "add a dark mode toggle" at most 2,500
       tokens, landing page route unchanged.
-- [ ] **O57-2b — the script decides when it is sure, Claude chooses when it is not (owner 2026-12-22, D-058).** Today
+- [x] **O57-2b — the script decides when it is sure, Claude chooses when it is not. DONE 2026-12-22 (D-058).**
+      Built: "unsure" means no routing rule matched (all 100 existing scenarios match one, so clear routes do not
+      change). Work that is unsure gets a list of at most 200 tokens (158 measured): the skill its own words hint at, then
+      four everyday jobs (`unsure:` in `config/routing.yaml`). Word-search hits are not listed: they offered YouTube
+      analytics for a typo. Questions, chat and run instructions get nothing; a typo gets the small-change lines.
+      Results (skill text, est. tokens): 60 new prompts written by Haiku, half never looked at while tuning: that half
+      60,533 → 50,286 (−17%; its small UI edits −47%); the tuning half 76,037 → 53,991 (−29%). This repository's 39
+      prompts 15,932 → 13,634. Live check with the real hook, one run each (about $0.35): Haiku 5.5 opened the right
+      skill in 4 of 4 list prompts that fit one; Sonnet 5.5 opened Taste for a new page and skipped the skill on three
+      one-line edits; all of those edits were made. Too small to judge quality: that is O57-6.
+      Original plan (owner 2026-12-22): today
       the router matches words, so it always sends its best guess, even a weak one. New behaviour:
       - **Clear match:** as today, the hook sends the skill. No extra tokens.
       - **Unsure:** the hook sends 3–5 candidates instead of a skill, each with its name, one line on when to use it and
@@ -1689,7 +1702,9 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
       ceiling; the pushed commit before O57 measures 11,371) and passes only inside the full suite, so another test
       hides it (cause not found yet). Find the cause, then bring the size under the ceiling or ask the owner to change
       it. Six test processes next to `validate` overloaded the machine on 2026-12-22 (load about 40), so cap the
-      workers and never run the suite twice at once. Then trim `CLAUDE.md` and entry skills with `/doctor prompt-audit` (shared
+      workers and never run the suite twice at once. **Also:** `bin/agylite validate` runs the installed
+      engine, not this checkout (found 2026-12-22); check a checkout with `scripts/validate`, and make the launcher say
+      which one it used. Then trim `CLAUDE.md` and entry skills with `/doctor prompt-audit` (shared
       with O56-4, done once).
 - [ ] **O57-6 — measure.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
       a budget test, so growth fails a test. Paid, only on the owner's word, together with O56-5: `design`, `security`
@@ -1772,3 +1787,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57 (plan) | Context diet phase added (D-057): audit done (O57-0), `CLAUDE.md` route conflict fixed; main cost is large lead skills (up to ≈ 10,300 tokens) and misroutes. O57-3 waits for the owner. ▶ Next: O56-1, then O57-1. |
 | 2026-12-22 | O56-1, O57-1 | Host text, pastes, "don't do anything" and "explain …" no longer load a skill; five routing fixes; replayed skill text −51% on 39 local prompts. O57-3 approved by the owner. Reaches installed copies with the next release. ▶ Next: O57-2. |
 | 2026-12-22 | O57-2b (plan) | New step (D-058): the script sends the skill when the match is clear; when unsure it sends 3–5 candidates and Claude opens one or none. Security, release and browser checks stay with the script. ▶ Next: O57-2, then O57-2b. |
+| 2026-12-22 | O57-2, O57-2b | Small visual edits lead with a ≈ 900-token polish skill; when no rule matches, the agent chooses from a list of at most 200 tokens or uses none. Unseen test prompts −17% skill text. Found: `bin/agylite validate` checks the installed engine; use `scripts/validate`. ▶ Next: O57-3. |
