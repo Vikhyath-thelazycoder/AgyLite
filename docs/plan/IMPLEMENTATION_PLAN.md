@@ -618,7 +618,8 @@ Still to do:
         **O56-0 (rules in `CLAUDE.md`) and O56-1 done 2026-12-22**; O56-2 onwards after O57.
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
-        O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. ▶ NEXT: O57-2.
+        O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. ▶ NEXT: O57-2, then
+        O57-2b (Claude chooses the skill when the script is unsure, D-058).
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1656,6 +1657,23 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
 - [ ] **O57-2 — small design work gets a small skill (free).** A toggle, one component or a style fix uses a lighter skill
       already in the bundle; Taste stays for new pages and redesigns. Judged on: "add a dark mode toggle" at most 2,500
       tokens, landing page route unchanged.
+- [ ] **O57-2b — the script decides when it is sure, Claude chooses when it is not (owner 2026-12-22, D-058).** Today
+      the router matches words, so it always sends its best guess, even a weak one. New behaviour:
+      - **Clear match:** as today, the hook sends the skill. No extra tokens.
+      - **Unsure:** the hook sends 3–5 candidates instead of a skill, each with its name, one line on when to use it and
+        its file path, plus "open the one that fits, or none". Claude has already read the prompt, so there is no extra
+        model call, API key or wait.
+      - **What counts as unsure** is set from the recorded prompts, not guessed. Start with: only the BM25 word search
+        matched, only one weak rule matched, or the top two are close. A work request that matches nothing also gets the
+        list if there are usable candidates. Plain questions still get nothing.
+      - **Never left to choice:** security, release and browser checks stay with the script. If one of those rules
+        matches, it applies even when the lead skill is unsure.
+      - Judged on: the list costs at most 200 tokens; clear routes in the existing scenarios do not change; new scenarios
+        for "use the Sonnet model for the runs", "fix the typo on the settings page" and the owner's question "why is the
+        skill picked by names only?" (it loaded `ecc/agentic-engineering`, about 700 tokens); total skill text on the
+        replayed prompts goes down, also on prompts that were not used to tune the rules.
+      - **Risk:** Claude may skip a skill it needed (C1-2 saw agents leave files unopened). O57-6 counts how often a
+        listed skill is opened; if needed skills are skipped, narrow what counts as unsure.
 - [ ] **O57-3 — core plus references for the largest skills (owner approved 2026-12-22; it changes Plan B, whole skills).**
       Start with Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO. Each gets a core of at most 9,600
       characters that rides in the hook: the rules, the finish line and a list of when to read each section. The
@@ -1753,3 +1771,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O56 (plan) | Opus 5.6 phase added from the owner's guide (D-056): rules live in `CLAUDE.md` (O56-0 done); O56-1 to O56-5 planned before the Hallmark audit. ▶ Next: O56-1. |
 | 2026-12-22 | O57 (plan) | Context diet phase added (D-057): audit done (O57-0), `CLAUDE.md` route conflict fixed; main cost is large lead skills (up to ≈ 10,300 tokens) and misroutes. O57-3 waits for the owner. ▶ Next: O56-1, then O57-1. |
 | 2026-12-22 | O56-1, O57-1 | Host text, pastes, "don't do anything" and "explain …" no longer load a skill; five routing fixes; replayed skill text −51% on 39 local prompts. O57-3 approved by the owner. Reaches installed copies with the next release. ▶ Next: O57-2. |
+| 2026-12-22 | O57-2b (plan) | New step (D-058): the script sends the skill when the match is clear; when unsure it sends 3–5 candidates and Claude opens one or none. Security, release and browser checks stay with the script. ▶ Next: O57-2, then O57-2b. |
