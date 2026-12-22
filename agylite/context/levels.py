@@ -4,12 +4,11 @@ import fnmatch
 import os
 from pathlib import Path
 
-import yaml
-
 from .. import __version__
 from ..paths import repo_root
 from ..registry import loader as registry
 from ..routing.fallback_bm25 import BM25
+from ..yamlcache import safe_load
 from .budget import Budget
 from .loader import ContextError, sections_from
 from .sections import est_tokens, frontmatter, nbytes, pick_sections, render
@@ -158,7 +157,7 @@ def source_priorities(root=None):
 
 def _priorities(root=None) -> dict:
     path = (root or repo_root()) / "config" / "priorities.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8")) or {} if path.is_file() else {}
+    return safe_load(path.read_text(encoding="utf-8")) or {} if path.is_file() else {}
 
 
 def skill_overlaps(root=None, rules=None) -> list:

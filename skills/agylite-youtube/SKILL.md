@@ -1,6 +1,6 @@
 ---
 name: agylite-youtube
-description: YouTube creator work in the creator's own voice (scripts and hooks, titles and thumbnails, Shorts picks, edit decision lists, chapters, SEO, retention and outlier analysis, plans, comment replies), scored with the bundled tools — use when asked to write or improve a YouTube script, hook, title, thumbnail idea, chapters or description, or to analyse a video's or a channel's performance. Writes only.
+description: YouTube creator work in the creator's own voice (scripts, hooks, titles, thumbnails, Shorts picks, edit lists, chapters, SEO, retention and outlier analysis, plans, comment replies), scored with the bundled tools — use when asked to write or improve a YouTube script, title, thumbnail or description, or to analyse a video or channel. Writes only.
 disable-model-invocation: true
 ---
 

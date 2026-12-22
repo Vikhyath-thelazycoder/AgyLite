@@ -145,7 +145,7 @@ class TestPromptHook(unittest.TestCase):
     def test_a_partner_that_would_break_the_cap_is_left_out(self):
         pairs = [("files/alpha/skills/hardening/SKILL.md", "files/beta/skills/test-security/SKILL.md")]
         cap = len(self.overlap(pairs)) - 1   # the pair is one char over the cap
-        self.tmp.cleanup(); self.setUp()   # a fresh home: nothing cached yet
+        self.tearDown(); self.setUp()   # a fresh home: nothing cached yet (setUp alone leaked the first AGYLITE_HOME)
         out = self.overlap(pairs, max_chars=cap)
         self.assertLessEqual(len(out), cap)
         self.assertIn("The whole skill alpha/hardening follows;", out)

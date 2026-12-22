@@ -10,6 +10,7 @@ from pathlib import Path
 import yaml
 
 from ..paths import repo_root
+from ..yamlcache import safe_load
 
 CONFIG_DIR = Path("config/production")
 PAGES_DIR = Path("capabilities/engineering/production-readiness/references")   # PP4: the capability loads them on demand
@@ -32,7 +33,7 @@ class CatalogueError(ValueError):
 
 def _yaml(path: Path):
     try:
-        return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        return safe_load(path.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError) as exc:
         raise CatalogueError(f"{path}: {exc}") from exc
 

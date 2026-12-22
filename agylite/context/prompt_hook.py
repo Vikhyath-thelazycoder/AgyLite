@@ -11,10 +11,9 @@ import json
 import re
 from pathlib import Path
 
-import yaml
-
 from ..paths import agylite_home, current_bundle, repo_root
 from ..routing.classify import normalize
+from ..yamlcache import safe_load
 from .sections import est_tokens, nbytes
 
 LOAD_REQUEST_CHARS = 200
@@ -24,7 +23,7 @@ PONYTAIL_OFF = ("Ponytail lite is off for this task (creative work): its least-c
 
 def load_discipline(root: Path | None = None) -> dict:
     path = (root or repo_root()) / "config" / "discipline.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    return safe_load(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
 # O56-1: what the host adds around the user's words (seen in real hook input, 2026-12-22); never the request.

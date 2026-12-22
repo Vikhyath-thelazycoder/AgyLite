@@ -7,9 +7,8 @@ import copy
 import hashlib
 from pathlib import Path
 
-import yaml
-
 from ..paths import repo_root
+from ..yamlcache import safe_load
 
 
 class RegistryError(RuntimeError):
@@ -22,8 +21,7 @@ def capabilities_dir(root: Path | None = None) -> Path:
 
 def _yaml(path: Path):
     try:
-        with open(path, encoding="utf-8") as f:
-            return yaml.safe_load(f) or {}
+        return safe_load(path.read_text(encoding="utf-8")) or {}
     except OSError as exc:
         raise RegistryError(f"cannot read {path}: {exc}") from exc
 

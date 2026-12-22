@@ -86,8 +86,7 @@ jobs:
       - name: Tests, diagnostics and benchmarks
         if: steps.mode.outputs.mode == 'apply'
         run: |
-          python -m unittest discover -s tests
-          agylite validate --no-unittest
+          ./scripts/validate
           agylite benchmark --compare --out docs/benchmarks/RESULTS.md --plugins-root /nonexistent > /dev/null
 
       - name: Pull request body

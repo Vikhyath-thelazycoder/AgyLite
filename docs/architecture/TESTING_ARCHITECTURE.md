@@ -23,5 +23,6 @@ agylite verify --all           # full suites (release verification)
 Example (tests/verify): a payment-webhook change selects webhook (api), signature and auth (security), idempotency and
 integration-flow tests, not an unrelated reports test, plus the build check.
 
-Agylite's own suite: `python -m unittest discover -s tests` (245 tests; the real-runtime Graphify tests are opt-in with
-`AGYLITE_RUNTIME_TESTS=1`).
+Agylite's own suite: `./scripts/validate` (all checks and every test) or `python -m agylite.diagnostics.suite` (tests only).
+One process per test file, at most four at a time, one run per checkout. The real-runtime Graphify tests are opt-in with
+`AGYLITE_RUNTIME_TESTS=1`.

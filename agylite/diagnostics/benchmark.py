@@ -135,7 +135,8 @@ def compare(plugins_root: Path | None = None, out: Path | None = None, repeats=2
     own = measure_plugin(root)
     budgets, bundle, project = load_budgets(), current_bundle(), detect(root)
     t0 = time.perf_counter()
-    l0 = levels.bootstrap(project=project, session_id="bench", host="cli", bundle_dir=bundle, budgets=budgets)
+    # Claude Code, like the plugins it is compared with and the prompt hook below
+    l0 = levels.bootstrap(project=project, session_id="bench", host="claude-code", bundle_dir=bundle, budgets=budgets)
     l0_ms = (time.perf_counter() - t0) * 1000
     new_always = sum(b for _, b in own.values()) + len(l0["text"].encode())
     doc = yaml.safe_load((root / "tests" / "routing" / "scenarios.yaml").read_text(encoding="utf-8"))

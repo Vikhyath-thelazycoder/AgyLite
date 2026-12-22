@@ -9,7 +9,8 @@ This repository is Agylite, a local engineering OS for coding agents (one CLI, o
 - Do not suggest or enable MCP servers.
 - The living plan is `docs/plan/IMPLEMENTATION_PLAN.md` ("Resume here" section); decisions are in
   `docs/audit/21_AUDIT_DECISIONS.md`; architecture in `docs/architecture/`.
-- Tests: `python -m unittest discover -s tests`. Diagnostics: `agylite doctor`, `agylite validate`.
+- Tests and checks in one command: `./scripts/validate`; the suite alone: `python -m agylite.diagnostics.suite`; one file:
+  `python -m unittest tests.<folder>.<file>`. `agylite validate` checks the installed engine, not this checkout.
 
 ## Working rules (Opus 5.6, D-056)
 

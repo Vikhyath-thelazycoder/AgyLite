@@ -43,20 +43,17 @@ pip install pyyaml
 We provide a comprehensive validation and diagnostic suite. **All checks must pass before any pull request will be accepted.**
 
 ```bash
-# 1. Run Python unit tests
-python3 -m unittest discover -s tests -p "test_*.py"
-
-# 2. Run structural & integrity diagnostics
+# 1. Run structural & integrity diagnostics
 chmod +x scripts/doctor scripts/validate scripts/benchmark
 ./scripts/doctor
 
-# 3. Run validation suite (offline)
+# 2. Run the validation suite (offline); it runs every unit test too, in parallel
 ./scripts/validate
 
-# 4. Run remote GitHub commit SHA verification (online)
+# 3. Run remote GitHub commit SHA verification (online)
 ./scripts/validate --online
 
-# 5. Run context and capability benchmark
+# 4. Run context and capability benchmark
 ./scripts/benchmark
 ```
 
@@ -64,9 +61,9 @@ chmod +x scripts/doctor scripts/validate scripts/benchmark
 
 | Tool | Purpose |
 |---|---|
-| `python3 -m unittest` | Executes unit tests covering manifests, routing rules, security constraints, and integration schemas. |
+| `python3 -m agylite.diagnostics.suite` | Runs only the unit tests, one process per test file, at most four at a time. They cover manifests, routing rules, security constraints, and integration schemas. |
 | `./scripts/doctor` | Verifies repository structure, manifest schemas (Agent Plugins 1.0.0), marketplace configs, version consistency, and absence of MCP / vendor directories. |
-| `./scripts/validate` | Tests routing rule integrity, capability registry format, 40-character commit SHAs, and security guardrails. |
+| `./scripts/validate` | Tests routing rule integrity, capability registry format, 40-character commit SHAs, and security guardrails, then runs all unit tests. |
 | `./scripts/validate --online` | Queries the GitHub API to confirm every pinned commit SHA exists in its remote repository. |
 | `./scripts/benchmark` | Generates capability coverage matrix and context efficiency estimates. |
 | `python -m agylite.diagnostics.skill_quality` | Lists every place where Agylite's own entry skills and agents break the standard below. `validate` runs the same check. |
@@ -177,7 +174,7 @@ hooks/hooks.json                # Claude Code: SessionStart bootstrap only
 .claude-plugin/ .codex-plugin/ .agents/   # generated host packaging (`agylite adapters render`)
 tools/audit/                    # extraction rules, matrix and scanners
 docs/architecture/              # how it works · docs/migration/ · docs/benchmarks/ · docs/plan/ · docs/audit/
-tests/                          # unittest suite (python -m unittest discover -s tests)
+tests/                          # unittest suite (python -m agylite.diagnostics.suite)
 scripts/                        # install, doctor, validate, benchmark wrappers
 ```
 
@@ -187,7 +184,7 @@ scripts/                        # install, doctor, validate, benchmark wrappers
 
 1. Fork the repository and create a descriptive branch from `main` (e.g., `feat/add-routing-signal`, `fix/manifest-schema`).
 2. Make minimal, surgical changes adhering to existing design patterns.
-3. Run `python -m unittest discover -s tests`, `agylite doctor`, `agylite validate` and `agylite adapters render --check`; all must pass.
+3. Run `./scripts/doctor`, `./scripts/validate` (it runs the tests too) and `agylite adapters render --check`; all must pass.
 4. Add no MCP configuration, no always-on hooks and no browser-based verification; upstream content enters only through `tools/audit/extraction-rules.yaml` and the bundle build.
 5. Fill out the [Pull Request Template](.github/pull_request_template.md) completely.
 6. Submit your PR against `main`. All CI checks must pass.

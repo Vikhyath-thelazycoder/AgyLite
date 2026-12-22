@@ -1,6 +1,6 @@
 ---
 name: agylite-routing
-description: Route a task to the minimum Agylite capabilities with the deterministic `agylite route` command, then load only their context — use when a request arrives without an `Agylite route:` line, or when you need to know which Agylite capability or skill covers a task.
+description: Route a task to the fewest Agylite capabilities with `agylite route`, then load only their context — use when a request arrives without an `Agylite route:` line, or to find which Agylite skill covers a task.
 ---
 
 # Agylite Routing

@@ -261,8 +261,7 @@ again). `agylite update --review` shows what newer upstream commits change; `agy
 ```bash
 git clone https://github.com/Vikhyath-thelazycoder/AgyLite.git && cd AgyLite
 python3 -m venv .venv && .venv/bin/pip install -e .
-.venv/bin/python -m unittest discover -s tests
-.venv/bin/agylite doctor && .venv/bin/agylite validate
+.venv/bin/agylite doctor && .venv/bin/agylite validate   # validate runs the test suite too
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues:

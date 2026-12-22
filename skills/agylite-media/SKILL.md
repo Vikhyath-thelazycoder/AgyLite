@@ -1,6 +1,6 @@
 ---
 name: agylite-media
-description: Launch videos, demos and showcase material made from a project or a website with the bundled Brag workflow (brag-slim by default) — use when asked for a launch video, a demo video, a product showcase or a short clip that presents a project.
+description: Launch videos, demos and showcase material made from a project or a website with the bundled Brag workflow — use when asked for a launch video, a demo video, a product showcase or a short clip that presents a project.
 disable-model-invocation: true
 ---
 

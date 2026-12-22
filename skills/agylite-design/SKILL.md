@@ -1,6 +1,6 @@
 ---
 name: agylite-design
-description: UI/UX and visual design built in code (inspiration sites to an approved DESIGN.md, Taste v2.1 directions, design systems, typography, motion, native mobile), verified with Taste lint and inspect and the design-token check — use when asked to design, redesign, restyle or polish an interface, or to build a UI from inspiration sites.
+description: UI/UX and visual design built in code (inspiration sites to an approved DESIGN.md, Taste v2.1 directions, design systems, typography, motion, native mobile), checked with Taste lint and design tokens — use when asked to design, redesign, restyle or polish an interface, or to build a UI from inspiration sites.
 disable-model-invocation: true
 ---
 

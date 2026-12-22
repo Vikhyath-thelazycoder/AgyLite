@@ -1,6 +1,6 @@
 ---
 name: agylite-seo
-description: SEO audits, AI-search readiness, keyword, competitor and backlink research and reporting through the routed SEO capabilities and the isolated BeyondSEO runtime, with every claim labelled by its evidence — use when asked to audit a website, check why pages do not rank, research keywords or competitors, or report on a site's SEO.
+description: SEO audits, AI-search readiness, keyword, competitor and backlink research and reporting, with every claim labelled by its evidence — use when asked to audit a website, check why pages do not rank, research keywords or competitors, or report on a site's SEO.
 disable-model-invocation: true
 ---
 

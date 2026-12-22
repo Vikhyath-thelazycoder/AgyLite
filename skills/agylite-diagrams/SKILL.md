@@ -1,6 +1,6 @@
 ---
 name: agylite-diagrams
-description: Architecture, sequence, workflow, data-flow, lifecycle, ERD, class, tree, timeline and waterfall diagrams of a system or this codebase, as checked standalone HTML made with Archify (`agylite diagram`) — use when asked to draw, diagram, map or visualise a system, a flow or the code's structure.
+description: Architecture, sequence, workflow, data-flow, lifecycle, ERD, class, tree, timeline and waterfall diagrams of a system or this codebase, as checked standalone HTML — use when asked to draw, diagram, map or visualise a system, a flow or the code's structure.
 disable-model-invocation: true
 ---
 

@@ -19,9 +19,8 @@ Please confirm that your changes strictly adhere to the non-negotiable architect
 
 ## Testing & Validation Checklist
 
-- [ ] `python3 -m unittest discover -s tests -p "test_*.py"` passes with 0 failures
 - [ ] `./scripts/doctor` passes with 0 errors
-- [ ] `./scripts/validate` passes with 0 failures
+- [ ] `./scripts/validate` passes with 0 failures (it runs the unit tests too)
 - [ ] `./scripts/validate --online` verified (if modifying capability SHAs)
 - [ ] `./scripts/benchmark` verified
 - [ ] Documentation (README.md, CONTRIBUTING.md, host manifests) updated if relevant

@@ -4,9 +4,8 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
-import yaml
-
 from ..paths import repo_root
+from ..yamlcache import safe_load
 from .classify import CHANGE_TYPES, find_phrases
 
 PROJECT_STAGES = ("new", "existing", "unknown")
@@ -31,14 +30,12 @@ class RuleHit:
 
 
 def load_routing(root: Path | None = None):
-    with open((root or repo_root()) / "config" / "routing.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    return safe_load(((root or repo_root()) / "config" / "routing.yaml").read_text(encoding="utf-8")) or {}
 
 
 def load_hierarchy(root: Path | None = None):
     """{role: level} from config/priorities.yaml conflict_hierarchy (level 1 wins)."""
-    with open((root or repo_root()) / "config" / "priorities.yaml", encoding="utf-8") as f:
-        data = yaml.safe_load(f) or {}
+    data = safe_load(((root or repo_root()) / "config" / "priorities.yaml").read_text(encoding="utf-8")) or {}
     return {e["source"]: e["level"] for e in data.get("conflict_hierarchy") or []}
 
 

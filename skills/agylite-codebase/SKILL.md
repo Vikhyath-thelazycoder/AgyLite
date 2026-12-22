@@ -1,6 +1,6 @@
 ---
 name: agylite-codebase
-description: Understand an existing codebase before changing it (the files a change affects, the tests that cover it, and answers with file:line) from the project's code graph via `agylite codebase` — use when asked how code works, what a change will touch, or before editing a project you have not read.
+description: Understand an existing codebase before changing it (the files a change affects, the tests that cover it, and answers with file:line) from the project's code graph — use when asked how code works, what a change will touch, or before editing a project you have not read.
 disable-model-invocation: true
 ---
 

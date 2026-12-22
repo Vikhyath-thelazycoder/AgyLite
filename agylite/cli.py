@@ -14,14 +14,24 @@ def _root(args) -> Path:
     return Path(args.root).resolve() if args.root else repo_root()
 
 
+def _checked_root(args) -> Path:
+    """The root `doctor` and `validate` check, said out loud: the installed engine checks itself, not the checkout you
+    are standing in (O57-5)."""
+    root, here = _root(args), Path.cwd().resolve()
+    print(f"Checking {root} (Agylite v{__version__})")
+    if here != root and (here / "agylite" / "cli.py").is_file():
+        print(f"⚠️  This is not the checkout in {here}; for that one run ./scripts/validate or ./scripts/doctor there.")
+    return root
+
+
 def _doctor(args):
     from .diagnostics.doctor import run
-    return run(_root(args))
+    return run(_checked_root(args))
 
 
 def _validate(args):
     from .diagnostics.validate import run
-    return run(_root(args), online=args.online, unittests=not args.no_unittest)
+    return run(_checked_root(args), online=args.online, unittests=not args.no_unittest)
 
 
 def _quality(args):

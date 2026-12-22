@@ -1,6 +1,6 @@
 ---
 name: agylite-update-review
-description: Review new upstream commits with the owner (what each changes for agents, whether it is useful to Agylite, how to adopt it without breaking anything or lowering the benchmarks) and switch only what the owner approves — use when asked to check, review or apply updates of the bundled upstream skills.
+description: Review new upstream commits with the owner (what each changes, whether Agylite needs it, how to adopt it safely) and switch only what the owner approves — use when asked to check, review or apply updates of the bundled upstream skills.
 disable-model-invocation: true
 ---
 

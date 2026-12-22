@@ -619,7 +619,8 @@ Still to do:
   - [ ] **O57 — context diet (owner 2026-12-22, D-057). After O56-1, before the Hallmark audit.** Goal: a prompt loads
         about 2,000–2,500 tokens of skill text instead of up to 10,000–12,000, with no loss of quality. Steps O57-0 to
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
-        (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. ▶ NEXT: O57-4.
+        (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) done and O57-5 (one check command, about 25 s) built 2026-12-22.
+        ▶ NEXT: owner types `/doctor prompt-audit` (last part of O57-5), then O57-6.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1706,20 +1707,24 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         security; the transform version test now covers the core files too.
       - **Not in this step:** other large lead skills still sent as a file path (for example addy
         `security-and-hardening`, agency `marketing-seo-specialist`, opendesign `form-validation`).
-- [ ] **O57-4 — hard rules in settings, not text.** This repository and the owner's user settings have no deny rules.
-      Propose a short `permissions.deny` list for what cannot be undone (`git reset --hard`, `git clean`, reading
-      `.env` and SSH keys) and show it to the owner before writing it. Sandbox: explain and offer, do not switch on.
-- [ ] **O57-5 — one faster check command.** The suite took 130 s on 2026-12-22, and `scripts/validate` runs it again. Run
-      independent test groups in parallel, once, from one command also used by CI. Judged on: the same tests, under
-      60 s, same result three times in a row. **Fix first:** `tests/unit/test_p25.py`
-      `test_compare_reports_routing_and_lower_new_baseline` fails when run alone (11,403 bytes against the 10,000
-      ceiling; the pushed commit before O57 measures 11,371) and passes only inside the full suite, so another test
-      hides it (cause not found yet). Find the cause, then bring the size under the ceiling or ask the owner to change
-      it. Six test processes next to `validate` overloaded the machine on 2026-12-22 (load about 40), so cap the
-      workers and never run the suite twice at once. **Also:** `bin/agylite validate` runs the installed
-      engine, not this checkout (found 2026-12-22); check a checkout with `scripts/validate`, and make the launcher say
-      which one it used. Then trim `CLAUDE.md` and entry skills with `/doctor prompt-audit` (shared
-      with O56-4, done once).
+- [x] **O57-4 — hard rules in settings, not text. DONE 2026-12-22.** Owner approved five block rules for the personal
+      settings (`~/.claude/settings.json`, all projects): `git reset --hard`, `git clean`, force push, reading `.env`,
+      `.env.local` and `.env.production`, reading `~/.ssh`. Tried live in a throwaway repo: all refused, while
+      `.env.example` and ordinary git still work. They stop the usual forms, not every workaround
+      (`--force-with-lease` stays allowed). Not a repository file, so nothing ships to users. Sandbox: not switched on.
+- [ ] **O57-5 — one faster check command. Built 2026-12-22; only the prompt audit is left.**
+      - **Command:** `./scripts/validate` runs all checks and the whole suite, one process per test file, at most four at a
+        time (`agylite/diagnostics/suite.py`; alone: `python -m agylite.diagnostics.suite`). A second run on the same
+        checkout waits for the first. CI and the upstream-updates workflow run the suite once, through this command.
+      - **Why it was slow:** the engine parsed the same YAML again and again (55,573 times in one test). `yamlcache.py`
+        parses each text once per process and hands out copies; every prompt hook run gains from it too.
+      - **Size test cause:** a prompt hook test called `setUp()` twice and left `AGYLITE_HOME` on a deleted folder, so later
+        tests saw no bundle and a smaller startup text. Fixed, and separate processes stop this kind of leak.
+      - **Size:** the benchmark measured the `cli` startup text (with a capability list Claude Code never gets); it now
+        measures `claude-code`: 10,301 bytes. Eight entry-skill descriptions trimmed by 350 bytes → 9,951, ceiling
+        unchanged at 10,000. Little room is left: the next description that grows fails the test.
+      - **Launcher:** `validate` and `doctor` print which copy they check and warn when you stand in another checkout.
+      - **Left (owner types it):** `/doctor prompt-audit` for `CLAUDE.md` and the entry skills (shared with O56-4).
 - [ ] **O57-6 — measure.** Free: add a skill-text column to the token report (hook plus files the agent is told to read) and
       a budget test, so growth fails a test. Paid, only on the owner's word, together with O56-5: `design`, `security`
       and one engineering suite, before and after O57-3. Keep a smaller skill only if its score holds.
@@ -1803,3 +1808,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-2b (plan) | New step (D-058): the script sends the skill when the match is clear; when unsure it sends 3–5 candidates and Claude opens one or none. Security, release and browser checks stay with the script. ▶ Next: O57-2, then O57-2b. |
 | 2026-12-22 | O57-2, O57-2b | Small visual edits lead with a ≈ 900-token polish skill; when no rule matches, the agent chooses from a list of at most 200 tokens or uses none. Unseen test prompts −17% skill text. Found: `bin/agylite validate` checks the installed engine; use `scripts/validate`. ▶ Next: O57-3. |
 | 2026-12-22 | O57-3 | Taste, gstack ship, Cloudflare security-audit, Archify and BeyondSEO ship as a core (≈ 1,500–2,000 tokens in the hook) plus word-for-word section files (D-059). Small live check on Haiku and Sonnet: same planted bugs found, landing pages comparable. Two security phrasings now route. Reaches installed copies with the next release. ▶ Next: O57-4 (show the deny list to the owner first). |
+| 2026-12-22 | O57-4, O57-5 | Five block rules in the owner's personal Claude settings. `./scripts/validate` is the one check command: the suite went from 130 s to about 25 s (YAML parsed once per process, one process per test file, four at a time) and CI runs it once. The size test passes alone; its cause was a leaked `AGYLITE_HOME`. ▶ Next: `/doctor prompt-audit` (owner types it), then O57-6. |

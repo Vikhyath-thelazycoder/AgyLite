@@ -2,17 +2,15 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-import yaml
-
 from ..paths import repo_root
+from ..yamlcache import safe_load
 
 LEVEL_KEYS = {"L0": "max_tokens", "L1": "max_tokens_per_domain", "L2": "max_tokens_per_task", "L3": "max_tokens_per_fetch"}
 OTHER_KEYS = ("reference_depth", "code_files_per_task", "project_doc_sections_per_turn", "semantic_results")
 
 
 def load_budgets(root: Path | None = None):
-    with open((root or repo_root()) / "config" / "budgets.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f) or {}
+    return safe_load(((root or repo_root()) / "config" / "budgets.yaml").read_text(encoding="utf-8")) or {}
 
 
 def validate_budgets(cfg):

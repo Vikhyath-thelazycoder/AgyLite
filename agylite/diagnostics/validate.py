@@ -1,7 +1,5 @@
 """`agylite validate`: Python port of scripts/validate (v1.0.1)."""
 import re
-import subprocess
-import sys
 import urllib.request
 from pathlib import Path
 
@@ -201,10 +199,10 @@ def run(root: Path, online=False, unittests=True) -> int:
     r.end_section()
 
     if unittests:
-        r.section("🧪 Unit Test Discovery")
-        result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", str(root / "tests"), "-p", "test_*.py"],
-                                capture_output=True, text=True, cwd=root)
-        r.check(result.returncode == 0, "All Python unit tests passed", "Python unit test discovery failed")
+        r.section("🧪 Unit Tests (whole suite, in parallel)")
+        from . import suite
+        passed, report = suite.run(root)
+        r.check(passed, f"All Python unit tests passed: {report}", f"Python unit tests failed:\n{report}")
         r.end_section()
 
     print("=================================================")
