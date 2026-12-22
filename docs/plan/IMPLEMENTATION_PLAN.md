@@ -613,6 +613,9 @@ Still to do:
         Step 5b. The 2026-11-19 items (core, +auth, +e-commerce, +admin/CMS, +AI, +public API, infra, monitoring, the
         owner's two shipped projects distilled generically, no client or project names) are all inside the catalogue.
         Report after each PP step; report before Step 7 uses it.
+  - [ ] **O56 — Opus 5.6 working rules (owner 2026-12-22, D-056). ▶ NEXT, before the Hallmark audit.** Goal: the same
+        quality with less time and fewer tokens. Steps O56-0 to O56-5 in "Opus 5.6 (O56) — detailed" below.
+        **O56-0 done 2026-12-22** (the rules are in `CLAUDE.md`).
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1565,6 +1568,40 @@ check`; doctor and validate do not fail on it); it was left untouched and is reb
 few rows that matter (mitigated by blocker flags, phase gates and modules switched off by type); detection mistakes
 (mitigated by one intake question and `agylite product set`); hook size (the catalogue never rides in the hook).
 
+## Opus 5.6 (O56) — detailed (owner 2026-12-22, D-056)
+
+**Source:** <https://claude.dev/blog/getting-the-most-out-of-opus-5-6/> (Addy Osmani, 2026-12-21). Its numbers are the
+author's own tests, some with five runs; treat them as reasons to try, not as results for Agylite.
+
+**Where it sits:** after Production profiles, before the Hallmark audit and G2. One step at a time; report after each.
+Every step ends with the free checks green, each run once.
+
+- [x] **O56-0 — rules for this repository. DONE 2026-12-22.** `CLAUDE.md` "Working rules (Opus 5.6)": scope, testing cap,
+      whole problem, speed work, images, changed requirements, second round, fresh review, agents, tokens, updates.
+- [ ] **O56-1 — questions and pasted text.** On 2026-12-22 a pasted prompt followed by "Just don't do anything, just say
+      me" was routed `SECURITY_CHANGE` with an implementation skill and a todo list. The question alone, without the
+      paste, still routes (`FEATURE_CHANGE`, `engineering/ai-systems`). Do: an explicit "do not do anything / just tell
+      me" injects nothing, and the user's own words outside `<pasted_content>` decide the route; a message that is only
+      a paste still routes on the paste. Files: `agylite/context/prompt_hook.py`, `config/discipline.yaml`.
+      Judged on: scenario tests for both sides, and "can you fix the login bug?" still routes.
+- [ ] **O56-2 — testing cap for Agylite users.** `agylite verify` already picks impacted tests; the hook does not say how
+      often to run them. Do: one line in the hook or L0 (changed tests once, full suite once at the end, more for risky
+      changes) and remove text that asks for repeat runs. No security, browser or release gate gets weaker.
+      Judged on: hook and L0 stay within their size limits, no larger than today if possible.
+- [ ] **O56-3 — fresh review and second round.** Reuse the existing reviewer agents: one fresh critique for work people
+      will see, two rounds at most, none for `small_change`. A vague follow-up ("make it better") becomes named changes
+      first. Judged on: routing scenarios, and no new agent.
+- [ ] **O56-4 — prompt audit and templates.** Run `/doctor prompt-audit` once and remove outdated or duplicate rules from
+      the entry skills, L0 and `CLAUDE.md`. Add one short page with four templates (bug, speed, feature, visible
+      work), each with goal, measure, what must not change, and check. Judged on: L0 and skill bytes go down.
+- [ ] **O56-5 — measure (paid, only on the owner's word).** Dry run and cost estimate first. A small set of tasks, before
+      and after O56-1 to O56-4 on Opus 5.6: score, time, tokens, cost. Keep a change only if quality holds and time or
+      tokens drop. Until the owner decides otherwise, the paid-run models stay Sonnet 5.5 (agent) and Opus 5.5 (judge),
+      so earlier rows stay comparable.
+
+**Left out:** mouse control and animation tips (not this project's work) and the API settings (they apply only to a
+harness that calls the API itself).
+
 ## Change history
 
 | Date | Phase | Change |
@@ -1630,3 +1667,4 @@ few rows that matter (mitigated by blocker flags, phase gates and modules switch
 | 2026-12-02 | PP3 | Plan and documents from the profile: `agylite production plan [--write|--refresh]` writes the gap register (`docs/PRODUCTION_READINESS.md`), SECURITY.md rules by section, PRD/TRD non-functional rows and `docs/LEGAL_AND_POLICIES.md`, each inside `agylite:production` markers, and one `[production]` task row per production phase in the living plan; refresh keeps Status, Where and Note and marks rows that no longer apply N/A. `agylite production rules`. CORE-20 and ABUSE-06 corrected. 12 tests with golden files for four products. ▶ Next: PP4. |
 | 2026-12-02 | PP4 | Capability `engineering/production-readiness` (guide + 49 rule pages in `references/`), routing (`production-readiness`, `new-product-production`; 15 scenarios), hook product line, `agylite production status` launch gate, gate step in `agylite-production`, release and security-test finish lines; risk-acceptance lines now survive `--refresh`. ▶ Next: PP6. |
 | 2026-12-02 | PP6 | Close: `docs/architecture/PRODUCTION_PROFILES.md` + architecture link, README and TRY_AGYLITE paragraphs, CHANGELOG "Unreleased"; scratch bundle still ff771c6004f8 (0 errors); all free checks green; no paid run. ▶ Next: Hallmark audit, then G2. |
+| 2026-12-22 | O56 (plan) | Opus 5.6 phase added from the owner's guide (D-056): rules live in `CLAUDE.md` (O56-0 done); O56-1 to O56-5 planned before the Hallmark audit. ▶ Next: O56-1. |
