@@ -2,7 +2,7 @@
 
 Agylite is a local engineering OS for coding agents. Do not pick skills by hand and do not load every skill.
 On Claude Code, Agylite's route arrives with your prompt (UserPromptSubmit hook), so skip steps 2 and 3. Follow what it
-sends before the first edit, also on small tasks: the skill text itself, or the one file or load command it names. When
+sends before the first edit, also on small tasks: the skill text itself, or the files or load command it names. When
 it lists several skills, read the one that fits, or none. If the routed skill clearly does not fit, say so and skip it.
 Hosts without that hook (Codex, Cursor, Antigravity) route every request themselves with step 2:
 

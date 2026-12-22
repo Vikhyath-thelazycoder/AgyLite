@@ -3,7 +3,7 @@
 This repository is Agylite, a local engineering OS for coding agents (one CLI, one curated bundle, no MCP).
 
 - The prompt hook already routes each prompt; do not run `agylite route` again. Follow what it sends before the first
-  edit: the skill text itself, or the one file or load command it names. When it lists several skills, read the one that
+  edit: the skill text itself, or the files or load command it names. When it lists several skills, read the one that
   fits, or none. If the routed skill clearly does not fit the request, say so and skip it.
 - Follow the route's lifecycle; verify with `agylite verify` and record evidence. UI work also needs
   `agylite verify --browser`; a screenshot alone is never evidence.
