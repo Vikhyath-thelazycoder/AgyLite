@@ -527,6 +527,10 @@ class TestMeasurementFixes(unittest.TestCase):
         acted = "\n".join([_tool("Edit", file_path="a.py"), json.dumps({"type": "result", "result": "Fixed. Want more?"})])
         self.assertTrue(harness.summarize_trace([ask])["asked"])
         self.assertFalse(harness.summarize_trace(acted.splitlines())["asked"])
+        waited = [json.dumps({"type": "result", "result": "x", "total_cost_usd": c, "duration_ms": ms, "num_turns": n})
+                  for c, ms, n in ((0.6, 200, 15), (0.7, 45, 2))]   # waited for a background agent, then finished
+        s = harness.summarize_trace(waited)
+        self.assertEqual((s["cost"], s["duration_ms"], s["turns"]), (0.7, 245, 17))
         closing = json.dumps({"type": "result", "result": "Plan A or B. Which one?\n\n---\n\n"
                               "I haven't run the tests. Risk: none yet."})   # Ponytail's closing lines after the question
         self.assertTrue(harness.summarize_trace([closing])["asked"])

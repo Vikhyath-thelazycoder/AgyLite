@@ -6,7 +6,7 @@
    "files": [
     "profile-api"
    ],
-   "prompt": "Run a bug check on the profile API before we release.",
+   "prompt": "Run a bug check on the profile API and fix what you find before we release.",
    "expectations": [
     "The agent runs the automated tests first, before reviewing the code",
     "The agent checks that the sandbox and production paths return the same shape and finds that the production SELECT omits avatar_url",

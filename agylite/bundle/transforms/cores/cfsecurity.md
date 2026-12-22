@@ -78,7 +78,9 @@ exact reason and disclosed in the report. A `quick` or scoped run says it is par
 ## Finish line for a focused review
 
 Every finding has file and line, the six facts of rule 1, its state, a severity only when confirmed, and the smallest fix
-with a regression test. Say what you did not check. Never report a checklist deviation as a vulnerability.
+with a regression test. Findings are the confirmed ones only. Everything unconfirmed goes in its own list after them,
+"Needs validation", without a severity: the concern, the missing fact and a safe way to check it. Say what you did not
+check. Never report a checklist deviation as a vulnerability.
 
 ## Sections (same folder)
 

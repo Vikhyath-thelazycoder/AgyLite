@@ -42,6 +42,7 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261122T065009Z | design | 3 | 983bee4b2e54 | b1dd8e64 | claude-sonnet-5-5 | inspector_fail: 4.44 / 5 / 0.5 (-7.1, inconclusive)<br>lint_fail: 2.67 / 3.33 / 0 (-4, inconclusive)<br>judge_overall: 6.61 / 6.52 / 7.66 (-11.8, inconclusive) | **inconclusive** | $2.80 / $3.01 / $9.21 | — | — |
 | 20261222T162818Z | security | 3 | caad919afe1f | 7b0c651b | claude-sonnet-5-5 | expectations_passed: — / — / 0.952 (—, missing) | **missing** | $0.00 / $0.00 / $0.38 | — | — |
 | 20261222T163121Z | eng-ecc | 3 | caad919afe1f | 7b0c651b | claude-sonnet-5-5 | expectations_passed: — / — / 0.812 (—, missing) | **missing** | $0.00 / $0.00 / $1.08 | — | — |
+| 20261222T181030Z | design | 3 | caad919afe1f | 82971f9d | claude-sonnet-5-5 | inspector_fail: — / — / 0.333 (—, missing)<br>lint_fail: — / — / 0 (—, missing)<br>judge_overall: — / — / — (—, missing) | **missing** | $0.00 / $0.00 / $10.44 | — | — |
 
 ## Notes
 
@@ -56,3 +57,4 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 - 20261120T151644Z design-elaya: resumed 2026-11-22 and finished 18/18 (resume re-ran ledgerly run 1, missing from records.json, and tandem run 2).
 - 20261122T065009Z design (Sonnet 5.5): stopped by the owner 2026-11-22 after 20/27 cells, $9.74 recorded. Valid cells, mean inspector_fail / lint_fail: no skill 4.71 / 3.29 (n 7), original 5.83 / 3.83 (n 6), AgyLite 0.2 / 0 (n 5). Missing: 10__upstream__0 (wrote its page outside the workspace and tried to publish to claude.ai), 10__agylite__0 (cut off at the 1,500 s timeout, S5-1 caught it). No judge score, no report.json, so no ledger row. Resume: agylite benchmark --quality --tier 1 --suite design --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --yes-spend --resume /Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261122T065009Z-design
 - 20261122T065009Z design: resumed 2026-11-27 on Sonnet 5.5 and finished; 10__agylite__0 timed out again (n = 2 for AgyLite on task 10). Total $15.02.
+- 20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2.

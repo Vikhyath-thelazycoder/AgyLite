@@ -69,6 +69,17 @@ class TestSkillHints(unittest.TestCase):
         self.assertFalse(r["unmatched"])
         self.assertEqual(r["whole_skills"][0], "testing/strategy")
 
+    def test_a_bug_or_regression_check_leads_with_the_regression_skill(self):
+        for ask in ("Run a bug check on the profile API before we release.", "Run a bug check on the profile API.",
+                    "Run a bug check on the profile API and fix what you find before we release.",
+                    "Check for regressions in the profile API", "Check the profile API for regressions before release"):
+            with self.subTest(ask):
+                r = self.route(ask)
+                self.assertEqual(r["whole_skills"][0], "testing/regression")
+                self.assertFalse(r.get("unsure"))
+        for ask in ("Cut a release for 2.4", "Fix the regression in the profile API"):
+            self.assertNotEqual(self.route(ask)["whole_skills"][0], "testing/regression", ask)
+
     def test_a_version_named_in_a_regression_is_not_release_work(self):
         r = self.route("parseLog got about 10x slower in release 2.3.0. Diagnose it.")
         self.assertEqual(r["whole_skills"][0], "engineering/debugging")

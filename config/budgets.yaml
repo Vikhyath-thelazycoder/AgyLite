@@ -75,6 +75,7 @@ skill_text:
     tob/semgrep: 4100
     ecc/backend-patterns: 3500
     tob/sharp-edges: 3250
+    ecc/ai-regression-testing: 3100       # O57-6: leads bug and regression checks since 2026-12-23, whole skill
     uiuxpromax/ui-styling: 2950
     addy/incremental-implementation: 2650
     menu: 2650

@@ -33,13 +33,19 @@ Run commands from the project's root. The scripts need Node 22+ and Chrome.
    works with a thumb, plain fallback without script.
 5. **Write all the words first.** One supporting sentence under the headline, one primary action as a real button on the
    first screen. The first screen says what this is (event: when and where; product: what it costs or does). Every
-   section carries its full information. Sample details are listed in the report. Never invent customers, quotes,
-   reviews, press, logos or statistics.
+   section carries its full information: where the brief leaves a gap (what each room is like, a menu, times), write
+   sample details and list them in the report, never "coming soon". Never invent customers, quotes, reviews, press,
+   logos or statistics.
 6. **Build it still, without motion.** Tokens, then the hero at desktop and phone width, then each section from its
-   blueprint, with the idea in every one. At least four real pictures, usually 6–12: the project's own, generated,
-   or found with `agylite design taste assets "<query>"` (credit them; never present one as the client's own). SVG
-   drawings do not count. Then the live thing, dealt scroll scenes, links, focus, alt text and a real phone layout.
-7. **Gate.** Fix every FAIL; defend each WARN in one sentence or fix it. Never hide things from the inspector.
+   blueprint, with the idea in every one. Then the live thing, dealt scroll scenes, links, focus, alt text and a real
+   phone layout.
+   **At least four real pictures, usually 6–12, also when the client has none and when the direction works without
+   them.** Use the project's own, or generated ones, or find the world around the client (its coast, street, trade,
+   material): `agylite design taste assets "<query>"`, the same command with `--get <ref>` saves one to `assets/`, with
+   `--credits` prints the footer credit. That is honest as long as no picture is presented as the client's own room, product or people.
+   SVG drawings do not count.
+7. **Gate.** Fix every FAIL; an explanation does not close one (`few-pictures`: go and find pictures). Defend each WARN
+   in one sentence or fix it. Never hide things from the inspector.
    ```bash
    agylite design taste lint <source files or folder>
    agylite design taste inspect <url or path/to/index.html>

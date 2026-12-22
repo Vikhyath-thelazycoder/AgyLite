@@ -629,6 +629,15 @@ rules:
     change_type: TESTING_CHANGE
     weight: 6
 
+  # O57-6: "Run a bug check … before we release" led with the shipping skill and "Check for regressions in …" got none.
+  - id: regression-check
+    description: Check existing code for bugs or regressions (ECC ai-regression-testing); release words do not decide
+    regex: ['\b(?:run|do|perform)\s+(?:an?\s+|the\s+)?(?:\w+\s+)?(?:bug|regression)[- ]check\b',
+            '\bbug[- ]check\s+(?:the|this|my|our)\b',
+            '\b(?:check|test|scan|look)\b[^.]*\bfor\s+(?:any\s+|new\s+|possible\s+)?regressions?\b']
+    select: [testing/regression]
+    weight: 6
+
   # Phase 9: "Fix it test-first" had no rule (unmatched); test-first work leads with Pocock tdd (Addy TDD alongside).
   - id: tdd
     description: Test-first work (Pocock tdd)

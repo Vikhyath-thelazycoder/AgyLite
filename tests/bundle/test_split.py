@@ -79,6 +79,11 @@ class TestCores(unittest.TestCase):
                 with self.subTest(core=path, file=name):
                     self.assertIn(folder + name, bundled)
 
+    def test_what_the_paid_runs_showed_agents_skip_stays_in_the_core(self):   # O57-6 stages 1 and 2
+        taste, sec = self.cores[("taste", "skills/taste-skill/SKILL.md")], self.cores[("cfsecurity", "skills/security-audit/SKILL.md")]
+        self.assertIn("also when the client has none", taste)
+        self.assertIn('"Needs validation", without a severity', sec)
+
     def test_security_and_release_gates_stay_in_the_core(self):
         sec, ship = self.cores[("cfsecurity", "skills/security-audit/SKILL.md")], self.cores[("gstack", "ship/SKILL.md.tmpl")]
         for gate in ("do not execute target code", "Never probe deployed endpoints", "Source inspection is read-only",

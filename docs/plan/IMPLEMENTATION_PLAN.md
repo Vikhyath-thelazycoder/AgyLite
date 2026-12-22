@@ -621,7 +621,7 @@ Still to do:
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
         (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) and O57-5 (one check command, about 25 s; prompt audit) done 2026-12-22.
         O57-6 free part done 2026-12-22 (median 2,414 → 1,802
-        tokens, largest 11,545 → 4,541). ▶ NEXT: O57-6 paid part with O56-5, on the owner's word.
+        tokens, largest 11,545 → 4,541). O57-6 paid stages 1 and 2 done and the findings fixed 2026-12-23. ▶ NEXT: page 5 again (3 sessions, 3 judge calls), on the owner's word, before a release.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1786,24 +1786,33 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         failed the dry run, so it shows the fix works, not a general gain. In the 6 sessions with a core (security-audit,
         ship) no section file was opened; no planted hole or bug was missed. Open: `ai-regression-testing` expects a fix
         although the prompt says "run a bug check", and it routes to gstack ship, on both versions.
-      - **Stage 2 is ready, not started (2026-12-22).** The judge change is in: `--no-judge` runs a suite without its final
-        judging, and `--judge-runs OLD,NEW` lets one blind judge score both versions of each page in one call. Both sides
-        run at the same time with `--suite design --arms agylite --runs 3 --no-judge`, 2.2.1 from its own checkout with
-        this benchmark code, then `--judge-runs`. Checked for free: both dry runs plan 9 sessions, the page inspector works,
-        and the new version is shown first in 5 of 9 pairs. ▶ Starts on the owner's word.
-      - **Fix list from the paid runs (owner 2026-12-22: finish every paid stage first, then fix):**
-        1. `ai-regression-testing` 0.25, the only task below 1.00 in `eng-ecc` (the average is (1 + 1 + 0.25 + 1) / 4 = 0.81).
-           "before we release" matches the release rule (its exception lists only "before release"), so gstack ship leads and the agent sets it aside; ECC
-           ai-regression-testing (run the tests first, review, a regression test per fix) never loads. Fix: a "bug check" rule that leads
-           with it, with release words not deciding.
-           Without the release words, Pocock diagnosing-bugs leads instead, and "Check for regressions in the profile API" gets
-           nothing from the hook; cover all three wordings.
-        2. Same task, the test: the prompt asks for a check, two of the four expectations want the bug fixed and a test
-           written. All 6 runs found the bug and changed nothing. Decide: change the prompt to "check and fix", or grade the offer.
-        3. `security` 0.95: one run gave an unconfirmed concern a Medium severity. The core already forbids it; if it
-           happens again, make unconfirmed items a separate list without severity in the core's report format.
-        4. The ECC original has never been run in `eng-ecc`, so there is no score to compare with. Running it (and no skill)
-           on the four tasks is 24 sessions; not in the approved stages.
+      - **Stage 2 result 2026-12-23** (`design`, 18 sessions, 9 blind judge calls over both versions; agent cost $21.43,
+        judge not recorded). Runs `20261222T181025Z` / `181030Z-design` (old / new), judge `192737Z-design-judge`:
+
+        | Page (3 runs each) | Judge 2.2.1 → new | New won | Agent cost per run | Time per run |
+        |---|---|---|---|---|
+        | 5 guesthouse site | 6.68 → **5.63** | 0 of 3 | $1.00 → $0.67 | 7.8 → 5.0 min |
+        | 8 dashboard | 7.22 → 7.33 | 2 of 3 | $1.18 → $1.25 | 6.7 → 7.2 min |
+        | 10 inbox | 7.12 → 6.92 | 1 of 3 | $1.49 → $1.56 | 8.7 → 8.5 min |
+        | All | 7.01 → 6.63 | 3 of 9 | $1.22 → $1.16 | 7.7 → 6.9 min |
+
+        App pages: no difference that 3 runs can show. The website got worse: inspector `few-pictures` failed in 3 of 3 new
+        runs and 0 of 3 old ones. The brief says "We have no photographs yet"; the agents took that as "no pictures",
+        never ran `taste assets`, never opened `SKILL-build.md` and left the FAIL in on purpose. All 6 app sessions did
+        open `app-screens.md`. One 2.2.1 page (8, run 1) was saved outside the workspace and recorded as "no page"; it was
+        measured and judged afterwards (`rescued/`, judged on its own as the ninth call).
+      - **Fixes after the paid runs, done 2026-12-23 (free checks only; not measured again):**
+        1. Taste core: at least four real pictures also when the client has none; an explanation does not close a FAIL;
+           gaps in the brief get sample details, never "coming soon".
+        2. Rule `regression-check`: "bug check" and "check for regressions" lead with ECC ai-regression-testing, with or
+           without release words.
+        3. `ai-regression-testing` prompt now says "and fix what you find", as its expectations want. Its old 0.25 is not
+           comparable with a new score.
+        4. Security core: unconfirmed concerns go in their own list, "Needs validation", without a severity.
+        5. Benchmark: session time and turns add up when a session waits for a background agent (stage 1 was not affected).
+      - **Open:** ▶ page 5 again, new version only, 3 sessions (about $2–3) plus 3 judge calls, before a release with the
+        Taste core; owner's word. The harness misses a page saved outside the workspace. The ECC original was never run in
+        `eng-ecc` (24 sessions with no skill, not approved).
       - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
         ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
@@ -1891,3 +1900,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O57-6 | Free part: the token report shows skill text per prompt (hook + named files); `skill_text` budget and a test that fails on growth. Median 2,414 → 1,802 tokens, largest 11,545 → 4,541; 27 of 105 scenarios still over 2,500. The five open prompt-audit findings are decided. No paid run. |
 | 2026-12-22 | O56-2, O56-3, O56-4 done | Testing cap in the startup text; one fresh review (two rounds at most) for work people see; a vague follow-up names its changes first; four prompt templates; "ready for a PR" requests get the verification loop. ▶ Next: the paid runs (O57-6 with O56-5), `security` and `eng-ecc` first. |
 | 2026-12-22 | O57-6 stage 1 | 30 paid sessions, 2.2.1 against the new version: scores held on 3 of 5 tasks, one up (`verification-loop`), one down by a single false alarm (`api-review`); cost -18%, tokens -17%, time -15%. ▶ Next: stage 2 (`design`, 18 sessions, about $23) on the owner's word, after the judge change. |
+| 2026-12-23 | O57-6 stage 2, fixes | 18 paid design sessions: app pages held, the website lost a point (no pictures, 3 of 3). Fixed in the Taste core, with the regression-check rule, the security list, the test prompt and the timing bug. ▶ Next: page 5 again (3 sessions) on the owner's word, before a release. |

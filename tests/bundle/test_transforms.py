@@ -151,7 +151,7 @@ class TestTransformVersion(unittest.TestCase):
     the same version reuses the old bundle and its old text (Phase 9: the gstack review rewrite did not reach the
     bundle). Editing a transform therefore needs a version bump; record the new sources hash here."""
     SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
-               "12": "2a51c6fee81a2485"}
+               "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib

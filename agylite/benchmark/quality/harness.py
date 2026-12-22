@@ -253,7 +253,11 @@ def summarize_trace(trace_lines) -> dict:
             text = e.get("result") or ""
             # last 3 paragraphs: Ponytail's closing skipped/risk lines follow the question (C1-9)
             tail = [x for x in text.strip().split("\n\n") if x.strip().strip("-*_ ")][-3:]
-            out.update(cost=e.get("total_cost_usd"), duration_ms=e.get("duration_ms"), turns=e.get("num_turns"),
+            # a session that waits for a background agent ends more than once: cost is a running total, these are not
+            for key, part in (("duration_ms", e.get("duration_ms")), ("turns", e.get("num_turns"))):
+                if part is not None:
+                    out[key] = (out[key] or 0) + part
+            out.update(cost=e.get("total_cost_usd"),
                        result=text[:4000], asked=any("?" in x for x in tail))
     out["asked"] = out["asked"] and out["edits"] == 0
     return out
