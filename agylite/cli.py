@@ -55,6 +55,20 @@ def _quality(args):
         from .benchmark.quality import suites
         print("agylite benchmark --quality --tier 1: name --suite (" + ", ".join(suites.names()) + ")", file=sys.stderr)
         return 2
+    if args.judge_runs:
+        try:
+            old, new = (Path(p).expanduser() for p in args.judge_runs.split(","))
+            rep = tier1.judge_runs(args.suite, old, new, judge_model=args.judge_model, yes_spend=args.yes_spend,
+                                   dry_run=args.dry_run, max_sessions=args.max_sessions)
+        except harness.SpendRefused as exc:
+            print(f"agylite benchmark: {exc}", file=sys.stderr)
+            return 3
+        except (ValueError, OSError) as exc:
+            print(f"agylite benchmark: --judge-runs OLD_DIR,NEW_DIR: {exc}", file=sys.stderr)
+            return 2
+        if not args.dry_run:
+            print(tier1.render_judged(rep), end="")
+        return 1 if rep["unjudged"] else 0
     code = 0
     for suite in args.suite.split(","):
         try:
@@ -64,7 +78,7 @@ def _quality(args):
                             judge_model=args.judge_model, python=sys.executable,
                             resume=Path(args.resume).expanduser() if args.resume else None,
                             reuse_from=Path(args.reuse_from).expanduser() if args.reuse_from else None,
-                            bundle=Path(args.bundle).expanduser() if args.bundle else None)
+                            bundle=Path(args.bundle).expanduser() if args.bundle else None, judge=not args.no_judge)
         except harness.SpendRefused as exc:
             print(f"agylite benchmark: {exc}", file=sys.stderr)
             return 3
@@ -1582,6 +1596,10 @@ def build_parser():
     q.add_argument("--resume", help="Tier 1: continue a stopped run directory (keeps its valid cells, runs the rest)")
     q.add_argument("--reuse-from", help="Tier 1: new run reusing an earlier run's cells for the arms not in --arms "
                                         "(e.g. --arms agylite after an AgyLite change)")
+    q.add_argument("--no-judge", action="store_true", help="Tier 1: skip the suite's final judging step (judge later "
+                                                           "with --judge-runs)")
+    q.add_argument("--judge-runs", metavar="OLD,NEW", help="Tier 1: one blind judge over two finished run directories "
+                                                           "of --suite, both versions of a page side by side")
     p.set_defaults(func=_benchmark)
 
     p = sub.add_parser("bundle", help="Fetch pinned upstreams, build/verify/list the local capability bundle")

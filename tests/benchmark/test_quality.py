@@ -241,6 +241,49 @@ class TestReuseArms(unittest.TestCase):
             self.assertEqual((dry["planned"], dry["reused"]), (4, 2))
 
 
+class TestJudgeRuns(unittest.TestCase):
+    """Two versions, one judge: both pages of a task in one call, and neither run is written to."""
+
+    def _run_dir(self, base, name, runs):
+        d = base / name
+        (d / "shots").mkdir(parents=True)
+        (d / "records.json").write_text(json.dumps([
+            {"label": f"5__agylite__{r}", "arm": "agylite", "task": "5", "run": r, "shots": str(d / "shots"),
+             "side": name, "metrics": {"lint_fail": 0, "judge_overall": 9.9}} for r in runs]), encoding="utf-8")
+        return d
+
+    def test_pairs_scores_and_sources_untouched(self):
+        def finalize(pair, ctx):
+            self.assertEqual([r["side"] for r in pair], ["old", "new"])
+            if pair[0]["run"] == 1:
+                raise TimeoutError("judge")   # the other pair keeps its scores; the old 9.9 must not come through
+            for r, s in zip(pair, (6.0, 7.0)):
+                r["metrics"]["judge_overall"] = s
+
+        suite = mock.Mock(finalize=finalize)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tier1.suites, "module", return_value=suite):
+            old, new = self._run_dir(Path(tmp), "old", (0, 1, 2)), self._run_dir(Path(tmp), "new", (0, 1))
+            before = (old / "records.json").read_text(), (new / "records.json").read_text()
+            quiet = {"out_root": Path(tmp), "log": lambda *_: None}
+            self.assertEqual(tier1.judge_runs("design", old, new, dry_run=True, **quiet)["planned"], 2)
+            with self.assertRaises(harness.SpendRefused):
+                tier1.judge_runs("design", old, new, **quiet)
+            rep = tier1.judge_runs("design", old, new, yes_spend=True, **quiet)
+            self.assertEqual(rep["pairs"], [{"task": "5", "run": 0, "old": 6.0, "new": 7.0}])
+            self.assertEqual(rep["unjudged"], ["5 run 2", "5 run 1"])
+            self.assertIn("| all | 6.00 | 7.00 | 1 / 0 |", tier1.render_judged(rep))
+            self.assertEqual(before, ((old / "records.json").read_text(), (new / "records.json").read_text()))
+
+    def test_no_judge_skips_the_final_step(self):
+        fake = _FakeSuite()
+        fake.finalize = mock.Mock(side_effect=lambda recs, ctx: recs)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(tier1.suites, "module", return_value=fake), \
+                mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": "sk-ant-oat01-" + "t" * 90}):
+            kw = {"yes_spend": True, "out_root": Path(tmp), "log": lambda *_: None, "ledger": False}
+            tier1.run("eng-addy", arms=("baseline",), judge=False, **kw)
+            fake.finalize.assert_not_called()
+
+
 class TestAgencyNotFirst(unittest.TestCase):
     def test_agency_files_never_rank_in_the_first_two(self):
         """MP3 §4: no Agency file is among an engineering/testing capability's first two sources ahead of a non-Agency

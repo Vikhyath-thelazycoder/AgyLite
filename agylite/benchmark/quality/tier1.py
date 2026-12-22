@@ -5,7 +5,8 @@ the run. Runs alternate arm order per run index; one session at a time. Traces s
 A usage-limit or rate-limit reply stops the run (report `stopped`, `resume`); `resume=<run dir>` keeps that run's
 valid records and runs only the cells still missing. `reuse_from=<run dir>` starts a new run that copies that run's
 valid cells for every arm not in `arms` (IMPLEMENTATION_PLAN §2.4: never re-run an unchanged configuration), so a new
-AgyLite build re-runs only the AgyLite arm and whatever the earlier run lacks.
+AgyLite build re-runs only the AgyLite arm and whatever the earlier run lacks. To compare two AgyLite versions, run each
+with `judge=False`, then `judge_runs(old, new)`: one blind judge sees both versions' pages of a task side by side.
 """
 import json
 from datetime import datetime, timezone
@@ -40,7 +41,7 @@ def _valid(rec) -> bool:
 
 def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=False, max_sessions=None,
         model=None, judge_model=None, python=None, out_root: Path | None = None, log=print, ledger=True,
-        resume: Path | None = None, reuse_from: Path | None = None, bundle: Path | None = None) -> dict:
+        resume: Path | None = None, reuse_from: Path | None = None, bundle: Path | None = None, judge=True) -> dict:
     cfg, mod, matrix = plan(suite, ARMS if reuse_from else arms, runs, tasks)
     missing = missing_runtimes(cfg)
     if dry_run:
@@ -106,7 +107,7 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
         log(f"    metrics {rec.get('metrics')} cost {rec.get('cost')} {rec.get('isolation_error') or rec.get('error') or ''}")
         records.append(rec)
         (run_dir / "records.json").write_text(json.dumps(records, indent=1, default=str), encoding="utf-8")
-    if not stopped and hasattr(mod, "finalize"):   # suite-level steps that need every arm (e.g. a blind judge)
+    if judge and not stopped and hasattr(mod, "finalize"):   # suite-level steps that need every arm (e.g. a blind judge)
         try:
             records = mod.finalize(records, {"run_dir": run_dir, "judge_model": judge_model})
         except harness.UsageLimit as exc:
@@ -133,6 +134,62 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
         from . import ledger as parity_ledger
         parity_ledger.append(report)   # IMPLEMENTATION_PLAN §6: every run is recorded
     return report
+
+
+def judge_runs(suite: str, old: Path, new: Path, *, judge_model=None, yes_spend=False, dry_run=False, max_sessions=None,
+               out_root: Path | None = None, log=print) -> dict:
+    """The suite's own blind judge over two finished runs: each task and run is one pair, scored in one call. Both runs
+    are only read. A pair where a side has no page is not judged: a page scored alone does not compare."""
+    mod = suites.module(suites.load_suite(suite))
+    if not hasattr(mod, "finalize"):
+        raise ValueError(f"suite {suite} has no judging step")
+    sides = []
+    for d in (old, new):
+        recs = json.loads((Path(d) / "records.json").read_text(encoding="utf-8"))
+        sides.append({(r["task"], r["run"]): r for r in recs if r["arm"] == "agylite" and _valid(r)
+                      and r.get("shots") and Path(r["shots"]).is_dir()})
+    keys = sorted(sides[0].keys() & sides[1].keys())
+    unjudged = [f"{t} run {r}" for t, r in sorted(sides[0].keys() ^ sides[1].keys())]
+    log(f"{len(keys)} pairs to judge" + (f"; no pair for {', '.join(unjudged)}" if unjudged else ""))
+    if dry_run or not keys:
+        return {"suite": suite, "planned": len(keys), "started": 0, "unjudged": unjudged, "pairs": []}
+    harness.require_spend(yes_spend, len(keys), max_sessions)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    run_dir = (out_root or agylite_home() / "benchmarks" / "quality") / f"{stamp}-{suite}-judge"
+    run_dir.mkdir(parents=True)
+    rep = {"suite": suite, "run_dir": str(run_dir), "old": str(old), "new": str(new), "judge_model": judge_model,
+           "unjudged": unjudged, "pairs": []}
+    for task, run_no in keys:
+        pair = [s[(task, run_no)] for s in sides]
+        for r in pair:   # a score from an earlier judging must not pass for this one
+            r["metrics"]["judge_overall"] = None
+        try:
+            mod.finalize(pair, {"run_dir": run_dir, "judge_model": judge_model})
+        except Exception as exc:   # one failed call must not lose the pairs already judged
+            log(f"    {task} run {run_no}: {type(exc).__name__}: {str(exc)[:200]}")
+        a, b = (r["metrics"]["judge_overall"] for r in pair)
+        if a is None or b is None:
+            rep["unjudged"].append(f"{task} run {run_no}")
+        else:
+            rep["pairs"].append({"task": task, "run": run_no, "old": a, "new": b})
+        log(f"    {task} run {run_no}: old {a} new {b}")
+        (run_dir / "report.json").write_text(json.dumps(rep, indent=1, default=str), encoding="utf-8")
+    return rep
+
+
+def render_judged(rep: dict) -> str:
+    pairs = rep["pairs"]
+    lines = [f"## {rep['suite']}: old against new, one judge ({len(pairs)} pairs)", "",
+             "| task | old | new | new better / worse |", "|---|---:|---:|---:|"]
+    for name in [*sorted({p["task"] for p in pairs}), "all"]:
+        ps = [p for p in pairs if name in (p["task"], "all")]
+        if ps:
+            old, new = (sum(p[k] for p in ps) / len(ps) for k in ("old", "new"))
+            lines.append(f"| {name} | {old:.2f} | {new:.2f} | {sum(p['new'] > p['old'] for p in ps)} / "
+                         f"{sum(p['new'] < p['old'] for p in ps)} |")
+    if rep["unjudged"]:
+        lines.append(f"\nNot judged: {', '.join(rep['unjudged'])}")
+    return "\n".join(lines) + "\n"
 
 
 def missing_runtimes(cfg) -> list:

@@ -1786,6 +1786,11 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         failed the dry run, so it shows the fix works, not a general gain. In the 6 sessions with a core (security-audit,
         ship) no section file was opened; no planted hole or bug was missed. Open: `ai-regression-testing` expects a fix
         although the prompt says "run a bug check", and it routes to gstack ship, on both versions.
+      - **Stage 2 is ready, not started (2026-12-22).** The judge change is in: `--no-judge` runs a suite without its final
+        judging, and `--judge-runs OLD,NEW` lets one blind judge score both versions of each page in one call. Both sides
+        run at the same time with `--suite design --arms agylite --runs 3 --no-judge`, 2.2.1 from its own checkout with
+        this benchmark code, then `--judge-runs`. Checked for free: both dry runs plan 9 sessions, the page inspector works,
+        and the new version is shown first in 5 of 9 pairs. ▶ Starts on the owner's word.
       - **Fix list from the paid runs (owner 2026-12-22: finish every paid stage first, then fix):**
         1. `ai-regression-testing` 0.25, the only task below 1.00 in `eng-ecc` (the average is (1 + 1 + 0.25 + 1) / 4 = 0.81).
            "before we release" matches the release rule (its exception lists only "before release"), so gstack ship leads and the agent sets it aside; ECC
