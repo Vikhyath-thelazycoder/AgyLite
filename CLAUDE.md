@@ -15,7 +15,8 @@ This repository is Agylite, a local engineering OS for coding agents (one CLI, o
 
 ## Working rules (Opus 5.6, D-056)
 
-- **Scope:** do what was asked. List other work worth doing at the end and leave it alone.
+- **Scope:** do what was asked. List other work worth doing at the end and leave it alone. This also applies while a
+  gstack skill is running.
 - **Tests:** run the tests for what you changed, once; run the full suite once at the end. Do not benchmark, compare
   old and new, or re-run passing tests unless asked. For a hard-to-reproduce bug or a risky change (migration,
   security, release), check as much as needed.
