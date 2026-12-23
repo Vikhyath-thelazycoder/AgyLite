@@ -104,6 +104,62 @@ def render(results) -> str:
     return "\n".join(lines) + ("\n" if lines else "no skill matches\n")
 
 
+def areas(loader, only: str | None = None) -> list:
+    """What is installed, by area: each capability with its default lead (the same choice the router makes) and every
+    skill. `only` is an area, a capability id or its short name; [] when nothing has that name."""
+    from .context import levels
+    from .registry.loader import load_cards, load_domains
+    cards, prios, excluded = load_cards(), levels.source_priorities(), set(levels.route_excluded())
+    out = []
+    for domain, meta in load_domains().items():
+        rows = []
+        for cid in meta["capabilities"]:
+            if only and only not in (domain, cid, cid.split("/", 1)[1]):
+                continue
+            prio = prios.get(cid, ())
+            entries = levels.capability_entries(loader, cid, prio)
+            lead = levels.primary_skill(entries, None, prio)
+            lead = lead if lead and lead["kind"] == "skill" else None
+            skills = [{"id": levels.skill_id(e), "description": " ".join((e.get("description") or "").split()),
+                       "leads": e is lead, "by_name_only": e["path"] in excluded}
+                      for e in entries if e["kind"] == "skill"]
+            rows.append({"id": cid, "description": cards[cid]["description"], "lead": lead and levels.skill_id(lead),
+                         "skills": sorted(skills, key=lambda s: (not s["leads"], s["by_name_only"], s["id"])),
+                         "documents": sum(e["kind"] in ("doc", "reference") for e in entries)})
+        if rows:
+            out.append({"area": domain, "purpose": meta["purpose"], "capabilities": rows})
+    return out
+
+
+def _no_skill(cap) -> str:
+    return f"no skill; {cap['documents']} guide file(s)" if cap["documents"] else "no skill; an Agylite command does it"
+
+
+def render_areas(found, detail: bool) -> str:
+    lines = []
+    for a in found:
+        lines += [f"{a['area']}: {a['purpose']}"]
+        for c in a["capabilities"]:
+            short = c["id"].split("/", 1)[1]
+            if not detail:
+                more = len(c["skills"]) - 1
+                lines.append(f"  {short:26} " + (c["lead"] + (f"  +{more} more" if more else "") if c["lead"] else _no_skill(c)))
+                continue
+            lines += ["", f"  {short}: {c['description']}"]
+            lines += [f"    {'*' if s['leads'] else '-'} {s['id']}{' (only when asked for by name)' if s['by_name_only'] else ''}"
+                      f": {s['description'][:140]}" for s in c["skills"]] or [f"    {_no_skill(c)}"]
+        lines.append("")
+    caps = [c for a in found for c in a["capabilities"]]
+    bare = [c for c in caps if not c["lead"]]
+    guides = sum(bool(c["documents"]) for c in bare)
+    lines.append(f"Capabilities: {len(caps)}. Installed skills: {len({s['id'] for c in caps for s in c['skills']})}. "
+                 f"Without a skill: {len(bare)} ({guides} use guide files, {len(bare) - guides} are done by a command).")
+    lines.append(("* leads by default. " if detail else "The skill shown leads by default. ")
+                 + "The words of a request can pick another one.")
+    lines.append("Load one: `agylite skill load <id>`" if detail else "One area with every skill: `agylite skills list <area>`")
+    return "\n".join(lines) + "\n"
+
+
 SKILL_LINK = re.compile(r"\]\((?!https?:|#|mailto:)([^)\s]+)\)|`((?:references|scripts|templates|assets|examples)/[^`\s]+)`")
 
 

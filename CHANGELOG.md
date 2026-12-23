@@ -10,6 +10,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   step.
 - `agylite pitfalls add "…"` (also `list`, `remove`): mistakes made in a project, one short line each. Every later
   session in that project starts with the newest ones. Nothing is recorded automatically.
+- `agylite skills list [area]`: the installed skills by area (engineering, design, testing, …), with the one that leads
+  each job and the jobs that have no skill.
 - Hidden-instruction check: `agylite research read` and the plan commands (`add-task`, `reconcile`, `show`) warn when
   text looks written to steer an AI agent, quote it, and go on. Text in invisible characters is made visible, and
   `--direct` drops text a page hides with a style.

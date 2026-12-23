@@ -153,6 +153,7 @@ agylite verify                                               # run the impacted 
 agylite dashboard --open                                     # the Agent Office
 agylite used                                                 # what this session used: capabilities, upstreams, engines
 agylite diagnose                                             # what went wrong in a session, and what to do next
+agylite skills list                                          # everything Agylite can do, by area; add an area for detail
 agylite next                                                 # the project's next step and why
 agylite handoff write --done "…" --left "…" --next "…"       # pause: the next session start shows it
 agylite pitfalls add "…"                                     # a mistake later sessions must not repeat
@@ -163,7 +164,7 @@ agylite pitfalls add "…"                                     # a mistake later
 
 | Area | Commands |
 |---|---|
-| Routing and context | `route`, `context`, `bootstrap` |
+| Routing and context | `route`, `context`, `bootstrap`, `skills list\|search\|get`, `skill load` |
 | Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove` |
 | Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |

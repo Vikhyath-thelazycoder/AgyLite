@@ -638,7 +638,8 @@ Still to do:
         **F, done 2026-12-23:** `agylite/events/injection.py` (Beacon's rules; warns, never blocks) on `research read`,
         `plan add-task`, `plan reconcile` and `plan show`. Left out: the other `research` commands (comments,
         transcripts, feeds), and handoff, pitfalls and decisions. ▶ NEXT: category view, on the owner's word.
-  - [ ] Category view, then Step 6 (widened). Step 6 also takes **G** project-local skills and routing rules (a
+  - [x] Category view. DONE 2026-12-23 (unreleased): `agylite skills list [area]`.
+  - [ ] Step 6 (widened). ▶ NEXT, on the owner's word. Step 6 also takes **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
@@ -1923,3 +1924,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-23 | G2 E, `agylite diagnose` | Reads one session from the event log and lists what went wrong with a next step; joins the host's session id with Agylite's `s-…` ids by time, so old logs work. 14 tests; run over all 612 sessions logged on the owner's computer without a crash. ▶ Next: the project pitfalls file |
 | 2026-12-23 | G2 E, `agylite pitfalls` | Mistakes to avoid in a project, one line each (200 characters); session start shows the newest, up to 600 characters. Only the agent or the user records one. The startup text names the command and was trimmed to fit: 9,989 of 10,000 bytes. ▶ Next: G2 F on the owner's word |
 | 2026-12-23 | G2 F, hidden-instruction check | `research read` and `agylite plan` text checked with Beacon's rules; warns, quotes, never blocks. False alarms: 5 of 1,332 bundled and project documents, all writing about prompts or injection. Real pages: Python docs and Docusaurus silent, Wikipedia's prompt-injection article warned. G2 is done, unreleased. ▶ Next: category view on the owner's word |
+| 2026-12-23 | Category view | `agylite skills list [area]`: 83 capabilities in 9 areas, 276 installed skills, each with its default lead (the router's own choice). 25 have no skill: 18 use guide files, 7 are done by a command. It shows what exists, so a topic with no capability (for example load balancing) does not appear: Step 6's list covers those. ▶ Next: Step 6 on the owner's word |

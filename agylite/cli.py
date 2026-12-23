@@ -332,12 +332,31 @@ def _skill(args):
 
 
 def _skills(args):
-    """Plan B breadth: `skills search` ranks the catalog of every pinned upstream; `skills get` fetches one folder."""
+    """Plan B breadth: `skills search` ranks the catalog of every pinned upstream; `skills get` fetches one folder;
+    `skills list` shows what is installed, by area."""
     import json
 
     from . import catalog
     from .paths import agylite_home, current_bundle
     bundle = current_bundle()
+    if args.skills_cmd == "list":
+        from .context.loader import ContextError, ContextLoader
+        only = args.words[0].lower() if args.words else None
+        try:
+            found = catalog.areas(ContextLoader(None, None, bundle), only)
+        except ContextError as exc:
+            print(f"agylite skills: {exc}", file=sys.stderr)
+            return 1
+        if not found:
+            from .registry.loader import load_domains
+            print(f"agylite skills: no area or capability {only!r}; areas: {', '.join(load_domains())}", file=sys.stderr)
+            return 2
+        print(json.dumps(found, indent=1) if args.json else catalog.render_areas(found, bool(only)),
+              end="\n" if args.json else "")
+        return 0
+    if not args.words:
+        print(f"agylite skills {args.skills_cmd}: say what to {args.skills_cmd}", file=sys.stderr)
+        return 2
     try:
         cat = catalog.load(bundle) if bundle else None
     except FileNotFoundError as exc:
@@ -1712,9 +1731,9 @@ def build_parser():
     p.add_argument("--no-cache", action="store_true")
     p.set_defaults(func=_skill)
 
-    p = sub.add_parser("skills", help="Search every upstream's skills (de-duplicated catalog) and fetch one at its pin")
-    p.add_argument("skills_cmd", choices=("search", "get"))
-    p.add_argument("words", nargs="+", help="search: words · get: one skill id from search")
+    p = sub.add_parser("skills", help="List the installed skills by area, search every upstream's skills, or fetch one at its pin")
+    p.add_argument("skills_cmd", choices=("list", "search", "get"))
+    p.add_argument("words", nargs="*", help="list: an area or capability (optional) · search: words · get: one skill id from search")
     p.add_argument("-n", type=int, default=5, help="search: results (default 5)")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=_skills)
