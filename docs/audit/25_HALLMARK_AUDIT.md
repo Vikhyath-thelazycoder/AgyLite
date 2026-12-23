@@ -1,10 +1,11 @@
 # 25 — Hallmark (overlap audit)
 
-Date: 2026-12-23 · Status: **audited, not bundled; the owner decides.** Nothing from Hallmark is in Agylite.
+Date: 2026-12-23 · Decision: D-060 · Status: **closed, not bundled** (owner 2026-12-23). Nothing from
+Hallmark is in Agylite.
 
 **Recommendation: do not bundle Hallmark, and copy no rules from it now.** It does the job Taste already does, two of
 its core rules contradict Taste's, and the gaps found in Taste's checks did not show up as faults in our saved pages. One
-small idea is worth a free test later: checking pages at 1920 px (§4).
+small idea, checking pages at 1920 px, was tested for free and not adopted (§5).
 
 The rule from D-051 applies: **one owner per job.** Taste owns the look of a page.
 
@@ -54,17 +55,32 @@ searches. The contrast row uses the inspector results stored with 44 Agylite pag
 | Visible focus style (26a) | present somewhere in the code of 46 of 46 pages | no need shown |
 | Contrast as a hard fail (40) | 1 of 44 pages flagged, and Taste already fails that one | no need shown |
 | Fake "Sent!" message (70) | none on the 12 Agylite landing pages; Taste sends forms to `mailto:` | covered |
-| Wide screens (44d) and wrapped buttons or menus (49a) at 1920 px | not measured; Taste inspects 1440, 768 and 390 px | possible gap |
+| Wide screens (44d) and wrapped buttons or menus (49a) at 1920 px | measured afterwards on 12 landing pages (§5) | not adopted |
 | Repeated facts (69), word budget (58), stock email close (85), counting marks (82) | not measured; matters of style | leave out |
 
 Limits: finding a focus style in the code does not prove every control has a good one. Hallmark's own checker was not
 run on our pages, and no comparison of Hallmark with other skills was found in its repository. So this audit does not
 show which of the two makes better pages. Only a paid test could.
 
-## 4. Options for the owner
+## 4. Decision
 
-1. **Close it (recommended).** Keep this record and the pin. Cost: none.
-2. **Add a 1920 px check.** First inspect saved pages at that width, which is free, and add the check only if it finds
-   real faults.
-3. **Paid comparison, Hallmark against Taste.** Worth it only if replacing Taste is a real option. Estimate the cost
-   first.
+Owner 2026-12-23: close Hallmark as not added, and run a free check of the saved landing pages at 1920 px, adding a rule
+only if it finds real problems. A paid comparison with Taste is worth it only if replacing Taste becomes a real option.
+
+## 5. The 1920 px check: no rule added
+
+The 12 saved Agylite landing pages were inspected with Taste's own inspector at 1440x900 and 1920x1080. All first screens
+were looked at, and the full pages of the four with findings that appear only at 1920 px:
+
+| Page (run, repeat) | Only at 1920 px | On the screenshots |
+|---|---|---|
+| 20261222T181025Z, 0 | FAIL `covered-text` | False alarm: the footer is uncovered as the page slides up, and its text is fully visible at the end |
+| 20261222T200331Z, 1 | FAIL `off-centre` | Real but small: the booking card sits 104 px from the right edge, the other sections 240 px |
+| 20261222T181030Z, 0 | WARN `empty-middle` | Real emptiness, on a page that already fails `few-pictures` at 1440 px |
+| 20261222T181030Z, 2 | WARN `lopsided`, `hero-void` | Same as above |
+
+The other 8 pages showed nothing new, and no menu or button wrapped on any first screen. The two hard fails repeated in
+two further runs. One small real fault in 12 pages, against one false hard fail, does not justify a fourth width in every
+design check. Someone who needs it can already run `inspect.mjs --widths 1920`; it uses a 1200 px high window there.
+
+Limits: all 12 pages answer the same guesthouse brief, and app screens were not checked.
