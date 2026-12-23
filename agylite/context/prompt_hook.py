@@ -159,22 +159,31 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     None when the route is unmatched. With a session, the cards sent are recorded in its context cache."""
     from ..routing import Router
     from .loader import ContextLoader
+    from ..project import conventions, local_skills
     from ..cli import _facts   # the same project facts `agylite route` uses
     router = Router(root)
     route = router.route(prompt, project=_facts(project))
     unsure = route.get("unsure")
+    loader = ContextLoader(project, session_id, current_bundle())
+    own = local_skills.hook_lines(project, prompt, loader)   # Step 6 G: the project's own routes come on top
+
+    def own_only():
+        return own and {"text": "\n".join(["Agylite route: this project's own rules", *own]) + "\n", "ids": [], "cards": [],
+                        "change_type": route["change_type"], "cached": [], "skills": [], "reads": []} or None
     if route["unmatched"] and not route.get("small_change") and not (unsure and unsure["work"]):
-        return None
+        return own_only()
     ids = [c["id"] for c in route["capabilities"]]
     deps = [d["id"] for d in route["dependencies"]]
     if route.get("small_change"):   # G1 B: three lines, no skill and no cards
         text = "\n".join([f"Agylite route: {' · '.join(filter(None, [route['change_type'], ', '.join(ids)]))} (small change)",
-                          SMALL.format(what=route["small_change"]),
+                          SMALL.format(what=route["small_change"]), *own,
                           "Done means: agylite verify passes (tests, types, lint, build)."]) + "\n"
         return {"text": text, "ids": ids, "change_type": route["change_type"], "cards": [], "cached": [], "skills": [],
                 "reads": []}
     if unsure:
-        menu = _skill_menu(ContextLoader(project, session_id, current_bundle()), router, unsure, prompt)
+        if own:   # the project already named the skill, so there is nothing to choose
+            return own_only()
+        menu = _skill_menu(loader, router, unsure, prompt)
         if menu or not unsure["work"]:
             more = "".join(line + "\n" for line in review_lines(route, host))
             return menu and {"text": menu[0] + more, "ids": [], "change_type": route["change_type"], "cards": [], "cached": [],
@@ -189,7 +198,8 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     lead_cid = ((route.get("whole_skills") or ids)[:1] or [None])[0]
     exempt = lead_cid and any(fnmatch.fnmatchcase(lead_cid, g)
                               for g in load_discipline(root).get("ponytail_exempt") or [])
-    loader = ContextLoader(project, session_id, current_bundle())
+    if code_change:   # Step 6 H
+        own += conventions.hook_lines(project, loader)
     # C1-5 / C1-11: one skill leads; only its overlap partner joins it (a 3rd skill made the largest payloads).
     skills = primary_skill_ids(loader, (route.get("whole_skills") or ids)[:1], prompt, route.get("skill_hints"))
     # MP3/MP4 Tier 1: agents rarely ran the load command (0 of 37 sessions, then 2 of 3), so the first skill's text
@@ -230,7 +240,7 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
             out.append(ANNOUNCE)
         if "engineering/production-readiness" in ids:   # PP4: one product line and the command, never the catalogue
             out.append(production_line(project))
-        out += review_lines(route, host)
+        out += review_lines(route, host) + own
         # D-053 (owner 2026-11-14): with a skill in hand the cards are not sent (C1-3), so the lead capability's
         # finish line rides here; without a skill the cards below carry their own.
         done = ((["agylite verify passes (tests, types, lint, build)"] if code_change else []) + finish

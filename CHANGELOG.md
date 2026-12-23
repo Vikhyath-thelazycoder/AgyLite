@@ -12,6 +12,10 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - Running it: Docker, Kubernetes, deployment, build pipelines and error monitoring each lead with their own skill.
 - Product parts: email (from resend/resend-skills, MIT), app store release (from The-Last-Mile, MIT), and new guides for
   sign-in, more than one language, and working offline.
+- Project skills: a project can keep its own skills in `.agylite/skills/` and say in `routes.yaml` which requests load
+  them. `agylite validate`, run in the project, checks the folder.
+- `agylite conventions learn`: measures how the code is written (file names, indentation, quotes, tests, tools, commit
+  messages) and sends it once per session with a code change. Your own rules in the same file stay and come first.
 
 ### Fixed
 - "A tool that renames photos" is no longer treated as a refactor, a bot that answers from your docs no longer as

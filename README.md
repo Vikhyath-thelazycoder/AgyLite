@@ -157,6 +157,7 @@ agylite skills list                                          # everything Agylit
 agylite next                                                 # the project's next step and why
 agylite handoff write --done "…" --left "…" --next "…"       # pause: the next session start shows it
 agylite pitfalls add "…"                                     # a mistake later sessions must not repeat
+agylite conventions learn                                    # record how this code is written; sent with later changes
 ```
 
 <details>
@@ -165,7 +166,7 @@ agylite pitfalls add "…"                                     # a mistake later
 | Area | Commands |
 |---|---|
 | Routing and context | `route`, `context`, `bootstrap`, `skills list\|search\|get`, `skill load` |
-| Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove` |
+| Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove`, `conventions learn\|show` |
 | Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |
 | Engineering | `gates` (acceptance gates) |

@@ -31,7 +31,28 @@ def _doctor(args):
 
 def _validate(args):
     from .diagnostics.validate import run
-    return run(_checked_root(args), online=args.online, unittests=not args.no_unittest)
+    code = run(_checked_root(args), online=args.online, unittests=not args.no_unittest)
+    return max(code, _validate_project())
+
+
+def _validate_project():
+    """Step 6 G: the current project's own skills and routes; silent when it has none."""
+    from .context.loader import ContextLoader
+    from .paths import current_bundle
+    from .project import local_skills
+    from .project.identity import detect
+    project = detect(None)
+    if not local_skills.folder(project).is_dir():
+        return 0
+    problems, warnings, count = local_skills.check(project, ContextLoader(project, None, current_bundle()))
+    print(f"\nProject skills in {local_skills.folder(project)}: {count}")
+    for w in warnings:
+        print(f"  ⚠️  may be written to steer an agent, read it: {w}")
+    for p in problems:
+        print(f"  ❌ {p}")
+    if not problems:
+        print("  ✅ skills and routes are valid")
+    return 1 if problems else 0
 
 
 def _quality(args):
@@ -538,6 +559,8 @@ def _project_cmd(args):
         print(f"initialised {project.name} ({project.project_id}) as {stage} project; stack: {', '.join(stack) or '—'}")
         for w in written:
             print(f"  + {w}")
+        if stage == "existing":
+            print("next: `agylite conventions learn` records how this code is written, for every later change")
         return 0
     if cmd == "status":
         st = pstate.require_state(project)
@@ -788,6 +811,30 @@ def _pitfalls_cmd(args):
         _print(rows, True)
     else:
         print("\n".join(f"{r['id']}  {r['date']}  {r['text']}" for r in rows) or "no pitfalls recorded")
+    return 0
+
+
+def _conventions_cmd(args):
+    from .project import conventions
+    project = _project_ref(args)
+    if args.conventions_cmd == "learn":
+        try:
+            lines = conventions.learn(project)
+        except ValueError as exc:
+            print(f"agylite conventions: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            _print(lines, True)
+            return 0
+        print("\n".join(f"- {ln}" for ln in lines) or "no clear habit found (too few files, or mixed styles)")
+        print(f"written to {conventions.path_of(project)}; add your own rules below the markers")
+        return 0
+    path = conventions.path_of(project)
+    if not path.is_file():
+        print("no conventions file (`agylite conventions learn`)", file=sys.stderr)
+        return 1
+    found = conventions.rules(path.read_text(encoding="utf-8"))
+    _print(found, True) if args.json else print("\n".join(f"- {ln}" for ln in found))
     return 0
 
 
@@ -1839,6 +1886,14 @@ def build_parser():
     q.add_argument("id", help="Pitfall id, e.g. PF-001")
     project_arg(q)
     p.set_defaults(func=_guarded(_pitfalls_cmd))
+
+    p = sub.add_parser("conventions", help="How this codebase is written, sent with the route of a code change")
+    csub = p.add_subparsers(dest="conventions_cmd", required=True)
+    q = csub.add_parser("learn", help="Measure the code and write .agylite/conventions.md (your own lines stay)")
+    project_arg(q)
+    q = csub.add_parser("show", help="Print the rules, yours first")
+    project_arg(q)
+    p.set_defaults(func=_guarded(_conventions_cmd))
 
     p = sub.add_parser("plan", help="Implementation plan index, sections, reconciliation and statuses")
     psub = p.add_subparsers(dest="plan_cmd", required=True)
