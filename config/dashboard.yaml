@@ -18,7 +18,7 @@ rooms:
 seats:
   - {id: router, name: Router, room: front, x: 226, y: 14, core: true}
   - {id: architect, name: Architect, room: engineering, x: 22, y: 56, caps: [engineering/architecture, engineering/migration, engineering/diagrams]}
-  - {id: backend, name: Backend, room: engineering, x: 74, y: 56, caps: [engineering/backend, engineering/implementation, engineering/ai-systems, engineering/stack-packs]}
+  - {id: backend, name: Backend, room: engineering, x: 74, y: 56, caps: [engineering/backend, engineering/realtime, engineering/implementation, engineering/ai-systems, engineering/stack-packs]}
   - {id: frontend, name: Frontend, room: engineering, x: 126, y: 56, caps: [engineering/frontend, engineering/performance]}
   - {id: security, name: Security, room: engineering, x: 178, y: 56, caps: [engineering/security, engineering/secure-coding]}
   - {id: planner, name: Planner, room: engineering, x: 236, y: 56, caps: [engineering/planning, engineering/documentation]}

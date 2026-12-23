@@ -12,7 +12,7 @@ COPY	Owner of security review and audit: guidance and full-audit modes, 15 domai
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	7483	skills/security-audit/PROTOCOLS-RPC-AND-MESSAGING.md
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	15902	skills/security-audit/RECONNAISSANCE.md
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	7476	skills/security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md
-COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	22026	skills/security-audit/SKILL.md
+ADAPT	Same text, cut into a core and section files (D-059)	engineering/security	22026	skills/security-audit/SKILL.md
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	7258	skills/security-audit/SUPPLY-CHAIN-AND-RELEASE.md
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	17843	skills/security-audit/VALIDATION-AND-REPORTING.md
 COPY	Owner of security review and audit: guidance and full-audit modes, 15 domain files, schema and local validators (doc 23 §3)	engineering/security	12300	skills/security-audit/WEB-PROTOCOL-AND-AUTH.md

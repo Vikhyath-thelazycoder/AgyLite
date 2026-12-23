@@ -591,3 +591,108 @@ scenarios:
   - {id: o576-bug-check, request: "Run a bug check on the profile API.", stage: existing, expect: [testing/regression]}
   - {id: o576-check-regressions, request: "Check for regressions in the profile API", stage: existing, expect: [testing/regression]}
   - {id: o56-review-my-changes, request: "review my changes", stage: existing, expect: [engineering/review]}
+
+  # ── Step 6, group 1 (doc 26): backend at scale ──────────────────────────────────────────────────────────────────
+  - id: s6-system-design
+    request: Design a system that handles 10 million users
+    stage: existing
+    expect: [engineering/architecture]
+    forbid: [design/, seo/]
+    change_type: FEATURE_CHANGE
+
+  - id: s6-system-design-shortener
+    request: Design a URL shortener
+    stage: existing
+    expect: [engineering/architecture]
+    forbid: [design/, seo/]
+    change_type: FEATURE_CHANGE
+
+  - id: s6-microservices
+    request: Split our monolith into microservices
+    stage: existing
+    expect: [engineering/architecture]
+    forbid: [design/, seo/]
+
+  - id: s6-load-balancer
+    request: Add a load balancer in front of our API servers
+    stage: existing
+    expect: [engineering/architecture]
+    forbid: [design/, seo/]
+    change_type: NEW_FEATURE
+
+  - id: s6-scaling
+    request: How do we scale this API to 100k requests per second
+    stage: existing
+    expect: [engineering/architecture]
+    forbid: [design/, seo/]
+
+  - id: s6-kafka
+    request: Process orders through Kafka
+    stage: existing
+    expect: [engineering/backend]
+    forbid: [design/, seo/]
+
+  - id: s6-sqs
+    request: Consume messages from SQS
+    stage: existing
+    expect: [engineering/backend]
+    forbid: [design/, seo/]
+
+  - id: s6-background-job
+    request: Run a nightly background job that sends invoices
+    stage: existing
+    expect: [engineering/backend]
+    forbid: [design/, seo/]
+
+  - id: s6-background-email
+    request: Send emails in the background instead of blocking the request
+    stage: existing
+    expect: [engineering/backend]
+    forbid: [design/, seo/]
+
+  - id: s6-cron-cleans-up
+    request: Add a cron job to clean up old sessions
+    stage: existing
+    expect: [engineering/backend]
+    forbid: [design/, seo/]
+    change_type: NEW_FEATURE
+
+  - id: s6-live-chat
+    request: Add live chat with WebSockets
+    stage: existing
+    expect: [engineering/realtime]
+    forbid: [design/, seo/]
+    change_type: NEW_FEATURE
+
+  - id: s6-live-status
+    request: Show order status updates in real time
+    stage: existing
+    expect: [engineering/realtime]
+    forbid: [design/, seo/, engineering/production-readiness]
+
+  - id: s6-broken-consumer-is-debugging
+    request: Fix the Kafka consumer that crashes on empty messages
+    stage: existing
+    expect: [engineering/debugging]
+    forbid: [engineering/architecture, engineering/backend]
+    change_type: BUG_FIX
+
+  - id: s6-realtime-dashboard-is-design
+    request: Real-time dashboard design
+    stage: existing
+    expect: [design/design-direction]
+    forbid: [engineering/]
+    change_type: DESIGN_CHANGE
+
+  - id: s6-queue-landing-page-is-design
+    request: Design a landing page for our queue product
+    stage: existing
+    expect: [design/design-direction]
+    forbid: [engineering/]
+    change_type: DESIGN_CHANGE
+
+  - id: s6-hero-number-is-content
+    request: Add a hero section that says we serve 10 million users
+    stage: existing
+    expect: [design/design-system]
+    forbid: [engineering/architecture]

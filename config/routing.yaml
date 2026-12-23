@@ -45,7 +45,11 @@ change_types:
            # "look into / look for / look up" is not about how something looks (DESIGN_CHANGE keyword `look`).
            '\blook(?:ing|ed)?\s+(?:into|for|up|through)\b',
            # MP5 §1.5: SEO research is SEO work, not the research domain.
-           '\b(?:keyword|seo|serp|competitor|backlink)\s+research\b']
+           '\b(?:keyword|seo|serp|competitor|backlink)\s+research\b',
+           # Step 6: designing a backend is not visual design; a job that cleans up is not a refactor.
+           '\bdesign\s+(?:a|an|the|our|my)\s+(?=(?:[\w-]+\s+){0,4}?(?:system|backend|back-end|architecture|url shortener|rate limiter|news feed)\b)(?!(?:[\w-]+\s+){0,4}?(?:design|colou?r|icon|grid)\s+system\b)',
+           '\bsystem\s+design\b',
+           '\b(?:job|task|cron|worker|script)\s+(?:to|that|which)\s+cleans?\s+up\b']
   default_by_domain:
     engineering: FEATURE_CHANGE
     codebase: FEATURE_CHANGE
@@ -523,10 +527,83 @@ rules:
 
   - id: architecture
     description: Architecture and system design
-    any: [architecture, system design, design the system, service boundaries, adr, trd]
+    any: [architecture, adr, trd]
     select: [engineering/architecture]
     suppress: [design]
     weight: 3
+
+  # ── Step 6 (doc 26): backend at scale, one owner skill per job. A broken queue or socket is debugging work first, and
+  # a page about a queue product is design work.
+  - id: load-balancing
+    description: Spread traffic over several servers
+    any: [load balancer, load balancers, load balancing, load-balancing, load balance, reverse proxy, sticky sessions, haproxy]
+    unless: &backend_unless [bug, broken, crash, crashes, error, errors, failing, fails, not working, doesn't work, review, landing page, launch page, homepage, home page,
+                             hero, hero section, headline, website, web page, static html, youtube, video, deck, slides, presentation, blog post]
+    select: [engineering/architecture]
+    suppress: [design]
+    skill: files/sysdesign/skills/load-balancing/SKILL.md
+    weight: 4
+
+  - id: service-decomposition
+    description: Monolith or microservices, where to split
+    any: [microservice, microservices, micro-services, service boundaries, service mesh, service discovery, monolith, modular monolith]
+    unless: *backend_unless
+    select: [engineering/architecture]
+    suppress: [design]
+    skill: files/sysdesign/skills/service-decomposition/SKILL.md
+    weight: 4
+
+  - id: scaling
+    description: Grow an existing backend past its current load
+    any: [horizontal scaling, vertical scaling, scale horizontally, scale vertically, scale out, autoscaling, auto-scaling, autoscale, scalability, sharding]
+    regex: ['\bscale\s+(?:up\s+)?(?:this|the|our|my)\s+(?:\w+\s+){0,2}?(?:api|apis|app|backend|service|services|server|servers|database|db|system|platform|site)\b',
+            '\b(?:handle|handles|support|supports|serve|serves|scale\s+to)\s+(?:\w+\s+){0,2}?(?:millions?\s+of|\d{1,3}(?:,\d{3})+|\d{4,}|\d[\d.]*\s*(?:k|m|million|thousand))\s+(?:\w+\s+){0,2}?(?:users|requests|rps|qps|connections)\b']
+    unless: *backend_unless
+    select: [engineering/architecture]
+    suppress: [design]
+    skill: files/sysdesign/skills/scaling-evolution/SKILL.md
+    weight: 4
+
+  - id: system-design
+    description: Design a whole backend or distributed system
+    any: [system design, design the system, high-level architecture, high level architecture, distributed system]
+    regex: ['\bdesign\s+(?:a|an|the|our|my)\s+(?:[\w-]+\s+){0,4}?(?:system|backend|back-end|architecture|url shortener|rate limiter|news feed)\b',
+            '\b(?:how\s+(?:would|should|do)\s+(?:you|we|i)\s+architect|architect\s+(?:a|an|the|our|my))\b']
+    unless: [design system, colour system, color system, icon system, grid system, bug, broken, landing page, launch page, homepage, home page, website, web page, static html,
+             logo, ui, ux, screen, screens, youtube, video, deck, slides, presentation, blog post]
+    select: [engineering/architecture]
+    suppress: [design]
+    skill: files/sysdesign/skills/system-design/SKILL.md
+    weight: 5
+
+  - id: messaging
+    description: Message queues, brokers and event streams
+    any: [kafka, rabbitmq, sqs, kinesis, nats, pub/sub, pubsub, message queue, message queues, message broker, event-driven, event driven, event bus, dead letter queue, dead-letter queue]
+    unless: *backend_unless
+    select: [engineering/backend]
+    suppress: [design]
+    skill: files/sysdesign/skills/messaging-streaming/SKILL.md
+    weight: 4
+
+  - id: background-jobs
+    description: Work that runs later, on a schedule or off the request path
+    any: [background job, background jobs, background task, background tasks, background worker, cron, cron job, cron jobs, scheduled job, scheduled jobs, scheduled task, scheduled tasks,
+          job queue, task queue, queue worker, nightly job, recurring job, delayed job, celery, sidekiq, bullmq]
+    regex: ['\b(?:send|process|generate|import|export|resize|sync|upload|charge)\b[^.]*\bin\s+the\s+background\b']
+    unless: *backend_unless
+    select: [engineering/backend]
+    suppress: [design]
+    skill: files/sysdesign/skills/task-scheduling/SKILL.md
+    weight: 4
+
+  - id: realtime
+    description: Live updates, chat and presence (WebSockets, server-sent events)
+    any: [websocket, websockets, web socket, web sockets, socket.io, server-sent events, server sent events, live chat, live updates, real-time updates, realtime updates, real-time chat, realtime chat]
+    regex: ['\b(?:show|update|updates|push|send|sync|see|refresh|notify|notifications?)\b[^.]*\b(?:in\s+real[- ]?time|live\s+to)\b']
+    unless: *backend_unless
+    select: [engineering/realtime]
+    suppress: [design, engineering/production-readiness]
+    weight: 4
 
   - id: codebase-understanding
     description: Unfamiliar or large codebase
@@ -537,6 +614,7 @@ rules:
   - id: refactor
     description: Behaviour-preserving restructuring (simplicity stays explicit-only)
     any: [refactor, restructure, reorganize, clean up, cleanup, modernize]
+    unless_regex: ['\b(?:job|task|cron|worker|script)\s+(?:to|that|which)\s+cleans?\s+up\b']   # Step 6: the job does the cleaning
     select: [engineering/implementation, codebase/impact-analysis, testing/regression]
     weight: 4   # O57-1: the job is the refactor; what the module is about ("payment") must not pick the lead skill
 

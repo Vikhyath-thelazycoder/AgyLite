@@ -12,19 +12,21 @@ Plan, build, review and ship software with completion discipline.
 |---|---|---|---:|---:|---:|---|---|---|---|---|---|
 | `engineering/principles` | Think-before-coding, simplicity-first, surgical changes, goal-driven execution | ecc, karpathy | 4 | 37.5 | 9,608 | L1 | none | False | none | bundled | — |
 | `engineering/planning` | Requirements intake, specs, task breakdown, plan reviews, living implementation plan | addy, agency, ecc, gstack, pocock | 52 | 483.4 | 123,741 | L2 | none | False | none | mixed | — |
-| `engineering/architecture` | System/interface design, boundaries, ADRs, TRD/ARCHITECTURE docs | addy, agency, caldo, ecc, pocock | 23 | 152.2 | 38,974 | L2 | none | False | none | bundled | — |
+| `engineering/architecture` | System/interface design, service boundaries, load balancing, scaling, ADRs, TRD/ARCHITECTURE docs | addy, agency, caldo, ecc, pocock, sysdesign | 92 | 478.9 | 122,604 | L2 | none | False | none | bundled | — |
 | `engineering/implementation` | Incremental, source-grounded, constraint-respecting implementation | addy, agency, pocock | 8 | 85.2 | 21,802 | L2 | none | False | none | bundled | — |
-| `engineering/backend` | Backend patterns, data layer, error handling, payments/realtime specialists | agency, ecc | 9 | 111.0 | 28,412 | L2 | none | False | none | bundled | — |
+| `engineering/backend` | Backend patterns, data layer, error handling, payments, message queues and background jobs | agency, ecc, sysdesign | 64 | 361.0 | 92,415 | L2 | none | False | none | bundled | — |
+| `engineering/realtime` | Live updates, chat and presence over WebSockets or server-sent events — origin and room checks, heartbeats, fan-out, reconnect without lost messages | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
 | `engineering/frontend` | Frontend engineering: components, state, accessibility in code, responsiveness | addy, agency, ecc | 5 | 66.3 | 16,983 | L2 | none | False | none | bundled | design/frontend |
 | `engineering/security` | Security review and audit (guidance or full audit), variant hunting, footgun review, guardrails | addy, agency, cfsecurity, ecc, gstack, tob | 84 | 841.0 | 215,288 | L2 | none | False | none | bundled | — |
 | `engineering/secure-coding` | Build features securely — input validation, authn/authz, secrets, headers, rate limits, dependency hygiene | addy | 3 | 43.9 | 11,238 | L2 | none | False | none | bundled | — |
 | `engineering/performance` | Measured performance optimization | addy, ecc | 4 | 51.7 | 13,240 | L2 | none | False | none | bundled | — |
 | `engineering/review` | Multi-axis code review, pre-landing review, specialist reviewers | addy, agency, ecc, gstack, pocock, ponytail | 33 | 202.4 | 51,810 | L2 | none | False | none | bundled | — |
-| `engineering/spec-review` | Fresh-context review of a spec, plan, RFC or design doc before code, then keep-or-fix resolve of each finding | egm | 30 | 202.3 | 51,796 | L2 | none | False | none | bundled | — |
+| `engineering/spec-review` | One-pass review of a spec, plan, RFC or design doc before code with EGM's eight lenses, then keep-or-fix resolve of each finding | egm | 30 | 202.3 | 51,796 | L2 | none | False | none | mixed | — |
 | `engineering/debugging` | Reproduce, root-cause, fix, regression-test | addy, ecc, gstack, pocock | 13 | 59.7 | 15,281 | L2 | none | False | none | bundled | — |
 | `engineering/simplicity` | YAGNI and minimality review (explicit or plan-review time; never always-on) | addy, agency, ecc, gstack, ponytail | 23 | 94.4 | 24,166 | L2 | none | False | none | bundled | — |
 | `engineering/completion` | Acceptance gates, evidence-backed completion states, no-placeholder output | addy, unlazy | 32 | 413.9 | 105,966 | L2 | node | False | none | bundled | — |
 | `engineering/release` | CI/CD, git workflow, shipping, canary, observability-in-app, retros | addy, agency, ecc, gstack, pocock | 43 | 381.1 | 97,571 | L2 | none | False | none | bundled | — |
+| `engineering/production-readiness` | The stored product's security, privacy, reliability, cost and launch rules as a register with a test per row; launch is refused while a blocker row is open | — | 0 | 0.0 | 0 | L2 | os-native | False | none | os-native | — |
 | `engineering/migration` | Deprecations, schema/data migrations | addy, ecc | 2 | 24.1 | 6,169 | L2 | none | False | none | bundled | — |
 | `engineering/documentation` | Project docs (PRD/TRD/ARCHITECTURE/…), ADRs, living docs | addy, agency, ecc, egm, gstack, pocock | 11 | 117.7 | 30,135 | L2 | none | False | none | mixed | — |
 | `engineering/diagrams` | Architecture, sequence, flow, ERD, class, tree, timeline and waterfall diagrams as checked HTML (Archify) | archify | 189 | 5206.6 | 1,332,878 | L2 | node | False | fallback | bundled | — |

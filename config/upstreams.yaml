@@ -39,3 +39,4 @@ upstreams:
   astryx:     {track: releases, branch: main}  # Step 4b (doc 24): beta, very active; the runtime is the npm CLI
   caldo:      {track: monthly, branch: main}   # Step 4b (doc 24): 3 commits, one skill
   egm:        {track: weekly, branch: main}    # Step 4b (doc 24)
+  sysdesign:  {track: monthly, branch: main}   # Step 6 (doc 26): system design building blocks

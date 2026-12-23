@@ -639,7 +639,10 @@ Still to do:
         `plan add-task`, `plan reconcile` and `plan show`. Left out: the other `research` commands (comments,
         transcripts, feeds), and handoff, pitfalls and decisions. ▶ NEXT: category view, on the owner's word.
   - [x] Category view. DONE 2026-12-23 (unreleased): `agylite skills list [area]`.
-  - [ ] Step 6 (widened). ▶ NEXT, on the owner's word. Step 6 also takes **G** project-local skills and routing rules (a
+  - [ ] Step 6 (widened). **Started 2026-12-23.** Group 1 (backend at scale, D-061, doc 26) done, unreleased:
+        bundle 796f10170c60, routing, `engineering/realtime` guide, tests; seven per-skill text limits (owner
+        2026-12-23). Its paid suite waits for the owner's word. ▶ NEXT: the next group (AI systems, infrastructure,
+        database design, email and i18n), on the owner's word. Step 6 also takes **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
@@ -918,7 +921,7 @@ Still to do:
           into the Final run, and to limit the Final run to suites whose skills or routing changed after their last
           paid run.
         1. Find upstream candidates for each gap (prefer an existing pinned upstream). Pin, hash, scan, license, and
-           write the one-owner-per-job overlap plan → `docs/audit/25_BACKEND_AI_GAPS_AUDIT.md`. Write a house skill
+           write the one-owner-per-job overlap plan → `docs/audit/26_BACKEND_AI_GAPS_AUDIT.md`. Write a house skill
            only where no upstream is good enough.
         2. Groups and their target capabilities:
            - `engineering/backend` (distributed systems): system design, microservices, load balancing, scaling,

@@ -12,6 +12,9 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   session in that project starts with the newest ones. Nothing is recorded automatically.
 - `agylite skills list [area]`: the installed skills by area (engineering, design, testing, …), with the one that leads
   each job and the jobs that have no skill.
+- Backend skills: system design, microservices, load balancing, scaling, message queues and background jobs each lead
+  with their own skill (from proyecto26/system-design-skills, MIT). Live chat, live updates and presence load a new
+  guide, `engineering/realtime`.
 - Hidden-instruction check: `agylite research read` and the plan commands (`add-task`, `reconcile`, `show`) warn when
   text looks written to steer an AI agent, quote it, and go on. Text in invisible characters is made visible, and
   `--direct` drops text a page hides with a style.

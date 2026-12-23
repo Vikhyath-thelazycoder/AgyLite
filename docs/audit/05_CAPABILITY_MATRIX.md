@@ -273,10 +273,32 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ecc | engineering/architecture | `skills/hexagonal-architecture/` | 1 | 11.2 | ADAPT | none | MIT | `90606c8` |
 | pocock | engineering/architecture | `skills/engineering/` | 6 | 19.6 | COPY | none | MIT | `5beb35b` |
 | pocock | engineering/architecture | `skills/engineering/` | 2 | 12.3 | ADAPT | none | MIT | `5beb35b` |
+| sysdesign | engineering/architecture | `LICENSE` | 1 | 1.0 | COPY | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/back-of-the-envelope/` | 6 | 19.8 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/consistency-coordination/` | 5 | 31.2 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/content-delivery/` | 6 | 25.7 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/distributed-logging/` | 6 | 28.7 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/dns/` | 6 | 25.5 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/load-balancing/` | 6 | 28.5 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/observability/` | 6 | 26.6 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/requirements-scoping/` | 2 | 16.2 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/resilience-failure/` | 7 | 32.6 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/scaling-evolution/` | 2 | 18.6 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/service-decomposition/` | 6 | 20.6 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/architecture | `skills/system-design/` | 10 | 51.5 | ADAPT | none | MIT | `228d57d` |
 | agency | engineering/backend | `engineering/` | 6 | 82.0 | ADAPT | none | MIT | `4e3ac3c` |
 | ecc | engineering/backend | `agents/` | 1 | 5.2 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/backend | `skills/backend-patterns/` | 1 | 13.0 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/backend | `skills/error-handling/` | 1 | 10.7 | ADAPT | none | MIT | `90606c8` |
+| sysdesign | engineering/backend | `skills/api-design/` | 6 | 28.3 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/blob-store/` | 6 | 29.7 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/caching/` | 6 | 20.0 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/data-storage/` | 6 | 28.2 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/distributed-search/` | 6 | 26.5 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/messaging-streaming/` | 7 | 33.5 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/sequencer/` | 5 | 25.4 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/sharded-counters/` | 6 | 26.5 | ADAPT | none | MIT | `228d57d` |
+| sysdesign | engineering/backend | `skills/task-scheduling/` | 7 | 31.9 | ADAPT | none | MIT | `228d57d` |
 | addy | engineering/completion | `references/` | 1 | 3.7 | COPY | node | MIT | `1be8e34` |
 | unlazy | engineering/completion | `LICENSE` | 1 | 1.0 | COPY | node | MIT | `1667149` |
 | unlazy | engineering/completion | `SECURITY.md` | 1 | 12.4 | PRESERVE | node | MIT | `1667149` |
@@ -379,7 +401,8 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | agency | engineering/security | `engineering/` | 2 | 29.7 | ADAPT | none | MIT | `4e3ac3c` |
 | agency | engineering/security | `security/` | 11 | 237.8 | ADAPT | none | MIT | `4e3ac3c` |
 | cfsecurity | engineering/security | `LICENSE` | 1 | 1.1 | COPY | none | MIT | `c1c8a8c` |
-| cfsecurity | engineering/security | `skills/security-audit/` | 18 | 253.7 | COPY | none | MIT | `c1c8a8c` |
+| cfsecurity | engineering/security | `skills/security-audit/` | 17 | 232.2 | COPY | none | MIT | `c1c8a8c` |
+| cfsecurity | engineering/security | `skills/security-audit/` | 1 | 21.5 | ADAPT | none | MIT | `c1c8a8c` |
 | ecc | engineering/security | `agents/` | 1 | 5.3 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/security | `skills/safety-guard/` | 1 | 2.2 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/security | `skills/security-review/` | 2 | 22.6 | ADAPT | none | MIT | `90606c8` |
@@ -619,4 +642,4 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ytagent | youtube/script | `templates/` | 1 | 1.1 | ADAPT | python-stdlib | MIT | `a2feb21` |
 | ytagent | youtube/seo | `skills/yt-seo/` | 1 | 2.1 | ADAPT | none | MIT | `a2feb21` |
 
-**Total bundled: 3161 files, 60.9 MB** across 71 capabilities.
+**Total bundled: 3285 files, 61.5 MB** across 71 capabilities.

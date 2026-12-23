@@ -586,6 +586,19 @@ repos:
       - {paths: ["site/**", "docs/**", "assets/**", "README.md"], decision: EXCLUDE, reason: DOC_ASSET}
       - {paths: ["tests/**", "scripts/**", "pyproject.toml", "TESTING.md"], decision: EXCLUDE, reason: UPSTREAM_DEV}
 
+  # Step 6 (doc 26): one skill per system-design building block. Bare block names load as `sysdesign/<name>` and diagrams
+  # go to Archify (rewrites.py).
+  sysdesign:
+    default: {decision: EXCLUDE, reason: REPO_META}
+    rules:
+      - {paths: ["LICENSE"], decision: COPY, capability: engineering/architecture, reason: LICENSE}
+      - {paths: ["skills/architecture-diagram/**"], decision: EXCLUDE, reason: DUPLICATE}
+      - {paths: ["skills/messaging-streaming/**", "skills/task-scheduling/**", "skills/caching/**", "skills/data-storage/**", "skills/blob-store/**", "skills/distributed-search/**", "skills/sharded-counters/**", "skills/sequencer/**", "skills/api-design/**"], decision: ADAPT, capability: engineering/backend, reason: "Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design"}
+      - {paths: ["skills/**"], decision: ADAPT, capability: engineering/architecture, reason: "System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name"}
+      - {paths: [".agents/**", ".claude-plugin/**", ".codex-plugin/**", "plugin.json", "agents/**", "commands/**"], decision: EXCLUDE, reason: HOST_PORT}
+      - {paths: ["docs/**", "site/**", "README.md"], decision: EXCLUDE, reason: DOC_ASSET}
+      - {paths: ["evals/**", "meta/**"], decision: EXCLUDE, reason: UPSTREAM_DEV}
+
 accepted_gaps:
   - {repo: ponytail, target: hooks/ponytail-config.js, reason: "Generator input (ponytail-lite reads it at build time with inputs:); neither file ships, RULESET-lite.md does"}
   - {repo: archify, target: archify/references/update-awareness.md, reason: "Update awareness section replaced by SKILL.md ADAPT (Agylite owns updates, MP5 §3.2)"}

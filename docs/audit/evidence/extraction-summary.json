@@ -182,12 +182,16 @@
   },
   "cfsecurity": {
    "COPY": {
-    "files": 19,
-    "bytes": 260881
+    "files": 18,
+    "bytes": 238855
    },
    "REFERENCE": {
     "files": 1,
     "bytes": 6950
+   },
+   "ADAPT": {
+    "files": 1,
+    "bytes": 22026
    },
    "EXCLUDE": {
     "files": 2,
@@ -372,6 +376,20 @@
    "ADAPT": {
     "files": 5,
     "bytes": 17989
+   }
+  },
+  "sysdesign": {
+   "EXCLUDE": {
+    "files": 74,
+    "bytes": 6275909
+   },
+   "COPY": {
+    "files": 1,
+    "bytes": 1068
+   },
+   "ADAPT": {
+    "files": 123,
+    "bytes": 589467
    }
   },
   "taste": {
@@ -620,24 +638,26 @@
    ]
   },
   "engineering/architecture": {
-   "files": 23,
-   "bytes": 155896,
-   "est_tokens": 38974,
+   "files": 92,
+   "bytes": 490419,
+   "est_tokens": 122604,
    "sources": [
     "addy",
     "agency",
     "caldo",
     "ecc",
-    "pocock"
+    "pocock",
+    "sysdesign"
    ]
   },
   "engineering/backend": {
-   "files": 9,
-   "bytes": 113650,
-   "est_tokens": 28412,
+   "files": 64,
+   "bytes": 369662,
+   "est_tokens": 92415,
    "sources": [
     "agency",
-    "ecc"
+    "ecc",
+    "sysdesign"
    ]
   },
   "engineering/completion": {

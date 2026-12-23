@@ -27,6 +27,7 @@ Agylite bundles selected content from the upstream projects below (see `tools/au
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | `e03d5c2` | Apache-2.0 | Copyright 2026 Open Design contributors | 532 | `LICENSE` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `5beb35b` | MIT | Copyright (c) 2026 Matt Pocock | 33 | `LICENSE` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `09c434a` | MIT | Copyright (c) 2026 DietrichGebert | 19 | `LICENSE` |
+| [proyecto26/system-design-skills](https://github.com/proyecto26/system-design-skills) | `228d57d` | MIT | Copyright (c) 2026 Proyecto 26 | 124 | `LICENSE` |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `6010f91` | MIT | Copyright (c) 2026 Leonxlnx | 40 | `LICENSE` |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | `2be6433` | CC-BY-SA-4.0 | trailofbits contributors | 68 | `LICENSE` |
 | [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | `28327f2` | MIT | Copyright (c) 2024 Next Level Builder | 278 | `LICENSE` |

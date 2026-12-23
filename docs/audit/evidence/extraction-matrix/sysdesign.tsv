@@ -1,0 +1,199 @@
+decision	reason	capability	bytes	path
+EXCLUDE	HOST_PORT		388	.agents/plugins/marketplace.json
+EXCLUDE	HOST_PORT		1028	.claude-plugin/marketplace.json
+EXCLUDE	HOST_PORT		865	.claude-plugin/plugin.json
+EXCLUDE	HOST_PORT		1872	.codex-plugin/plugin.json
+EXCLUDE	REPO_META		548	.github/workflows/checks.yml
+EXCLUDE	REPO_META		142	.gitignore
+COPY	LICENSE	engineering/architecture	1068	LICENSE
+EXCLUDE	DOC_ASSET		19140	README.md
+EXCLUDE	HOST_PORT		7379	agents/system-design-orchestrator.md
+EXCLUDE	HOST_PORT		2922	commands/design.md
+EXCLUDE	DOC_ASSET		27640	docs/GUIDE.md
+EXCLUDE	DOC_ASSET		1268936	docs/hero.mp4
+EXCLUDE	DOC_ASSET		1045894	docs/hero.png
+EXCLUDE	DOC_ASSET		2468000	docs/hero.webp
+EXCLUDE	DOC_ASSET		3345	docs/study-path.md
+EXCLUDE	UPSTREAM_DEV		3957	evals/README.md
+EXCLUDE	UPSTREAM_DEV		983	evals/capacity-estimate/graders/numbers.md
+EXCLUDE	UPSTREAM_DEV		116	evals/capacity-estimate/graders/skill-fired.md
+EXCLUDE	UPSTREAM_DEV		545	evals/capacity-estimate/prompt.md
+EXCLUDE	UPSTREAM_DEV		1050	evals/focused-component/graders/answer.md
+EXCLUDE	UPSTREAM_DEV		87	evals/focused-component/graders/skill-fired.md
+EXCLUDE	UPSTREAM_DEV		416	evals/focused-component/prompt.md
+EXCLUDE	UPSTREAM_DEV		275	evals/out-of-scope/graders/correct.md
+EXCLUDE	UPSTREAM_DEV		461	evals/out-of-scope/graders/no-design-skill.md
+EXCLUDE	UPSTREAM_DEV		330	evals/out-of-scope/prompt.md
+EXCLUDE	UPSTREAM_DEV		1015	evals/over-decomposition-trap/graders/right-sized.md
+EXCLUDE	UPSTREAM_DEV		135	evals/over-decomposition-trap/graders/skill-fired.md
+EXCLUDE	UPSTREAM_DEV		678	evals/over-decomposition-trap/graders/tradeoff-discipline.md
+EXCLUDE	UPSTREAM_DEV		563	evals/over-decomposition-trap/prompt.md
+EXCLUDE	UPSTREAM_DEV		848	evals/rate-limiter/graders/design-quality.md
+EXCLUDE	UPSTREAM_DEV		84	evals/rate-limiter/graders/http-contract.md
+EXCLUDE	UPSTREAM_DEV		142	evals/rate-limiter/graders/skill-fired.md
+EXCLUDE	UPSTREAM_DEV		678	evals/rate-limiter/graders/tradeoff-discipline.md
+EXCLUDE	UPSTREAM_DEV		501	evals/rate-limiter/prompt.md
+EXCLUDE	UPSTREAM_DEV		1136	evals/url-shortener/graders/design-quality.md
+EXCLUDE	UPSTREAM_DEV		147	evals/url-shortener/graders/skill-fired.md
+EXCLUDE	UPSTREAM_DEV		678	evals/url-shortener/graders/tradeoff-discipline.md
+EXCLUDE	UPSTREAM_DEV		443	evals/url-shortener/prompt.md
+EXCLUDE	UPSTREAM_DEV		9284	meta/PLAN.md
+EXCLUDE	UPSTREAM_DEV		18045	meta/SKILL-CONTRACT.md
+EXCLUDE	UPSTREAM_DEV		8341	meta/evals/README.md
+EXCLUDE	UPSTREAM_DEV		11300	meta/evals/evals.json
+EXCLUDE	UPSTREAM_DEV		3103	meta/evals/iteration-1/SUMMARY.md
+EXCLUDE	UPSTREAM_DEV		15598	meta/evals/iteration-1/baseline.md
+EXCLUDE	UPSTREAM_DEV		7333	meta/evals/iteration-1/verdict.json
+EXCLUDE	UPSTREAM_DEV		36422	meta/evals/iteration-1/with_skill.md
+EXCLUDE	UPSTREAM_DEV		3679	meta/evals/iteration-2/SUMMARY.md
+EXCLUDE	UPSTREAM_DEV		5701	meta/evals/iteration-3/SUMMARY.md
+EXCLUDE	UPSTREAM_DEV		3821	meta/evals/judge-controls.json
+EXCLUDE	UPSTREAM_DEV		19647	meta/evals/run_checks.py
+EXCLUDE	UPSTREAM_DEV		6936	meta/evals/trigger-evals.json
+EXCLUDE	HOST_PORT		984	plugin.json
+EXCLUDE	DOC_ASSET		41	site/.gitignore
+EXCLUDE	DOC_ASSET		2842	site/index.html
+EXCLUDE	DOC_ASSET		990	site/package.json
+EXCLUDE	DOC_ASSET		117569	site/pnpm-lock.yaml
+EXCLUDE	DOC_ASSET		420	site/pnpm-workspace.yaml
+EXCLUDE	DOC_ASSET		1045894	site/public/hero.png
+EXCLUDE	DOC_ASSET		680	site/scripts/readme-media.sh
+EXCLUDE	DOC_ASSET		15801	site/src/App.jsx
+EXCLUDE	DOC_ASSET		5714	site/src/diagrams.jsx
+EXCLUDE	DOC_ASSET		275	site/src/main.jsx
+EXCLUDE	DOC_ASSET		3418	site/src/motion/FilmClip.jsx
+EXCLUDE	DOC_ASSET		14853	site/src/motion/HeroFilm.jsx
+EXCLUDE	DOC_ASSET		205	site/src/motion/Root.jsx
+EXCLUDE	DOC_ASSET		205	site/src/motion/index.js
+EXCLUDE	DOC_ASSET		2883	site/src/motion/lib.js
+EXCLUDE	DOC_ASSET		4294	site/src/motion/primitives.jsx
+EXCLUDE	DOC_ASSET		474	site/src/motion/timeline.json
+EXCLUDE	DOC_ASSET		13377	site/src/theme.css
+EXCLUDE	DOC_ASSET		324	site/vite.config.js
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	13716	skills/api-design/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6842	skills/api-design/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2083	skills/api-design/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1963	skills/api-design/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2028	skills/api-design/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2373	skills/api-design/references/providers/generic.md
+EXCLUDE	DUPLICATE		7034	skills/architecture-diagram/SKILL.md
+EXCLUDE	DUPLICATE		17666	skills/architecture-diagram/assets/template.html
+EXCLUDE	DUPLICATE		4004	skills/architecture-diagram/references/design-system.md
+EXCLUDE	DUPLICATE		3385	skills/architecture-diagram/references/interactive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	7392	skills/back-of-the-envelope/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	603	skills/back-of-the-envelope/expected_outputs/twitter_scale.json
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3469	skills/back-of-the-envelope/references/estimation-recipes.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3780	skills/back-of-the-envelope/references/numbers-to-remember.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	4053	skills/back-of-the-envelope/scripts/botec.py
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1006	skills/back-of-the-envelope/scripts/test_botec.py
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	13228	skills/blob-store/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	7070	skills/blob-store/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2591	skills/blob-store/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2629	skills/blob-store/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2667	skills/blob-store/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2230	skills/blob-store/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	10319	skills/caching/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	4087	skills/caching/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1609	skills/caching/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1393	skills/caching/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1323	skills/caching/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1752	skills/caching/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	14312	skills/consistency-coordination/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	9706	skills/consistency-coordination/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2114	skills/consistency-coordination/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2264	skills/consistency-coordination/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3586	skills/consistency-coordination/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	13076	skills/content-delivery/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	5406	skills/content-delivery/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1930	skills/content-delivery/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1791	skills/content-delivery/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1849	skills/content-delivery/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2302	skills/content-delivery/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	13338	skills/data-storage/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6955	skills/data-storage/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2246	skills/data-storage/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2055	skills/data-storage/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2126	skills/data-storage/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2139	skills/data-storage/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	12435	skills/distributed-logging/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	6903	skills/distributed-logging/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2626	skills/distributed-logging/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2326	skills/distributed-logging/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2446	skills/distributed-logging/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2644	skills/distributed-logging/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	12389	skills/distributed-search/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6641	skills/distributed-search/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1923	skills/distributed-search/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1719	skills/distributed-search/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	1963	skills/distributed-search/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2454	skills/distributed-search/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	11811	skills/dns/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	5524	skills/dns/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2045	skills/dns/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2037	skills/dns/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2119	skills/dns/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2595	skills/dns/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	13681	skills/load-balancing/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	6137	skills/load-balancing/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2340	skills/load-balancing/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2144	skills/load-balancing/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2407	skills/load-balancing/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2511	skills/load-balancing/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	13989	skills/messaging-streaming/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6872	skills/messaging-streaming/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2546	skills/messaging-streaming/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2486	skills/messaging-streaming/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2435	skills/messaging-streaming/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2877	skills/messaging-streaming/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	3103	skills/messaging-streaming/references/providers/temporal.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	12968	skills/observability/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	6291	skills/observability/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2006	skills/observability/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1881	skills/observability/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1794	skills/observability/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2284	skills/observability/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	10457	skills/requirements-scoping/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	6137	skills/requirements-scoping/references/clarifying-question-catalog.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	12462	skills/resilience-failure/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	8429	skills/resilience-failure/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2387	skills/resilience-failure/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2215	skills/resilience-failure/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2188	skills/resilience-failure/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2607	skills/resilience-failure/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3077	skills/resilience-failure/references/providers/temporal.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	11000	skills/scaling-evolution/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	8089	skills/scaling-evolution/references/scaling-ladder.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	12100	skills/sequencer/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6261	skills/sequencer/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2434	skills/sequencer/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2468	skills/sequencer/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2773	skills/sequencer/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	11088	skills/service-decomposition/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	4019	skills/service-decomposition/references/deep-dive.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1478	skills/service-decomposition/references/providers/aws.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1504	skills/service-decomposition/references/providers/azure.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1479	skills/service-decomposition/references/providers/gcp.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1511	skills/service-decomposition/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	11881	skills/sharded-counters/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	5512	skills/sharded-counters/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2361	skills/sharded-counters/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2199	skills/sharded-counters/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2485	skills/sharded-counters/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2730	skills/sharded-counters/references/providers/generic.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	10676	skills/system-design/SKILL.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2285	skills/system-design/assets/design-doc-template.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	1490	skills/system-design/assets/requirements-template.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	11178	skills/system-design/references/building-blocks-index.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3897	skills/system-design/references/collaboration-playbook.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	2930	skills/system-design/references/diagramming.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	6532	skills/system-design/references/failure-modes.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	5737	skills/system-design/references/reasoning-loop.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	3910	skills/system-design/references/tradeoff-framework.md
+ADAPT	System design, microservices, load balancing, scaling (rule skill hints) and the blocks they name	engineering/architecture	4099	skills/system-design/references/worked-example-news-feed.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	14174	skills/task-scheduling/SKILL.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	6087	skills/task-scheduling/references/deep-dive.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2382	skills/task-scheduling/references/providers/aws.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2171	skills/task-scheduling/references/providers/azure.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2137	skills/task-scheduling/references/providers/gcp.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	2552	skills/task-scheduling/references/providers/generic.md
+ADAPT	Queues and background jobs (rule skill hints); the other data and API blocks load by name from system-design	engineering/backend	3146	skills/task-scheduling/references/providers/temporal.md

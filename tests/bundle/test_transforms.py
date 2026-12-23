@@ -172,7 +172,7 @@ class TestTransformVersion(unittest.TestCase):
     bundle). Editing a transform therefore needs a version bump; record the new sources hash here."""
     SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
                "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375",
-               "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1"}
+               "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1", "16": "22c62e4d23468aaf"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib
@@ -237,7 +237,7 @@ class TestRewrites(unittest.TestCase):
                     samples[key] = f.read()
         if not os.path.isdir(staged):
             self.skipTest("staged upstreams needed for the P13 rewrite samples")
-        mp5 = [k for k in rewrites.REWRITES if k[0] in ("ytagent", "archify", "elaya", "egm", "caldo", "astryx")]   # MP5 §2.2, §3.2, Steps 4/4b: real text
+        mp5 = [k for k in rewrites.REWRITES if k[0] in ("ytagent", "archify", "elaya", "egm", "caldo", "astryx", "sysdesign")]   # MP5 §2.2, §3.2, Steps 4/4b: real text
         for key in POCOCK_ADAPT + [("ponytail", "skills/ponytail-review/SKILL.md")] + mp5:   # MP3 §1.3, §2.3: real text
             with open(os.path.join(staged, key[0], key[1]), encoding="utf-8") as f:
                 samples[key] = f.read()

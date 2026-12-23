@@ -1,0 +1,261 @@
+{
+ "repo": "sysdesign",
+ "head": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+ "totals": {
+  "files": 198,
+  "bytes": 6866444,
+  "submodules": []
+ },
+ "top_dirs": {
+  "skills": 127,
+  "evals": 23,
+  "site": 19,
+  "meta": 13,
+  "docs": 5,
+  "(root)": 4,
+  ".claude-plugin": 2,
+  ".agents": 1,
+  ".codex-plugin": 1,
+  ".github": 1,
+  "agents": 1,
+  "commands": 1
+ },
+ "extensions": {
+  ".md": 159,
+  ".json": 12,
+  ".jsx": 7,
+  "(none)": 3,
+  ".py": 3,
+  ".js": 3,
+  ".png": 2,
+  ".html": 2,
+  ".yaml": 2,
+  ".yml": 1,
+  ".mp4": 1,
+  ".webp": 1,
+  ".sh": 1,
+  ".css": 1
+ },
+ "host_dirs": [
+  ".claude-plugin",
+  ".codex-plugin",
+  ".agents"
+ ],
+ "manifests": [
+  ".agents/plugins/marketplace.json",
+  ".claude-plugin/marketplace.json",
+  ".claude-plugin/plugin.json",
+  ".codex-plugin/plugin.json",
+  "plugin.json",
+  "site/package.json",
+  "site/pnpm-workspace.yaml"
+ ],
+ "mcp_files": [],
+ "installers": [],
+ "license_files": [
+  "LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "skills/api-design/SKILL.md",
+   "name": "api-design",
+   "description": "This skill should be used when the user needs to \"design the API\", do \"endpoint design\", pin down a \"request/response shape\", choose a \"pagination\" strategy (cursor vs offset), add an \"idempotency key\" to a write, plan \"API versioning\", an ",
+   "bytes": 13716
+  },
+  {
+   "path": "skills/architecture-diagram/SKILL.md",
+   "name": "architecture-diagram",
+   "description": "This skill should be used when a system design needs a diagram \u2014 \"draw the architecture\", \"diagram this system\", \"show the components\", \"make an architecture/infrastructure/topology diagram\", or visualizing boxes-and-arrows, data flow, regi",
+   "bytes": 7034
+  },
+  {
+   "path": "skills/back-of-the-envelope/SKILL.md",
+   "name": "back-of-the-envelope",
+   "description": "This skill should be used when the user needs to \"estimate QPS\", \"back-of-the-envelope\" (BOTEC) numbers, \"how much storage / bandwidth\", \"how many servers\", \"peak load\", \"capacity planning\", or wants the standard latency / throughput / avai",
+   "bytes": 7392
+  },
+  {
+   "path": "skills/blob-store/SKILL.md",
+   "name": "blob-store",
+   "description": "This skill should be used when the user wants a \"blob store\" or \"object storage\", names \"S3\" or an S3-compatible store, needs to \"store images / video / files\", asks about \"multipart upload\" or \"resumable upload\", \"signed / presigned URLs\",",
+   "bytes": 13228
+  },
+  {
+   "path": "skills/caching/SKILL.md",
+   "name": "caching",
+   "description": "This skill should be used when the user asks about a \"caching strategy\", \"cache invalidation\", \"what to cache\", \"read-through vs write-through vs write-back\", \"cache eviction\" (LRU/LFU/TTL), \"Redis vs Memcached\", \"stale reads\", or hits \"thu",
+   "bytes": 10319
+  },
+  {
+   "path": "skills/consistency-coordination/SKILL.md",
+   "name": "consistency-coordination",
+   "description": "This skill should be used when the user asks about the \"CAP theorem\", \"PACELC\", a \"consistency model\", \"eventual vs strong consistency\", \"read-your-writes\", \"causal consistency\", \"quorum\" or \"R+W>N\", \"consensus\", \"Raft / Paxos\", \"leader ele",
+   "bytes": 14312
+  },
+  {
+   "path": "skills/content-delivery/SKILL.md",
+   "name": "content-delivery",
+   "description": "This skill should be used when the user asks about a \"CDN\", \"edge caching\", \"static asset delivery\", \"media / video delivery\", \"geo distribution of content\" or \"edge POP selection\", \"push vs pull CDN\", \"cache-control headers\" / \"TTL for sta",
+   "bytes": 13076
+  },
+  {
+   "path": "skills/data-storage/SKILL.md",
+   "name": "data-storage",
+   "description": "This skill should be used when the user asks \"SQL or NoSQL\", \"which database\", how to design a \"data model\" or \"schema design\", picks an \"indexing\" strategy, needs \"sharding\" or \"partitioning\", sets up \"replication\" (leader-follower / multi",
+   "bytes": 13338
+  },
+  {
+   "path": "skills/distributed-logging/SKILL.md",
+   "name": "distributed-logging",
+   "description": "This skill should be used when the user designs \"distributed logging\", \"log aggregation\", \"centralized logs\", an \"ELK\" or \"EFK\" stack, \"log shipping\", \"structured logging\", a \"correlation ID\" or \"trace ID\" in logs, \"log retention\", or \"high",
+   "bytes": 12435
+  },
+  {
+   "path": "skills/distributed-search/SKILL.md",
+   "name": "distributed-search",
+   "description": "This skill should be used when the user designs a \"search system\", needs \"full-text search\", asks about an \"inverted index\", \"Elasticsearch / OpenSearch\", \"relevance ranking\" (TF-IDF/BM25), \"search autocomplete / typeahead\", an \"indexing pi",
+   "bytes": 12389
+  },
+  {
+   "path": "skills/dns/SKILL.md",
+   "name": "dns",
+   "description": "This skill should be used when the user asks about \"DNS\", \"domain resolution\", \"GeoDNS / geo routing\", \"latency-based routing\", \"weighted / failover routing\", \"Route 53 / Cloud DNS\", an \"A/CNAME/ALIAS record\", \"anycast\", or \"DNS TTL / propa",
+   "bytes": 11811
+  },
+  {
+   "path": "skills/load-balancing/SKILL.md",
+   "name": "load-balancing",
+   "description": "This skill should be used when the user adds a \"load balancer\", asks about \"L4 vs L7\" (transport vs application layer), picks a balancing algorithm (\"round robin\", \"least connections\", \"weighted\", \"IP hash\"), configures \"health checks\", nee",
+   "bytes": 13681
+  },
+  {
+   "path": "skills/messaging-streaming/SKILL.md",
+   "name": "messaging-streaming",
+   "description": "This skill should be used when the user designs a \"message queue\", reaches for \"Kafka\", \"RabbitMQ\", \"SQS\", \"Kinesis\", \"pub/sub\", or \"event-driven\" architecture, asks about \"async processing\", \"background jobs\", \"stream processing\", or wrest",
+   "bytes": 13989
+  },
+  {
+   "path": "skills/observability/SKILL.md",
+   "name": "observability",
+   "description": "This skill should be used when the user asks about \"observability\" or \"monitoring\", what \"metrics, logs, and traces\" to collect, \"health checks\" (liveness/readiness), \"alerting\" or \"on-call\", \"SLO/SLI\" or \"error budgets\", the \"RED\" or \"USE\"",
+   "bytes": 12968
+  },
+  {
+   "path": "skills/requirements-scoping/SKILL.md",
+   "name": "requirements-scoping",
+   "description": "This skill should be used when the user needs to \"clarify requirements\", separate \"functional vs non-functional requirements\", \"scope the problem\", figure out \"what questions should I ask\", state the \"requirements for <X>\", or otherwise pin",
+   "bytes": 10457
+  },
+  {
+   "path": "skills/resilience-failure/SKILL.md",
+   "name": "resilience-failure",
+   "description": "This skill should be used when the user asks about \"fault tolerance\", \"resilience\", a \"circuit breaker\", \"graceful degradation\", \"retry storm\" or \"thundering herd on recovery\", \"exponential backoff with jitter\", \"timeout\", \"bulkhead\", a \"si",
+   "bytes": 12462
+  },
+  {
+   "path": "skills/scaling-evolution/SKILL.md",
+   "name": "scaling-evolution",
+   "description": "This skill should be used when the user asks \"how does this scale\", \"scale to millions\", \"scaling roadmap\", \"where is the bottleneck\", \"what breaks first\", \"10x growth\", \"vertical vs horizontal scaling\", \"scale from zero\", or \"what's the ne",
+   "bytes": 11000
+  },
+  {
+   "path": "skills/sequencer/SKILL.md",
+   "name": "sequencer",
+   "description": "This skill should be used when the user needs a \"unique ID generator\", \"distributed IDs\", a \"Snowflake ID\", asks \"UUID vs auto-increment\", wants a \"time-sortable ID\", a \"monotonic sequence\", a \"ticket server\", or \"ID generation at scale\". I",
+   "bytes": 12100
+  },
+  {
+   "path": "skills/service-decomposition/SKILL.md",
+   "name": "service-decomposition",
+   "description": "This skill should be used when the user asks \"monolith vs microservices\", how to \"split into services\", set \"service boundaries\", find the right \"service granularity\", design an \"API gateway / BFF\", do \"service discovery\" or add a \"service ",
+   "bytes": 11088
+  },
+  {
+   "path": "skills/sharded-counters/SKILL.md",
+   "name": "sharded-counters",
+   "description": "This skill should be used when the user needs a \"sharded counter\", \"distributed counter\", to \"count likes / views at scale\", handles a \"high-write counter\" or \"hot counter contention\", asks about \"approximate counting\", \"real-time counts\", ",
+   "bytes": 11881
+  },
+  {
+   "path": "skills/system-design/SKILL.md",
+   "name": "system-design",
+   "description": "This skill should be used when the user asks to \"design a system\", \"design <a product>\" (e.g. \"design WhatsApp\", \"design a URL shortener\", \"design a news feed\"), \"high-level architecture for\u2026\", \"how would you architect\u2026\", \"system design int",
+   "bytes": 10676
+  },
+  {
+   "path": "skills/task-scheduling/SKILL.md",
+   "name": "task-scheduling",
+   "description": "This skill should be used when the user designs a \"task scheduler\", \"job scheduler\", \"job queue\", \"cron at scale\", \"distributed cron\", \"delayed / scheduled / recurring tasks\", a \"worker pool\", reaches for \"Celery / Sidekiq / Airflow\", or wr",
+   "bytes": 14174
+  }
+ ],
+ "agents": [
+  {
+   "path": "agents/system-design-orchestrator.md",
+   "name": "system-design-orchestrator",
+   "bytes": 7379
+  }
+ ],
+ "commands": {
+  "count": 1,
+  "files": [
+   "commands/design.md"
+  ]
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 0,
+   "files": []
+  },
+  "network": {
+   "count": 0,
+   "files": []
+  },
+  "telemetry": {
+   "count": 1,
+   "files": [
+    "meta/evals/evals.json"
+   ]
+  },
+  "background": {
+   "count": 0,
+   "files": []
+  },
+  "browser": {
+   "count": 1,
+   "files": [
+    "site/pnpm-lock.yaml"
+   ]
+  },
+  "shell_exec": {
+   "count": 1,
+   "files": [
+    "meta/evals/run_checks.py"
+   ]
+  },
+  "env_secrets": {
+   "count": 0,
+   "files": []
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 3,
+   "files": [
+    "meta/evals/run_checks.py",
+    "site/src/App.jsx",
+    "site/src/motion/primitives.jsx"
+   ]
+  }
+ }
+}

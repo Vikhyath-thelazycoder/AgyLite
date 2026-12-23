@@ -213,6 +213,20 @@ ASTRYX_RECORD = [(re.compile(r"\A---\n.*?\n---\n", re.S),
 ASTRYX_RECORDS = ("spatial-hierarchy", "control-rhythm", "shape-relationships", "elevation-hierarchy", "iconography",
                   "template-composition", "user-states", "system-states", "mobile-typography")
 
+# Step 6 (doc 26): system-design-skills names its blocks as host skills and draws with its own diagram skill. In Agylite a
+# block loads as `sysdesign/<name>` and Archify owns diagrams.
+SYSDESIGN_NOTE = (re.compile(r"\A(---\n.*?\n---\n)", re.S), (
+    r"\1\n> **Agylite:** a building block named here (`caching`, `data-storage`, …) loads with "
+    r"`agylite skill load sysdesign/<name>`; load one only when the design needs it. `GUIDE #n` is failure mode n in "
+    r"`references/failure-modes.md` of `sysdesign/system-design`." "\n"))
+SYSDESIGN_DIAGRAM = (re.compile(r"(?:\bthe\s+)?(?:\bin-plugin\s+)?`architecture-diagram`(?:\s+skill\b)?"),
+                     "Archify (`agylite skill load archify/archify`)")
+SYSDESIGN_BLOCKS = (
+    "api-design", "back-of-the-envelope", "blob-store", "caching", "consistency-coordination", "content-delivery",
+    "data-storage", "distributed-logging", "distributed-search", "dns", "load-balancing", "messaging-streaming",
+    "observability", "requirements-scoping", "resilience-failure", "scaling-evolution", "sequencer",
+    "service-decomposition", "sharded-counters", "task-scheduling")
+
 # D-049 (IMPLEMENTATION_PLAN §2.2): Addy's devtools skill drives Chrome through the `chrome-devtools` command line of the
 # pinned chrome-devtools-mcp package (no MCP server is ever configured) and AgyLite's own `agylite verify --browser`.
 # Usage statistics are switched off. The Security Boundaries section (untrusted page content) stays verbatim.
@@ -417,6 +431,34 @@ REWRITES = {
          "FAIL; then a juror's rubric, fix, look again. The task is complete only when `agylite verify` passes: tests, "
          "types, lint incl. `agylite design taste lint`, build, and `agylite design taste inspect` with 0 FAIL."),
     ],
+    ("sysdesign", "skills/system-design/SKILL.md"): [
+        SYSDESIGN_NOTE,
+        (re.compile(r"This plugin is a wiki of composable parts\. (As each concern comes up in the loop,\n)"
+                    r"\*\*invoke the focused skill\*\* \(via the Skill tool\)"),
+         r"\1**load the focused skill** (`agylite skill load sysdesign/<name>`)"),
+        (re.compile(r" — a self-contained\n  dark-theme HTML\+SVG generator that ships in this plugin \(no external\n"
+                    r"  dependency\)\."), "."),
+        (re.compile(r"^## Running it as a workflow\n.*?(?=^## )", re.M | re.S), ""),   # its /design command and agent
+        SYSDESIGN_DIAGRAM,
+    ],
+    ("sysdesign", "skills/system-design/references/building-blocks-index.md"): [
+        (re.compile(r"^## Entry points\n.*?(?=^## )", re.M | re.S), ""),
+        (re.compile(r"This plugin is a wiki"), "This set is a wiki"),
+        (re.compile(r"Render     architecture-diagram"), "Render     archify/archify     "),
+    ],
+    ("sysdesign", "skills/system-design/references/diagramming.md"): [
+        (re.compile(r"\*\*The diagram engine for this plugin is .*?clear enough to draw\.", re.S),
+         "Archify (`agylite skill load archify/archify`) draws the diagram. Hand off to it once the design is clear "
+         "enough to draw."),
+        (re.compile(r"^## Conventions \(handled.*?(?=^## )", re.M | re.S), ""),
+        (re.compile(r"^## Optional collaborative mode\n.*\Z", re.M | re.S), ""),
+        SYSDESIGN_DIAGRAM,
+    ],
+    ("sysdesign", "skills/system-design/references/worked-example-news-feed.md"): [SYSDESIGN_DIAGRAM],
+    ("sysdesign", "skills/system-design/assets/design-doc-template.md"): [SYSDESIGN_DIAGRAM],
+    **{("sysdesign", f"skills/{name}/SKILL.md"): [SYSDESIGN_NOTE, SYSDESIGN_DIAGRAM] for name in SYSDESIGN_BLOCKS},
+    ("sysdesign", "skills/back-of-the-envelope/SKILL.md"): [   # upstream's unquoted ": " makes the header unreadable
+        (re.compile(r"replication\): it carries"), "replication) - it carries"), SYSDESIGN_NOTE, SYSDESIGN_DIAGRAM],
     ("uiuxpromax", ".claude/skills/ui-ux-pro-max/SKILL.md"): [
         (re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/\.claude/skills/ui-ux-pro-max/scripts/"),
          f"{BUNDLE}/files/uiuxpromax/src/ui-ux-pro-max/scripts/"),

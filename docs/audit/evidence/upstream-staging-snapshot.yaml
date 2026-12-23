@@ -34,6 +34,7 @@ snapshots:
   astryx:     {repo: meta/astryx,                         branch: main, head: da3dbdc8bd8649827f23adce5ac415f9cdda2858, head_date: 2026-11-09, tracked_files: 10377, size: 648M, previous_pin: null, license_files: [LICENSE], package: "@astryxdesign/cli 0.7.12", clone_note: "--depth 1"}
   caldo:      {repo: caldoai/skills,                      branch: main, head: f3cf47774975a7d9fca45730babf4ff7ad765ada, head_date: 2026-11-05, tracked_files: 4,     size: 0.2M, previous_pin: null, license_files: [LICENSE]}
   egm:        {repo: google/elephant-goldfish-model,      branch: main, head: b7d9e2706fb96314a0a3123684f53cedd97e7d79, head_date: 2026-11-09, tracked_files: 301,   size: 6.4M, previous_pin: null, license_files: [LICENSE]}
+  sysdesign:  {repo: proyecto26/system-design-skills,    branch: main, head: 228d57dc6fa7627a6426553fdd6ad0040e36f361, head_date: 2026-10-27, tracked_files: 198,   size: 12M, previous_pin: null, license_files: [LICENSE]}
 
 excluded:
   free-for-dev: {repo: ripienaar/free-for-dev, reason: "Explicitly excluded by master spec §3.7. Not fetched. Zero references in current repo (grep -ri 'free-for-dev' → exit 1)."}

@@ -234,6 +234,17 @@
   "note": null,
   "repository": "DietrichGebert/ponytail"
  },
+ "sysdesign": {
+  "attribution": "Copyright (c) 2026 Proyecto 26",
+  "bundled_files": 124,
+  "commit_sha": "228d57dc6fa7627a6426553fdd6ad0040e36f361",
+  "license": "MIT",
+  "license_files": [
+   "LICENSE"
+  ],
+  "note": null,
+  "repository": "proyecto26/system-design-skills"
+ },
  "taste": {
   "attribution": "Copyright (c) 2026 Leonxlnx",
   "bundled_files": 40,
