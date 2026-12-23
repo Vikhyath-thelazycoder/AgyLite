@@ -621,7 +621,7 @@ Still to do:
         O57-6 in "Context diet (O57) — detailed" below. **O57-0 and O57-1 done 2026-12-22**; O57-3 approved by the owner. O57-2 and O57-2b
         (Claude chooses the skill when the script is unsure, D-058) and O57-3 (cores, D-059) done 2026-12-22. O57-4 (block rules) and O57-5 (one check command, about 25 s; prompt audit) done 2026-12-22.
         O57-6 free part done 2026-12-22 (median 2,414 → 1,802
-        tokens, largest 11,545 → 4,541). O57-6 paid stages 1 and 2 done and the findings fixed 2026-12-23. Page 5 measured again 2026-12-23 (see O57-6). ▶ NEXT: the owner decides on the release.
+        tokens, largest 11,545 → 4,541). O57-6 paid stages 1 and 2 done and the findings fixed 2026-12-23. Page 5 measured again 2026-12-23 (see O57-6). ▶ NEXT: release 2.3.0 is prepared on the local branch `release/2.3.0`; merging to main, pushing and tag `v2.3.0` wait for the owner's word.
   - [ ] **Hallmark audit (owner 2026-11-19, after Step 5; audit, then decide).** `Nutlope/hallmark` (MIT, anti-AI-slop
         frontend design skill: build/audit/redesign/study, 22 themes, 65 pre-ship gates) is not bundled. Through the
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
@@ -1818,7 +1818,7 @@ Taste led 19 of the 89 routed prompts recorded in this repository, which has lit
         the original skill forbids and the core had left out. Rule put back the same day (transforms 14), not measured.
         One page used look-alike coasts from elsewhere because the open archives were rate-limited.
       - **Open:** the harness misses a page saved outside the workspace. The ECC original was never run in `eng-ecc`
-        (24 sessions with no skill, not approved). ▶ Owner decides: release with the Taste core as it is now, or page 5 once more.
+        (24 sessions with no skill, not approved). The last Taste rule (page notes) has no paid measurement; the 2.3.0 notes say so.
       - **Found and fixed 2026-12-22 (rule `pr-ready`, leads with ECC verification-loop):** "Verify this branch is
         ready for a PR." got nothing from the hook (`unsure.work` was false for "verify"); 2.2.1 sent a review skill.
 
@@ -1907,3 +1907,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-22 | O56-2, O56-3, O56-4 done | Testing cap in the startup text; one fresh review (two rounds at most) for work people see; a vague follow-up names its changes first; four prompt templates; "ready for a PR" requests get the verification loop. ▶ Next: the paid runs (O57-6 with O56-5), `security` and `eng-ecc` first. |
 | 2026-12-22 | O57-6 stage 1 | 30 paid sessions, 2.2.1 against the new version: scores held on 3 of 5 tasks, one up (`verification-loop`), one down by a single false alarm (`api-review`); cost -18%, tokens -17%, time -15%. ▶ Next: stage 2 (`design`, 18 sessions, about $23) on the owner's word, after the judge change. |
 | 2026-12-23 | O57-6 stage 2, fixes | 18 paid design sessions: app pages held, the website lost a point (no pictures, 3 of 3). Fixed in the Taste core, with the regression-check rule, the security list, the test prompt and the timing bug. ▶ Next: page 5 again (3 sessions) on the owner's word, before a release. |
+| 2026-12-23 | Release 2.3.0 prepared | Version and changelog on the local branch `release/2.3.0`, not published. ▶ Next: the owner's word to publish. |

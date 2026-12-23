@@ -4,6 +4,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-23
+
 ### Added
 - Production profiles (D-054): describe the product and Agylite stores its type, facets and markets
   (`agylite product detect|set|show`), asks only what it cannot tell, and writes every rule that product needs from a
@@ -15,6 +17,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   a blocker closes only when done, not applicable, or accepted in writing (reason, control, owner, expiry).
 - Capability `engineering/production-readiness`: readiness, launch, privacy policy, cookie banner, cloud cost, App
   Store and incident-runbook requests route to it, and new products with users or payments get it in their plan.
+- `agylite benchmark --quality --tier 1` takes `--no-judge`, and `--judge-runs OLD,NEW` scores the pages of two finished
+  runs side by side with one blind judge.
 
 ### Changed
 - Fewer wrong skill loads (D-057): questions, "explain …" and "don't do anything" load no skill; text added by the host
@@ -44,6 +48,21 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - Four prompt templates in `docs/PROMPT_TEMPLATES.md`: a bug, a speed problem, a feature, something people will see.
 - The release skill and the release finish line refuse "ready" while a production blocker is open; security tests
   are picked by register row.
+- Bug and regression checks ("check for regressions before we release") load the regression testing skill.
+- Website design: a page gets at least four real pictures of the place or subject even when the client sends none, and
+  the page never says that photos are missing or that text is a placeholder.
+- Security audits list concerns they could not confirm under "Needs validation", without a severity, apart from the
+  confirmed findings.
+
+### Fixed
+- The benchmark counts the whole session time when an agent waits for a background helper.
+
+### Measured against 2.2.1
+- Sonnet 5.5 as the agent, three runs per task. Five engineering tasks: cost down 18%, time down 15%; scores held on
+  three, one rose (its routing rule was written for that very prompt), and one fell because of a single false alarm.
+- App screens scored about the same with a blind Opus 5.5 judge (dashboard 7.22 to 7.33, inbox 7.12 to 6.92).
+- Known limit: the test website scored slightly lower, 6.98 to 6.63, and cost more ($1.20 a run against $1.00). The
+  last design rule (no notes about missing photos) was added after that run and has not been measured.
 
 ## [2.2.1] - 2026-12-02
 
