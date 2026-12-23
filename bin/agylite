@@ -33,6 +33,7 @@ fi
 if [ -n "${AGYLITE_PLUGIN_SOURCE:-}" ]; then
   :
 elif [ -x "$HOME_DIR/core/bin/agylite" ]; then
+  export AGYLITE_CLI="$HOME_DIR/core/bin/agylite"   # shorter than the plugin's path, and it survives a plugin update
   exec "$HOME_DIR/core/bin/agylite" "$@"
 elif command -v agylite >/dev/null 2>&1 && [ "$(command -v agylite)" != "${BASH_SOURCE[0]}" ] \
     && ! grep -q "Agylite launcher for host plugins" "$(command -v agylite)" 2>/dev/null; then

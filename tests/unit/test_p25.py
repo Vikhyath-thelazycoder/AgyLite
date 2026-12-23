@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, ROOT_DIR)
@@ -69,7 +70,9 @@ class TestBenchmark(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             user = Path(tmp)
             fake_plugin(user, "ecc@ecc", "2.2.3")
-            r = benchmark.compare(user / ".claude" / "plugins", repeats=2)
+            # The launcher adds its path to L0, so the ceiling is checked with one (2.3.0 failed only through it).
+            with mock.patch.dict(os.environ, AGYLITE_CLI=str(Path.home() / ".agylite/core/bin/agylite")):
+                r = benchmark.compare(user / ".claude" / "plugins", repeats=2)
             md = benchmark.render(r)
         ok, total = r["routing_accuracy"]
         self.assertEqual(ok, total)

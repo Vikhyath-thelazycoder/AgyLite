@@ -4,6 +4,12 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-23
+
+### Fixed
+- `agylite validate` no longer fails its startup-text size check when it is started through the plugin's launcher. The
+  startup text now names the engine's own short path and leaves out empty phase and plan lines.
+
 ## [2.3.0] - 2026-12-23
 
 ### Added

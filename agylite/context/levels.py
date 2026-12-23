@@ -29,6 +29,10 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
     from ..project.identity import current_branch
     limit = budgets["levels"]["L0"]["max_tokens"]
     branch = current_branch(project.root) if project else None
+    cli = os.environ.get("AGYLITE_CLI", "")
+    home = f"{Path.home()}/"
+    if cli.startswith(home) and " " not in cli:     # the size must not depend on the user name; a quoted ~ would break
+        cli = "~/" + cli[len(home):]
     head = [
         "# Agylite · L0 bootstrap",
         f"os: agylite v{__version__} · bundle {bundle_dir.name if bundle_dir else 'none (run scripts/install)'}"
@@ -36,17 +40,16 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
         (f"project: {project.name} ({project.project_id}) · stage {stage}" + (f" · branch {branch}" if branch else ""))
         if project else "project: none",
         f"session: {session_id or 'none'}",
-        *([f"cli: {os.environ['AGYLITE_CLI']} (use this when `agylite` is not on PATH)"]
-          if os.environ.get("AGYLITE_CLI") else []),
-        f"phase: {phase or '—'}",
-        f"plan: {plan_pointer or '—'}",
+        *([f"cli: {cli} (if `agylite` is not on PATH)"] if cli else []),
+        *([f"phase: {phase}"] if phase else []),
+        *([f"plan: {plan_pointer}"] if plan_pointer else []),
     ]
     hooked = host in PROMPT_HOOK_HOSTS and str(load_discipline(root).get("prompt_hook", "on")).lower() not in ("off", "false")
     if hooked:
         # C1-3 / C1-4 (Step 3 part 5): the hook routes every prompt and brings its skill, so the capability list (~1 KB
         # on every turn) only invited `agylite route` / `context` calls that repeat what the hook already did.
-        index = ["capabilities: each prompt arrives routed (an `Agylite route:` line); do not route it again. "
-                 "It brings the skill or names what to load. Rare needs: `agylite skills search \"<words>\"`."]
+        index = ["capabilities: each prompt arrives routed (an `Agylite route:` line) with its skill or "
+                 "what to load; do not route it again. Rare needs: `agylite skills search \"<words>\"`."]
     else:
         domains = registry.load_domains(root)
         index = ["capabilities (route: `agylite route \"<request>\"` · load: `agylite skill load <upstream>/<skill>` or "
@@ -57,7 +60,7 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
     # O56-2: how often to test, said once per session.
     index.append(("" if hooked else "habits: say which skill you are using and keep one todo per step\n")
                  + "tests: `agylite verify`, then `--all` once at the end; more only for security, data or release work\n"
-                 "next step: `agylite next` · before you pause or near a limit: `agylite handoff write --done \"…\" --left \"…\" --next \"…\"`")
+                 "next step: `agylite next` · before a pause or limit: `agylite handoff write --done \"…\" --left \"…\" --next \"…\"`")
     discipline = discipline_lines(bundle_dir)
 
     def assemble(state_part):

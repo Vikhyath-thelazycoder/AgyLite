@@ -135,6 +135,15 @@ class TestStatusAndInstall(unittest.TestCase):
         rec = json.loads((self.home / "hosts" / "claude-code.json").read_text(encoding="utf-8"))
         self.assertEqual(rec["bootstraps"], 1)
 
+    def test_launcher_names_the_engine_path_once_there_is_one(self):
+        engine = self.home / "core" / "bin" / "agylite"
+        engine.parent.mkdir(parents=True)
+        engine.write_text('#!/bin/sh\necho "$AGYLITE_CLI"\n', encoding="utf-8")
+        engine.chmod(0o755)
+        p = subprocess.run([str(Path(ROOT_DIR, "bin", "agylite")), "version"], capture_output=True, text=True, timeout=60,
+                           env={**os.environ, "AGYLITE_HOME": str(self.home), "AGYLITE_PLUGIN_SOURCE": ""})
+        self.assertEqual(p.stdout.strip(), str(engine), p.stderr)
+
     def test_launcher_refreshes_an_older_engine_at_session_start(self):
         import shutil
         import stat
