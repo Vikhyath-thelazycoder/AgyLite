@@ -1,0 +1,146 @@
+{
+ "repo": "evals",
+ "head": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+ "totals": {
+  "files": 26,
+  "bytes": 1670337,
+  "submodules": []
+ },
+ "top_dirs": {
+  "skills": 19,
+  "(root)": 3,
+  ".claude-plugin": 2,
+  ".agents": 1,
+  ".codex-plugin": 1
+ },
+ "extensions": {
+  ".md": 11,
+  ".yaml": 9,
+  ".json": 4,
+  "(none)": 1,
+  ".png": 1
+ },
+ "host_dirs": [
+  ".claude-plugin",
+  ".codex-plugin",
+  ".agents"
+ ],
+ "manifests": [
+  ".agents/plugins/marketplace.json",
+  ".claude-plugin/marketplace.json",
+  ".claude-plugin/plugin.json",
+  ".codex-plugin/plugin.json"
+ ],
+ "mcp_files": [],
+ "installers": [],
+ "license_files": [
+  "LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "skills/build-review-interface/SKILL.md",
+   "name": "build-review-interface",
+   "description": ">",
+   "bytes": 5408
+  },
+  {
+   "path": "skills/error-discovery/SKILL.md",
+   "name": "error-discovery",
+   "description": "Run error analysis on a dataset. Build a review UI, select diverse samples, monitor annotations, and organize failure modes.",
+   "bytes": 14931
+  },
+  {
+   "path": "skills/eval-audit/SKILL.md",
+   "name": "eval-audit",
+   "description": ">",
+   "bytes": 9977
+  },
+  {
+   "path": "skills/evals-start/SKILL.md",
+   "name": "evals-start",
+   "description": ">",
+   "bytes": 1646
+  },
+  {
+   "path": "skills/evaluate-rag/SKILL.md",
+   "name": "evaluate-rag",
+   "description": ">",
+   "bytes": 7625
+  },
+  {
+   "path": "skills/generate-synthetic-data/SKILL.md",
+   "name": "generate-synthetic-data",
+   "description": ">",
+   "bytes": 5427
+  },
+  {
+   "path": "skills/validate-evaluator/SKILL.md",
+   "name": "validate-evaluator",
+   "description": ">",
+   "bytes": 8901
+  },
+  {
+   "path": "skills/write-code-eval/SKILL.md",
+   "name": "write-code-eval",
+   "description": ">",
+   "bytes": 1538
+  },
+  {
+   "path": "skills/write-judge-prompt/SKILL.md",
+   "name": "write-judge-prompt",
+   "description": ">",
+   "bytes": 7693
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 0,
+   "files": []
+  },
+  "network": {
+   "count": 0,
+   "files": []
+  },
+  "telemetry": {
+   "count": 0,
+   "files": []
+  },
+  "background": {
+   "count": 0,
+   "files": []
+  },
+  "browser": {
+   "count": 0,
+   "files": []
+  },
+  "shell_exec": {
+   "count": 0,
+   "files": []
+  },
+  "env_secrets": {
+   "count": 0,
+   "files": []
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 0,
+   "files": []
+  }
+ }
+}

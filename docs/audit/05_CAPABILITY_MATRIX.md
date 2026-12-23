@@ -261,6 +261,18 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ecc | engineering/ai-systems | `skills/cost-aware-llm-pipeline/` | 1 | 5.9 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/ai-systems | `skills/prompt-optimizer/` | 1 | 15.7 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/ai-systems | `skills/regex-vs-llm-structured-text/` | 1 | 6.6 | ADAPT | none | MIT | `90606c8` |
+| evals | engineering/ai-systems | `LICENSE` | 1 | 11.1 | COPY | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/build-review-interface/` | 1 | 5.3 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/error-discovery/` | 2 | 20.3 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/eval-audit/` | 1 | 9.7 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/evals-start/` | 1 | 1.6 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/evaluate-rag/` | 1 | 7.4 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/generate-synthetic-data/` | 1 | 5.3 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/validate-evaluator/` | 1 | 8.7 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/write-code-eval/` | 1 | 1.5 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| evals | engineering/ai-systems | `skills/write-judge-prompt/` | 1 | 7.5 | ADAPT | none | Apache-2.0 | `80d5f7b` |
+| lastmile | engineering/app-store | `LICENSE` | 1 | 1.0 | COPY | none | MIT | `f1621e7` |
+| lastmile | engineering/app-store | `plugin/` | 14 | 145.8 | ADAPT | none | MIT | `f1621e7` |
 | addy | engineering/architecture | `skills/api-and-interface-design/` | 1 | 14.5 | ADAPT | none | MIT | `1be8e34` |
 | agency | engineering/architecture | `LICENSE` | 1 | 1.1 | COPY | none | MIT | `4e3ac3c` |
 | agency | engineering/architecture | `engineering/` | 4 | 42.9 | ADAPT | none | MIT | `4e3ac3c` |
@@ -309,6 +321,13 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | unlazy | engineering/completion | `scripts/` | 10 | 130.9 | PRESERVE | node | MIT | `1667149` |
 | unlazy | engineering/completion | `templates/` | 3 | 10.4 | PRESERVE | node | MIT | `1667149` |
 | unlazy | engineering/completion | `tests/` | 7 | 199.0 | PRESERVE | node | MIT | `1667149` |
+| ecc | engineering/database | `skills/mysql-patterns/` | 1 | 11.9 | ADAPT | none | MIT | `90606c8` |
+| ecc | engineering/database | `skills/postgres-patterns/` | 1 | 3.8 | ADAPT | none | MIT | `90606c8` |
+| pgaiguide | engineering/database | `LICENSE` | 1 | 9.4 | COPY | none | Apache-2.0 | `973ba41` |
+| pgaiguide | engineering/database | `NOTICE` | 1 | 0.6 | COPY | none | Apache-2.0 | `973ba41` |
+| pgaiguide | engineering/database | `skills/design-postgres-tables/` | 1 | 16.5 | ADAPT | none | Apache-2.0 | `973ba41` |
+| pgaiguide | engineering/database | `skills/pgvector-semantic-search/` | 1 | 14.8 | ADAPT | none | Apache-2.0 | `973ba41` |
+| pgaiguide | engineering/database | `skills/postgres-hybrid-text-search/` | 1 | 12.3 | ADAPT | none | Apache-2.0 | `973ba41` |
 | addy | engineering/debugging | `skills/debugging-and-error-recovery/` | 1 | 10.7 | ADAPT | none | MIT | `1be8e34` |
 | ecc | engineering/debugging | `agents/` | 2 | 6.6 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/debugging | `skills/agent-introspection-debugging/` | 1 | 5.5 | ADAPT | none | MIT | `90606c8` |
@@ -328,9 +347,12 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | egm | engineering/documentation | `skills/egm-drift-report/` | 1 | 3.1 | ADAPT | none | Apache-2.0 | `b7d9e27` |
 | gstack | engineering/documentation | `document-generate/` | 1 | 15.5 | ADAPT | none | MIT (+Apache-2.0 notices) | `b04cc35` |
 | pocock | engineering/documentation | `skills/productivity/` | 1 | 0.9 | ADAPT | none | MIT | `5beb35b` |
+| resend | engineering/email | `LICENSE` | 1 | 1.0 | COPY | none | MIT | `293d255` |
+| resend | engineering/email | `skills/email-best-practices/` | 12 | 58.8 | ADAPT | none | MIT | `293d255` |
 | addy | engineering/frontend | `skills/frontend-ui-engineering/` | 1 | 11.4 | ADAPT | none | MIT | `1be8e34` |
 | agency | engineering/frontend | `engineering/` | 3 | 39.8 | ADAPT | none | MIT | `4e3ac3c` |
 | ecc | engineering/frontend | `skills/frontend-patterns/` | 1 | 15.1 | ADAPT | none | MIT | `90606c8` |
+| ecc | engineering/i18n | `skills/i18n-sync/` | 1 | 6.9 | ADAPT | none | MIT | `90606c8` |
 | addy | engineering/implementation | `skills/constraint-driven-development/` | 2 | 30.9 | ADAPT | none | MIT | `1be8e34` |
 | addy | engineering/implementation | `skills/doubt-driven-development/` | 1 | 16.3 | ADAPT | none | MIT | `1be8e34` |
 | addy | engineering/implementation | `skills/incremental-implementation/` | 1 | 9.4 | ADAPT | none | MIT | `1be8e34` |
@@ -378,6 +400,7 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ecc | engineering/release | `skills/deployment-patterns/` | 1 | 10.9 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/release | `skills/docker-patterns/` | 1 | 16.4 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/release | `skills/git-workflow/` | 1 | 14.9 | ADAPT | none | MIT | `90606c8` |
+| ecc | engineering/release | `skills/kubernetes-patterns/` | 1 | 19.6 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/release | `skills/production-audit/` | 1 | 7.5 | ADAPT | none | MIT | `90606c8` |
 | gstack | engineering/release | `canary/` | 1 | 12.5 | ADAPT | none | MIT (+Apache-2.0 notices) | `b04cc35` |
 | gstack | engineering/release | `document-release/` | 4 | 32.6 | ADAPT | none | MIT (+Apache-2.0 notices) | `b04cc35` |
@@ -486,19 +509,16 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ecc | engineering/stack-packs | `skills/kotlin-ktor-patterns/` | 1 | 19.1 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/kotlin-patterns/` | 1 | 18.5 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/kotlin-testing/` | 1 | 20.3 | ADAPT | none | MIT | `90606c8` |
-| ecc | engineering/stack-packs | `skills/kubernetes-patterns/` | 1 | 19.6 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/laravel-patterns/` | 1 | 10.4 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/laravel-security/` | 1 | 26.2 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/laravel-tdd/` | 1 | 17.4 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/laravel-verification/` | 1 | 4.3 | ADAPT | none | MIT | `90606c8` |
-| ecc | engineering/stack-packs | `skills/mysql-patterns/` | 1 | 11.9 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/nestjs-patterns/` | 1 | 6.4 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/nextjs-turbopack/` | 1 | 3.1 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/nuxt4-patterns/` | 1 | 4.6 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/perl-patterns/` | 1 | 11.3 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/perl-security/` | 1 | 13.5 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/perl-testing/` | 1 | 11.0 | ADAPT | none | MIT | `90606c8` |
-| ecc | engineering/stack-packs | `skills/postgres-patterns/` | 1 | 3.8 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/prisma-patterns/` | 1 | 14.9 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/python-patterns/` | 1 | 16.5 | ADAPT | none | MIT | `90606c8` |
 | ecc | engineering/stack-packs | `skills/python-testing/` | 1 | 18.5 | ADAPT | none | MIT | `90606c8` |
@@ -642,4 +662,4 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ytagent | youtube/script | `templates/` | 1 | 1.1 | ADAPT | python-stdlib | MIT | `a2feb21` |
 | ytagent | youtube/seo | `skills/yt-seo/` | 1 | 2.1 | ADAPT | none | MIT | `a2feb21` |
 
-**Total bundled: 3285 files, 61.5 MB** across 71 capabilities.
+**Total bundled: 3330 files, 61.8 MB** across 75 capabilities.

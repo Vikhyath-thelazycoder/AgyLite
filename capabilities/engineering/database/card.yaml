@@ -1,0 +1,23 @@
+# engineering/database — capability card (spec §13). Provenance fields (sources, commit, license, size) are generated
+# by agylite/registry/generate.py; domain defaults come from config/priorities.yaml.
+# Step 6 (doc 26): one place for tables and indexes; migrations stay in engineering/migration.
+name: Database design
+description: Tables, types, constraints, indexes and vector search — Postgres first, MySQL and MariaDB covered
+intent_tags: [database schema, data model, postgres, postgresql, mysql, mariadb, pgvector, sql index]
+origin: bundled
+runtime_type: none
+requires_network: false
+requires_browser: none
+requires_codebase_analysis: true
+context_level: L2
+security_class: read-only
+cache_strategy: static
+activation_conditions:
+  when: [request matches intent_tags or a routing rule selects this capability]
+verification_requirements: [each index matches a query that exists, constraints hold in a test with bad rows, EXPLAIN shows the new index in use]
+dependencies: []
+related_capabilities: [engineering/migration, engineering/backend]
+conflicts: []
+fallback_capability: null
+enabled: true
+sources_priority: [files/pgaiguide/skills/design-postgres-tables/SKILL.md]

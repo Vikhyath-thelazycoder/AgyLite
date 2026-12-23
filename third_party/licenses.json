@@ -135,7 +135,7 @@
  },
  "ecc": {
   "attribution": "Copyright (c) 2026 Affaan Mustafa",
-  "bundled_files": 411,
+  "bundled_files": 412,
   "commit_sha": "90606c8315ee09cafc303515c5f33024db6b9882",
   "license": "MIT",
   "license_files": [
@@ -165,6 +165,17 @@
   ],
   "note": null,
   "repository": "elayadesign/ai-design-skills"
+ },
+ "evals": {
+  "attribution": "ai-evals-course contributors",
+  "bundled_files": 11,
+  "commit_sha": "80d5f7b0127c7572ed9e9339937adbfd7240ffeb",
+  "license": "Apache-2.0",
+  "license_files": [
+   "LICENSE"
+  ],
+  "note": null,
+  "repository": "ai-evals-course/evals-skills"
  },
  "graphify": {
   "attribution": "Copyright (c) 2026 Safi Shamsi",
@@ -201,6 +212,17 @@
   "note": "License declared in package metadata; upstream ships no license text.",
   "repository": "multica-ai/andrej-karpathy-skills"
  },
+ "lastmile": {
+  "attribution": "Copyright (c) 2026 Dave Campbell",
+  "bundled_files": 15,
+  "commit_sha": "f1621e7851bad3b926b2187da70e0b6b3c81186a",
+  "license": "MIT",
+  "license_files": [
+   "LICENSE"
+  ],
+  "note": null,
+  "repository": "namedtoaster/The-Last-Mile"
+ },
  "opendesign": {
   "attribution": "Copyright 2026 Open Design contributors",
   "bundled_files": 532,
@@ -211,6 +233,18 @@
   ],
   "note": null,
   "repository": "nexu-io/open-design"
+ },
+ "pgaiguide": {
+  "attribution": "Copyright 2025 Timescale, Inc., d/b/a Tiger Data",
+  "bundled_files": 5,
+  "commit_sha": "973ba41773a676669857252c3d84e650e66fcf4b",
+  "license": "Apache-2.0",
+  "license_files": [
+   "LICENSE",
+   "NOTICE"
+  ],
+  "note": null,
+  "repository": "timescale/pg-aiguide"
  },
  "pocock": {
   "attribution": "Copyright (c) 2026 Matt Pocock",
@@ -233,6 +267,17 @@
   ],
   "note": null,
   "repository": "DietrichGebert/ponytail"
+ },
+ "resend": {
+  "attribution": "Copyright (c) 2026 Resend",
+  "bundled_files": 13,
+  "commit_sha": "293d255481a8fb8133f8c7b5365f67088d419097",
+  "license": "MIT",
+  "license_files": [
+   "LICENSE"
+  ],
+  "note": null,
+  "repository": "resend/resend-skills"
  },
  "sysdesign": {
   "attribution": "Copyright (c) 2026 Proyecto 26",

@@ -16,22 +16,30 @@ Plan, build, review and ship software with completion discipline.
 | `engineering/implementation` | Incremental, source-grounded, constraint-respecting implementation | addy, agency, pocock | 8 | 85.2 | 21,802 | L2 | none | False | none | bundled | — |
 | `engineering/backend` | Backend patterns, data layer, error handling, payments, message queues and background jobs | agency, ecc, sysdesign | 64 | 361.0 | 92,415 | L2 | none | False | none | bundled | — |
 | `engineering/realtime` | Live updates, chat and presence over WebSockets or server-sent events — origin and room checks, heartbeats, fan-out, reconnect without lost messages | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
+| `engineering/database` | Tables, types, constraints, indexes and vector search — Postgres first, MySQL and MariaDB covered | ecc, pgaiguide | 7 | 69.2 | 17,707 | L2 | none | False | none | bundled | — |
+| `engineering/email` | Email an app sends — SPF, DKIM and DMARC, transactional and marketing mail, retries without duplicates, bounces, consent | resend | 13 | 59.9 | 15,322 | L2 | none | False | none | bundled | — |
 | `engineering/frontend` | Frontend engineering: components, state, accessibility in code, responsiveness | addy, agency, ecc | 5 | 66.3 | 16,983 | L2 | none | False | none | bundled | design/frontend |
+| `engineering/i18n` | More than one language — move text out of the code, plurals, dates, right-to-left layout, language choice, complete translations | ecc | 1 | 6.9 | 1,762 | L2 | none | False | none | mixed | — |
+| `engineering/offline` | Make an app open and work without a connection — app cache, local data, queued changes, sync without duplicates, conflicts, sign-out | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
+| `engineering/app-store` | From a working mobile build to the App Store and Google Play — rejection sweep, version, release build, listing, privacy answers, rejections | lastmile | 15 | 146.9 | 37,593 | L2 | none | False | none | bundled | — |
 | `engineering/security` | Security review and audit (guidance or full audit), variant hunting, footgun review, guardrails | addy, agency, cfsecurity, ecc, gstack, tob | 84 | 841.0 | 215,288 | L2 | none | False | none | bundled | — |
 | `engineering/secure-coding` | Build features securely — input validation, authn/authz, secrets, headers, rate limits, dependency hygiene | addy | 3 | 43.9 | 11,238 | L2 | none | False | none | bundled | — |
+| `engineering/auth` | Sign-in and sessions — OAuth/OIDC logins, sessions or tokens, account linking, refresh tokens, password reset, passkeys, sign-out | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
 | `engineering/performance` | Measured performance optimization | addy, ecc | 4 | 51.7 | 13,240 | L2 | none | False | none | bundled | — |
 | `engineering/review` | Multi-axis code review, pre-landing review, specialist reviewers | addy, agency, ecc, gstack, pocock, ponytail | 33 | 202.4 | 51,810 | L2 | none | False | none | bundled | — |
 | `engineering/spec-review` | One-pass review of a spec, plan, RFC or design doc before code with EGM's eight lenses, then keep-or-fix resolve of each finding | egm | 30 | 202.3 | 51,796 | L2 | none | False | none | mixed | — |
 | `engineering/debugging` | Reproduce, root-cause, fix, regression-test | addy, ecc, gstack, pocock | 13 | 59.7 | 15,281 | L2 | none | False | none | bundled | — |
 | `engineering/simplicity` | YAGNI and minimality review (explicit or plan-review time; never always-on) | addy, agency, ecc, gstack, ponytail | 23 | 94.4 | 24,166 | L2 | none | False | none | bundled | — |
 | `engineering/completion` | Acceptance gates, evidence-backed completion states, no-placeholder output | addy, unlazy | 32 | 413.9 | 105,966 | L2 | node | False | none | bundled | — |
-| `engineering/release` | CI/CD, git workflow, shipping, canary, observability-in-app, retros | addy, agency, ecc, gstack, pocock | 43 | 381.1 | 97,571 | L2 | none | False | none | bundled | — |
+| `engineering/release` | CI/CD, git workflow, shipping, canary, observability-in-app, retros | addy, agency, ecc, gstack, pocock | 44 | 400.8 | 102,595 | L2 | none | False | none | bundled | — |
 | `engineering/production-readiness` | The stored product's security, privacy, reliability, cost and launch rules as a register with a test per row; launch is refused while a blocker row is open | — | 0 | 0.0 | 0 | L2 | os-native | False | none | os-native | — |
 | `engineering/migration` | Deprecations, schema/data migrations | addy, ecc | 2 | 24.1 | 6,169 | L2 | none | False | none | bundled | — |
 | `engineering/documentation` | Project docs (PRD/TRD/ARCHITECTURE/…), ADRs, living docs | addy, agency, ecc, egm, gstack, pocock | 11 | 117.7 | 30,135 | L2 | none | False | none | mixed | — |
 | `engineering/diagrams` | Architecture, sequence, flow, ERD, class, tree, timeline and waterfall diagrams as checked HTML (Archify) | archify | 189 | 5206.6 | 1,332,878 | L2 | node | False | fallback | bundled | — |
-| `engineering/ai-systems` | LLM/RAG/agent system design, cost-aware pipelines, prompt and AI security | agency, ecc | 12 | 140.2 | 35,882 | L2 | none | False | none | bundled | — |
-| `engineering/stack-packs` | Language/framework rules, patterns, reviewers; selected by detected stack | ecc | 253 | 1451.7 | 371,625 | L3 | none | False | none | bundled | — |
+| `engineering/ai-systems` | LLM/RAG/agent system design, cost-aware pipelines, prompt and AI security | agency, ecc, evals | 23 | 218.6 | 55,967 | L2 | none | False | none | bundled | — |
+| `engineering/rag` | Answer questions from the user's own documents (RAG) — access checks, chunking, hybrid search, citations, honest refusals, measured quality | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
+| `engineering/rlm` | Work through text far larger than the context window — code searches and counts, a sub-model reads the pieces, coverage is proved | — | 0 | 0.0 | 0 | L2 | none | False | none | os-native | — |
+| `engineering/stack-packs` | Language/framework rules, patterns, reviewers; selected by detected stack | ecc | 250 | 1416.3 | 362,579 | L3 | none | False | none | bundled | — |
 
 ## codebase
 

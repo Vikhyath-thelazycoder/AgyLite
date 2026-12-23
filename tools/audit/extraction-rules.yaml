@@ -231,7 +231,9 @@ repos:
       - {paths: ["agents/code-reviewer.md", "agents/comment-analyzer.md", "agents/pr-test-analyzer.md"], decision: ADAPT, capability: engineering/review, reason: "Review roles"}
       - {paths: ["agents/silent-failure-hunter.md", "agents/build-error-resolver.md", "skills/agent-introspection-debugging/**"], decision: ADAPT, capability: engineering/debugging, reason: "Debugging"}
       - {paths: ["agents/code-simplifier.md", "agents/refactor-cleaner.md"], decision: ADAPT, capability: engineering/simplicity, reason: "Simplification roles"}
-      - {paths: ["skills/deployment-patterns/**", "skills/docker-patterns/**", "skills/git-workflow/**", "skills/canary-watch/**", "skills/production-audit/**"], decision: ADAPT, capability: engineering/release, reason: "Release"}
+      - {paths: ["skills/deployment-patterns/**", "skills/docker-patterns/**", "skills/git-workflow/**", "skills/canary-watch/**", "skills/production-audit/**", "skills/kubernetes-patterns/**"], decision: ADAPT, capability: engineering/release, reason: "Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)"}
+      - {paths: ["skills/postgres-patterns/**", "skills/mysql-patterns/**"], decision: ADAPT, capability: engineering/database, reason: "Indexes, locks and engine rules (rule skill hints, Step 6)"}
+      - {paths: ["skills/i18n-sync/**"], decision: ADAPT, capability: engineering/i18n, reason: "Translate and sync JSON locale files (Step 6)"}
       - {paths: ["skills/database-migrations/**"], decision: ADAPT, capability: engineering/migration, reason: "Migrations"}
       - {paths: ["skills/living-docs-governance/**", "agents/doc-updater.md"], decision: ADAPT, capability: engineering/documentation, reason: "Docs"}
       - {paths: ["skills/cost-aware-llm-pipeline/**", "skills/agent-harness-construction/**", "skills/agentic-engineering/**", "skills/prompt-optimizer/**", "skills/regex-vs-llm-structured-text/**", "agents/rag-pipeline-reviewer.md", "agents/mle-reviewer.md"], decision: ADAPT, capability: engineering/ai-systems, reason: "AI/LLM systems"}
@@ -266,7 +268,7 @@ repos:
                  "skills/cpp-*/**", "skills/csharp-testing/**", "skills/dotnet-patterns/**", "skills/fsharp-testing/**",
                  "skills/react-*/**", "skills/vue-patterns/**", "skills/nextjs-turbopack/**", "skills/nuxt4-patterns/**", "skills/angular-developer/**", "skills/vite-patterns/**", "skills/bun-runtime/**", "skills/nestjs-patterns/**",
                  "skills/laravel-*/**", "skills/rails-patterns/**", "skills/perl-*/**",
-                 "skills/postgres-patterns/**", "skills/mysql-patterns/**", "skills/redis-patterns/**", "skills/prisma-patterns/**", "skills/clickhouse-io/**", "skills/kubernetes-patterns/**"],
+                 "skills/redis-patterns/**", "skills/prisma-patterns/**", "skills/clickhouse-io/**"],
          decision: ADAPT, capability: engineering/stack-packs, reason: "Language/framework packs"}
       - {paths: ["agents/*-reviewer.md", "agents/*-build-resolver.md"], decision: ADAPT, capability: engineering/stack-packs, reason: "Per-language reviewer/build roles"}
 
@@ -599,7 +601,50 @@ repos:
       - {paths: ["docs/**", "site/**", "README.md"], decision: EXCLUDE, reason: DOC_ASSET}
       - {paths: ["evals/**", "meta/**"], decision: EXCLUDE, reason: UPSTREAM_DEV}
 
+  # Step 6 (doc 26): evals for LLM features. `skills/*/agents/` holds Codex display files.
+  evals:
+    default: {decision: EXCLUDE, reason: REPO_META}
+    rules:
+      - {paths: ["LICENSE"], decision: COPY, capability: engineering/ai-systems, reason: LICENSE}
+      - {paths: ["skills/*/agents/**", ".agents/**", ".claude-plugin/**", ".codex-plugin/**"], decision: EXCLUDE, reason: HOST_PORT}
+      - {paths: ["skills/**"], decision: ADAPT, capability: engineering/ai-systems, reason: "Error analysis, code evals, LLM judges, RAG evaluation"}
+      - {paths: ["README.md", "workflow.png"], decision: EXCLUDE, reason: DOC_ASSET}
+
+  # Step 6 (doc 26): Postgres table design and pgvector. The repository is mostly an MCP server; none of that ships.
+  pgaiguide:
+    default: {decision: EXCLUDE, reason: MCP}
+    rules:
+      - {paths: ["LICENSE", "NOTICE"], decision: COPY, capability: engineering/database, reason: LICENSE}
+      - {paths: ["skills/design-postgres-tables/**", "skills/pgvector-semantic-search/**", "skills/postgres-hybrid-text-search/**"], decision: ADAPT, capability: engineering/database, reason: "Postgres table design, vector search, hybrid search"}
+      - {paths: ["skills/postgres-database-migration/**", "skills/postgres/**"], decision: EXCLUDE, reason: DUPLICATE}   # ecc/database-migrations; an index of the others
+      - {paths: ["skills/**"], decision: EXCLUDE, reason: OUT_OF_DOMAIN}   # TimescaleDB, PostGIS, live schema exploration
+      - {paths: ["README.md", "API.md", "assets/**"], decision: EXCLUDE, reason: DOC_ASSET}
+
+  # Step 6 (doc 26): the vendor-neutral email skill only; the API, CLI and React Email skills are Resend products.
+  resend:
+    default: {decision: EXCLUDE, reason: REPO_META}
+    rules:
+      - {paths: ["LICENSE"], decision: COPY, capability: engineering/email, reason: LICENSE}
+      - {paths: ["skills/email-best-practices/**"], decision: ADAPT, capability: engineering/email, reason: "Deliverability, transactional and marketing email, bounces, consent"}
+      - {paths: ["skills/**", "skill-evals/**"], decision: EXCLUDE, reason: OUT_OF_DOMAIN}
+      - {paths: ["mcp.json"], decision: EXCLUDE, reason: MCP}
+      - {paths: [".claude-plugin/**", ".cursor-plugin/**", ".grok-plugin/**", "plugin.json"], decision: EXCLUDE, reason: HOST_PORT}
+
+  # Step 6 (doc 26): one skill, from working build to the App Store and Google Play.
+  lastmile:
+    default: {decision: EXCLUDE, reason: REPO_META}
+    rules:
+      - {paths: ["LICENSE"], decision: COPY, capability: engineering/app-store, reason: LICENSE}
+      - {paths: ["plugin/skills/ship/templates/journal.md"], decision: EXCLUDE, reason: OUT_OF_DOMAIN}
+      - {paths: ["plugin/skills/ship/**"], decision: ADAPT, capability: engineering/app-store, reason: "App Store and Google Play release, rejection sweep"}
+      - {paths: ["plugin/**", "tools/**", "sync/**"], decision: EXCLUDE, reason: OUT_OF_DOMAIN}
+      - {paths: ["evals/**", "scripts/**"], decision: EXCLUDE, reason: UPSTREAM_DEV}
+      - {paths: ["docs/**", "README.md"], decision: EXCLUDE, reason: DOC_ASSET}
+
 accepted_gaps:
+  - {repo: ecc, target: hooks/README.md, reason: "Hook Integration section removed by the skills/i18n-sync ADAPT (doc 26)"}
+  - {repo: ecc, target: skills/seo/SKILL.md, reason: "Related links removed by the skills/i18n-sync ADAPT (doc 26)"}
+  - {repo: lastmile, target: plugin/skills/ship/templates/journal.md, reason: "The ship journal section is removed by the ADAPT (doc 26)"}
   - {repo: ponytail, target: hooks/ponytail-config.js, reason: "Generator input (ponytail-lite reads it at build time with inputs:); neither file ships, RULESET-lite.md does"}
   - {repo: archify, target: archify/references/update-awareness.md, reason: "Update awareness section replaced by SKILL.md ADAPT (Agylite owns updates, MP5 §3.2)"}
   - {repo: archify, target: docs/assets/archify-mark.svg, reason: "Source comment naming where the inlined symbol came from"}

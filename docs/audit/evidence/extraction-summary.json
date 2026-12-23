@@ -214,16 +214,16 @@
   },
   "ecc": {
    "EXCLUDE": {
-    "files": 3931,
-    "bytes": 58044060
+    "files": 3930,
+    "bytes": 58037009
    },
    "COPY": {
     "files": 1,
     "bytes": 1071
    },
    "ADAPT": {
-    "files": 392,
-    "bytes": 2294246
+    "files": 393,
+    "bytes": 2301297
    },
    "REFERENCE": {
     "files": 285,
@@ -264,6 +264,20 @@
    "ADAPT": {
     "files": 1,
     "bytes": 22115
+   }
+  },
+  "evals": {
+   "EXCLUDE": {
+    "files": 15,
+    "bytes": 1589995
+   },
+   "COPY": {
+    "files": 1,
+    "bytes": 11357
+   },
+   "ADAPT": {
+    "files": 10,
+    "bytes": 68985
    }
   },
   "graphify": {
@@ -320,6 +334,20 @@
     "bytes": 6198
    }
   },
+  "lastmile": {
+   "EXCLUDE": {
+    "files": 182,
+    "bytes": 649941
+   },
+   "COPY": {
+    "files": 1,
+    "bytes": 1070
+   },
+   "ADAPT": {
+    "files": 14,
+    "bytes": 149305
+   }
+  },
   "opendesign": {
    "EXCLUDE": {
     "files": 13119,
@@ -336,6 +364,20 @@
    "ADAPT": {
     "files": 65,
     "bytes": 360495
+   }
+  },
+  "pgaiguide": {
+   "EXCLUDE": {
+    "files": 159,
+    "bytes": 1296034
+   },
+   "COPY": {
+    "files": 2,
+    "bytes": 10158
+   },
+   "ADAPT": {
+    "files": 3,
+    "bytes": 44587
    }
   },
   "pocock": {
@@ -376,6 +418,20 @@
    "ADAPT": {
     "files": 5,
     "bytes": 17989
+   }
+  },
+  "resend": {
+   "EXCLUDE": {
+    "files": 70,
+    "bytes": 524393
+   },
+   "COPY": {
+    "files": 1,
+    "bytes": 1063
+   },
+   "ADAPT": {
+    "files": 12,
+    "bytes": 60226
    }
   },
   "sysdesign": {
@@ -629,12 +685,21 @@
    ]
   },
   "engineering/ai-systems": {
-   "files": 12,
-   "bytes": 143529,
-   "est_tokens": 35882,
+   "files": 23,
+   "bytes": 223871,
+   "est_tokens": 55967,
    "sources": [
     "agency",
-    "ecc"
+    "ecc",
+    "evals"
+   ]
+  },
+  "engineering/app-store": {
+   "files": 15,
+   "bytes": 150375,
+   "est_tokens": 37593,
+   "sources": [
+    "lastmile"
    ]
   },
   "engineering/architecture": {
@@ -669,6 +734,15 @@
     "unlazy"
    ]
   },
+  "engineering/database": {
+   "files": 7,
+   "bytes": 70828,
+   "est_tokens": 17707,
+   "sources": [
+    "ecc",
+    "pgaiguide"
+   ]
+  },
   "engineering/debugging": {
    "files": 13,
    "bytes": 61126,
@@ -701,6 +775,14 @@
     "pocock"
    ]
   },
+  "engineering/email": {
+   "files": 13,
+   "bytes": 61289,
+   "est_tokens": 15322,
+   "sources": [
+    "resend"
+   ]
+  },
   "engineering/frontend": {
    "files": 5,
    "bytes": 67934,
@@ -708,6 +790,14 @@
    "sources": [
     "addy",
     "agency",
+    "ecc"
+   ]
+  },
+  "engineering/i18n": {
+   "files": 1,
+   "bytes": 7051,
+   "est_tokens": 1762,
+   "sources": [
     "ecc"
    ]
   },
@@ -761,9 +851,9 @@
    ]
   },
   "engineering/release": {
-   "files": 43,
-   "bytes": 390284,
-   "est_tokens": 97571,
+   "files": 44,
+   "bytes": 410383,
+   "est_tokens": 102595,
    "sources": [
     "addy",
     "agency",
@@ -827,9 +917,9 @@
    ]
   },
   "engineering/stack-packs": {
-   "files": 253,
-   "bytes": 1486501,
-   "est_tokens": 371625,
+   "files": 250,
+   "bytes": 1450319,
+   "est_tokens": 362579,
    "sources": [
     "ecc"
    ]

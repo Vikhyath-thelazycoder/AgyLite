@@ -696,3 +696,34 @@ scenarios:
     stage: existing
     expect: [design/design-system]
     forbid: [engineering/architecture]
+
+  # ── Step 6, groups 2 and 3 (doc 26): AI systems, databases, running it, product parts ──────────────────────────
+  - {id: s6-add-a-chatbot-that-answers-from, request: "Add a chatbot that answers from our help docs", stage: existing, expect: [engineering/rag], forbid: [design/, seo/, media/]}
+  - {id: s6-build-a-rag-pipeline-over-our, request: "Build a RAG pipeline over our PDFs", stage: existing, expect: [engineering/rag], forbid: [design/, seo/, media/]}
+  - {id: s6-our-rag-answers-are-wrong-improve, request: "Our RAG answers are wrong, improve retrieval quality", stage: existing, expect: [engineering/ai-systems], forbid: [design/, seo/, media/]}
+  - {id: s6-set-up-evals-for-our-llm, request: "Set up evals for our LLM prompts", stage: existing, expect: [engineering/ai-systems], forbid: [design/, seo/, media/]}
+  - {id: s6-build-an-ai-agent-that-books, request: "Build an AI agent that books meetings", stage: existing, expect: [engineering/ai-systems], forbid: [design/, seo/, media/]}
+  - {id: s6-reduce-our-openai-token-costs, request: "Reduce our OpenAI token costs", stage: existing, expect: [engineering/ai-systems], forbid: [design/, seo/, media/]}
+  - {id: s6-process-a-2-million-token-log, request: "Process a 2 million token log with a recursive language model", stage: existing, expect: [engineering/rlm], forbid: [design/, seo/, media/]}
+  - {id: s6-store-embeddings-in-pgvector-and-add, request: "Store embeddings in pgvector and add semantic search", stage: existing, expect: [engineering/database], forbid: [design/, seo/, media/]}
+  - {id: s6-design-the-database-schema-for-orders, request: "Design the database schema for orders and customers", stage: existing, expect: [engineering/database], forbid: [design/, seo/, media/]}
+  - {id: s6-add-an-index-to-speed-up, request: "Add an index to speed up this Postgres query", stage: existing, expect: [engineering/database], forbid: [design/, seo/, media/]}
+  - {id: s6-tune-mysql-indexes-for-the-orders, request: "Tune MySQL indexes for the orders table", stage: existing, expect: [engineering/database], forbid: [design/, seo/, media/]}
+  - {id: s6-write-a-dockerfile-for-this-app, request: "Write a Dockerfile for this app", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-deploy-to-kubernetes-with-helm, request: "Deploy to Kubernetes with Helm", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-set-up-ci-cd-with-github, request: "Set up CI/CD with GitHub Actions", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-deploy-my-website, request: "Deploy my website", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-add-error-monitoring-and-alerts, request: "Add error monitoring and alerts", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-track-errors-with-sentry, request: "Track errors with Sentry", stage: existing, expect: [engineering/release], forbid: [design/, seo/, media/]}
+  - {id: s6-send-a-welcome-email-when-a, request: "Send a welcome email when a user signs up", stage: existing, expect: [engineering/email], forbid: [design/, seo/, media/]}
+  - {id: s6-our-emails-are-going-to-spam, request: "Our emails are going to spam", stage: existing, expect: [engineering/email], forbid: [design/, seo/, media/]}
+  - {id: s6-translate-the-app-into-spanish-and, request: "Translate the app into Spanish and Hindi", stage: existing, expect: [engineering/i18n], forbid: [design/, seo/, media/]}
+  - {id: s6-sync-the-missing-translation-keys-in, request: "Sync the missing translation keys in our locale files", stage: existing, expect: [engineering/i18n], forbid: [design/, seo/, media/]}
+  - {id: s6-add-login-with-google-oauth, request: "Add login with Google OAuth", stage: existing, expect: [engineering/auth], forbid: [design/, seo/, media/]}
+  - {id: s6-add-jwt-authentication-to-the-api, request: "Add JWT authentication to the API", stage: existing, expect: [engineering/auth], forbid: [design/, seo/, media/]}
+  - {id: s6-get-the-app-into-the-app, request: "Get the app into the App Store", stage: existing, expect: [engineering/app-store], forbid: [design/, seo/, media/]}
+  - {id: s6-make-the-app-work-offline, request: "Make the app work offline", stage: existing, expect: [engineering/offline], forbid: [design/, seo/, media/]}
+  - {id: s6-i-have-an-idea-for-an, request: "I have an idea for an app, help me figure out what to build", stage: existing, expect: [engineering/planning], forbid: [design/, seo/, media/]}
+  - {id: s6-not-ai-landing-page, request: "Build a landing page for our AI agent startup", stage: existing, expect: [design/design-direction]}
+  - {id: s6-not-login-bug, request: "Fix the bug where login fails with an expired JWT", stage: existing, expect: [engineering/debugging]}
+  - {id: s6-not-docker-failure, request: "Our docker build is failing", stage: existing, expect: [engineering/debugging], forbid: [engineering/release]}

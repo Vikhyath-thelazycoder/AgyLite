@@ -1,0 +1,84 @@
+decision	reason	capability	bytes	path
+EXCLUDE	HOST_PORT		576	.claude-plugin/marketplace.json
+EXCLUDE	HOST_PORT		669	.claude-plugin/plugin.json
+EXCLUDE	HOST_PORT		181	.cursor-plugin/marketplace.json
+EXCLUDE	HOST_PORT		528	.cursor-plugin/plugin.json
+EXCLUDE	REPO_META		180	.gitattributes
+EXCLUDE	REPO_META		3409	.github/workflows/sync-from-repo.yml
+EXCLUDE	REPO_META		557	.github/workflows/sync-prs-to-linear.yml
+EXCLUDE	REPO_META		143	.gitignore
+EXCLUDE	HOST_PORT		648	.grok-plugin/plugin.json
+EXCLUDE	REPO_META		699	AGENTS.md
+EXCLUDE	REPO_META		9	CLAUDE.md
+COPY	LICENSE	engineering/email	1063	LICENSE
+EXCLUDE	REPO_META		2488	README.md
+EXCLUDE	REPO_META		552	assets/app-icon.svg
+EXCLUDE	MCP		195	mcp.json
+EXCLUDE	HOST_PORT		524	plugin.json
+EXCLUDE	OUT_OF_DOMAIN		10491	skill-evals/agent-email-inbox/evals.json
+EXCLUDE	OUT_OF_DOMAIN		28014	skill-evals/resend/evals.json
+EXCLUDE	OUT_OF_DOMAIN		23544	skills/agent-email-inbox/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		4384	skills/agent-email-inbox/references/advanced-patterns.md
+EXCLUDE	OUT_OF_DOMAIN		11576	skills/agent-email-inbox/references/security-levels.md
+EXCLUDE	OUT_OF_DOMAIN		10838	skills/agent-email-inbox/references/webhook-setup.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	4025	skills/email-best-practices/SKILL.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	9546	skills/email-best-practices/references/accessibility.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	4236	skills/email-best-practices/references/compliance.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	3420	skills/email-best-practices/references/deliverability.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	3468	skills/email-best-practices/references/email-capture.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	5815	skills/email-best-practices/references/email-types.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	4608	skills/email-best-practices/references/list-management.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	3313	skills/email-best-practices/references/marketing-emails.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	4617	skills/email-best-practices/references/sending-reliability.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	10338	skills/email-best-practices/references/transactional-email-catalog.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	2489	skills/email-best-practices/references/transactional-emails.md
+ADAPT	Deliverability, transactional and marketing email, bounces, consent	engineering/email	4351	skills/email-best-practices/references/webhooks-events.md
+EXCLUDE	OUT_OF_DOMAIN		14424	skills/react-email/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		11992	skills/react-email/references/COMPONENTS.md
+EXCLUDE	OUT_OF_DOMAIN		12854	skills/react-email/references/EDITOR.md
+EXCLUDE	OUT_OF_DOMAIN		14698	skills/react-email/references/I18N.md
+EXCLUDE	OUT_OF_DOMAIN		22633	skills/react-email/references/PATTERNS.md
+EXCLUDE	OUT_OF_DOMAIN		3798	skills/react-email/references/SENDING.md
+EXCLUDE	OUT_OF_DOMAIN		7819	skills/react-email/references/STYLING.md
+EXCLUDE	OUT_OF_DOMAIN		13900	skills/resend-cli/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		1308	skills/resend-cli/references/api-keys.md
+EXCLUDE	OUT_OF_DOMAIN		2340	skills/resend-cli/references/auth.md
+EXCLUDE	OUT_OF_DOMAIN		8273	skills/resend-cli/references/automations.md
+EXCLUDE	OUT_OF_DOMAIN		5138	skills/resend-cli/references/broadcasts.md
+EXCLUDE	OUT_OF_DOMAIN		1516	skills/resend-cli/references/contact-properties.md
+EXCLUDE	OUT_OF_DOMAIN		4379	skills/resend-cli/references/contacts.md
+EXCLUDE	OUT_OF_DOMAIN		6646	skills/resend-cli/references/domains.md
+EXCLUDE	OUT_OF_DOMAIN		8898	skills/resend-cli/references/emails.md
+EXCLUDE	OUT_OF_DOMAIN		4281	skills/resend-cli/references/error-codes.md
+EXCLUDE	OUT_OF_DOMAIN		27571	skills/resend-cli/references/inboxes.md
+EXCLUDE	OUT_OF_DOMAIN		1172	skills/resend-cli/references/logs.md
+EXCLUDE	OUT_OF_DOMAIN		1663	skills/resend-cli/references/segments.md
+EXCLUDE	OUT_OF_DOMAIN		3140	skills/resend-cli/references/suppressions.md
+EXCLUDE	OUT_OF_DOMAIN		2197	skills/resend-cli/references/templates.md
+EXCLUDE	OUT_OF_DOMAIN		1574	skills/resend-cli/references/topics.md
+EXCLUDE	OUT_OF_DOMAIN		6149	skills/resend-cli/references/webhooks.md
+EXCLUDE	OUT_OF_DOMAIN		12427	skills/resend-cli/references/workflows.md
+EXCLUDE	OUT_OF_DOMAIN		14847	skills/resend/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		4287	skills/resend/references/api-keys.md
+EXCLUDE	OUT_OF_DOMAIN		13182	skills/resend/references/automations.md
+EXCLUDE	OUT_OF_DOMAIN		6791	skills/resend/references/broadcasts.md
+EXCLUDE	OUT_OF_DOMAIN		3691	skills/resend/references/contact-properties.md
+EXCLUDE	OUT_OF_DOMAIN		6623	skills/resend/references/contacts.md
+EXCLUDE	OUT_OF_DOMAIN		16279	skills/resend/references/domains.md
+EXCLUDE	OUT_OF_DOMAIN		6329	skills/resend/references/events.md
+EXCLUDE	OUT_OF_DOMAIN		889	skills/resend/references/fetch-all-templates.mjs
+EXCLUDE	OUT_OF_DOMAIN		24673	skills/resend/references/inboxes.md
+EXCLUDE	OUT_OF_DOMAIN		3906	skills/resend/references/installation.md
+EXCLUDE	OUT_OF_DOMAIN		4898	skills/resend/references/logs.md
+EXCLUDE	OUT_OF_DOMAIN		8860	skills/resend/references/receiving.md
+EXCLUDE	OUT_OF_DOMAIN		7991	skills/resend/references/security-checks.md
+EXCLUDE	OUT_OF_DOMAIN		2360	skills/resend/references/segments.md
+EXCLUDE	OUT_OF_DOMAIN		24242	skills/resend/references/sending/batch-email-examples.md
+EXCLUDE	OUT_OF_DOMAIN		12664	skills/resend/references/sending/best-practices.md
+EXCLUDE	OUT_OF_DOMAIN		8652	skills/resend/references/sending/email-management.md
+EXCLUDE	OUT_OF_DOMAIN		7615	skills/resend/references/sending/overview.md
+EXCLUDE	OUT_OF_DOMAIN		12322	skills/resend/references/sending/single-email-examples.md
+EXCLUDE	OUT_OF_DOMAIN		8397	skills/resend/references/templates.md
+EXCLUDE	OUT_OF_DOMAIN		2883	skills/resend/references/topics.md
+EXCLUDE	OUT_OF_DOMAIN		5437	skills/resend/references/usage.md
+EXCLUDE	OUT_OF_DOMAIN		15580	skills/resend/references/webhooks.md

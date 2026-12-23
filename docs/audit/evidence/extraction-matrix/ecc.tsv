@@ -3566,7 +3566,7 @@ ADAPT	Brand voice	design/brand	1063	skills/brand-voice/references/voice-profile-
 EXCLUDE	OUT_OF_DOMAIN		11440	skills/brownfield-retrospective/SKILL.md
 ADAPT	D-049: E2E and browser QA methods (secondary)	testing/browser-verification	4104	skills/browser-qa/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	5755	skills/bun-runtime/SKILL.md
-ADAPT	Release	engineering/release	3128	skills/canary-watch/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	3128	skills/canary-watch/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		23645	skills/carrier-relationship-management/SKILL.md
 REFERENCE	Overlaps Graphify impact analysis; evaluate with MP2		6216	skills/change-impact/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		5305	skills/cisco-ios-patterns/SKILL.md
@@ -3640,7 +3640,7 @@ EXCLUDE	OUT_OF_DOMAIN		3717	skills/deepseek-harness-setup/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		5390	skills/defi-amm-security/SKILL.md
 ADAPT	Verification before completion	testing/release-verification	5225	skills/delivery-gate/SKILL.md
 ADAPT	Verification before completion	testing/release-verification	7826	skills/delivery-gate/hooks/quality-gate.py
-ADAPT	Release	engineering/release	11113	skills/deployment-patterns/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	11113	skills/deployment-patterns/SKILL.md
 ADAPT	Design systems	design/design-system	2815	skills/design-system/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		8318	skills/dev-team/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	13134	skills/django-celery/SKILL.md
@@ -3649,7 +3649,7 @@ ADAPT	Language/framework packs	engineering/stack-packs	17269	skills/django-secur
 ADAPT	Language/framework packs	engineering/stack-packs	21031	skills/django-tdd/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	11733	skills/django-verification/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		6336	skills/dmux-workflows/SKILL.md
-ADAPT	Release	engineering/release	16807	skills/docker-patterns/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	16807	skills/docker-patterns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		4589	skills/docs-governance/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		4011	skills/docs-governance/references/artifact-role-contract.md
 EXCLUDE	OUT_OF_DOMAIN		26968	skills/docs-governance/scripts/audit-docs.py
@@ -3691,7 +3691,7 @@ ADAPT	Language/framework packs	engineering/stack-packs	7941	skills/fsharp-testin
 EXCLUDE	OUT_OF_DOMAIN		12431	skills/gan-style-harness/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		42350	skills/gateguard/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		30327	skills/generating-python-installer/SKILL.md
-ADAPT	Release	engineering/release	15308	skills/git-workflow/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	15308	skills/git-workflow/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		6202	skills/github-ops/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		6940	skills/github-ops/references/ecc-release-checklist.md
 ADAPT	Language/framework packs	engineering/stack-packs	14136	skills/golang-patterns/SKILL.md
@@ -3711,7 +3711,7 @@ EXCLUDE	OUT_OF_DOMAIN		9592	skills/homelab-pihole-dns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		10290	skills/homelab-vlan-segmentation/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		10628	skills/homelab-wireguard-vpn/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		4801	skills/hookify-rules/SKILL.md
-EXCLUDE	OUT_OF_DOMAIN		7051	skills/i18n-sync/SKILL.md
+ADAPT	Translate and sync JSON locale files (Step 6)	engineering/i18n	7051	skills/i18n-sync/SKILL.md
 ADAPT	Direction, legacy-style preservation	design/design-direction	8416	skills/inherit-legacy-style/SKILL.md
 ADAPT	Planning	engineering/planning	17199	skills/intent-driven-development/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		24381	skills/inventory-demand-planning/SKILL.md
@@ -3737,7 +3737,7 @@ ADAPT	Language/framework packs	engineering/stack-packs	22119	skills/kotlin-expos
 ADAPT	Language/framework packs	engineering/stack-packs	19536	skills/kotlin-ktor-patterns/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	18951	skills/kotlin-patterns/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	20800	skills/kotlin-testing/SKILL.md
-ADAPT	Language/framework packs	engineering/stack-packs	20099	skills/kubernetes-patterns/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	20099	skills/kubernetes-patterns/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	10664	skills/laravel-patterns/SKILL.md
 EXCLUDE	MCP		6393	skills/laravel-plugin-discovery/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	26844	skills/laravel-security/SKILL.md
@@ -3775,7 +3775,7 @@ ADAPT	Motion	design/motion	18800	skills/motion-advanced/SKILL.md
 ADAPT	Motion	design/motion	9797	skills/motion-foundations/SKILL.md
 ADAPT	Motion	design/motion	13418	skills/motion-patterns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		18106	skills/mybatis-patterns/SKILL.md
-ADAPT	Language/framework packs	engineering/stack-packs	12169	skills/mysql-patterns/SKILL.md
+ADAPT	Indexes, locks and engine rules (rule skill hints, Step 6)	engineering/database	12169	skills/mysql-patterns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		1144	skills/nanoclaw-repl/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		2639	skills/nasiko-control-plane/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		277	skills/nasiko-control-plane/agents/openai.yaml
@@ -3816,13 +3816,13 @@ ADAPT	Language/framework packs	engineering/stack-packs	11282	skills/perl-testing
 EXCLUDE	OUT_OF_DOMAIN		8676	skills/plan-canvas/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		18649	skills/plan-orchestrate/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		12896	skills/plankton-code-quality/SKILL.md
-ADAPT	Language/framework packs	engineering/stack-packs	3914	skills/postgres-patterns/SKILL.md
+ADAPT	Indexes, locks and engine rules (rule skill hints, Step 6)	engineering/database	3914	skills/postgres-patterns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		2306	skills/prediction-market-oracle-research/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		1882	skills/prediction-market-risk-review/SKILL.md
 ADAPT	Language/framework packs	engineering/stack-packs	15281	skills/prisma-patterns/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		4436	skills/product-capability/SKILL.md
 ADAPT	Planning	engineering/planning	3373	skills/product-lens/SKILL.md
-ADAPT	Release	engineering/release	7727	skills/production-audit/SKILL.md
+ADAPT	Release; Docker, Kubernetes and deploy methods (rule skill hints, Step 6)	engineering/release	7727	skills/production-audit/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		28542	skills/production-scheduling/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		3145	skills/project-flow-ops/SKILL.md
 EXCLUDE	OUT_OF_DOMAIN		10109	skills/prompt-caching-strategy/SKILL.md

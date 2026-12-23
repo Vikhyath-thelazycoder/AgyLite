@@ -1,0 +1,92 @@
+"""Step 6, groups 2 and 3 (doc 26): AI systems, databases, running it and product parts lead with their one owner."""
+import os
+import sys
+import unittest
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+sys.path.insert(0, ROOT_DIR)
+
+from agylite.context import levels  # noqa: E402
+from agylite.routing import ProjectFacts, Router  # noqa: E402
+
+OWNERS = {   # request → (capability, the skill that leads; None = the capability's own lead)
+    "Add a chatbot that answers from our help docs": ("engineering/rag", None),
+    "Build a RAG pipeline over our PDFs": ("engineering/rag", None),
+    "Our RAG answers are wrong, improve retrieval quality": ("engineering/ai-systems", "files/evals/skills/evaluate-rag"),
+    "Set up evals for our LLM prompts": ("engineering/ai-systems", "files/evals/skills/evals-start"),
+    "Build an AI agent that books meetings": ("engineering/ai-systems", "files/ecc/skills/agent-harness-construction"),
+    "Reduce our OpenAI token costs": ("engineering/ai-systems", "files/ecc/skills/cost-aware-llm-pipeline"),
+    "Process a 2 million token log with a recursive language model": ("engineering/rlm", None),
+    "Store embeddings in pgvector and add semantic search": ("engineering/database", "files/pgaiguide/skills/pgvector-semantic-search"),
+    "Design the database schema for orders and customers": ("engineering/database", "files/pgaiguide/skills/design-postgres-tables"),
+    "Add an index to speed up this Postgres query": ("engineering/database", "files/ecc/skills/postgres-patterns"),
+    "Tune MySQL indexes for the orders table": ("engineering/database", "files/ecc/skills/mysql-patterns"),
+    "Write a Dockerfile for this app": ("engineering/release", "files/ecc/skills/docker-patterns"),
+    "Deploy to Kubernetes with Helm": ("engineering/release", "files/ecc/skills/kubernetes-patterns"),
+    "Set up CI/CD with GitHub Actions": ("engineering/release", "files/addy/skills/ci-cd-and-automation"),
+    "Deploy my website": ("engineering/release", "files/ecc/skills/deployment-patterns"),
+    "Add error monitoring and alerts": ("engineering/release", "files/addy/skills/observability-and-instrumentation"),
+    "Track errors with Sentry": ("engineering/release", "files/addy/skills/observability-and-instrumentation"),
+    "Send a welcome email when a user signs up": ("engineering/email", None),
+    "Our emails are going to spam": ("engineering/email", None),
+    "Translate the app into Spanish and Hindi": ("engineering/i18n", None),
+    "Sync the missing translation keys in our locale files": ("engineering/i18n", "files/ecc/skills/i18n-sync"),
+    "Add login with Google OAuth": ("engineering/auth", None),
+    "Add JWT authentication to the API": ("engineering/auth", None),
+    "Get the app into the App Store": ("engineering/app-store", None),
+    "Make the app work offline": ("engineering/offline", None),
+    "I have an idea for an app, help me figure out what to build": ("engineering/planning", None),
+}
+
+LOOK_ALIKES = {   # request → a capability that must stay out
+    "Build a landing page for our AI agent startup": "engineering/ai-systems",
+    "Design a landing page for a RAG product": "engineering/rag",
+    "Fix the bug where login fails with an expired JWT": "engineering/auth",
+    "Review our OAuth implementation for vulnerabilities": "engineering/auth",
+    "Add a login form component": "engineering/auth",
+    "Our docker build is failing": "engineering/release",
+    "Write docs for the deployment process": "engineering/release",
+    "Migrate the database schema to add a column": "engineering/database",
+    "Draw an ERD of the database schema": "engineering/database",
+    "Create a chart of offline sales": "engineering/offline",
+    "Add a download on the App Store badge to the homepage": "engineering/app-store",
+}
+
+
+class TestProductOwners(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.router = Router()
+
+    def route(self, request):
+        return self.router.route(request, project=ProjectFacts(stage="existing"))
+
+    def test_each_job_leads_with_its_owner(self):
+        excluded = set(levels.route_excluded())
+        for request, (capability, skill) in OWNERS.items():
+            with self.subTest(request):
+                route = self.route(request)
+                self.assertIn(capability, route["whole_skills"])
+                self.assertFalse(route["unsure"])
+                lead = route["skill_hints"].get(capability)
+                self.assertEqual(lead, f"{skill}/SKILL.md" if skill else None)
+                self.assertNotIn(lead, excluded)
+
+    def test_look_alikes_stay_out(self):
+        for request, capability in LOOK_ALIKES.items():
+            with self.subTest(request):
+                route = self.route(request)
+                self.assertNotIn(capability, route["whole_skills"] + list(route["skill_hints"]))
+
+    def test_input_words_do_not_pick_the_change_type(self):
+        for request, change in (("Build a CLI tool that renames photos by date", "NEW_FEATURE"),
+                                ("Build a Discord bot that answers questions from our docs", "NEW_FEATURE"),
+                                ("Design the database schema for orders and customers", "FEATURE_CHANGE"),
+                                ("Design the pricing table", "DESIGN_CHANGE"),
+                                ("Rename the user service to account service", "REFACTOR")):
+            with self.subTest(request):
+                self.assertEqual(self.route(request)["change_type"], change)
+
+
+if __name__ == "__main__":
+    unittest.main()

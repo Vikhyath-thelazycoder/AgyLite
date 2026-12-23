@@ -1,0 +1,23 @@
+# engineering/rlm — capability card (spec §13). Provenance fields (sources, commit, license, size) are generated
+# by agylite/registry/generate.py; domain defaults come from config/priorities.yaml.
+# Step 6 (doc 26): the published implementations need their own scripts or library, so this is a house guide.
+name: Very long input
+description: Work through text far larger than the context window — code searches and counts, a sub-model reads the pieces, coverage is proved
+intent_tags: [recursive language model, rlm, long context, context window]
+origin: os-native
+guide: GUIDE.md
+runtime_type: none
+requires_network: false
+requires_browser: none
+requires_codebase_analysis: true
+context_level: L2
+security_class: read-only
+cache_strategy: static
+activation_conditions:
+  when: [request matches intent_tags or a routing rule selects this capability]
+verification_requirements: [pieces read plus filtered plus failed equals the total, every quote is found in the source by code]
+dependencies: []
+related_capabilities: [engineering/ai-systems, engineering/rag]
+conflicts: []
+fallback_capability: null
+enabled: true

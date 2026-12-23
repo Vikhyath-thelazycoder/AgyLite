@@ -1,0 +1,27 @@
+decision	reason	capability	bytes	path
+EXCLUDE	HOST_PORT		357	.agents/plugins/marketplace.json
+EXCLUDE	HOST_PORT		440	.claude-plugin/marketplace.json
+EXCLUDE	HOST_PORT		544	.claude-plugin/plugin.json
+EXCLUDE	HOST_PORT		1112	.codex-plugin/plugin.json
+COPY	LICENSE	engineering/ai-systems	11357	LICENSE
+EXCLUDE	DOC_ASSET		4398	README.md
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	5408	skills/build-review-interface/SKILL.md
+EXCLUDE	HOST_PORT		255	skills/build-review-interface/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	14931	skills/error-discovery/SKILL.md
+EXCLUDE	HOST_PORT		231	skills/error-discovery/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	5839	skills/error-discovery/review-loop.md
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	9977	skills/eval-audit/SKILL.md
+EXCLUDE	HOST_PORT		233	skills/eval-audit/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	1646	skills/evals-start/SKILL.md
+EXCLUDE	HOST_PORT		232	skills/evals-start/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	7625	skills/evaluate-rag/SKILL.md
+EXCLUDE	HOST_PORT		222	skills/evaluate-rag/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	5427	skills/generate-synthetic-data/SKILL.md
+EXCLUDE	HOST_PORT		258	skills/generate-synthetic-data/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	8901	skills/validate-evaluator/SKILL.md
+EXCLUDE	HOST_PORT		249	skills/validate-evaluator/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	1538	skills/write-code-eval/SKILL.md
+EXCLUDE	HOST_PORT		264	skills/write-code-eval/agents/openai.yaml
+ADAPT	Error analysis, code evals, LLM judges, RAG evaluation	engineering/ai-systems	7693	skills/write-judge-prompt/SKILL.md
+EXCLUDE	HOST_PORT		244	skills/write-judge-prompt/agents/openai.yaml
+EXCLUDE	DOC_ASSET		1580956	workflow.png

@@ -27,6 +27,8 @@ beyondseo	references/capabilities.md	../docs/agent-installation.md	docs/agent-in
 beyondseo	scripts/run.py	docs/agent-installation.md	docs/agent-installation.md	REFERENCE	ACCEPTED: Host-installation text removed by SKILL.md ADAPT
 ecc	rules/README.md	./install.sh	install.sh	EXCLUDE	ACCEPTED: rules/README install instructions replaced by OS stack-pack activation in ADAPT
 ecc	skills/angular-developer/SKILL.md	references/mcp.md	skills/angular-developer/references/mcp.md	EXCLUDE	ACCEPTED: Angular MCP-server how-to excluded (§2.1); link removed when the stack pack is adapted
+ecc	skills/i18n-sync/SKILL.md	../../hooks/README.md	hooks/README.md	REFERENCE	ACCEPTED: Hook Integration section removed by the skills/i18n-sync ADAPT (doc 26)
+ecc	skills/i18n-sync/SKILL.md	../seo/SKILL.md	skills/seo/SKILL.md	EXCLUDE	ACCEPTED: Related links removed by the skills/i18n-sync ADAPT (doc 26)
 egm	docs/codex.md	scripts/pack_plugin.py	scripts/pack_plugin.py	EXCLUDE	ACCEPTED: Upstream packaging tooling mentioned in the Codex host notes
 egm	resources/README.md	../docs/index.md	docs/index.md	EXCLUDE	ACCEPTED: Link to EGM's website index from resources/README.md; the skills never read it
 gstack	NOTICE.md	scripts/resolvers/design.ts	scripts/resolvers/design.ts	REFERENCE	ACCEPTED: TS import/notice mention; catalogue converted to data at bundle build
@@ -50,6 +52,7 @@ gstack	ship/SKILL.md.tmpl	docs/ship-policy.md	docs/ship-policy.md	EXCLUDE	ACCEPT
 gstack	ship/SKILL.md.tmpl	scripts/gen-agents-digest.ts	scripts/gen-agents-digest.ts	EXCLUDE	ACCEPTED: Upstream build-step mention in ship template; removed in ADAPT
 gstack	ship/sections/manifest.json	docs/designs/v2_PLAN.md	docs/designs/v2_PLAN.md	EXCLUDE	ACCEPTED: Provenance mention in section manifests
 gstack	spec/sections/manifest.json	docs/designs/v2_PLAN.md	docs/designs/v2_PLAN.md	EXCLUDE	ACCEPTED: Provenance mention in section manifests
+lastmile	plugin/skills/ship/SKILL.md	templates/journal.md	plugin/skills/ship/templates/journal.md	EXCLUDE	ACCEPTED: The ship journal section is removed by the ADAPT (doc 26)
 opendesign	design-systems/README.md	../docs/design-systems.md	docs/design-systems.md	EXCLUDE	ACCEPTED: Contributor doc mention; format is self-evident from DESIGN.md + tokens
 opendesign	design-systems/README.md	../scripts/sync-design-systems.ts	scripts/sync-design-systems.ts	EXCLUDE	ACCEPTED: Upstream sync tooling mention
 opendesign	design-systems/README.md	_schema/AGENTS.md	design-systems/_schema/AGENTS.md	REFERENCE	ACCEPTED: Schema tooling mention

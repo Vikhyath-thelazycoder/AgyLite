@@ -227,6 +227,18 @@ SYSDESIGN_BLOCKS = (
     "observability", "requirements-scoping", "resilience-failure", "scaling-evolution", "sequencer",
     "service-decomposition", "sharded-counters", "task-scheduling")
 
+# Step 6 (doc 26): AI systems, databases, infrastructure, email, translation and store releases.
+def _note(text):
+    """Insert an Agylite note right after the front matter."""
+    return (re.compile(r"\A(---\n.*?\n---\n)", re.S), lambda m: f"{m.group(1)}\n> **Agylite:** {text}\n")
+
+
+EVALS_NOTE = _note("an eval skill named here (`error-discovery`, `write-judge-prompt`, …) loads with "
+                   "`agylite skill load evals/<name>`. Traces can hold personal data: keep them out of git and mask what the "
+                   "review does not need.")
+EVALS_SKILLS = ("build-review-interface", "error-discovery", "evaluate-rag", "evals-start", "generate-synthetic-data",
+                "validate-evaluator", "write-code-eval", "write-judge-prompt")
+
 # D-049 (IMPLEMENTATION_PLAN §2.2): Addy's devtools skill drives Chrome through the `chrome-devtools` command line of the
 # pinned chrome-devtools-mcp package (no MCP server is ever configured) and AgyLite's own `agylite verify --browser`.
 # Usage statistics are switched off. The Security Boundaries section (untrusted page content) stays verbatim.
@@ -459,6 +471,108 @@ REWRITES = {
     **{("sysdesign", f"skills/{name}/SKILL.md"): [SYSDESIGN_NOTE, SYSDESIGN_DIAGRAM] for name in SYSDESIGN_BLOCKS},
     ("sysdesign", "skills/back-of-the-envelope/SKILL.md"): [   # upstream's unquoted ": " makes the header unreadable
         (re.compile(r"replication\): it carries"), "replication) - it carries"), SYSDESIGN_NOTE, SYSDESIGN_DIAGRAM],
+    # Step 6 (doc 26).
+    **{("evals", f"skills/{name}/SKILL.md"): [EVALS_NOTE] for name in EVALS_SKILLS},
+    ("evals", "skills/eval-audit/SKILL.md"): [
+        EVALS_NOTE,
+        (re.compile(r" via an observability MCP server or local files\."), " as local files or exports."),
+        (re.compile(r"Check whether the user has an observability MCP server connected.*?ask for local files: "),
+         "Ask for local files or an export from the user's observability tool: "),
+    ],
+    ("pgaiguide", "skills/design-postgres-tables/SKILL.md"): [
+        _note("this is for PostgreSQL. On another database keep the modelling rules (normalise, constraints, an index per "
+              "real query) and take types and syntax from that engine: `agylite skill load ecc/mysql-patterns` for MySQL "
+              "or MariaDB, its own documentation for the rest. A change to a table that holds data needs a migration: "
+              "`agylite skill load ecc/database-migrations`."),
+        (re.compile(r"FKs from partitioned tables not supported; use triggers\."),
+         "FKs from partitioned tables work (PG11+), and so do FKs that reference them (PG12+)."),
+        (re.compile(r"needs exact matching unique index \(partial indexes don't work\)\."),
+         "needs a matching unique index. For a partial unique index repeat its condition: "
+         "`ON CONFLICT (email) WHERE deleted_at IS NULL`."),
+        (re.compile(r"volatile defaults \(e\.g\., `now\(\)`, `gen_random_uuid\(\)`\) rewrites entire table\. "
+                    r"Non-volatile defaults are fast\."),
+         "volatile defaults (e.g., `clock_timestamp()`, `gen_random_uuid()`) rewrites entire table. Non-volatile defaults, "
+         "including `now()`, are fast (PG11+)."),
+        (re.compile(r"  email TEXT NOT NULL UNIQUE,\n"), "  email TEXT NOT NULL,\n"),
+    ],
+    ("pgaiguide", "skills/pgvector-semantic-search/SKILL.md"): [
+        _note("when users may only see some rows, the access filter belongs in the same query as the vector search, never "
+              "after it. For the whole answer pipeline (chunks, prompts, citations) load `agylite context engineering/rag`."),
+    ],
+    ("pgaiguide", "skills/postgres-hybrid-text-search/SKILL.md"): [
+        _note("its keyword half needs `pg_textsearch`, a prerelease that many hosted databases do not offer. The rank "
+              "fusion below works the same with built-in full-text search: a GIN index on "
+              "`to_tsvector('english', content)`, `websearch_to_tsquery` and `ts_rank_cd`."),
+    ],
+    ("ecc", "skills/docker-patterns/SKILL.md"): [
+        (re.compile(r"^## Hardened CLI Installer Harnesses\n.*?(?=^## \.dockerignore$)", re.M | re.S), "")],
+    ("ecc", "skills/i18n-sync/SKILL.md"): [
+        (re.compile(r"^## Optional Locakit Reports\n.*?(?=^## Out of Scope$)", re.M | re.S), ""),
+        (re.compile(r"^- Extracting hardcoded strings into locale files$", re.M),
+         "- Extracting hardcoded strings into locale files (`agylite context engineering/i18n`)"),
+        (re.compile(r"\n## Related\n.*\Z", re.S), ""),
+    ],
+    ("resend", "skills/email-best-practices/SKILL.md"): [
+        _note("the code samples call Resend. Keep the provider the project already has and use its own SDK for the same "
+              "steps. Never send to real people while testing: use the provider's test addresses or a local mail catcher.")],
+    ("resend", "skills/email-best-practices/references/sending-reliability.md"): [
+        (re.compile(r"new AbortSignal\.timeout"), "AbortSignal.timeout"),
+        (re.compile(r"  headers: \{\n    'Idempotency-Key': idempotencyKey\n  \}\n"), "  idempotencyKey,\n"),
+    ],
+    ("resend", "skills/email-best-practices/references/webhooks-events.md"): [
+        (re.compile(r"  // Return 200 immediately to acknowledge receipt\n.*?catch\(console\.error\);\n", re.S),
+         "  const event = verify(req);          // step 2; answer 400 when it fails\n"
+         "  await saveEvent(event);             // store or queue it first: a crash after 200 loses the event\n"
+         "  res.status(200).send('OK');         // a worker processes the stored event\n"),
+        (re.compile(r"app\.post\('/webhooks/resend', \(req, res\) => \{\n  try"),
+         "// The signature covers the exact bytes received, so this route needs the raw body, not parsed JSON.\n"
+         "app.post('/webhooks/resend', express.raw({ type: 'application/json' }), (req, res) => {\n  try"),
+        (re.compile(r"JSON\.stringify\(req\.body\)"), "req.body.toString('utf8')"),
+    ],
+    ("resend", "skills/email-best-practices/references/list-management.md"): [
+        (re.compile(r"suppressions\.findOne\(\{ email \}\)"), "suppressions.findOne({ email: email.toLowerCase() })")],
+    ("lastmile", "plugin/skills/ship/SKILL.md"): [
+        _note("the status board and the GitHub page checks are optional: offer them once on a first release and create them "
+              "only on a yes. Commit and push only when the user asks. `/ship`, `/ship status` and `/ship sweep` mean the "
+              "user asking for that in words."),
+        (re.compile(r" \(plus an\nanimated page when The Last Mile Tools' ship-board skill is installed\)"), ""),
+        (re.compile(r"; install it in GitHub projects, as `references/board\.md` says"),
+         "; offer it in GitHub projects, as `references/board.md` says"),
+        (re.compile(r"show the\n   table, and hand over the page too when the ship-board skill is installed\."),
+         "show the\n   table."),
+        (re.compile(r"^4\. Commit and push `store/status\.json` the way the project's rules say, and stop\.", re.M),
+         "3. Stop."),
+        (re.compile(r"^## The ship journal\n.*?(?=^## )", re.M | re.S), ""),
+        (re.compile(r" Offer the search-pages skill if the site needs to be found\."), ""),
+        (re.compile(r"Run the fact-check skill on the traps that apply, so\nthe rules are current, then check"),
+         "Open the source link of each trap that applies, so\nthe rules are current, then check"),
+        (re.compile(r" The see-it-work skill can smoke test every screen\."), ""),
+        (re.compile(r"^- If the project keeps a screen history and .*?(?=^## )", re.M | re.S), "\n"),
+        (re.compile(r"run the store-listing skill\. It picks keywords.*?If it is not\n  installed: write", re.S), "write"),
+        (re.compile(r"^6\. If it would catch other apps.*?(?=^## )", re.M | re.S), "\n"),
+        (re.compile(r"^- Add the final entry to `store/journal\.md`.*?(?=^- Tell)", re.M | re.S), ""),
+    ],
+    ("lastmile", "plugin/skills/ship/references/board.md"): [
+        (re.compile(r" When a ship-board skill is\nalso installed.*?the terminal\.", re.S), ""),
+        (re.compile(r"Commit it: it is the\nrelease's state, and the next session starts from it\."),
+         "It is the\nrelease's state, and the next session starts from it."),
+        (re.compile(r"^3\. \*\*If the ship-board skill is installed.*?(?=^4\. )", re.M | re.S), ""),
+        (re.compile(r"^4\. \*\*Give the gist", re.M), "3. **Give the gist"),
+        (re.compile(r"- \*\*Install it\*\* when the project is on GitHub and has no"),
+         "- **Install it** when the user said yes, the project is on GitHub and has no"),
+        (re.compile(r"exactly as it is, commit it with\n  the status file, and tell"),
+         "exactly as it is, commit it with\n  the status file when the user asks for the commit, and tell"),
+    ],
+    ("lastmile", "plugin/skills/ship/references/rulebooks.md"): [
+        (re.compile(r"\(if one will not load, use the fallbacks in the\nfact-check skill\)"),
+         "(if one will not\nload, say so and search the store's current help pages)")],
+    ("ecc", "skills/deployment-patterns/SKILL.md"): [
+        (re.compile(r"# Railway: redeploy previous commit\nrailway up --commit <previous-sha>\n"),
+         "# Railway: roll back to the previous deployment in the dashboard\n"),
+        (re.compile(r"# Database: rollback migration \(if reversible\)\nnpx prisma migrate resolve --rolled-back <migration-name>\n"),
+         "# Database: run the reviewed down migration, or ship a new forward migration that undoes the change.\n"
+         "# `prisma migrate resolve --rolled-back` only edits Prisma's history; it does not change the schema.\n"),
+    ],
     ("uiuxpromax", ".claude/skills/ui-ux-pro-max/SKILL.md"): [
         (re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/\.claude/skills/ui-ux-pro-max/scripts/"),
          f"{BUNDLE}/files/uiuxpromax/src/ui-ux-pro-max/scripts/"),

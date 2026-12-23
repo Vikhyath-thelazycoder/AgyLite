@@ -641,8 +641,9 @@ Still to do:
   - [x] Category view. DONE 2026-12-23 (unreleased): `agylite skills list [area]`.
   - [ ] Step 6 (widened). **Started 2026-12-23.** Group 1 (backend at scale, D-061, doc 26) done, unreleased:
         bundle 796f10170c60, routing, `engineering/realtime` guide, tests; seven per-skill text limits (owner
-        2026-12-23). Its paid suite waits for the owner's word. ▶ NEXT: the next group (AI systems, infrastructure,
-        database design, email and i18n), on the owner's word. Step 6 also takes **G** project-local skills and routing rules (a
+        2026-12-23). Its paid suite moves to the Final run.
+        Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
+        done 2026-12-23, unreleased. ▶ NEXT: G and H. Step 6 also takes **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
@@ -1929,3 +1930,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-23 | G2 F, hidden-instruction check | `research read` and `agylite plan` text checked with Beacon's rules; warns, quotes, never blocks. False alarms: 5 of 1,332 bundled and project documents, all writing about prompts or injection. Real pages: Python docs and Docusaurus silent, Wikipedia's prompt-injection article warned. G2 is done, unreleased. ▶ Next: category view on the owner's word |
 | 2026-12-23 | Category view | `agylite skills list [area]`: 83 capabilities in 9 areas, 276 installed skills, each with its default lead (the router's own choice). 25 have no skill: 18 use guide files, 7 are done by a command. It shows what exists, so a topic with no capability (for example load balancing) does not appear: Step 6's list covers those. ▶ Next: Step 6 on the owner's word |
 | 2026-12-23 | Release 2.4.0 | `diagnose`, `pitfalls`, `skills list`, the hidden-instruction check, Step 6 group 1 and the gstack header fix (bundle 796f10170c60). Tested before the push: fresh install and upgrade from 2.3.1, both doctor 63/0 and validate 25/25. Rollback: tag `v2.3.1`. Owner 2026-12-23: finish all of Step 6 without stopping between groups. ▶ Next: Step 6 group 2 (AI systems) |
+| 2026-12-23 | Step 6 groups 2 and 3 | Four upstreams, eight capabilities, 26 owner routes with look-alike tests, transform version 17. All misroutes listed for Step 6 are fixed. Open: no skill for analytics, privacy pages, cloud cost or runbooks; "file tooling" was never explained, so skipped. ▶ Next: G and H |

@@ -35,6 +35,10 @@ snapshots:
   caldo:      {repo: caldoai/skills,                      branch: main, head: f3cf47774975a7d9fca45730babf4ff7ad765ada, head_date: 2026-11-05, tracked_files: 4,     size: 0.2M, previous_pin: null, license_files: [LICENSE]}
   egm:        {repo: google/elephant-goldfish-model,      branch: main, head: b7d9e2706fb96314a0a3123684f53cedd97e7d79, head_date: 2026-11-09, tracked_files: 301,   size: 6.4M, previous_pin: null, license_files: [LICENSE]}
   sysdesign:  {repo: proyecto26/system-design-skills,    branch: main, head: 228d57dc6fa7627a6426553fdd6ad0040e36f361, head_date: 2026-10-27, tracked_files: 198,   size: 12M, previous_pin: null, license_files: [LICENSE]}
+  evals:      {repo: ai-evals-course/evals-skills,         branch: main, head: 80d5f7b0127c7572ed9e9339937adbfd7240ffeb, head_date: 2026-09-24, tracked_files: 26,    size: 3.3M, previous_pin: null, license_files: [LICENSE]}
+  pgaiguide:  {repo: timescale/pg-aiguide,                 branch: main, head: 973ba41773a676669857252c3d84e650e66fcf4b, head_date: 2026-12-10, tracked_files: 164,   size: 2.2M, previous_pin: null, license_files: [LICENSE, NOTICE]}
+  resend:     {repo: resend/resend-skills,                 branch: main, head: 293d255481a8fb8133f8c7b5365f67088d419097, head_date: 2026-12-23, tracked_files: 83,    size: 1.1M, previous_pin: null, license_files: [LICENSE]}
+  lastmile:   {repo: namedtoaster/The-Last-Mile,           branch: main, head: f1621e7851bad3b926b2187da70e0b6b3c81186a, head_date: 2026-12-19, tracked_files: 197,   size: 1.8M, previous_pin: null, license_files: [LICENSE]}
 
 excluded:
   free-for-dev: {repo: ripienaar/free-for-dev, reason: "Explicitly excluded by master spec §3.7. Not fetched. Zero references in current repo (grep -ri 'free-for-dev' → exit 1)."}

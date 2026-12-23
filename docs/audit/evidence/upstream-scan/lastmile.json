@@ -1,0 +1,292 @@
+{
+ "repo": "lastmile",
+ "head": "f1621e7851bad3b926b2187da70e0b6b3c81186a",
+ "totals": {
+  "files": 197,
+  "bytes": 800316,
+  "submodules": []
+ },
+ "top_dirs": {
+  "evals": 95,
+  "plugin": 58,
+  "tools": 18,
+  ".github": 9,
+  "(root)": 7,
+  "docs": 3,
+  "sync": 3,
+  "scripts": 2,
+  ".claude-plugin": 1,
+  ".claude": 1
+ },
+ "extensions": {
+  ".md": 87,
+  ".json": 26,
+  ".tsx": 14,
+  ".yml": 7,
+  ".ts": 7,
+  ".dart": 7,
+  "(none)": 6,
+  ".xml": 6,
+  ".plist": 4,
+  ".swift": 4,
+  ".mjs": 4,
+  ".kts": 3,
+  ".yaml": 3,
+  ".cs": 3,
+  ".kt": 3,
+  ".js": 2,
+  ".gradle": 2,
+  ".png": 2,
+  ".html": 1,
+  ".arb": 1,
+  ".csproj": 1,
+  ".xaml": 1,
+  ".pbxproj": 1,
+  ".strings": 1,
+  ".jsonl": 1
+ },
+ "host_dirs": [
+  ".claude",
+  ".claude-plugin"
+ ],
+ "manifests": [
+  ".claude-plugin/marketplace.json",
+  "evals/fixtures/capacitor-web-wrapper/package.json",
+  "evals/fixtures/expo-meal-tracker/package.json",
+  "evals/fixtures/expo-plant-log/package.json",
+  "evals/fixtures/expo-recipe-box/package.json",
+  "evals/fixtures/react-native-run-club/package.json",
+  "plugin/.claude-plugin/plugin.json",
+  "tools/.claude-plugin/plugin.json"
+ ],
+ "mcp_files": [],
+ "installers": [],
+ "license_files": [
+  "LICENSE",
+  "plugin/LICENSE",
+  "tools/LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "plugin/skills/app-store-review/SKILL.md",
+   "name": "app-store-review",
+   "description": "Check a mobile app against App Store review and Google Play review before submitting, so a reviewer does not reject it. A short entry point that runs the ship skill's rejection sweep (the same as /ship sweep) on any stack, fixes what the us",
+   "bytes": 2249
+  },
+  {
+   "path": "plugin/skills/build-a-baseline/SKILL.md",
+   "name": "build-a-baseline",
+   "description": "Stop conclusions drifting between sessions by turning a judgement call into a fixed scoring rule over measured data, with the subjective inputs frozen in a file, the measuring instrument validated against a known-good source, and falsificat",
+   "bytes": 8376
+  },
+  {
+   "path": "plugin/skills/fact-check/SKILL.md",
+   "name": "fact-check",
+   "description": "Re-check stated facts about the App Store, Google Play and app tools against the current official pages, update each fact's status and date, fix broken source links, and report what changed. Works on a project's rules file and docs, or on T",
+   "bytes": 6267
+  },
+  {
+   "path": "plugin/skills/feature-demo/SKILL.md",
+   "name": "feature-demo",
+   "description": "Build a tap-through demo of a feature so the person can see it before it ships, instead of reading a spec about it. Enumerates the feature's real states, draws them in the app's own colours and fonts, publishes a clickable walkthrough, and ",
+   "bytes": 6020
+  },
+  {
+   "path": "plugin/skills/lean-out/SKILL.md",
+   "name": "lean-out",
+   "description": "Find the structural clutter in an app that is making every new change land wrong, and rank it by what it would have prevented rather than by taste. Produces a measured audit and a list that can be worked through in pieces, never a big bang ",
+   "bytes": 6806
+  },
+  {
+   "path": "plugin/skills/mine-community/SKILL.md",
+   "name": "mine-community",
+   "description": "Harvest a founder community (a subreddit, a forum, a newsletter archive) for what is actually working in app marketing, pricing, ASO and growth, then filter it honestly and file the few findings worth keeping. Drops milestone and promotiona",
+   "bytes": 10598
+  },
+  {
+   "path": "plugin/skills/one-time-surface/SKILL.md",
+   "name": "one-time-surface",
+   "description": "Build or check a surface that is meant to appear once and then stop, such as a coach mark, tooltip, tour, primer, upsell card or review ask. Covers the three questions that decide whether it works for real people, not just on your phone, pl",
+   "bytes": 4820
+  },
+  {
+   "path": "plugin/skills/port-feature/SKILL.md",
+   "name": "port-feature",
+   "description": "Bring a feature you already built in another of your own repos into this project. Reads the source feature end to end (screens, state, data, tests and the source's gotchas), maps it onto this project's architecture and conventions, lists wh",
+   "bytes": 6918
+  },
+  {
+   "path": "plugin/skills/reference-hunt/SKILL.md",
+   "name": "reference-hunt",
+   "description": "Find how real, shipped apps solve a given screen or flow, so the design starts from patterns people actually use instead of the AI's average guess. Searches Mobbin when it is connected, otherwise works from the user's own screenshots and Ap",
+   "bytes": 8088
+  },
+  {
+   "path": "plugin/skills/research/SKILL.md",
+   "name": "research",
+   "description": "Answer a question by searching the project's own docs and code first, then official sources, and file the dated, sourced answer where it will be read again. Adds to an existing doc before creating a new one, marks anything unverified, and k",
+   "bytes": 6031
+  },
+  {
+   "path": "plugin/skills/screen-atlas/SKILL.md",
+   "name": "screen-atlas",
+   "description": "Build a browsable catalogue of every screen in the app, captured from a running build and grouped into the journeys people actually walk, so you can see what each flow does without opening the app. Finds screens nothing navigates to as a si",
+   "bytes": 6665
+  },
+  {
+   "path": "plugin/skills/search-pages/SKILL.md",
+   "name": "search-pages",
+   "description": "Build the pages that get an app found in search, picking the topics from real search data and a check of who currently ranks rather than from taste. Puts the blog on the app's own domain, ships schema and a sitemap with the first post, and ",
+   "bytes": 12135
+  },
+  {
+   "path": "plugin/skills/see-it-work/SKILL.md",
+   "name": "see-it-work",
+   "description": "Prove a change to an Expo app or a website works by seeing it, not by trusting a passing test. Picks which layer proves this change (component test, seeded simulator screenshot, smoke case, release build smoke run, browser preview, end to e",
+   "bytes": 10713
+  },
+  {
+   "path": "plugin/skills/session-end/SKILL.md",
+   "name": "session-end",
+   "description": "Wrap up a working session automatically. Runs the project's checks, adds manual test items to the release checklist, records new gotchas and decisions, updates the handoff file and docs, checks progress against the current goal, commits onl",
+   "bytes": 11080
+  },
+  {
+   "path": "plugin/skills/set-goals/SKILL.md",
+   "name": "set-goals",
+   "description": "Write or renew the project's 6 week goal in GOALS.md, and close the previous cycle in a few lines drafted from git history. Walks the stages from a working loop on your phone, into the stores, to the first 100 weekly users and beyond, each ",
+   "bytes": 5990
+  },
+  {
+   "path": "plugin/skills/setup/SKILL.md",
+   "name": "setup",
+   "description": "Interview the user one question at a time and write the project's rules file, goals file, handoff file and release checklist. Use when starting a new app, adopting The Last Mile in an existing project, or when the user asks to set up or red",
+   "bytes": 5255
+  },
+  {
+   "path": "plugin/skills/ship/SKILL.md",
+   "name": "ship",
+   "description": "Take any mobile app, on any stack, from a working build to the App Store and Google Play. Works out the stack, sweeps the code for known rejection traps, fixes what it can, bumps the version, builds and tests the release, writes the store l",
+   "bytes": 22679
+  },
+  {
+   "path": "plugin/skills/store-listing/SKILL.md",
+   "name": "store-listing",
+   "description": "Write the App Store and Google Play listing from evidence instead of taste. Picks keywords by checking who already owns each phrase and whether a small app can win it, spends the name and subtitle on one lane, writes the descriptions and th",
+   "bytes": 14473
+  },
+  {
+   "path": "tools/skills/connect-tools/SKILL.md",
+   "name": "connect-tools",
+   "description": "Connect Claude to the services an app already uses (RevenueCat, PostHog, Sentry, Expo, Supabase, Stripe and others) through each vendor's official MCP server, so it can read real crashes, analytics, subscriptions and builds instead of guess",
+   "bytes": 6592
+  },
+  {
+   "path": "tools/skills/extract-lessons/SKILL.md",
+   "name": "extract-lessons",
+   "description": "Harvest a finished session for anything that would help beyond this one project, decide honestly where each piece belongs, and put it there. Most sessions yield nothing, and saying so is the correct outcome. Separates a project detail from ",
+   "bytes": 6837
+  },
+  {
+   "path": "tools/skills/improve-skill/SKILL.md",
+   "name": "improve-skill",
+   "description": "Fix a Last Mile skill that did the wrong thing, from inside the project where it went wrong. Decides whether the lesson belongs in the project's rules file or in the skill, makes the smallest change to the skill in The Last Mile repo (never",
+   "bytes": 4329
+  },
+  {
+   "path": "tools/skills/screen-history/SKILL.md",
+   "name": "screen-history",
+   "description": "Keep every version of what the app looks like, like git for its screens. Records each release, and main after any merge that changes a screen, into a private static site on the user's own machine, with a Changes view that puts before and af",
+   "bytes": 12654
+  },
+  {
+   "path": "tools/skills/ship-board/SKILL.md",
+   "name": "ship-board",
+   "description": "Turn the ship skill's release status file (store/status.json) into an animated page that works on a phone and a colored board in the terminal, checking every page the stores need to load. Part of The Last Mile Tools. Use when the ship skill",
+   "bytes": 2975
+  },
+  {
+   "path": "tools/skills/sync/SKILL.md",
+   "name": "sync",
+   "description": "Bring this project's copy of The Last Mile skills up to date, then commit and push it, so the next session on any device has the latest skills. Works from the phone, nothing to run by hand. Use when the user says \"sync\", \"update the skills\"",
+   "bytes": 2394
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 4,
+   "files": [
+    ".claude/CLAUDE.md",
+    "CHANGELOG.md",
+    "scripts/validate.mjs",
+    "tools/skills/connect-tools/SKILL.md"
+   ]
+  },
+  "network": {
+   "count": 2,
+   "files": [
+    "evals/fixtures/capacitor-web-wrapper/src/main.js",
+    "scripts/snapshot-sources.mjs"
+   ]
+  },
+  "telemetry": {
+   "count": 1,
+   "files": [
+    "evals/fixtures/expo-meal-tracker/package.json"
+   ]
+  },
+  "background": {
+   "count": 2,
+   "files": [
+    ".github/workflows/snapshot-sources.yml",
+    "sync/sync-last-mile.yml"
+   ]
+  },
+  "browser": {
+   "count": 0,
+   "files": []
+  },
+  "shell_exec": {
+   "count": 4,
+   "files": [
+    "evals/fixtures/expo-plant-log/app/plants.ts",
+    "evals/run.mjs",
+    "scripts/validate.mjs",
+    "sync/sync.mjs"
+   ]
+  },
+  "env_secrets": {
+   "count": 5,
+   "files": [
+    ".github/workflows/auto-merge.yml",
+    ".github/workflows/snapshot-sources.yml",
+    "evals/fixtures/expo-recipe-box/lib/supabase.ts",
+    "scripts/snapshot-sources.mjs",
+    "scripts/validate.mjs"
+   ]
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 1,
+   "files": [
+    "scripts/validate.mjs"
+   ]
+  }
+ }
+}

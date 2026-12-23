@@ -1,0 +1,265 @@
+{
+ "repo": "pgaiguide",
+ "head": "973ba41773a676669857252c3d84e650e66fcf4b",
+ "totals": {
+  "files": 164,
+  "bytes": 1350779,
+  "submodules": []
+ },
+ "top_dirs": {
+  "ingest": 45,
+  "skills": 39,
+  "src": 27,
+  "(root)": 22,
+  ".github": 9,
+  "migrations": 9,
+  "scripts": 4,
+  ".vscode": 3,
+  "docker": 2,
+  ".claude-plugin": 1,
+  ".cursor-plugin": 1,
+  "assets": 1,
+  "rules": 1
+ },
+ "extensions": {
+  ".md": 43,
+  ".py": 34,
+  ".ts": 33,
+  ".json": 11,
+  "(none)": 10,
+  ".js": 9,
+  ".mdx": 7,
+  ".yml": 5,
+  ".yaml": 4,
+  ".lock": 2,
+  ".toml": 2,
+  ".sample": 1,
+  ".svg": 1,
+  ".sql": 1,
+  ".mdc": 1
+ },
+ "host_dirs": [
+  ".claude-plugin",
+  ".cursor-plugin"
+ ],
+ "manifests": [
+  ".claude-plugin/marketplace.json",
+  ".cursor-plugin/plugin.json",
+  "Dockerfile",
+  "bun.lock",
+  "docker-compose.yml",
+  "docker/test-migrations/Dockerfile",
+  "ingest/pyproject.toml",
+  "ingest/uv.lock",
+  "package.json"
+ ],
+ "mcp_files": [
+  "mcp.json"
+ ],
+ "installers": [],
+ "license_files": [
+  "LICENSE",
+  "NOTICE"
+ ],
+ "skills": [
+  {
+   "path": "skills/design-postgis-tables/SKILL.md",
+   "name": "design-postgis-tables",
+   "description": "Comprehensive PostGIS spatial table design reference covering geometry types, coordinate systems, spatial indexing, and performance patterns for location-based applications",
+   "bytes": 16924
+  },
+  {
+   "path": "skills/design-postgres-tables/SKILL.md",
+   "name": "design-postgres-tables",
+   "description": "|",
+   "bytes": 16881
+  },
+  {
+   "path": "skills/find-hypertable-candidates/SKILL.md",
+   "name": "find-hypertable-candidates",
+   "description": "|",
+   "bytes": 10525
+  },
+  {
+   "path": "skills/migrate-postgres-tables-to-hypertables/SKILL.md",
+   "name": "migrate-postgres-tables-to-hypertables",
+   "description": "|",
+   "bytes": 15068
+  },
+  {
+   "path": "skills/pgvector-semantic-search/SKILL.md",
+   "name": "pgvector-semantic-search",
+   "description": "|",
+   "bytes": 15106
+  },
+  {
+   "path": "skills/postgres-database-migration/SKILL.md",
+   "name": "postgres-database-migration",
+   "description": "|",
+   "bytes": 24796
+  },
+  {
+   "path": "skills/postgres-hybrid-text-search/SKILL.md",
+   "name": "postgres-hybrid-text-search",
+   "description": "|",
+   "bytes": 12600
+  },
+  {
+   "path": "skills/postgres/SKILL.md",
+   "name": "postgres",
+   "description": "|",
+   "bytes": 3784
+  },
+  {
+   "path": "skills/schema-exploration/SKILL.md",
+   "name": "schema-exploration",
+   "description": "|",
+   "bytes": 4382
+  },
+  {
+   "path": "skills/setup-timescaledb-hypertables/SKILL.md",
+   "name": "setup-timescaledb-hypertables",
+   "description": "|",
+   "bytes": 18850
+  },
+  {
+   "path": "skills/timescaledb-hyperfunctions/SKILL.md",
+   "name": "timescaledb-hyperfunctions",
+   "description": "|",
+   "bytes": 21089
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 1,
+  "files": [
+   ".vscode/settings.json"
+  ]
+ },
+ "indicators": {
+  "mcp": {
+   "count": 7,
+   "files": [
+    ".claude-plugin/marketplace.json",
+    "DEVELOPMENT.md",
+    "README.md",
+    "mcp.json",
+    "package.json",
+    "scripts/smoke-npm-migrations.ts",
+    "scripts/smoke-npm-package.ts"
+   ]
+  },
+  "network": {
+   "count": 9,
+   "files": [
+    ".github/workflows/publish.yml",
+    "bun",
+    "docker/test-migrations/Dockerfile",
+    "ingest/postgis_docs.py",
+    "ingest/tests/test_chunking.py",
+    "ingest/tests/test_mdx.py",
+    "ingest/tests/test_source.py",
+    "ingest/tiger_docs.py",
+    "ingest/utils/beautiful_soup.py"
+   ]
+  },
+  "telemetry": {
+   "count": 2,
+   "files": [
+    "package.json",
+    "src/apis/searchDocs.ts"
+   ]
+  },
+  "background": {
+   "count": 1,
+   "files": [
+    ".github/workflows/ingest-docs.yaml"
+   ]
+  },
+  "browser": {
+   "count": 0,
+   "files": []
+  },
+  "shell_exec": {
+   "count": 7,
+   "files": [
+    "ingest/postgres_docs.py",
+    "ingest/tests/test_plan_ingest.py",
+    "scripts/smoke-npm-migrations.ts",
+    "scripts/smoke-npm-package.ts",
+    "src/prompts/index.test.ts",
+    "src/util/docPages.ts",
+    "src/util/docSources.ts"
+   ]
+  },
+  "env_secrets": {
+   "count": 32,
+   "files": [
+    ".github/scripts/plan_ingest.py",
+    ".github/workflows/build-and-deploy-on-merge.yaml",
+    ".github/workflows/build-on-feature-branch.yaml",
+    ".github/workflows/deploy-feature-branch.yaml",
+    ".github/workflows/ingest-docs.yaml",
+    ".github/workflows/publish.yml",
+    "generate-server.json.ts",
+    "ingest/constants.py",
+    "ingest/markdown_repo/ts_constants.py",
+    "ingest/postgres_docs.py",
+    "ingest/tests/test_importer.py",
+    "ingest/tests/test_mdx.py",
+    "ingest/tests/test_plan_ingest.py",
+    "ingest/tests/test_source.py",
+    "ingest/tests/test_table_swap.py",
+    "ingest/tiger_docs.py",
+    "ingest/utils/db.py",
+    "ingest/utils/openai_client.py",
+    "migrations/1756387543053-initial.js",
+    "migrations/1759241172003-add-hnsw-indexes.js",
+    "migrations/1759241361471-add-version-index.js",
+    "migrations/1759851009030-add-tiger-indexes.js",
+    "migrations/1767150354320-add-postgis-tables.js",
+    "migrations/1767990776052-add-bm25-indexes.js",
+    "migrations/1769649893644-add-postgis-bm25-index.js",
+    "migrations/1796675299000-add-tsdbe-tables.js",
+    "migrations/1796675300000-add-timescale-pages-version.js",
+    "src/apis/searchDocs.ts",
+    "src/config.ts",
+    "src/httpServer.ts",
+    "src/util/featureFlags.test.ts",
+    "src/util/featureFlags.ts"
+   ]
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 3,
+   "files": [
+    "bun",
+    "ingest/tests/test_mdx.py",
+    "ingest/tests/test_source.py"
+   ]
+  },
+  "llm_api": {
+   "count": 11,
+   "files": [
+    ".github/workflows/ingest-docs.yaml",
+    "generate-server.json.ts",
+    "ingest/constants.py",
+    "ingest/document_importer.py",
+    "ingest/pyproject.toml",
+    "ingest/tests/test_importer.py",
+    "ingest/tiger_docs.py",
+    "ingest/utils/openai_client.py",
+    "package.json",
+    "scripts/smoke-npm-migrations.ts",
+    "src/apis/searchDocs.ts"
+   ]
+  }
+ }
+}

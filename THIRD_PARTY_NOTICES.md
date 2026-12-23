@@ -18,15 +18,19 @@ Agylite bundles selected content from the upstream projects below (see `tools/au
 | [caldoai/skills](https://github.com/caldoai/skills) | `f3cf477` | MIT | Copyright (c) 2026 Maze | 2 | `LICENSE` |
 | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | MIT | Copyright (c) 2025-2026 Cloudflare, Inc. | 19 | `LICENSE` |
 | [Manavarya09/design-extract](https://github.com/Manavarya09/design-extract) | `86bdbb5` | MIT | Copyright (c) 2024 Manavarya Singh | 7 | `LICENSE` |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | `90606c8` | MIT | Copyright (c) 2026 Affaan Mustafa | 411 | `LICENSE` |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | `90606c8` | MIT | Copyright (c) 2026 Affaan Mustafa | 412 | `LICENSE` |
 | [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | `b7d9e27` | Apache-2.0 | google contributors | 31 | `LICENSE` |
 | [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills) | `456d9e0` | MIT | Copyright (c) 2026 Elaya | 2 | `LICENSE` |
+| [ai-evals-course/evals-skills](https://github.com/ai-evals-course/evals-skills) | `80d5f7b` | Apache-2.0 | ai-evals-course contributors | 11 | `LICENSE` |
 | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `c588b72` | Apache-2.0 | Copyright (c) 2026 Safi Shamsi | 668 | `LICENSE`, `LICENSE-MIT`, `NOTICE` |
 | [garrytan/gstack](https://github.com/garrytan/gstack) | `b04cc35` | MIT | Copyright (c) 2026 Garry Tan | 105 | `LICENSE`, `NOTICE.md`, `licenses/Apache-2.0.txt` |
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | `2c60614` | MIT | forrestchang and contributors | 2 | — License declared in package metadata; upstream ships no license text. |
+| [namedtoaster/The-Last-Mile](https://github.com/namedtoaster/The-Last-Mile) | `f1621e7` | MIT | Copyright (c) 2026 Dave Campbell | 15 | `LICENSE` |
 | [nexu-io/open-design](https://github.com/nexu-io/open-design) | `e03d5c2` | Apache-2.0 | Copyright 2026 Open Design contributors | 532 | `LICENSE` |
+| [timescale/pg-aiguide](https://github.com/timescale/pg-aiguide) | `973ba41` | Apache-2.0 | Copyright 2025 Timescale, Inc., d/b/a Tiger Data | 5 | `LICENSE`, `NOTICE` |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `5beb35b` | MIT | Copyright (c) 2026 Matt Pocock | 33 | `LICENSE` |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | `09c434a` | MIT | Copyright (c) 2026 DietrichGebert | 19 | `LICENSE` |
+| [resend/resend-skills](https://github.com/resend/resend-skills) | `293d255` | MIT | Copyright (c) 2026 Resend | 13 | `LICENSE` |
 | [proyecto26/system-design-skills](https://github.com/proyecto26/system-design-skills) | `228d57d` | MIT | Copyright (c) 2026 Proyecto 26 | 124 | `LICENSE` |
 | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | `6010f91` | MIT | Copyright (c) 2026 Leonxlnx | 40 | `LICENSE` |
 | [trailofbits/skills](https://github.com/trailofbits/skills) | `2be6433` | CC-BY-SA-4.0 | trailofbits contributors | 68 | `LICENSE` |

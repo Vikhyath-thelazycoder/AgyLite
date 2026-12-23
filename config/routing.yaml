@@ -49,7 +49,12 @@ change_types:
            # Step 6: designing a backend is not visual design; a job that cleans up is not a refactor.
            '\bdesign\s+(?:a|an|the|our|my)\s+(?=(?:[\w-]+\s+){0,4}?(?:system|backend|back-end|architecture|url shortener|rate limiter|news feed)\b)(?!(?:[\w-]+\s+){0,4}?(?:design|colou?r|icon|grid)\s+system\b)',
            '\bsystem\s+design\b',
-           '\b(?:job|task|cron|worker|script)\s+(?:to|that|which)\s+cleans?\s+up\b']
+           '\b(?:job|task|cron|worker|script)\s+(?:to|that|which)\s+cleans?\s+up\b',
+           # A database schema is not visual design, "a tool that renames photos" is not a refactor, and the docs a chat
+           # bot answers from are its input, not the work.
+           '\bdesign\s+(?:(?:a|an|the|our|my)\s+)?(?=(?:[\w-]+\s+){0,3}?(?:database|db|schema|data model)\b)',
+           '\b(?:tool|cli|script|app|command|program|bot)\s+(?:to|that|which)\s+(?:renames?|simplif(?:y|ies)|reorgani[sz]es?)\b',
+           '\b(?:answers?|answering|questions?|chat|search)\b[^.]{0,40}?\b(?:docs|documentation)\b', '\b(?:track|monitor)\s+errors\b']
   default_by_domain:
     engineering: FEATURE_CHANGE
     codebase: FEATURE_CHANGE
@@ -349,6 +354,7 @@ rules:
       - &ui_edit '^(?!.*\b(?:sections?|hero|banner|layout|landing|launch)\b).*\b(?:add|put|insert|move|remove|hide|show|fix|change|update|rename)\b[^.]*\b(?:to|on|in|into|from|of)\s+(?:the|my|our|this|that)\s+(?:\w+\s+){0,2}(?:page|screen|homepage|dashboard|website|portfolio|settings)\b'
       - "\\b(?:if|whether)\\s+(?:it\\s+is|it's|its|this\\s+is)\\s+(?:just\\s+)?an?\\b"
       - "\\bor\\s+it\\s+is\\s+an?\\b"
+      - '^(?!.*\b(?:build|design|create|make|redesign)\b).*\b(?:deploy|host)\s+(?:my|our|the|this)\b'   # Step 6: putting it online
     select: [design/design-direction]
     weight: 5
 
@@ -522,6 +528,7 @@ rules:
   - id: debugging
     description: Something is broken
     any: [bug, broken, crash, crashes, error, failing, fails, exception, stack trace, not working, doesn't work]
+    unless_regex: ['\b(?:add|set up|setup|install|configure|integrate)\b[^.]*\berrors?\s+(?:monitoring|tracking|reporting|alerts?|alerting)\b', '\b(?:track|monitor)\s+errors\b']   # Step 6: watching for errors
     select: [engineering/debugging, testing/regression]
     weight: 2
 
@@ -604,6 +611,232 @@ rules:
     select: [engineering/realtime]
     suppress: [design, engineering/production-readiness]
     weight: 4
+
+  # ── Step 6 (doc 26): AI systems. One owner per job; what a page about an AI product says is design work.
+  - id: rag
+    description: Answer questions from the user's own documents
+    any: [rag, retrieval-augmented generation, retrieval augmented generation, vector database, vector databases, vector db, vector store]
+    regex: ['\b(?:chat\s?bot|bot|assistant|ai|search)\b[^.]*\b(?:answers?|answering|responds?|replies)\b[^.]*\b(?:from|using|about|over|in|based on)\b[^.]*\b(?:docs?|documents?|documentation|pdfs?|files|articles?|wiki|knowledge base|handbook|manuals?|notes)\b',
+            '\b(?:chat|talk|ask questions?)\s+(?:with|to|about|over)\s+(?:my|our|the|their|your)\s+(?:[\w-]+\s+){0,2}?(?:docs?|documents?|pdfs?|files|wiki|knowledge base|notes)\b']
+    unless: *backend_unless
+    select: [engineering/rag]
+    suppress: [design, engineering/documentation]
+    weight: 5
+
+  - id: rag-quality
+    description: Measure and improve a pipeline that answers from documents
+    regex: ['\b(?:rag|retrieval)\b[^.]*\b(?:wrong|bad|poor|quality|accuracy|accurate|hallucinat\w*|irrelevant|evaluat\w*|evals?|recall|precision|measure)\b',
+            '\b(?:evaluat\w*|evals?|measure|improve|test)\b[^.]*\b(?:rag|retrieval)\b']
+    unless: [landing page, homepage, youtube, video, deck, slides, presentation, blog post]
+    select: [engineering/ai-systems]
+    suppress: [design, engineering/rag]
+    skill: files/evals/skills/evaluate-rag/SKILL.md
+    weight: 6
+
+  - id: llm-evals
+    description: Evals for an LLM feature
+    any: [evals, llm evals, llm eval, llm judge, llm-as-a-judge, llm as a judge, eval pipeline]
+    regex: ['\bevaluat\w*\b[^.]*\b(?:llm|llms|prompts?|chat\s?bot|ai (?:agent|feature|assistant|answers?)|model outputs?)\b']
+    unless: [landing page, homepage, youtube, video, deck, slides, presentation, blog post]
+    select: [engineering/ai-systems]
+    suppress: [design]
+    skill: files/evals/skills/evals-start/SKILL.md
+    weight: 5
+
+  - id: llm-cost
+    description: Spend less on model calls
+    regex: ['\b(?:reduce|cut|lower|cheaper|save|bring down)\b[^.]*\b(?:llm|openai|anthropic|claude|gpt|gemini|token)\b[^.]*\b(?:costs?|bill|spend|spending|usage)\b']
+    unless: *backend_unless
+    select: [engineering/ai-systems]
+    suppress: [design]
+    skill: files/ecc/skills/cost-aware-llm-pipeline/SKILL.md
+    weight: 4
+
+  - id: ai-agent
+    description: Build an agent - its tools, observations and recovery
+    any: [tool calling, function calling, agent harness, agent loop]
+    regex: ['\b(?:build|create|make|add|write|implement|design)\s+(?:an?|the|our|my)\s+(?:[\w-]+\s+){0,2}?(?:ai|llm|autonomous)\s+agents?\b']
+    unless: *backend_unless
+    select: [engineering/ai-systems]
+    suppress: [design]
+    skill: files/ecc/skills/agent-harness-construction/SKILL.md
+    weight: 4
+
+  - id: llm-app
+    description: A feature built on a language model
+    any: [llm, llms, openai api, anthropic api, claude api, gemini api, chatbot, chat bot, ai assistant, langchain, llamaindex]
+    unless: *backend_unless
+    select: [engineering/ai-systems]
+    suppress: [design]
+    weight: 3
+
+  - id: long-input
+    description: Input far larger than the context window
+    any: [recursive language model, recursive language models, rlm]
+    regex: ['\b(?:process|read|analy[sz]e|summari[sz]e|go through)\b[^.]*\b(?:\d[\d.,]*\s*(?:m|million)|[1-9]\d{2,}\s*k)[\s-]*tokens?\b',
+            '\b(?:too (?:long|big|large)|does(?:n''t| not) fit|(?:longer|bigger|larger) than)\b[^.]*\bcontext\b']
+    unless: [css, react context, landing page, youtube, video]
+    select: [engineering/rlm]
+    suppress: [design]
+    weight: 5
+
+  # Databases: Postgres is the default owner; a named engine takes over.
+  - id: database-design
+    description: Tables, columns, constraints for new data
+    any: [database schema, db schema, data model, data modeling, data modelling, schema design, table design, database design]
+    regex: ['\b(?:design|model|plan|define)\b[^.]*\b(?:database|db|postgres|postgresql|sql|relational)\b(?:\s+(?:schema|tables?|model))?',
+            '\bmodel\s+(?:the|our|my)\s+data\b']
+    unless: &data_unless [bug, broken, crash, crashes, failing, fails, not working, doesn't work, review, landing page, launch page, homepage, hero, headline, youtube, video, deck, slides, presentation, blog post,
+                          diagram, erd, entity relationship, migrate, migration, migrations]
+    select: [engineering/database]
+    suppress: [design]
+    skill: files/pgaiguide/skills/design-postgres-tables/SKILL.md
+    weight: 5
+
+  - id: postgres
+    description: Postgres indexes, slow queries, locks, row-level security
+    regex: ['\b(?:index|indexes|indices|slow|speed up|optimi[sz]e|explain|query plan|vacuum|rls|row[- ]level security|deadlocks?|connection pool\w*|upserts?)\b[^.]*\b(?:postgres|postgresql|psql)\b',
+            '\b(?:postgres|postgresql|psql)\b[^.]*\b(?:index|indexes|indices|slow|query plan|vacuum|rls|row[- ]level security|deadlocks?|connection pool\w*|upserts?)\b']
+    unless: *data_unless
+    select: [engineering/database]
+    suppress: [design]
+    skill: files/ecc/skills/postgres-patterns/SKILL.md
+    weight: 5
+
+  - id: mysql
+    description: MySQL and MariaDB tables, indexes, transactions
+    any: [mysql, mariadb]
+    unless: *data_unless
+    select: [engineering/database]
+    suppress: [design]
+    skill: files/ecc/skills/mysql-patterns/SKILL.md
+    weight: 6
+
+  - id: vector-search
+    description: Embeddings and similarity search in Postgres
+    any: [pgvector, hnsw, ivfflat, vector index, vector search, vector embeddings, semantic search, similarity search]
+    regex: ['\bstore\b[^.]*\bembeddings\b']
+    unless: [bug, broken, crash, failing, not working, review, landing page, homepage, youtube, video, deck, slides, presentation, pinecone, qdrant, weaviate, milvus, chroma, elasticsearch]
+    select: [engineering/database]
+    suppress: [design]
+    skill: files/pgaiguide/skills/pgvector-semantic-search/SKILL.md
+    weight: 5
+
+  # Running it: containers, pipelines, hosting. A failing pipeline is debugging work.
+  - id: docker
+    description: Dockerfiles and Compose
+    any: [docker, dockerfile, dockerfiles, docker compose, docker-compose, containerize, containerise]
+    unless: &infra_unless [bug, broken, crash, crashes, failing, fails, failed, not working, doesn't work, review, youtube, video, deck, slides, presentation, blog post, diagram]
+    unless_regex: &infra_unless_regex ['\b(?:build|design|create|make|redesign|write|improve)\b[^.]*\b(?:landing page|homepage|home page|hero|headline|web page)\b',
+                                              '\b(?:write|update|improve)\b[^.]*\b(?:docs|documentation|readme|guide)\b']
+    select: [engineering/release]
+    suppress: [design]
+    skill: files/ecc/skills/docker-patterns/SKILL.md
+    weight: 4
+
+  - id: kubernetes
+    description: Kubernetes manifests and Helm charts
+    any: [kubernetes, k8s, helm, helm chart, kubectl]
+    unless: *infra_unless
+    unless_regex: *infra_unless_regex
+    select: [engineering/release]
+    suppress: [design]
+    skill: files/ecc/skills/kubernetes-patterns/SKILL.md
+    weight: 6
+
+  - id: ci-cd
+    description: Build and deploy pipelines
+    any: [ci/cd, github actions, gitlab ci, circleci, ci pipeline, build pipeline, deployment pipeline, continuous integration, continuous deployment, continuous delivery]
+    unless: *infra_unless
+    unless_regex: *infra_unless_regex
+    select: [engineering/release]
+    suppress: [design]
+    skill: files/addy/skills/ci-cd-and-automation/SKILL.md
+    weight: 5
+
+  - id: deployment
+    description: Put an app on a host, with health checks and a way back
+    any: [deploy, deployment, vercel, netlify, fly.io, heroku, blue-green, blue green, rolling deployment, zero-downtime, zero downtime]
+    unless: *infra_unless
+    unless_regex: *infra_unless_regex
+    select: [engineering/release]
+    suppress: [design]
+    skill: files/ecc/skills/deployment-patterns/SKILL.md
+    weight: 4
+
+  - id: error-monitoring
+    description: Know about errors in production
+    any: [error monitoring, error tracking, error reporting, error alerts, uptime monitoring, sentry, alerting]
+    unless: *infra_unless
+    select: [engineering/release]
+    suppress: [design]
+    skill: files/addy/skills/observability-and-instrumentation/SKILL.md
+    weight: 5
+
+  # Product parts: email, languages, sign-in, stores, offline.
+  - id: email
+    description: Email an app sends
+    any: [spf, dkim, dmarc, transactional email, transactional emails, welcome email, welcome emails, email deliverability, bounce handling]
+    regex: ['\bsend(?:s|ing)?\s+(?:an?\s+|the\s+|our\s+|out\s+)?(?:\w+\s+){0,2}?e-?mails?\b', '\be-?mails?\b[^.]*\b(?:to|in|into)\s+(?:the\s+)?spam\b']
+    unless: &product_unless [bug, broken, crash, crashes, failing, not working, doesn't work, review, landing page, launch page, homepage, hero, headline, youtube, video, deck, slides, presentation, blog post, diagram]
+    select: [engineering/email]
+    suppress: [design]
+    weight: 4
+
+  - id: i18n
+    description: More than one language
+    any: [i18n, l10n, internationalization, internationalisation, localization, localisation, multilingual, multi-language, multiple languages, right-to-left, rtl]
+    regex: ['\btranslate\b[^.]*\b(?:app|site|website|ui|interface|strings|screens?|pages?)\b[^.]*\b(?:into|to)\b',
+            '\b(?:add|support)\s+(?:support\s+for\s+)?(?:more\s+|other\s+|new\s+)?(?:languages|spanish|french|german|hindi|arabic|hebrew|japanese|chinese|korean|portuguese|italian|kannada|tamil)\b']
+    unless: [bug, broken, crash, crashes, failing, not working, doesn't work, review, youtube, video, deck, slides, presentation, hreflang, seo]
+    select: [engineering/i18n]
+    suppress: [design]
+    weight: 5
+
+  - id: i18n-sync
+    description: Translate or complete existing locale files
+    regex: ['\b(?:translate|sync|synchroni[sz]e|missing|complete|update)\b[^.]*\b(?:locale|translation|language)\s+(?:files?|keys?|json|strings)\b', '\bmissing\s+translations\b']
+    unless: [youtube, video, deck, slides, presentation]
+    select: [engineering/i18n]
+    suppress: [design]
+    skill: files/ecc/skills/i18n-sync/SKILL.md
+    weight: 6
+
+  - id: auth
+    description: Sign-in, sessions and tokens
+    any: [oauth, oidc, openid connect, single sign-on, single sign on, sso, jwt, jwts, refresh token, refresh tokens, passkey, passkeys, webauthn, magic link, magic links, two-factor, 2fa, mfa, social login]
+    regex: ['\b(?:add|build|implement|create|set up|integrate|support)\s+(?:an?\s+|the\s+|our\s+)?(?:[\w-]+\s+){0,2}?(?:login|log[- ]in|sign[- ]in|sign[- ]?up|authentication|password reset|forgot password|logout|user accounts)\b(?!\s+(?:page|screen|form|button|modal|ui|layout))']
+    unless: [bug, broken, crash, crashes, failing, fails, not working, doesn't work, review, audit, pentest, vulnerability, vulnerabilities, vulnerable, bypass, landing page, homepage, hero, headline, youtube, video, deck, slides, presentation, blog post, diagram, test, tests,
+             securely, harden, hardening]   # secure coding owns those
+    select: [engineering/auth, testing/security]
+    suppress: [design]
+    weight: 7
+
+  - id: app-store
+    description: Release a mobile app through the stores
+    any: [app store, play store, google play, testflight, app store connect, play console]
+    regex: ['\b(?:apple|google)\b[^.]*\breject(?:ed|s|ion)\b']
+    unless: [landing page, homepage, hero, headline, youtube, video, deck, slides, presentation, blog post, website, badge, badges]
+    select: [engineering/app-store]
+    suppress: [design, media, seo]
+    weight: 6
+
+  - id: offline
+    description: Keep working without a connection
+    any: [offline-first, offline first, local-first, pwa, progressive web app, service worker, offline mode, offline support]
+    regex: ['\b(?:work|works|working|use|usable|available|access|read|save|edit|open)\b[^.]*\boffline\b']
+    unless: *product_unless
+    select: [engineering/offline]
+    suppress: [design]
+    weight: 5
+
+  - id: idea-shaping
+    description: An idea that is not yet a plan
+    regex: ['\b(?:i|we)(?:''ve| have)?\s+(?:have\s+|got\s+)?an?\s+(?:\w+\s+){0,2}?idea\s+for\s+(?:an?|the|my)\b', '\bfigure\s+out\s+what\s+to\s+build\b']
+    unless: [youtube, video, videos, shorts, deck, slides, presentation, blog post]
+    select: [engineering/planning]
+    suppress: [media, seo, design]
+    weight: 5
 
   - id: codebase-understanding
     description: Unfamiliar or large codebase

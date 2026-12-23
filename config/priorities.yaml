@@ -93,4 +93,5 @@ route_excluded:
   - files/sysdesign/skills/api-design/SKILL.md                  # API contracts → Addy api-and-interface-design
   - files/sysdesign/skills/observability/SKILL.md               # monitoring → Addy observability-and-instrumentation
   - files/sysdesign/skills/requirements-scoping/SKILL.md        # requirements → Pocock grilling
+  - files/pgaiguide/skills/postgres-hybrid-text-search/SKILL.md # hybrid search → engineering/rag; needs a prerelease extension
 

@@ -1,0 +1,141 @@
+{
+ "repo": "resend",
+ "head": "293d255481a8fb8133f8c7b5365f67088d419097",
+ "totals": {
+  "files": 83,
+  "bytes": 585682,
+  "submodules": []
+ },
+ "top_dirs": {
+  "skills": 65,
+  "(root)": 8,
+  ".claude-plugin": 2,
+  ".cursor-plugin": 2,
+  ".github": 2,
+  "skill-evals": 2,
+  ".grok-plugin": 1,
+  "assets": 1
+ },
+ "extensions": {
+  ".md": 67,
+  ".json": 9,
+  "(none)": 3,
+  ".yml": 2,
+  ".svg": 1,
+  ".mjs": 1
+ },
+ "host_dirs": [
+  ".claude-plugin",
+  ".cursor-plugin"
+ ],
+ "manifests": [
+  ".claude-plugin/marketplace.json",
+  ".claude-plugin/plugin.json",
+  ".cursor-plugin/marketplace.json",
+  ".cursor-plugin/plugin.json",
+  ".grok-plugin/plugin.json",
+  "plugin.json"
+ ],
+ "mcp_files": [
+  "mcp.json"
+ ],
+ "installers": [],
+ "license_files": [
+  "LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "skills/agent-email-inbox/SKILL.md",
+   "name": "agent-email-inbox",
+   "description": "Use when building any system where email content triggers actions \u2014 AI agent inboxes, automated support handlers, email-to-task pipelines, or any workflow processing untrusted inbound email. Always use this skill when the user wants to rece",
+   "bytes": 23544
+  },
+  {
+   "path": "skills/email-best-practices/SKILL.md",
+   "name": "email-best-practices",
+   "description": "Use when building email features, emails going to spam, high bounce rates, setting up SPF/DKIM/DMARC authentication, implementing email capture, ensuring compliance (CAN-SPAM, GDPR, CASL), handling webhooks, retry logic, making emails acces",
+   "bytes": 4025
+  },
+  {
+   "path": "skills/react-email/SKILL.md",
+   "name": "react-email",
+   "description": "Use when building HTML email templates with React components, adding a visual email editor to an application using the React Email visual editor, rendering emails to HTML, or sending emails with Resend. Covers welcome emails, password reset",
+   "bytes": 14424
+  },
+  {
+   "path": "skills/resend-cli/SKILL.md",
+   "name": "resend-cli",
+   "description": ">",
+   "bytes": 13900
+  },
+  {
+   "path": "skills/resend/SKILL.md",
+   "name": "resend",
+   "description": "Use when working with the Resend email API \u2014 sending transactional emails (single or batch), receiving inbound emails via webhooks, managing email templates, tracking delivery events, managing domains, contacts, broadcasts, webhooks, API ke",
+   "bytes": 14847
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 3,
+   "files": [
+    ".claude-plugin/plugin.json",
+    "README.md",
+    "mcp.json"
+   ]
+  },
+  "network": {
+   "count": 0,
+   "files": []
+  },
+  "telemetry": {
+   "count": 0,
+   "files": []
+  },
+  "background": {
+   "count": 1,
+   "files": [
+    ".github/workflows/sync-prs-to-linear.yml"
+   ]
+  },
+  "browser": {
+   "count": 0,
+   "files": []
+  },
+  "shell_exec": {
+   "count": 0,
+   "files": []
+  },
+  "env_secrets": {
+   "count": 5,
+   "files": [
+    ".github/workflows/sync-from-repo.yml",
+    ".github/workflows/sync-prs-to-linear.yml",
+    "skill-evals/agent-email-inbox/evals.json",
+    "skill-evals/resend/evals.json",
+    "skills/resend/references/fetch-all-templates.mjs"
+   ]
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 0,
+   "files": []
+  }
+ }
+}

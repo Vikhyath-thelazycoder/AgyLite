@@ -4,6 +4,20 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+### Added
+- AI systems: requests about answering from your own documents, evals, agents, model cost and very long input each load
+  their own skill or guide.
+- Databases: table design and vector search for Postgres (from timescale/pg-aiguide, Apache-2.0), and tuning for
+  Postgres and MySQL.
+- Running it: Docker, Kubernetes, deployment, build pipelines and error monitoring each lead with their own skill.
+- Product parts: email (from resend/resend-skills, MIT), app store release (from The-Last-Mile, MIT), and new guides for
+  sign-in, more than one language, and working offline.
+
+### Fixed
+- "A tool that renames photos" is no longer treated as a refactor, a bot that answers from your docs no longer as
+  documentation work, a database schema no longer as visual design, and error monitoring no longer as a bug.
+- "Deploy my website" loads the deployment skill, not a page design skill.
+
 ## [2.4.0] - 2026-12-23
 
 ### Added

@@ -40,3 +40,7 @@ upstreams:
   caldo:      {track: monthly, branch: main}   # Step 4b (doc 24): 3 commits, one skill
   egm:        {track: weekly, branch: main}    # Step 4b (doc 24)
   sysdesign:  {track: monthly, branch: main}   # Step 6 (doc 26): system design building blocks
+  evals:      {track: monthly, branch: main}   # Step 6 (doc 26): evals for LLM features
+  pgaiguide:  {track: monthly, branch: main}   # Step 6 (doc 26): Postgres tables, pgvector
+  resend:     {track: monthly, branch: main}   # Step 6 (doc 26): email deliverability and sending
+  lastmile:   {track: monthly, branch: main}   # Step 6 (doc 26): App Store and Google Play release
