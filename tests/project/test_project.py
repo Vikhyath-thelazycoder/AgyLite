@@ -158,6 +158,46 @@ class TestNextAndHandoff(ProjectEnv):
         self.assertEqual(len(data["done"]), resume.MAX_CHARS)
 
 
+class TestPitfalls(ProjectEnv):
+    """Gap programme G2 E: `agylite pitfalls`."""
+
+    def cli(self, *argv):
+        return run_cli("pitfalls", *argv, "--project", str(self.root))
+
+    def start(self):
+        code, out, err = run_cli("bootstrap", "--host", "claude-code", "--project", str(self.root))
+        self.assertEqual(code, 0, err)
+        return out
+
+    def test_round_trip_and_session_start(self):
+        self.assertEqual(self.cli("list")[1], "no pitfalls recorded\n")
+        self.assertNotIn("state: pitfalls", self.start())
+        self.assertIn("PF-001 recorded", self.cli("add", "Tests need the  database;\nrun make db first")[1])
+        self.assertIn("already recorded as PF-001", self.cli("add", "tests need the database; run make db first")[1])
+        self.assertIn("PF-002 recorded", self.cli("add", "Never edit dist/, change src/ and build")[1])
+        out = self.start()
+        self.assertIn("state:   PF-001: Tests need the database; run make db first", out)   # one line
+        self.assertLess(out.index("PF-002"), out.index("PF-001"))                            # newest first
+        self.assertEqual(self.cli("remove", "PF-001")[0], 0)
+        self.assertEqual(self.cli("remove", "PF-001")[0], 1)
+        self.assertNotIn("PF-001", self.start())
+
+    def test_entries_stay_short_and_carry_no_secret(self):
+        self.assertEqual(self.cli("add", "x" * 201)[0], 1)
+        self.assertEqual(self.cli("add", "  ")[0], 1)
+        self.cli("add", "Do not use password=hunter2hunter2 in tests")
+        self.assertNotIn("hunter2", self.cli("list")[1])
+
+    def test_a_long_list_keeps_the_session_start_small(self):
+        from agylite.project import pitfalls
+        for i in range(12):
+            self.cli("add", f"{i} " + "y" * 150)
+        out = self.start()
+        self.assertIn("newest 3 of 12, all: `agylite pitfalls list`", out)
+        self.assertLessEqual(sum(map(len, pitfalls.start_lines(pitfalls.load(self.project))[1:])), pitfalls.START_CHARS)
+        self.assertNotIn("truncated to the L0 budget", out)
+
+
 class TestReconcile(ProjectEnv):
     def test_google_maps_lands_in_booking_phase_without_new_files(self):
         before = sorted(p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file())

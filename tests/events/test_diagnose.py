@@ -137,6 +137,7 @@ class TestCommand(unittest.TestCase):
             code, text = run()
             self.assertEqual(code, 0)
             self.assertIn("The last verification failed: `unittest`: AssertionError: 1 != 2.", text)
+            self.assertIn("agylite pitfalls add", text)
             code, text = run("--json")
             self.assertEqual(json.loads(text)["session_id"], "host")
             self.assertEqual(run("--session", "nope")[0], 1)

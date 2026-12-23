@@ -391,7 +391,8 @@ def _bootstrap(args):
     if waiting:
         lines = [waiting] + lines
     from .project import resume   # G1 C: the last session's handoff comes first; `agylite next` says what to do
-    lines = resume.handoff_lines(resume.read_handoff(project)) + lines
+    from .project import pitfalls   # G2 E: after the handoff, before the state summary `agylite state` can reprint
+    lines = resume.handoff_lines(resume.read_handoff(project)) + pitfalls.start_lines(pitfalls.load(project)) + lines
     pointer = (f"{index['plan_path']}#{index['current_phase']} · index .agylite/plan-index.yaml" if index else None)
     result = bootstrap(project=project, session_id=sid, host=args.host, bundle_dir=current_bundle(),
                        budgets=load_budgets(), stage=lifecycle.detect_stage(project.root, st), phase=phase,
@@ -740,6 +741,34 @@ def _handoff_cmd(args):
         _print(handoff, True)
     else:
         print("\n".join(resume.handoff_lines(handoff)) or "no handoff")
+    return 0
+
+
+def _pitfalls_cmd(args):
+    from .project import pitfalls
+    project = _project_ref(args)
+    if args.pitfalls_cmd == "add":
+        try:
+            entry, new = pitfalls.add(project, " ".join(args.text))
+        except ValueError as exc:
+            print(f"agylite pitfalls: {exc}", file=sys.stderr)
+            return 1
+        if args.json:
+            _print(entry, True)
+        else:
+            print(f"{entry['id']} recorded; later sessions start with it" if new else f"already recorded as {entry['id']}")
+        return 0
+    if args.pitfalls_cmd == "remove":
+        if not pitfalls.remove(project, args.id):
+            print(f"no pitfall {args.id}", file=sys.stderr)
+            return 1
+        print(f"{args.id} removed")
+        return 0
+    rows = pitfalls.load(project)
+    if args.json:
+        _print(rows, True)
+    else:
+        print("\n".join(f"{r['id']}  {r['date']}  {r['text']}" for r in rows) or "no pitfalls recorded")
     return 0
 
 
@@ -1757,6 +1786,18 @@ def build_parser():
     q = hsub.add_parser("clear", help="Remove the handoff once its next step is done")
     project_arg(q)
     p.set_defaults(func=_guarded(_handoff_cmd))
+
+    p = sub.add_parser("pitfalls", help="Mistakes made in this project that later sessions must not repeat")
+    fsub = p.add_subparsers(dest="pitfalls_cmd", required=True)
+    q = fsub.add_parser("add", help="Record one: what goes wrong and what to do instead (shown at every session start)")
+    q.add_argument("text", nargs="+")
+    project_arg(q)
+    q = fsub.add_parser("list", help="List them all")
+    project_arg(q)
+    q = fsub.add_parser("remove", help="Remove one that no longer applies")
+    q.add_argument("id", help="Pitfall id, e.g. PF-001")
+    project_arg(q)
+    p.set_defaults(func=_guarded(_pitfalls_cmd))
 
     p = sub.add_parser("plan", help="Implementation plan index, sections, reconciliation and statuses")
     psub = p.add_subparsers(dest="plan_cmd", required=True)

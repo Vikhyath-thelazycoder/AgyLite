@@ -40,7 +40,7 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
         (f"project: {project.name} ({project.project_id}) · stage {stage}" + (f" · branch {branch}" if branch else ""))
         if project else "project: none",
         f"session: {session_id or 'none'}",
-        *([f"cli: {cli} (if `agylite` is not on PATH)"] if cli else []),
+        *([f"cli: {cli} (if not on PATH)"] if cli else []),
         *([f"phase: {phase}"] if phase else []),
         *([f"plan: {plan_pointer}"] if plan_pointer else []),
     ]
@@ -48,7 +48,7 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
     if hooked:
         # C1-3 / C1-4 (Step 3 part 5): the hook routes every prompt and brings its skill, so the capability list (~1 KB
         # on every turn) only invited `agylite route` / `context` calls that repeat what the hook already did.
-        index = ["capabilities: each prompt arrives routed (an `Agylite route:` line) with its skill or "
+        index = ["capabilities: each prompt arrives routed (`Agylite route:` line) with its skill or "
                  "what to load; do not route it again. Rare needs: `agylite skills search \"<words>\"`."]
     else:
         domains = registry.load_domains(root)
@@ -60,7 +60,8 @@ def bootstrap(*, project, session_id, host, bundle_dir, budgets, root=None, stag
     # O56-2: how often to test, said once per session.
     index.append(("" if hooked else "habits: say which skill you are using and keep one todo per step\n")
                  + "tests: `agylite verify`, then `--all` once at the end; more only for security, data or release work\n"
-                 "next step: `agylite next` · before a pause or limit: `agylite handoff write --done \"…\" --left \"…\" --next \"…\"`")
+                 "next step: `agylite next` · before a pause or limit: `agylite handoff write --done … --left … --next …`"
+                 " · mistakes: `agylite pitfalls add`")
     discipline = discipline_lines(bundle_dir)
 
     def assemble(state_part):

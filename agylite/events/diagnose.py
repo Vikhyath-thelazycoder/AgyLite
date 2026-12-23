@@ -193,6 +193,8 @@ def render(report) -> str:
         lines.append("Another session ran in this project at the same time; its commands may be mixed in.")
     for f in r["findings"]:
         lines += [f"- {f['level'].upper()} {_local(f['at'])}: {f['what']}", f"  Next: {f['next']}"]
+    if any(f["level"] != "note" for f in r["findings"]):
+        lines.append("To warn later sessions about one of these: `agylite pitfalls add \"<what goes wrong; what to do instead>\"`.")
     if not r["findings"]:
         lines.append("Nothing in the log points to a problem.")
     return "\n".join(lines + [r["limits"]])

@@ -8,6 +8,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - `agylite diagnose [--session ID]`: what went wrong in a session, from the local event log. It lists failed and
   unfinished verifications, checks that keep failing, open tasks, repeated prompts and blocked access, each with a next
   step.
+- `agylite pitfalls add "…"` (also `list`, `remove`): mistakes made in a project, one short line each. Every later
+  session in that project starts with the newest ones. Nothing is recorded automatically.
 
 ## [2.3.1] - 2026-12-23
 

@@ -155,6 +155,7 @@ agylite used                                                 # what this session
 agylite diagnose                                             # what went wrong in a session, and what to do next
 agylite next                                                 # the project's next step and why
 agylite handoff write --done "…" --left "…" --next "…"       # pause: the next session start shows it
+agylite pitfalls add "…"                                     # a mistake later sessions must not repeat
 ```
 
 <details>
@@ -163,7 +164,7 @@ agylite handoff write --done "…" --left "…" --next "…"       # pause: the 
 | Area | Commands |
 |---|---|
 | Routing and context | `route`, `context`, `bootstrap` |
-| Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide` |
+| Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove` |
 | Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |
 | Engineering | `gates` (acceptance gates) |

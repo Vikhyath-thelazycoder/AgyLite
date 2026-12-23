@@ -632,8 +632,9 @@ Still to do:
         added** (owner 2026-12-23, D-060). The 1920 px check found one small fault in 12 pages: no rule (doc 25 §5).
   - [ ] **G2 — safety and learning:** **E** session diagnosis from the event log (`agylite diagnose`) and a project
         pitfalls file; **F** injection check on `agylite research read` output and on files written to the plan.
-        **E, first half, done 2026-12-23:** `agylite diagnose` (`agylite/events/diagnose.py`), unreleased. ▶ NEXT: the
-        pitfalls file (E, second half), then F.
+        **E, first half, done 2026-12-23:** `agylite diagnose` (`agylite/events/diagnose.py`), unreleased.
+        **E, second half, done 2026-12-23:** `agylite pitfalls add|list|remove` (`agylite/project/pitfalls.py`,
+        `.agylite/pitfalls.yaml`), unreleased; `diagnose` points to it. ▶ NEXT: F, on the owner's word.
   - [ ] Category view, then Step 6 (widened). Step 6 also takes **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
@@ -1917,3 +1918,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-23 | Hallmark audit | Pinned `04977e1` (2.0.0, MIT), hashed, scanned and compared with the design skills. Recommendation: do not bundle; possible free follow-up: inspect pages at 1920 px. ▶ Next: the owner's decision (doc 25 §4) |
 | 2026-12-23 | Hallmark closed | Not added (D-060). 12 landing pages inspected at 1920 px: one small real fault, one false alarm, so no new rule. ▶ Next: G2 on the owner's word |
 | 2026-12-23 | G2 E, `agylite diagnose` | Reads one session from the event log and lists what went wrong with a next step; joins the host's session id with Agylite's `s-…` ids by time, so old logs work. 14 tests; run over all 612 sessions logged on the owner's computer without a crash. ▶ Next: the project pitfalls file |
+| 2026-12-23 | G2 E, `agylite pitfalls` | Mistakes to avoid in a project, one line each (200 characters); session start shows the newest, up to 600 characters. Only the agent or the user records one. The startup text names the command and was trimmed to fit: 9,989 of 10,000 bytes. ▶ Next: G2 F on the owner's word |
