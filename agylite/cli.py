@@ -1815,6 +1815,10 @@ def build_parser():
     p.add_argument("--session", help="Session id (default: the host's current session, else the newest)")
     project_arg(p)
     p.set_defaults(func=_guarded(_used))
+    p = sub.add_parser("diagnose", help="What went wrong in a session: failed checks, unfinished tasks, repeated prompts, blocked access")
+    p.add_argument("--session", help="Session id (default: the newest session)")
+    project_arg(p)
+    p.set_defaults(func=_guarded(_diagnose))
     p = sub.add_parser("events", help="Project event log and risk detection (spec §30)")
     esub = p.add_subparsers(dest="events_cmd", required=True)
     q = esub.add_parser("list", help="Show recent events (redacted)")
@@ -2132,6 +2136,18 @@ def _used(args):
     summary = summarize(events)
     print(json.dumps({"session_id": sid, **summary}, indent=1) if args.json else render(summary, sid))
     return 0
+
+
+def _diagnose(args):
+    import json
+
+    from .events.diagnose import diagnose, evidence_reader, render, window
+    from .events.log import read
+    project = _project_ref(args)
+    sid, events, overlap = window(read(project), args.session)
+    report = {"session_id": sid, "overlap": overlap, **diagnose(events, evidence_reader(project))}
+    print(json.dumps(report, indent=1) if args.json else render(report))
+    return 1 if args.session and not events else 0   # findings are the answer, not an error; an unknown id is one
 
 
 def main(argv=None):

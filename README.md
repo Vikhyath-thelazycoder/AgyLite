@@ -152,6 +152,7 @@ agylite codebase affected                                    # files and tests t
 agylite verify                                               # run the impacted checks, record evidence
 agylite dashboard --open                                     # the Agent Office
 agylite used                                                 # what this session used: capabilities, upstreams, engines
+agylite diagnose                                             # what went wrong in a session, and what to do next
 agylite next                                                 # the project's next step and why
 agylite handoff write --done "…" --left "…" --next "…"       # pause: the next session start shows it
 ```
@@ -170,7 +171,7 @@ agylite handoff write --done "…" --left "…" --next "…"       # pause: the 
 | Design | `design search\|system\|check` |
 | SEO | `seo run\|evidence\|authorize` |
 | Media | `media plan\|music-cues` |
-| Operations | `used`, `dashboard`, `events`, `runtime status\|install`, `update`, `rollback`, `gc`, `bundle`, `registry`, `adapters`, `doctor`, `validate`, `benchmark` |
+| Operations | `used`, `diagnose`, `dashboard`, `events`, `runtime status\|install`, `update`, `rollback`, `gc`, `bundle`, `registry`, `adapters`, `doctor`, `validate`, `benchmark` |
 </details>
 
 ## Staying current

@@ -9,6 +9,10 @@
   RISK_DETECTED.
 - **Risk detection:** `agylite events observe` evaluates host tool events against the bundled Beacon rules (77 rules,
   CEL subset with session correlation; every rule's own tests pass). Alerts are logged, not blocking.
+- **Session diagnosis:** `agylite diagnose [--session ID]` reads one session's events and lists failed or unfinished
+  verifications, a check that failed three times in a row, open tasks, repeated prompts, failed engine commands, risk
+  alerts and blocked access, each with its time and a next step. The host's prompts and Agylite's own `s-…` ids are
+  joined by time; when two sessions ran at once it says their commands may be mixed. It reads only local files.
 - **Diagnostics:** `agylite doctor` (structure, manifests, no-MCP, registry, runtimes, host environment, supply chain —
   output redacted), `agylite validate`, `agylite benchmark --compare`.
 
