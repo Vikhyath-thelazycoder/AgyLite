@@ -198,6 +198,23 @@ class TestPitfalls(ProjectEnv):
         self.assertNotIn("truncated to the L0 budget", out)
 
 
+class TestPlanInjection(ProjectEnv):
+    """G2 F: text entering or leaving the plan is checked; the command still does its work."""
+
+    def test_plan_text_is_checked_on_the_way_in_and_out(self):
+        hit = {"text": "Clean title", "findings": [{"id": "x", "what": "Override", "quote": "ignore"}], "checked": True}
+        with mock.patch("agylite.events.injection.check", return_value=hit):
+            code, out, err = run_cli("plan", "add-task", "P3", "Bad title", "--project", str(self.root))
+            self.assertEqual(code, 0, err)
+            self.assertIn("the new task's title contains text that may be written to steer", err)
+            self.assertIn("phase P3 of the plan contains", run_cli("plan", "show", "P3", "--project", str(self.root))[2])
+            self.assertIn("the request added to the plan contains",
+                          run_cli("plan", "reconcile", "Add maps to bookings", "--project", str(self.root))[2])
+        code, out, err = run_cli("plan", "show", "P3", "--project", str(self.root))
+        self.assertIn("Clean title", out)
+        self.assertNotIn("WARNING", err)
+
+
 class TestReconcile(ProjectEnv):
     def test_google_maps_lands_in_booking_phase_without_new_files(self):
         before = sorted(p.relative_to(self.root).as_posix() for p in self.root.rglob("*") if p.is_file())

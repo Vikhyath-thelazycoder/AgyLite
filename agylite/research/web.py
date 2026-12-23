@@ -71,6 +71,7 @@ class _Text(HTMLParser):
     SKIP = {"script", "style", "noscript", "svg", "nav", "header", "footer", "aside", "form", "template", "iframe",
             "button", "select"}
     SKIP_ROLES = {"navigation", "banner", "contentinfo", "complementary", "search", "menu", "menubar"}
+    UNSEEN = re.compile(r"display:none|visibility:hidden|font-size:0(?![.\d])|opacity:0(?![.\d])")   # G2 F: a person never sees it
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
     BLOCK = {"p", "div", "section", "article", "main", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "pre",
              "blockquote", "table", "ul", "ol", "dd", "dt"}
@@ -96,7 +97,8 @@ class _Text(HTMLParser):
         if tag == "title":
             self._in_title = True
         if tag not in self.VOID:
-            self.stack.append((tag, tag in self.SKIP or role in self.SKIP_ROLES or "hidden" in a,
+            self.stack.append((tag, tag in self.SKIP or role in self.SKIP_ROLES or "hidden" in a
+                               or bool(self.UNSEEN.search(re.sub(r"\s", "", a.get("style") or "").lower())),
                                tag in ("main", "article") or role == "main"))
         if not self.skip:
             if tag in ("h1", "h2", "h3"):

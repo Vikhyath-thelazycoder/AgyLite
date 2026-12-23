@@ -13,6 +13,11 @@
   verifications, a check that failed three times in a row, open tasks, repeated prompts, failed engine commands, risk
   alerts and blocked access, each with its time and a next step. The host's prompts and Agylite's own `s-…` ids are
   joined by time; when two sessions ran at once it says their commands may be mixed. It reads only local files.
+- **Hidden instructions:** `agylite/events/injection.py` checks pages from `agylite research read` and text entering or
+  leaving the plan through `agylite plan` against Beacon's prompt-injection rules, one paragraph at a time. It warns
+  and quotes, and never blocks, because a page or task may discuss the subject. It is a pattern check: a reworded
+  attack can pass. Not covered: the other `research` commands, pages the host reads with its own tools, and plan files
+  opened directly.
 - **Diagnostics:** `agylite doctor` (structure, manifests, no-MCP, registry, runtimes, host environment, supply chain —
   output redacted), `agylite validate`, `agylite benchmark --compare`.
 

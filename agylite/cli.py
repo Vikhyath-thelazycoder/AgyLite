@@ -782,6 +782,16 @@ def _plan_cmd(args):
               file=sys.stderr)
         return 1
     cmd = args.plan_cmd
+
+    def screened(text, what):
+        """G2 F: the plan steers later sessions, so its text is checked on the way in and out; it warns, never blocks."""
+        from .events import injection
+        from .paths import current_bundle
+        seen = injection.check(text or "", current_bundle())
+        if seen["findings"]:
+            print(injection.warning(seen, what), file=sys.stderr)
+        return seen["text"]
+
     if cmd == "index":
         if args.json:
             _print(index, True)
@@ -793,7 +803,7 @@ def _plan_cmd(args):
                       f"  active {', '.join(p['active_tasks']) or '—'}  flags {flags}")
         return 0
     if cmd == "show":
-        print(plan_index.phase_section(project, st, index, args.phase), end="")
+        print(screened(plan_index.phase_section(project, st, index, args.phase), f"phase {args.phase} of the plan"), end="")
         return 0
     if cmd == "locate":
         best, ranking = reconcile.locate_phase(index, " ".join(args.request), args.paths or ())
@@ -801,9 +811,10 @@ def _plan_cmd(args):
                 "ranking": ranking[:5]}, args.json)
         return 0
     if cmd == "add-task":
-        task, reopened = reconcile.add_task(project, st, index, args.phase, " ".join(args.title),
+        task, reopened = reconcile.add_task(project, st, index, args.phase,
+                                            screened(" ".join(args.title), "the new task's title"),
                                             capabilities=args.capability or (), depends=", ".join(args.depends or []) or None,
-                                            acceptance=args.acceptance)
+                                            acceptance=screened(args.acceptance, "the new task's acceptance text"))
         plan_index.load_index(project, st, rebuild=True)
         print(f"{task['id']} added to {args.phase}" + (" (phase reopened)" if reopened else ""))
         return 0
@@ -821,7 +832,8 @@ def _plan_cmd(args):
         return 0
     if cmd == "reconcile":
         from .routing import Router
-        report = reconcile.reconcile(project, st, Router(), " ".join(args.request), args.paths or (), args.new_phase)
+        report = reconcile.reconcile(project, st, Router(), screened(" ".join(args.request), "the request added to the plan"),
+                                     args.paths or (), screened(args.new_phase, "the new phase's name"))
         report.pop("route", None) if report["status"] == "planned" else None
         _print(report, args.json)
         return 0 if report["status"] == "planned" else 3
@@ -1110,14 +1122,24 @@ def _research_cmd(args):
                     print("agylite research: the page URL is sent to r.jina.ai (use --direct to read it on this "
                           "machine)", file=sys.stderr)
                     marker.touch()
+            from .events import injection
             page = web.read(args.url, direct=args.direct)
+            seen = injection.check(page["text"], bundle)
+            seen_title = injection.check(page["title"], bundle)
+            seen["findings"] += seen_title["findings"]
+            page = {**page, "title": seen_title["text"], "text": seen["text"], "injection": seen["findings"],
+                    "injection_checked": seen["checked"]}
+            warn = injection.warning(seen, "this page")
+            if not seen["checked"]:
+                print("agylite research: this page was not checked for hidden instructions (no bundle installed)",
+                      file=sys.stderr)
             slug = _re.sub(r"[^a-z0-9]+", "-", args.url.lower().split("://", 1)[-1])[:80].strip("-")
             path = rr.tmp_dir(home) / f"read-{slug}.md"
-            path.write_text(page["text"], encoding="utf-8")
+            path.write_text((warn + "\n\n" if warn else "") + page["text"], encoding="utf-8")
             text = page["text"] if len(page["text"]) <= args.max_chars else (
                 page["text"][: args.max_chars] + f"\n\n[… {len(page['text']) - args.max_chars} more characters in {path}]")
             out({**page, "file": str(path)},
-                f"# {page['title'] or args.url}\nsource: {args.url} (via {page['via']}) · full text: {path}\n\n{text}")
+                (warn + "\n\n" if warn else "") + f"# {page['title'] or args.url}\nsource: {args.url} (via {page['via']}) · full text: {path}\n\n{text}")
             return 0
         if cmd == "rss":
             feed = rr.rss(home, bundle, args.feed, args.limit)
