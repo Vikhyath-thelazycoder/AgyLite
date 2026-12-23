@@ -16,6 +16,10 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   text looks written to steer an AI agent, quote it, and go on. Text in invisible characters is made visible, and
   `--direct` drops text a page hides with a style.
 
+### Fixed
+- `gstack/cso` and `gstack/plan-ceo-review` load by name again: the bundle build had left their headers unreadable. The
+  build now fails when any skill's header cannot be read.
+
 ## [2.3.1] - 2026-12-23
 
 ### Fixed

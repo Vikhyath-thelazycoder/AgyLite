@@ -1,7 +1,7 @@
 """Bundle content checks.
 
 HARD (build fails): MCP configuration (spec §2.1): an `.mcp.json`/`mcp*.json` file, or a JSON/YAML/TOML
-file declaring `mcpServers`. The only exception is test data for Graphify's MCP-file parser (D-021).
+file declaring `mcpServers`. A SKILL.md whose header has no readable name (it could not be loaded by name). The only exception is test data for Graphify's MCP-file parser (D-021).
 SOFT (recorded as adaptation debt in BUILD.json, cleared by the domain phases): MCP tool mentions and
 gstack runtime paths left inside ADAPT text.
 """
@@ -28,6 +28,10 @@ def hard_violations(repo, source_path, dest, data: bytes):
         found.append(f"{dest}: MCP configuration file")
     elif dest.lower().endswith(CONFIG_EXT) and b"mcpServers" in data:
         found.append(f"{dest}: declares mcpServers")
+    elif dest.endswith("/SKILL.md") and data.startswith(b"---"):
+        from ..context.sections import frontmatter
+        if not frontmatter(data.decode("utf-8", errors="replace"))[0].get("name"):
+            found.append(f"{dest}: the skill header has no readable name")
     return found
 
 

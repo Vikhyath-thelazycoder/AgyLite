@@ -126,8 +126,9 @@ instead (`agylite route "<design request>"` → design capabilities) or the sket
 }
 
 
-def _drop_frontmatter_hooks(text, notes: list):
-    """Upstream skill hooks are never registered by the OS (§2.5): remove them from the frontmatter."""
+def _clean_frontmatter(text, notes: list):
+    """Upstream skill hooks are never registered by the OS (§2.5): remove them from the frontmatter, with unrendered
+    placeholder lines and list items naming gstack's own tools (a note there would break the YAML)."""
     if not text.startswith("---\n"):
         return text
     end = text.find("\n---\n", 4)
@@ -137,11 +138,16 @@ def _drop_frontmatter_hooks(text, notes: list):
     new = FRONTMATTER_HOOKS.sub("", head)
     if new != head:
         notes.append("frontmatter hooks removed")
+    kept = [line for line in new.split("\n") if not re.fullmatch(r"\{\{[A-Z_]+\}\}", line.strip())
+            and not (line.lstrip().startswith("- ") and RUNTIME_TOKEN.search(line))]
+    if "\n".join(kept) != new:
+        notes.append("frontmatter placeholders and gstack tools removed")
+        new = "\n".join(kept)
     return new + text[end + 1:]
 
 
 def _adapt_gstack(text, bundled: set, notes: list):
-    text = _drop_frontmatter_hooks(text, notes)
+    text = _clean_frontmatter(text, notes)
     def resolve(m):
         name = m.group(1)
         if name in PLACEHOLDERS:

@@ -146,13 +146,33 @@ Screen-record the entire flow.
 """
 
 
+class TestSkillHeaders(unittest.TestCase):
+    """gstack cso and plan-ceo-review could not be loaded by name: the transform broke or kept broken YAML."""
+    HEAD = ("---\nname: cso\ndescription: Security audit.\nallowed-tools:\n  - Read\n"
+            '  - "Bash(gstack-cso-launcher *)"\n{{CEO_MODE_HANDOFF_HOOK}}\ntriggers:\n  - security audit\n---\n')
+
+    def test_the_header_stays_readable_and_the_body_is_still_marked(self):
+        from agylite.bundle.transforms import domain
+        from agylite.context.sections import frontmatter
+        out, notes = domain.adapt("gstack", "cso/SKILL.md", self.HEAD + "\nRun gstack-config now.\n", "x/y", set())
+        meta, _ = frontmatter(out)
+        self.assertEqual((meta["name"], meta["allowed-tools"], meta["triggers"]), ("cso", ["Read"], ["security audit"]))
+        self.assertIn("Run gstack-config now. *(gstack runtime; not part of Agylite — removed)*", out)
+        self.assertIn("frontmatter placeholders and gstack tools removed", notes)
+
+    def test_the_build_refuses_a_skill_with_an_unreadable_header(self):
+        dest = "files/gstack/cso/SKILL.md"
+        self.assertTrue(checks.hard_violations("gstack", "cso/SKILL.md", dest, self.HEAD.encode()))
+        self.assertEqual(checks.hard_violations("gstack", "cso/SKILL.md", dest, b"---\nname: cso\n---\n"), [])
+
+
 class TestTransformVersion(unittest.TestCase):
     """The bundle id hashes rules, pins, licenses and TRANSFORM_VERSION, not transform code: an edited transform with
     the same version reuses the old bundle and its old text (Phase 9: the gstack review rewrite did not reach the
     bundle). Editing a transform therefore needs a version bump; record the new sources hash here."""
     SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
                "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375",
-               "14": "dc1e7b8a9b0b3cac"}
+               "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib
