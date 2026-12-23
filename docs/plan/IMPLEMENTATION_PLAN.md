@@ -627,6 +627,8 @@ Still to do:
         update-review process: pin, hash, scan, license; overlap audit against taste, uiuxpromax, opendesign and
         designlang; adopt only what is new (likely the pre-ship gates and audit mode); prove it in the design paid
         suite before routing to it.
+        **Audit done 2026-12-23** (`docs/audit/25_HALLMARK_AUDIT.md`): recommended not to bundle it, because Taste owns
+        the job and the missing checks found no faults in our saved pages. ▶ The owner decides (doc 25 §4).
   - [ ] **G2 — safety and learning:** **E** session diagnosis from the event log (`agylite diagnose`) and a project
         pitfalls file; **F** injection check on `agylite research read` output and on files written to the plan.
   - [ ] Category view, then Step 6 (widened). Step 6 also takes **G** project-local skills and routing rules (a
@@ -1909,3 +1911,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-23 | O57-6 stage 2, fixes | 18 paid design sessions: app pages held, the website lost a point (no pictures, 3 of 3). Fixed in the Taste core, with the regression-check rule, the security list, the test prompt and the timing bug. ▶ Next: page 5 again (3 sessions) on the owner's word, before a release. |
 | 2026-12-23 | Release 2.3.0 published | On main with tag `v2.3.0` (fe2fc42); CI green. Plugin-only install into an empty HOME: v2.3.0, bundle fd4526d2248f, doctor 63/0, no `~/.claude/skills`; validate 25/25 through the engine. Open: `agylite validate` started through the plugin's launcher fails one size test (`test_p25`, startup text 10,055 bytes against 10,000), because the launcher adds its own path to that text (9,916 without it). Nothing else is affected. ▶ Next: make that test ignore `AGYLITE_CLI`, or trim the text, for 2.3.1. |
 | 2026-12-23 | Release 2.3.1 | The startup text names the engine's short path (home as `~`) and drops empty phase and plan lines: 9,975 bytes with the launcher's path, limit 10,000. The size test now includes that path. Tested before the push: fresh install and upgrade from 2.3.0, both doctor 63/0 and validate 25/25 through the launcher. |
+| 2026-12-23 | Hallmark audit | Pinned `04977e1` (2.0.0, MIT), hashed, scanned and compared with the design skills. Recommendation: do not bundle; possible free follow-up: inspect pages at 1920 px. ▶ Next: the owner's decision (doc 25 §4) |

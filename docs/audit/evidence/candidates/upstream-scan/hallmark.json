@@ -1,0 +1,186 @@
+{
+ "repo": "hallmark",
+ "head": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+ "totals": {
+  "files": 860,
+  "bytes": 66060120,
+  "submodules": []
+ },
+ "top_dirs": {
+  "site": 627,
+  "skills": 187,
+  "eval": 14,
+  "docs": 12,
+  "(root)": 9,
+  ".github": 9,
+  ".claude-plugin": 2
+ },
+ "extensions": {
+  ".css": 217,
+  ".jpg": 187,
+  ".webp": 182,
+  ".md": 109,
+  ".html": 85,
+  ".js": 26,
+  ".mjs": 20,
+  ".json": 8,
+  "(none)": 6,
+  ".yml": 6,
+  ".py": 4,
+  ".svg": 3,
+  ".png": 2,
+  ".tsx": 2,
+  ".ico": 1,
+  ".yaml": 1,
+  ".vue": 1
+ },
+ "host_dirs": [
+  ".claude-plugin"
+ ],
+ "manifests": [
+  ".claude-plugin/marketplace.json",
+  ".claude-plugin/plugin.json",
+  "package.json"
+ ],
+ "mcp_files": [],
+ "installers": [
+  "skills/hallmark/scripts/install-hook.mjs",
+  "skills/hallmark/scripts/install.mjs"
+ ],
+ "license_files": [
+  "LICENSE",
+  "skills/hallmark/LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "skills/hallmark/SKILL.md",
+   "name": "hallmark",
+   "description": "Design skill for websites and new pages that look designed, not generated. Use when the user asks to build or design something new, or names Hallmark. Never use it on an existing design unless the user names Hallmark, as in `/hallmark redes",
+   "bytes": 18239
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 1,
+   "files": [
+    "eval/gen-cli.mjs"
+   ]
+  },
+  "network": {
+   "count": 9,
+   "files": [
+    "eval/gen-direct.py",
+    "eval/judge.py",
+    "site/js/core.js",
+    "site/themes/atelier/page.js",
+    "site/themes/cobalt/wire.js",
+    "skills/hallmark/scripts/imagegen.mjs",
+    "skills/hallmark/scripts/sloplint-render.mjs",
+    "skills/hallmark/scripts/sloplint.mjs",
+    "skills/hallmark/scripts/theme.mjs"
+   ]
+  },
+  "telemetry": {
+   "count": 3,
+   "files": [
+    "eval/briefs.json",
+    "skills/hallmark/references/themes/index.json",
+    "skills/hallmark/scripts/sloplint.mjs"
+   ]
+  },
+  "background": {
+   "count": 4,
+   "files": [
+    "site/js/how.js",
+    "site/themes/hum/round.js",
+    "site/themes/ribbon/night.js",
+    "site/themes/studio/spec.js"
+   ]
+  },
+  "browser": {
+   "count": 7,
+   "files": [
+    "eval/gen-cli.mjs",
+    "eval/screenshot.mjs",
+    "skills/hallmark/scripts/capture.mjs",
+    "skills/hallmark/scripts/capture.test.mjs",
+    "skills/hallmark/scripts/picture.mjs",
+    "skills/hallmark/scripts/sloplint-render.mjs",
+    "skills/hallmark/scripts/sloplint-render.test.mjs"
+   ]
+  },
+  "shell_exec": {
+   "count": 18,
+   "files": [
+    "eval/gen-cli.mjs",
+    "eval/gen-direct.py",
+    "eval/run-matrix.py",
+    "eval/score.mjs",
+    "eval/screenshot.mjs",
+    "skills/hallmark/scripts/capture.mjs",
+    "skills/hallmark/scripts/capture.test.mjs",
+    "skills/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs",
+    "skills/hallmark/scripts/install.mjs",
+    "skills/hallmark/scripts/lint-hook.mjs",
+    "skills/hallmark/scripts/picture.mjs",
+    "skills/hallmark/scripts/refcheck.mjs",
+    "skills/hallmark/scripts/reroll-exhaustion.test.mjs",
+    "skills/hallmark/scripts/sloplint-render.mjs",
+    "skills/hallmark/scripts/sloplint-render.test.mjs",
+    "skills/hallmark/scripts/sloplint.mjs",
+    "skills/hallmark/scripts/theme.mjs",
+    "skills/hallmark/scripts/theme.test.mjs"
+   ]
+  },
+  "env_secrets": {
+   "count": 14,
+   "files": [
+    ".gitignore",
+    "eval/gen-cli.mjs",
+    "eval/gen-direct.py",
+    "eval/judge.py",
+    "eval/models.json",
+    "eval/screenshot.mjs",
+    "eval/serve.py",
+    "skills/hallmark/scripts/capture.mjs",
+    "skills/hallmark/scripts/capture.test.mjs",
+    "skills/hallmark/scripts/fixtures/imagegen/imagegen.test.mjs",
+    "skills/hallmark/scripts/imagegen.mjs",
+    "skills/hallmark/scripts/picture.mjs",
+    "skills/hallmark/scripts/sloplint-render.mjs",
+    "skills/hallmark/scripts/sloplint-render.test.mjs"
+   ]
+  },
+  "home_writes": {
+   "count": 4,
+   "files": [
+    "eval/gen-cli.mjs",
+    "site/themes/terminal/page.js",
+    "skills/hallmark/scripts/install-hook.mjs",
+    "skills/hallmark/scripts/install.mjs"
+   ]
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 4,
+   "files": [
+    "eval/gen-cli.mjs",
+    "eval/gen-direct.py",
+    "eval/judge.py",
+    "eval/models.json"
+   ]
+  }
+ }
+}

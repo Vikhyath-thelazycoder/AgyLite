@@ -3,6 +3,8 @@
 # History: elaya, cfsecurity, tob moved to upstream-staging-snapshot.yaml on 2026-11-13 (Step 4, doc 23); astryx, caldo,
 # egm on 2026-11-13 (Step 4b, doc 24). New candidates go here first, with hashes and scans under candidates/.
 
-candidates: {}
+# Hallmark: audited 2026-12-23, recommended not to bundle (docs/audit/25_HALLMARK_AUDIT.md); the owner decides.
+candidates:
+  hallmark:   {repo: Nutlope/hallmark, branch: main, head: 04977e15f3dfd6ee4b74c887dac3eb52665d6c92, head_date: 2026-11-11, tracked_files: 860, commits: 349, license: MIT, license_files: [LICENSE]}
 
 proposed_tracking: {}
