@@ -1,0 +1,21 @@
+decision	reason	capability	bytes	path
+COPY	LICENSE	design/three-d	1066	LICENSE
+EXCLUDE	DOC_ASSET		6652	README.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	8753	skills/threejs-animation/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	11747	skills/threejs-asset-pipeline/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		5800	skills/threejs-audio/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		8157	skills/threejs-exporters/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	11142	skills/threejs-fundamentals/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	10680	skills/threejs-geometry/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	8689	skills/threejs-interaction/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		7818	skills/threejs-labels/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	14575	skills/threejs-lighting/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	9243	skills/threejs-loaders/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	12902	skills/threejs-materials/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	14407	skills/threejs-performance/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		17366	skills/threejs-physics/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	14649	skills/threejs-postprocessing/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	14313	skills/threejs-react-three-fiber/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	14218	skills/threejs-shaders/SKILL.md
+ADAPT	three.js scenes, materials, light, shaders, models, image effects, speed, React	design/three-d	10048	skills/threejs-textures/SKILL.md
+EXCLUDE	OUT_OF_DOMAIN		8360	skills/threejs-webxr/SKILL.md

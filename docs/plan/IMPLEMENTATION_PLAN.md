@@ -645,11 +645,11 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: 3D-1 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: 3D-2 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
-  - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065 proposed).** Detailed section "3D websites (3D)".
-        3D-0 (audit) done. ▶ NEXT: 3D-1 on the owner's word.
+  - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
+        3D-0 (audit) and 3D-1 (13 three.js skills bundled, doc 27) done. ▶ NEXT: 3D-2 on the owner's word.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1848,7 +1848,7 @@ tests on every stop (it adds time to every reply, and `agylite verify` already c
 **Risk:** in the Phase 9 paid run, agents often did not open files they were pointed to (C1-2). So the core must be
 enough to do the job by itself, and O57-6 must count whether the references were opened.
 
-## 3D websites (3D) — detailed (owner 2026-12-25, D-065 proposed)
+## 3D websites (3D) — detailed (owner 2026-12-25, D-065)
 
 **Goal:** when someone asks for a 3D website, Agylite loads real 3D knowledge and the page uses the owner's list of
 rendering techniques, runs smoothly on a phone and still works without 3D.
@@ -1948,21 +1948,25 @@ Starting numbers, not measurements; 3D-4 corrects them.
 
 ### Steps
 
-- [ ] **3D-1 — bring in the upstream.** Pin, hash, scan and read CloudAI-X in full, then stage 13 of its 18 skills:
+- [x] **3D-1 — bring in the upstream.** DONE 2026-12-25 (doc 27). Pin, hash, scan and read CloudAI-X in full, then stage 13 of its 18 skills:
       fundamentals, geometry, materials, lighting, textures, animation, loaders, shaders, postprocessing, interaction,
       performance, react-three-fiber, asset-pipeline. Left out: physics, webxr, audio, exporters, labels.
       Files: `config/upstreams.yaml`, `tools/audit/extraction-rules.yaml`, `agylite/bundle/transforms/rewrites.py` (links
       to skills left out), `third_party/licenses.json`, `THIRD_PARTY_NOTICES.md`, evidence, new
       `docs/audit/27_3D_WEBSITES_AUDIT.md`.
       *Done when:* the scan is clean or explained, no link points to a missing skill, the bundle reproduces.
+      *Result:* all three hold. The `design/three-d` card came forward from 3D-3 because bundled files need a
+      capability; it stays `internal` (not routed) until 3D-3. The advice to install `n8ao` was replaced: it does not
+      fit three.js 0.188.
 - [ ] **3D-2 — write the guide.** `capabilities/design/three-d/GUIDE.md` (at most 2,500 tokens): choose the renderer, set
       the tier, base look, scene techniques, image order, page rules, finish line. The recipes go into `references/`:
       `surfaces.md` (1–4, 6, 9, 18), `light-and-image.md` (5, 7, 8, 13, 14), `water.md` (15–17),
       `building-and-amount.md` (10–12), `performance-and-fallback.md`. Each recipe: when to use it, short code, cost, the
       cheaper version, the usual mistake.
       *Done when:* all 18 techniques have a recipe and every code sample runs on the pinned three.js.
-- [ ] **3D-3 — connect it.** `card.yaml` and `CARD.md`; `design/domain.yaml`; routing rules for building a 3D page, adding
-      an effect and fixing a scene; `config/priorities.yaml`, `config/budgets.yaml`, `config/dashboard.yaml`; README counts.
+- [ ] **3D-3 — connect it.** Card mode `internal` → on-demand; a short core or a measured ceiling for the ten skills
+      above 2,500 tokens (doc 27 §4); routing rules for building a 3D page, adding
+      an effect and fixing a scene; `config/priorities.yaml`, `config/budgets.yaml`.
       One line in the Taste core: inside a 3D canvas the `three-d` guide decides light, glow and shadow; the page around it
       keeps the house rules, including real pictures. Raise `TRANSFORM_VERSION`.
       *Done when:* the six prompts above load `design/three-d`, a new 3D page also loads Taste, and look-alikes do not
@@ -1988,11 +1992,11 @@ Starting numbers, not measurements; 3D-4 corrects them.
 | Subsurface material is experimental | Wrap-light version in the same recipe |
 | "3D", "bloom" and "water" mean other things too | Look-alike tests in 3D-3 |
 
-### For the owner to confirm
+### Confirmed by the owner 2026-12-25
 
-1. three.js with `WebGPURenderer` as the default (recommended).
-2. CloudAI-X as the new upstream (recommended).
-3. The 3D phase goes before Step 7 (assumed here).
+1. three.js with `WebGPURenderer` as the default.
+2. CloudAI-X as the new upstream.
+3. The 3D phase goes before Step 7.
 
 ## Change history
 
@@ -2084,3 +2088,4 @@ Starting numbers, not measurements; 3D-4 corrects them.
 | 2026-12-23 | Step 6 G and H, Step 6 done | `.agylite/skills/` with `routes.yaml` (plain phrases only), checked by `agylite validate`; `agylite conventions learn` counts how the code is written and the hook sends it once per session with a code change (D-063). Not measured with a model yet: that is part of the Final run. ▶ Next: Step 7, design with the owner first; a release of Step 6 needs the owner's word |
 | 2026-12-24 | Release 2.5.0 | Step 6 groups 2 and 3, project skills and conventions, five new guides (analytics, privacy, cloud cost, incidents, files), eight large skills split into cores, `agylite skills approve`, README counts with a guard test (D-064; bundle 3be0a632c6b2). Tested before the push: fresh install and upgrade from 2.4.0, both doctor 63/0 and validate 25/25. Small build test of the five guides: doc 26 §10; cloud-cost showed no gain, and its last change was not tried. Rollback: tag `v2.4.0`. ▶ Next: Step 7, design with the owner first; the Final run (paid) needs the owner's word and a token |
 | 2026-12-25 | 3D (plan) | Owner request: 3D websites with 18 rendering techniques (noise, PBR maps, soft shadows, subsurface scattering, planar reflection, water and caustics, fog, bloom, ACES, grading, instancing, particles). 3D-0 audit done: no 3D capability today, three of six test prompts load nothing. 3D-1 to 3D-5 planned, D-065 proposed. Nothing built. ▶ Next: 3D-1 on the owner's word, then Step 7 |
+| 2026-12-25 | 3D-1 | D-065 accepted. CloudAI-X/threejs-skills pinned at `9dd1234` (MIT, 32nd upstream); 13 of 18 skills bundled for `design/three-d` (98th capability, not routed yet), transforms 19, doc 27. ▶ Next: 3D-2 (the guide) on the owner's word |

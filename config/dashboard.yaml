@@ -29,7 +29,7 @@ seats:
   - {id: gate, name: Gatekeeper, room: engineering, x: 236, y: 106, caps: [engineering/completion]}
   - {id: director, name: Director, room: design, x: 322, y: 56, caps: [design/design-direction, design/inspiration-extract, design/brand, design/visual-quality]}
   - {id: ux, name: UX, room: design, x: 374, y: 56, caps: [design/ux, design/typography, design/landing-conversion]}
-  - {id: mobile, name: Mobile, room: design, x: 426, y: 56, caps: [design/frontend, design/react-design-system]}
+  - {id: mobile, name: Mobile, room: design, x: 426, y: 56, caps: [design/frontend, design/react-design-system, design/three-d]}
   - {id: systems, name: Systems, room: design, x: 322, y: 106, caps: [design/design-system, design/design-review]}
   - {id: motion, name: Motion, room: design, x: 374, y: 106, caps: [design/motion]}
   - {id: a11y, name: A11y, room: design, x: 426, y: 106, caps: [design/accessibility, testing/accessibility]}

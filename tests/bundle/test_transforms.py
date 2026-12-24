@@ -173,7 +173,8 @@ class TestTransformVersion(unittest.TestCase):
     SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
                "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375",
                "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1", "16": "22c62e4d23468aaf",
-               "17": "cd4cf3c3dd1a6f3b", "18": "d322cacb3e39fcce"}
+               "17": "cd4cf3c3dd1a6f3b", "18": "d322cacb3e39fcce",
+               "19": "fe85df4a16e57c06"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib
@@ -239,7 +240,7 @@ class TestRewrites(unittest.TestCase):
         if not os.path.isdir(staged):
             self.skipTest("staged upstreams needed for the P13 rewrite samples")
         mp5 = [k for k in rewrites.REWRITES if k[0] in ("ytagent", "archify", "elaya", "egm", "caldo", "astryx", "sysdesign",
-                                                         "evals", "pgaiguide", "resend", "lastmile", "ecc") and k != ("ecc", "rules/README.md")]   # MP5 §2.2, §3.2, Steps 4/4b: real text
+                                                         "evals", "pgaiguide", "resend", "lastmile", "threejs", "ecc") and k != ("ecc", "rules/README.md")]   # MP5 §2.2, §3.2, Steps 4/4b: real text
         for key in POCOCK_ADAPT + [("ponytail", "skills/ponytail-review/SKILL.md")] + mp5:   # MP3 §1.3, §2.3: real text
             with open(os.path.join(staged, key[0], key[1]), encoding="utf-8") as f:
                 samples[key] = f.read()
@@ -262,6 +263,19 @@ class TestRewrites(unittest.TestCase):
         self.assertIn("## Navigation laws", out)
         self.assertIn("## Verification (Agylite local test-first, D-035)", out)
         self.assertIn("design/visual-quality", out)  # anti-slop canonical in Taste/OpenDesign
+
+    def test_three_js_skills_never_name_a_skill_left_out(self):
+        """3D-1 (doc 27): five of the 18 skills are not bundled, and n8ao does not install next to three.js 0.188."""
+        keys = [k for k in rewrites.REWRITES if k[0] == "threejs"]
+        self.assertEqual(len(keys), 13)
+        staged = os.path.join(ROOT_DIR, ".staging", "upstream")
+        if not os.path.isdir(os.path.join(staged, "threejs")):
+            self.skipTest("staged threejs needed")
+        for repo, path in keys:
+            with open(os.path.join(staged, repo, path), encoding="utf-8") as f:
+                out = rewrites.apply(repo, path, f.read())
+            self.assertNotRegex(out, r"threejs-(physics|webxr|audio|exporters|labels)")
+            self.assertNotIn("N8AOPass", out)
 
     def test_elaya_keeps_part_a_only(self):
         """Step 4 (doc 23 §2): an upstream update must not bring back Part B, A2, A6 or A7 silently."""

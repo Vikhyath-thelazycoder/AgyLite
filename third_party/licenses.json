@@ -301,6 +301,17 @@
   "note": null,
   "repository": "Leonxlnx/taste-skill"
  },
+ "threejs": {
+  "attribution": "Copyright (c) 2026 CloudAI-X",
+  "bundled_files": 14,
+  "commit_sha": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+  "license": "MIT",
+  "license_files": [
+   "LICENSE"
+  ],
+  "note": null,
+  "repository": "CloudAI-X/threejs-skills"
+ },
  "tob": {
   "attribution": "trailofbits contributors",
   "bundled_files": 68,

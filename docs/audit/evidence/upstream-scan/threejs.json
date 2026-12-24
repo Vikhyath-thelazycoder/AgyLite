@@ -1,0 +1,185 @@
+{
+ "repo": "threejs",
+ "head": "9dd1234d3a3bbc23be6d0d46bce63c2962b940c6",
+ "totals": {
+  "files": 20,
+  "bytes": 210585,
+  "submodules": []
+ },
+ "top_dirs": {
+  "skills": 18,
+  "(root)": 2
+ },
+ "extensions": {
+  ".md": 19,
+  "(none)": 1
+ },
+ "host_dirs": [],
+ "manifests": [],
+ "mcp_files": [],
+ "installers": [],
+ "license_files": [
+  "LICENSE"
+ ],
+ "skills": [
+  {
+   "path": "skills/threejs-animation/SKILL.md",
+   "name": "threejs-animation",
+   "description": "Keyframe, skeletal and morph-target animation, procedural motion and clip blending, on WebGL or with WebGPU and TSL. Use when animating objects, playing glTF animations, posing bones, driving morph targets, or mixing and crossfading clips.",
+   "bytes": 8753
+  },
+  {
+   "path": "skills/threejs-asset-pipeline/SKILL.md",
+   "name": "threejs-asset-pipeline",
+   "description": "Shrinking glTF assets for three.js with gltf-transform: inspect, validate and optimize commands, Draco, meshopt and quantization, KTX2, WebP and AVIF textures, the loader setup each output needs, and gltfjsx for React. Use when compressing,",
+   "bytes": 11747
+  },
+  {
+   "path": "skills/threejs-audio/SKILL.md",
+   "name": "threejs-audio",
+   "description": "Sound in three.js: background music, positional 3D audio with falloff and direction, the browser autoplay rule, overlapping effects, filters, fades and audio-reactive visuals, on WebGL or with WebGPU and TSL. Use when adding music, sound ef",
+   "bytes": 5800
+  },
+  {
+   "path": "skills/threejs-exporters/SKILL.md",
+   "name": "threejs-exporters",
+   "description": "Saving three.js content to files in the browser: glTF and GLB, STL for 3D printing, USDZ for iPhone AR, OBJ, PLY, HDR render targets and screenshots, with downloads, on WebGL or with WebGPU and TSL. Use when exporting a model, a configurato",
+   "bytes": 8157
+  },
+  {
+   "path": "skills/threejs-fundamentals/SKILL.md",
+   "name": "threejs-fundamentals",
+   "description": "Start here for any new 3D page, demo, game or visual in the browser, even a single index.html: the current three.js version and imports, scene, camera, renderer, tone mapping, animation loop, transforms and cleanup, on WebGL or with WebGPU ",
+   "bytes": 11142
+  },
+  {
+   "path": "skills/threejs-geometry/SKILL.md",
+   "name": "threejs-geometry",
+   "description": "Creating and shaping three.js geometry: built-in shapes, 3D text, vertex buffers and attributes, merging, instancing, batching, point clouds and lines, on WebGL or with WebGPU and TSL. Use when building 3D shapes or text, custom vertex data",
+   "bytes": 10680
+  },
+  {
+   "path": "skills/threejs-interaction/SKILL.md",
+   "name": "threejs-interaction",
+   "description": "Picking with raycasting, camera controls, transform gizmos, drag, hover and box selection for three.js, identical under WebGL and WebGPU. Use when handling mouse, touch or keyboard input, detecting clicks on 3D objects, adding camera contro",
+   "bytes": 8689
+  },
+  {
+   "path": "skills/threejs-labels/SKILL.md",
+   "name": "threejs-labels",
+   "description": "Labels, tooltips and embedded HTML in three.js scenes: flat and 3D-transformed DOM overlays, canvas-text sprites, hiding labels behind objects, clicks and cleanup, on WebGL or with WebGPU and TSL. Use when adding annotations, name tags, hot",
+   "bytes": 7818
+  },
+  {
+   "path": "skills/threejs-lighting/SKILL.md",
+   "name": "threejs-lighting",
+   "description": "Light types and physical units, shadow maps, HDR environment lighting, light probes, and lighting performance, on WebGL or with WebGPU and TSL. Use when adding or tuning lights, fixing shadow acne, setting up image-based lighting, or dimmin",
+   "bytes": 14575
+  },
+  {
+   "path": "skills/threejs-loaders/SKILL.md",
+   "name": "threejs-loaders",
+   "description": "Loading three.js assets: glTF with Draco, meshopt and KTX2 compression, other model formats, textures, HDR and EXR environments, progress, caching, cloning and disposal. Use when loading 3D models, textures or environment maps, or managing ",
+   "bytes": 9243
+  },
+  {
+   "path": "skills/threejs-materials/SKILL.md",
+   "name": "threejs-materials",
+   "description": "Choosing and configuring three.js materials - unlit, diffuse, specular, PBR, toon, point and line materials - shared properties like blending and stencil, environment response, and the WebGPU node-material and TSL equivalents. Use when styl",
+   "bytes": 12902
+  },
+  {
+   "path": "skills/threejs-performance/SKILL.md",
+   "name": "threejs-performance",
+   "description": "Measuring and optimizing three.js speed: render statistics, memory counters, fewer draw calls via merging, instancing, batching and LOD, fill rate, shadows, CPU work per frame, shader stalls and GPU compute for particles, WebGL or WebGPU wi",
+   "bytes": 14407
+  },
+  {
+   "path": "skills/threejs-physics/SKILL.md",
+   "name": "threejs-physics",
+   "description": "Physics for three.js with Rapier: rigid bodies, colliders from meshes and models, fixed-step loops with interpolation, instanced bodies, forces, collision events, ray casts and character movement, on WebGL or with WebGPU and TSL. Use when o",
+   "bytes": 17366
+  },
+  {
+   "path": "skills/threejs-postprocessing/SKILL.md",
+   "name": "threejs-postprocessing",
+   "description": "Three.js post-processing: composer pass chains, built-in renderer effects, and the WebGPU/TSL node pipeline \u2014 bloom, depth of field, ambient occlusion, custom screen effects. Use when adding visual effects, color grading, blur, glow, or scr",
+   "bytes": 14649
+  },
+  {
+   "path": "skills/threejs-react-three-fiber/SKILL.md",
+   "name": "threejs-react-three-fiber",
+   "description": "Building three.js scenes from React with React Three Fiber and drei: renderer setup, the scene graph as JSX, frame-loop, state and loading hooks, pointer events, and adaptive performance, on WebGL or with WebGPU and TSL. Use when writing Re",
+   "bytes": 14313
+  },
+  {
+   "path": "skills/threejs-shaders/SKILL.md",
+   "name": "threejs-shaders",
+   "description": "Custom GLSL vertex and fragment shaders: uniforms, varyings, shader chunks, extending built-in materials, instanced attributes, plus the same effects as node materials with TSL on WebGPU. Use when writing a shader, a custom material or effe",
+   "bytes": 14218
+  },
+  {
+   "path": "skills/threejs-textures/SKILL.md",
+   "name": "threejs-textures",
+   "description": "Three.js textures: image loading, color spaces, UV channels and transforms, texture types from canvas to HDR and KTX2, render targets, texture memory. Use when working with images on materials, UV coordinates, cubemaps, render targets or te",
+   "bytes": 10048
+  },
+  {
+   "path": "skills/threejs-webxr/SKILL.md",
+   "name": "threejs-webxr",
+   "description": "VR and AR in three.js with WebXR: session buttons, headset camera rigs, controllers and hands, pointing, grabbing, teleporting, AR surface placement and comfort settings, on WebGL or with WebGPU and TSL. Use when building for a headset or p",
+   "bytes": 8360
+  }
+ ],
+ "agents": [],
+ "commands": {
+  "count": 0,
+  "files": []
+ },
+ "hooks": {
+  "count": 0,
+  "files": []
+ },
+ "indicators": {
+  "mcp": {
+   "count": 0,
+   "files": []
+  },
+  "network": {
+   "count": 0,
+   "files": []
+  },
+  "telemetry": {
+   "count": 0,
+   "files": []
+  },
+  "background": {
+   "count": 0,
+   "files": []
+  },
+  "browser": {
+   "count": 0,
+   "files": []
+  },
+  "shell_exec": {
+   "count": 0,
+   "files": []
+  },
+  "env_secrets": {
+   "count": 0,
+   "files": []
+  },
+  "home_writes": {
+   "count": 0,
+   "files": []
+  },
+  "self_update": {
+   "count": 0,
+   "files": []
+  },
+  "llm_api": {
+   "count": 0,
+   "files": []
+  }
+ }
+}

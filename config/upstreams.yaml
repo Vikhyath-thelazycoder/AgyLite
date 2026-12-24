@@ -44,3 +44,4 @@ upstreams:
   pgaiguide:  {track: monthly, branch: main}   # Step 6 (doc 26): Postgres tables, pgvector
   resend:     {track: monthly, branch: main}   # Step 6 (doc 26): email deliverability and sending
   lastmile:   {track: monthly, branch: main}   # Step 6 (doc 26): App Store and Google Play release
+  threejs:    {track: weekly, branch: main}    # 3D-1 (doc 27): three.js skills for design/three-d

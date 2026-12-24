@@ -470,6 +470,20 @@
     "bytes": 2097369
    }
   },
+  "threejs": {
+   "COPY": {
+    "files": 1,
+    "bytes": 1066
+   },
+   "EXCLUDE": {
+    "files": 6,
+    "bytes": 54153
+   },
+   "ADAPT": {
+    "files": 13,
+    "bytes": 155366
+   }
+  },
   "tob": {
    "EXCLUDE": {
     "files": 1526,
@@ -652,6 +666,14 @@
    "est_tokens": 269,
    "sources": [
     "astryx"
+   ]
+  },
+  "design/three-d": {
+   "files": 14,
+   "bytes": 156432,
+   "est_tokens": 39108,
+   "sources": [
+    "threejs"
    ]
   },
   "design/typography": {

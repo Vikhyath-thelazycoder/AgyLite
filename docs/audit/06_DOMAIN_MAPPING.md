@@ -75,6 +75,7 @@ Product-appropriate, non-generic, accessible interfaces with justified decisions
 | `design/brand` | Brand identity, voice, kits | ecc, opendesign, uiuxpromax | 35 | 213.3 | 54,616 | L2 | none | False | none | bundled | — |
 | `design/landing-conversion` | Landing and marketing page conversion strategy (offer, audience, one action, page type, copy, objections) | elaya | 2 | 22.6 | 5,794 | L2 | none | False | none | bundled | — |
 | `design/react-design-system` | React 19 apps without a design system — Astryx components and theme through its project-local CLI | astryx | 1 | 1.1 | 269 | L2 | node | True | none | mixed | — |
+| `design/three-d` | 3D scenes for web pages with three.js — materials, light, shaders, models, image effects, speed, React Three Fiber | threejs | 14 | 152.8 | 39,108 | L2 | none | False | none | bundled | — |
 
 ## testing
 

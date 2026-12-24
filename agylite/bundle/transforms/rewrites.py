@@ -239,6 +239,13 @@ EVALS_NOTE = _note("an eval skill named here (`error-discovery`, `write-judge-pr
 EVALS_SKILLS = ("build-review-interface", "error-discovery", "evaluate-rag", "evals-start", "generate-synthetic-data",
                 "validate-evaluator", "write-code-eval", "write-judge-prompt")
 
+# 3D-1 (doc 27): one note on every three.js skill (the owner's default renderer, D-065) and no links to skills left out.
+_THREE = ("a new project builds on the WebGPU and TSL section (`WebGPURenderer` falls back to WebGL 2 by itself); a project "
+          "that already uses `WebGLRenderer` keeps it. Cap the pixel ratio at 2. A `threejs-…` skill named here loads with "
+          "`agylite skill load threejs/<name>`.")
+THREE_NOTE = _note(_THREE)
+THREE_SKILLS = ("animation", "lighting", "loaders", "materials", "performance", "react-three-fiber", "shaders", "textures")
+
 # D-049 (IMPLEMENTATION_PLAN §2.2): Addy's devtools skill drives Chrome through the `chrome-devtools` command line of the
 # pinned chrome-devtools-mcp package (no MCP server is ever configured) and AgyLite's own `agylite verify --browser`.
 # Usage statistics are switched off. The Security Boundaries section (untrusted page content) stays verbatim.
@@ -572,6 +579,25 @@ REWRITES = {
         (re.compile(r"# Database: rollback migration \(if reversible\)\nnpx prisma migrate resolve --rolled-back <migration-name>\n"),
          "# Database: run the reviewed down migration, or ship a new forward migration that undoes the change.\n"
          "# `prisma migrate resolve --rolled-back` only edits Prisma's history; it does not change the schema.\n"),
+    ],
+    **{("threejs", f"skills/threejs-{name}/SKILL.md"): [THREE_NOTE] for name in THREE_SKILLS},
+    ("threejs", "skills/threejs-fundamentals/SKILL.md"): [
+        THREE_NOTE, (re.compile(r"^- `threejs-webxr`, `threejs-labels`, .*\n", re.M), "")],
+    ("threejs", "skills/threejs-geometry/SKILL.md"): [
+        THREE_NOTE, (re.compile(r"^- `threejs-labels`, `threejs-exporters` - .*\n", re.M), "")],
+    ("threejs", "skills/threejs-interaction/SKILL.md"): [
+        THREE_NOTE,
+        (re.compile(r"^- `threejs-loaders`, `threejs-labels`, `threejs-webxr` - .*$", re.M),
+         "- `threejs-loaders` - the models you make interactive")],
+    ("threejs", "skills/threejs-asset-pipeline/SKILL.md"): [
+        _note(_THREE + " `npx` downloads the tools below and runs them: ask before the first run, then pin them as dev "
+              "dependencies. The `ktx` command is a system install; ask for that too."),
+        (re.compile(r"^- `threejs-exporters` - .*\n", re.M), "")],
+    ("threejs", "skills/threejs-postprocessing/SKILL.md"): [   # n8ao needs `postprocessing`; 6.39.6 accepts three <0.188.0 only
+        THREE_NOTE,
+        (re.compile(r", or install the third-party `n8ao` package and its `postprocessing` peer: .*?first pass of the chain\."),
+         ". Do not add the `n8ao` package: it needs `postprocessing`, and version 6.39.6 of that does not accept three.js 0.188."),
+        (re.compile(r"needs a baked aoMap or the n8ao package\."), "needs a baked aoMap."),
     ],
     ("uiuxpromax", ".claude/skills/ui-ux-pro-max/SKILL.md"): [
         (re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/\.claude/skills/ui-ux-pro-max/scripts/"),

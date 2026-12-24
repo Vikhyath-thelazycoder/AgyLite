@@ -20,7 +20,7 @@ agylite CLI ─ route ─ context ─ plan/state ─ verify ─ codebase ─ des
 
 | Component | Package | Document |
 |---|---|---|
-| Capability registry (97 capabilities, 9 domains) | `agylite/registry` | [CAPABILITY_MODEL](CAPABILITY_MODEL.md), [DOMAIN_MODEL](DOMAIN_MODEL.md) |
+| Capability registry (98 capabilities, 9 domains) | `agylite/registry` | [CAPABILITY_MODEL](CAPABILITY_MODEL.md), [DOMAIN_MODEL](DOMAIN_MODEL.md) |
 | Deterministic router | `agylite/routing` | [ROUTING_ARCHITECTURE](ROUTING_ARCHITECTURE.md) |
 | Context engine (L0–L3, budgets, session cache) | `agylite/context` | [CONTEXT_ENGINE](CONTEXT_ENGINE.md) |
 | Project state, plan, decisions, lifecycle | `agylite/project` | [PROJECT_STATE](PROJECT_STATE.md) |

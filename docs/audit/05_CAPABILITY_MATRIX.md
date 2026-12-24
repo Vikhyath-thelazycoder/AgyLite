@@ -239,6 +239,20 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | opendesign | design/motion | `skills/gsap-timeline/` | 3 | 6.7 | ADAPT | none | Apache-2.0 | `e03d5c2` |
 | opendesign | design/motion | `skills/gsap-utils/` | 3 | 14.2 | ADAPT | none | Apache-2.0 | `e03d5c2` |
 | astryx | design/react-design-system | `LICENSE` | 1 | 1.1 | COPY | node | MIT | `da3dbdc` |
+| threejs | design/three-d | `LICENSE` | 1 | 1.0 | COPY | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-animation/` | 1 | 8.5 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-asset-pipeline/` | 1 | 11.5 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-fundamentals/` | 1 | 10.9 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-geometry/` | 1 | 10.4 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-interaction/` | 1 | 8.5 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-lighting/` | 1 | 14.2 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-loaders/` | 1 | 9.0 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-materials/` | 1 | 12.6 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-performance/` | 1 | 14.1 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-postprocessing/` | 1 | 14.3 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-react-three-fiber/` | 1 | 14.0 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-shaders/` | 1 | 13.9 | ADAPT | none | MIT | `9dd1234` |
+| threejs | design/three-d | `skills/threejs-textures/` | 1 | 9.8 | ADAPT | none | MIT | `9dd1234` |
 | astryx | design/typography | `docs/` | 1 | 4.3 | ADAPT | none | MIT | `da3dbdc` |
 | opendesign | design/typography | `craft/` | 4 | 23.5 | COPY | none | Apache-2.0 | `e03d5c2` |
 | opendesign | design/typography | `skills/color-expert/` | 1 | 1.3 | ADAPT | none | Apache-2.0 | `e03d5c2` |
@@ -662,4 +676,4 @@ Every bundled upstream component appears below, grouped by source path prefix. T
 | ytagent | youtube/script | `templates/` | 1 | 1.1 | ADAPT | python-stdlib | MIT | `a2feb21` |
 | ytagent | youtube/seo | `skills/yt-seo/` | 1 | 2.1 | ADAPT | none | MIT | `a2feb21` |
 
-**Total bundled: 3330 files, 61.8 MB** across 75 capabilities.
+**Total bundled: 3344 files, 62.0 MB** across 76 capabilities.

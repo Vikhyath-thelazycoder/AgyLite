@@ -641,6 +641,15 @@ repos:
       - {paths: ["evals/**", "scripts/**"], decision: EXCLUDE, reason: UPSTREAM_DEV}
       - {paths: ["docs/**", "README.md"], decision: EXCLUDE, reason: DOC_ASSET}
 
+  # 3D-1 (doc 27, D-065): the three.js API knowledge for web pages. Headsets, physics, sound, file export and labels stay out.
+  threejs:
+    default: {decision: EXCLUDE, reason: REPO_META}
+    rules:
+      - {paths: ["LICENSE"], decision: COPY, capability: design/three-d, reason: LICENSE}
+      - {paths: ["skills/threejs-physics/**", "skills/threejs-webxr/**", "skills/threejs-audio/**", "skills/threejs-exporters/**", "skills/threejs-labels/**"], decision: EXCLUDE, reason: OUT_OF_DOMAIN}
+      - {paths: ["skills/**"], decision: ADAPT, capability: design/three-d, reason: "three.js scenes, materials, light, shaders, models, image effects, speed, React"}
+      - {paths: ["README.md"], decision: EXCLUDE, reason: DOC_ASSET}
+
 accepted_gaps:
   - {repo: ecc, target: hooks/README.md, reason: "Hook Integration section removed by the skills/i18n-sync ADAPT (doc 26)"}
   - {repo: ecc, target: skills/seo/SKILL.md, reason: "Related links removed by the skills/i18n-sync ADAPT (doc 26)"}

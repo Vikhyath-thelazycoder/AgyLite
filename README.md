@@ -27,7 +27,7 @@
 
 ---
 
-Agylite is a local engineering OS for coding agents. It bundles the best parts of 31 open-source agent projects (ECC,
+Agylite is a local engineering OS for coding agents. It bundles the best parts of 32 open-source agent projects (ECC,
 gstack, Graphify, UI/UX Pro Max, Open Design, Karpathy Skills and more) into **one plugin and one CLI**. Each request
 loads only the few capabilities it needs, the agent follows one planned lifecycle, and work counts as done only when
 local tests, types and builds pass and the evidence is recorded.
@@ -132,14 +132,14 @@ flowchart LR
 
 ## What's inside
 
-97 capabilities in 9 domains, each with recorded provenance (upstream, commit, path, hash, license):
+98 capabilities in 9 domains, each with recorded provenance (upstream, commit, path, hash, license):
 
 | Domain | Capabilities | Highlights |
 |---|---:|---|
 | Engineering | 35 | planning, implementation, debugging, security, databases, sign-in, files, analytics, privacy, cloud cost, incidents, release |
 | Testing | 10 | test strategy, local and browser verification, regression, security and accessibility testing, evidence |
 | Codebase | 3 | repository understanding, code search, impact analysis (Graphify code graph) |
-| Design | 13 | design direction, design systems, typography, motion, accessibility, UI/UX Pro Max engine |
+| Design | 14 | design direction, design systems, typography, motion, accessibility, UI/UX Pro Max engine |
 | SEO | 16 | technical and on-page audits, AI-search readiness, research, reporting (BeyondSEO runtime) |
 | Media | 4 | launch videos, demos, presentations, showcases (Brag) |
 | YouTube | 6 | scripts, titles and thumbnails, repurposing, channel analytics |
@@ -230,6 +230,7 @@ Agylite stands on the work of these projects. Their content keeps its original l
 | [Elaya](https://github.com/elayadesign/ai-design-skills) | landing page design | MIT |
 | [Astryx](https://github.com/meta/astryx) | React design system | MIT |
 | [designlang](https://github.com/Manavarya09/design-extract) | reading a site's design | MIT |
+| [three.js skills](https://github.com/CloudAI-X/threejs-skills) | 3D scenes with three.js | MIT |
 | [Archify](https://github.com/tt-a1i/archify) | diagrams | MIT |
 | [Caldo](https://github.com/caldoai/skills) | refactoring a whole codebase | MIT |
 | [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model) | document and spec reviews | Apache-2.0 |
@@ -296,5 +297,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## License
 
-Agylite is [MIT](LICENSE) licensed. Bundled upstream files keep their own licenses (25 MIT, 5 Apache-2.0, and 1 CC-BY-SA-4.0,
+Agylite is [MIT](LICENSE) licensed. Bundled upstream files keep their own licenses (26 MIT, 5 Apache-2.0, and 1 CC-BY-SA-4.0,
 the Trail of Bits skills); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
