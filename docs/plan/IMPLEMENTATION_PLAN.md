@@ -645,9 +645,11 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: 3D-1 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
+  - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065 proposed).** Detailed section "3D websites (3D)".
+        3D-0 (audit) done. ▶ NEXT: 3D-1 on the owner's word.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1846,6 +1848,152 @@ tests on every stop (it adds time to every reply, and `agylite verify` already c
 **Risk:** in the Phase 9 paid run, agents often did not open files they were pointed to (C1-2). So the core must be
 enough to do the job by itself, and O57-6 must count whether the references were opened.
 
+## 3D websites (3D) — detailed (owner 2026-12-25, D-065 proposed)
+
+**Goal:** when someone asks for a 3D website, Agylite loads real 3D knowledge and the page uses the owner's list of
+rendering techniques, runs smoothly on a phone and still works without 3D.
+
+**Where it sits:** after release 2.5.0, before Step 7. One step at a time; report after each. No paid run without the
+owner's word.
+
+**Must stay the same:** pages without 3D route and look as before; Taste keeps layout, type, colour and copy; no MCP; no
+new dependency in Agylite itself (three.js goes into the user's project).
+
+### 3D-0 — Audit · DONE 2026-12-25
+
+- **No 3D capability exists.** Routes tried on 2.5.0:
+
+  | Prompt | Today |
+  |---|---|
+  | "build a 3d website with three.js" | Taste and frontend, no 3D knowledge |
+  | "add a water shader with caustics and fresnel to my landing page" | general implementation, Taste, landing copy |
+  | "add particles and shadow mapping to the r3f scene" | general implementation and testing |
+  | "make an immersive webgl hero with bloom and volumetric fog" | nothing |
+  | "make a 3d product viewer" | nothing |
+  | "fix the three.js scene, shadows are flickering" | nothing |
+
+- **Taste contradicts the list in words, not in its measurements.** Its rules ban glows, gradients and shadows on things
+  at rest. The inspector reads CSS, so bloom inside a canvas does not fail. It does not count a canvas as a picture
+  (`few-pictures`), and `still-page` counts moving page elements, not movement inside the canvas.
+- **three.js 0.188.0 was read, not run.** Findings that shape the plan:
+  - It ships nodes for ambient occlusion (`GTAONode`), god rays, bloom, LUT grading and planar reflection, plus a
+    subsurface material and water. The `EffectComposer` folder has no ambient occlusion or god ray pass any more.
+  - `WebGPURenderer` falls back to WebGL 2 by itself.
+  - `PCFSoftShadowMap` was removed; the WebGL renderer warns and uses `PCFShadowMap`. `PostProcessing` is now
+    `RenderPipeline`.
+  - `SSSNode` means screen-space *shadows*. Subsurface scattering is `MeshSSSNodeMaterial`, marked experimental.
+  - The npm package `postprocessing` 6.39.6 accepts three.js below 0.188.0 only, so it does not fit the current release.
+- **Upstreams compared** (skill files searched for each technique; not a full review):
+
+  | Repository | Pin | License | Result |
+  |---|---|---|---|
+  | `CloudAI-X/threejs-skills` | `9dd1234` | MIT | **Proposed.** 18 skills written for r188. Nothing on subsurface scattering, planar reflection, caustics, fresnel or volumetric light |
+  | `majidmanzarpour/threejs-game-skills` | `def2d5b` | MIT | Not proposed: built around games and combat effects; almost no WebGPU |
+  | `gamedev-skills/awesome-gamedev-agent-skills` | `2edd54a` | Apache-2.0 | Not proposed: three three.js skills, no bloom, water or fog |
+
+### Design
+
+1. **One new capability, `design/three-d`.** A house guide leads it. CloudAI-X supplies the three.js API knowledge, one
+   skill at a time. Taste still leads the page around the scene.
+2. **Default stack:** three.js with `WebGPURenderer` and TSL (three.js's own shader language), because the techniques
+   below ship there and one code path covers WebGPU and WebGL 2. React projects use React Three Fiber. A project that
+   already uses `WebGLRenderer` keeps it.
+3. **Every technique is available; the scene decides which are on.** The base look is always on. The others need a reason
+   in the scene: caustics need water, subsurface scattering needs skin, wax, leaves or marble.
+4. **Bloom belongs to bright things inside the scene.** CSS glows, gradients and glass on the page stay banned.
+
+### The owner's list, merged into 18 techniques
+
+| # | Technique | How | Use | Cost |
+|---|---|---|---|---|
+| 1 | PBR materials | `MeshStandardNodeMaterial`, `MeshPhysicalNodeMaterial`, HDR environment | Base | Low |
+| 2 | Normal mapping | `normalMap`, or a normal from noise | Base | Low |
+| 3 | Roughness map | `roughnessMap` or noise; never one flat value on a large surface | Base | Low |
+| 4 | Ambient occlusion | Baked `aoMap`; `GTAONode` on the high tier | Base | Low / high |
+| 5 | Soft directional shadows, shadow mapping | One `DirectionalLight`, `PCFShadowMap` with `shadow.radius`, or VSM; tight shadow camera | Base | Medium |
+| 6 | Fresnel rim light | TSL: one minus view direction · normal, raised to a power | Base | Low |
+| 7 | ACES filmic tone mapping | `ACESFilmicToneMapping`, applied once at the end | Base | Low |
+| 8 | Colour grading | `Lut3DNode` after tone mapping; the look follows the page palette | Base | Low |
+| 9 | Procedural noise | TSL `mx_noise_float`, `mx_fractal_noise_float`; bake to a texture when it does not move | Scene | Low / medium |
+| 10 | Procedural modelling | Geometry built in code from a seed, merged, with levels of detail | Scene | Low |
+| 11 | Instancing | `InstancedMesh`; `BatchedMesh` for mixed shapes | Any repeated object | Saves cost |
+| 12 | Particle system | Instanced sprites moved in the shader; compute only where WebGPU is present | Scene | Medium |
+| 13 | Emissive lighting and bloom | `emissive` above 1 with `BloomNode`, threshold near 1; a real light where it must light others | Scene | Medium |
+| 14 | Volumetric fog | Height fog in TSL; `GodraysNode` on the high tier (needs a shadow-casting light) | Scene | Low / high |
+| 15 | Water shader | `WaterMesh`, or own waves with depth colour and foam | Scene | Medium |
+| 16 | Water caustics | Moving pattern projected on the floor under water, masked by depth and light | With water | Medium |
+| 17 | Planar reflection | `reflector()` at reduced resolution; at most one per view, since it draws the scene again | Wet floor, calm water | High |
+| 18 | Subsurface scattering | `MeshSSSNodeMaterial` with a thickness map; cheap wrap light on low tiers | Wax, skin, leaves | Medium |
+
+Image order: scene → ambient occlusion → fog and god rays → bloom → ACES → colour grading → anti-aliasing. 3D-4 tests it.
+
+### Quality tiers and page rules
+
+Starting numbers, not measurements; 3D-4 corrects them.
+
+| | High (desktop) | Medium (laptop, recent phone) | Low (older phone) |
+|---|---|---|---|
+| Goal | 60 frames/s | 60 frames/s | 30 frames/s |
+| Pixel ratio, at most | 2 | 1.5 | 1 |
+| Shadow map | 2048 | 1024 | 512, or baked |
+| Draw calls | 200 | 120 | 60 |
+| Off | nothing | god rays, `GTAONode` | also bloom, planar reflection, live caustics |
+
+- The tier is chosen from measured frame time in the first seconds and steps down by itself, never up and down in a loop.
+- The text and the main button are HTML and appear before the 3D. The 3D code loads after them.
+- A still picture of the scene stands in while loading, when 3D is unavailable and when the graphics context is lost.
+- `prefers-reduced-motion`: a still or almost still scene. Drawing stops when the scene is off screen or the tab is hidden.
+- Normal scrolling and touch keep working. The scene has a text alternative, and its controls work from the keyboard.
+- Leaving the page frees geometry, materials, textures and render targets. Models use Draco or Meshopt, textures KTX2.
+
+### Steps
+
+- [ ] **3D-1 — bring in the upstream.** Pin, hash, scan and read CloudAI-X in full, then stage 13 of its 18 skills:
+      fundamentals, geometry, materials, lighting, textures, animation, loaders, shaders, postprocessing, interaction,
+      performance, react-three-fiber, asset-pipeline. Left out: physics, webxr, audio, exporters, labels.
+      Files: `config/upstreams.yaml`, `tools/audit/extraction-rules.yaml`, `agylite/bundle/transforms/rewrites.py` (links
+      to skills left out), `third_party/licenses.json`, `THIRD_PARTY_NOTICES.md`, evidence, new
+      `docs/audit/27_3D_WEBSITES_AUDIT.md`.
+      *Done when:* the scan is clean or explained, no link points to a missing skill, the bundle reproduces.
+- [ ] **3D-2 — write the guide.** `capabilities/design/three-d/GUIDE.md` (at most 2,500 tokens): choose the renderer, set
+      the tier, base look, scene techniques, image order, page rules, finish line. The recipes go into `references/`:
+      `surfaces.md` (1–4, 6, 9, 18), `light-and-image.md` (5, 7, 8, 13, 14), `water.md` (15–17),
+      `building-and-amount.md` (10–12), `performance-and-fallback.md`. Each recipe: when to use it, short code, cost, the
+      cheaper version, the usual mistake.
+      *Done when:* all 18 techniques have a recipe and every code sample runs on the pinned three.js.
+- [ ] **3D-3 — connect it.** `card.yaml` and `CARD.md`; `design/domain.yaml`; routing rules for building a 3D page, adding
+      an effect and fixing a scene; `config/priorities.yaml`, `config/budgets.yaml`, `config/dashboard.yaml`; README counts.
+      One line in the Taste core: inside a 3D canvas the `three-d` guide decides light, glow and shadow; the page around it
+      keeps the house rules, including real pictures. Raise `TRANSFORM_VERSION`.
+      *Done when:* the six prompts above load `design/three-d`, a new 3D page also loads Taste, and look-alikes do not
+      ("3D printing shop website", "3D video in Remotion", "CSS 3D card flip", "bloom filter in Python", "water bill page").
+- [ ] **3D-4 — prove it with one page.** Build one small site from the guide alone: a night harbour with wet stone, water,
+      lanterns, fog and wax candles, because that scene has a reason for all 18 techniques. Check it on WebGPU, on forced
+      WebGL 2, at 1440, 768 and 390 px, with reduced motion and with 3D blocked. Record frame time, draw calls, download size
+      and console errors; open the screenshots; run Taste `inspect` and `agylite verify --browser`. One fresh critique, two
+      rounds at most. Correct the guide and the tier table from what was measured.
+      *Done when:* each technique can be switched off and visibly changes the picture, there are no console errors, both
+      renderers work, and the page is complete without 3D. Headless Chrome draws in software, so frame rates come from the
+      owner's Mac and one real phone.
+- [ ] **3D-5 — close.** `./scripts/validate` once, CHANGELOG, README, this plan, a scratch install. Release (2.6.0) and any
+      paid comparison only on the owner's word; the comparison joins the Final run.
+
+### Risks
+
+| Risk | What we do |
+|---|---|
+| three.js renames things often | Pin the tested release in the guide; weekly upstream tracking shows when CloudAI-X moves |
+| Everything switched on makes a slow, muddy page | Base and scene split, tiers, one planar reflection per view |
+| An effect works on WebGPU but not on WebGL 2 | 3D-4 tests both; the recipe names the cheaper version |
+| Subsurface material is experimental | Wrap-light version in the same recipe |
+| "3D", "bloom" and "water" mean other things too | Look-alike tests in 3D-3 |
+
+### For the owner to confirm
+
+1. three.js with `WebGPURenderer` as the default (recommended).
+2. CloudAI-X as the new upstream (recommended).
+3. The 3D phase goes before Step 7 (assumed here).
+
 ## Change history
 
 | Date | Phase | Change |
@@ -1935,3 +2083,4 @@ enough to do the job by itself, and O57-6 must count whether the references were
 | 2026-12-23 | Step 6 groups 2 and 3 | Four upstreams, eight capabilities, 26 owner routes with look-alike tests, transform version 17. All misroutes listed for Step 6 are fixed. Open: no skill for analytics, privacy pages, cloud cost or runbooks; "file tooling" was never explained, so skipped. ▶ Next: G and H |
 | 2026-12-23 | Step 6 G and H, Step 6 done | `.agylite/skills/` with `routes.yaml` (plain phrases only), checked by `agylite validate`; `agylite conventions learn` counts how the code is written and the hook sends it once per session with a code change (D-063). Not measured with a model yet: that is part of the Final run. ▶ Next: Step 7, design with the owner first; a release of Step 6 needs the owner's word |
 | 2026-12-24 | Release 2.5.0 | Step 6 groups 2 and 3, project skills and conventions, five new guides (analytics, privacy, cloud cost, incidents, files), eight large skills split into cores, `agylite skills approve`, README counts with a guard test (D-064; bundle 3be0a632c6b2). Tested before the push: fresh install and upgrade from 2.4.0, both doctor 63/0 and validate 25/25. Small build test of the five guides: doc 26 §10; cloud-cost showed no gain, and its last change was not tried. Rollback: tag `v2.4.0`. ▶ Next: Step 7, design with the owner first; the Final run (paid) needs the owner's word and a token |
+| 2026-12-25 | 3D (plan) | Owner request: 3D websites with 18 rendering techniques (noise, PBR maps, soft shadows, subsurface scattering, planar reflection, water and caustics, fog, bloom, ACES, grading, instancing, particles). 3D-0 audit done: no 3D capability today, three of six test prompts load nothing. 3D-1 to 3D-5 planned, D-065 proposed. Nothing built. ▶ Next: 3D-1 on the owner's word, then Step 7 |
