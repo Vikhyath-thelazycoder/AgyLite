@@ -1,0 +1,23 @@
+# engineering/cloud-cost — capability card (spec §13). Provenance fields (sources, commit, license, size) are generated
+# by agylite/registry/generate.py; domain defaults come from config/priorities.yaml.
+# House guide (D-064): doc 26 §6 found no upstream good enough to adopt.
+name: Cloud Cost
+description: Lower a cloud bill and stop it from running away — real numbers, biggest causes first, caps, alerts and a brake that stops spending
+intent_tags: [cloud cost, cloud bill, hosting cost, budget alert, spending cap]
+origin: os-native
+guide: GUIDE.md
+runtime_type: none
+requires_network: false
+requires_browser: none
+requires_codebase_analysis: true
+context_level: L2
+security_class: read-only
+cache_strategy: static
+activation_conditions:
+  when: [request matches intent_tags or a routing rule selects this capability]
+verification_requirements: [each saving has a number and its source, a test drives the brake over its limit and the paid call is refused]
+dependencies: []
+related_capabilities: [engineering/production-readiness, engineering/performance]
+conflicts: []
+fallback_capability: null
+enabled: true

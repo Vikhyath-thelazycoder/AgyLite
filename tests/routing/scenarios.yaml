@@ -724,6 +724,24 @@ scenarios:
   - {id: s6-get-the-app-into-the-app, request: "Get the app into the App Store", stage: existing, expect: [engineering/app-store], forbid: [design/, seo/, media/]}
   - {id: s6-make-the-app-work-offline, request: "Make the app work offline", stage: existing, expect: [engineering/offline], forbid: [design/, seo/, media/]}
   - {id: s6-i-have-an-idea-for-an, request: "I have an idea for an app, help me figure out what to build", stage: existing, expect: [engineering/planning], forbid: [design/, seo/, media/]}
+  - {id: d64-add-product-analytics-with-posthog, request: "Add product analytics with PostHog", stage: existing, expect: [engineering/analytics], forbid: [design/, seo/, media/]}
+  - {id: d64-set-up-a-conversion-funnel-for-signup, request: "Set up a conversion funnel for signup", stage: existing, expect: [engineering/analytics], forbid: [design/, seo/, media/]}
+  - {id: d64-track-which-features-users-use, request: "Track which features users use", stage: existing, expect: [engineering/analytics], forbid: [design/, seo/, media/]}
+  - {id: d64-write-a-privacy-policy-for-the-app, request: "Write a privacy policy for the app", stage: existing, expect: [engineering/privacy], forbid: [design/, seo/, media/]}
+  - {id: d64-add-a-cookie-consent-banner, request: "Add a cookie consent banner", stage: existing, expect: [engineering/privacy], forbid: [design/, seo/, media/]}
+  - {id: d64-let-users-delete-their-account, request: "Let users delete their account", stage: existing, expect: [engineering/privacy], forbid: [design/, seo/, media/]}
+  - {id: d64-let-users-export-their-data, request: "Let users export their data", stage: existing, expect: [engineering/privacy], forbid: [design/, seo/, media/]}
+  - {id: d64-our-aws-costs-are-too-high-cut, request: "Our AWS costs are too high, cut them", stage: existing, expect: [engineering/cloud-cost], forbid: [design/, seo/, media/]}
+  - {id: d64-reduce-our-cloud-bill, request: "Reduce our cloud bill", stage: existing, expect: [engineering/cloud-cost], forbid: [design/, seo/, media/]}
+  - {id: d64-set-up-a-budget-alert-so-we, request: "Set up a budget alert so we don't overspend", stage: existing, expect: [engineering/cloud-cost], forbid: [design/, seo/, media/]}
+  - {id: d64-write-an-incident-runbook, request: "Write an incident runbook", stage: existing, expect: [engineering/incidents], forbid: [design/, seo/, media/]}
+  - {id: d64-write-a-postmortem-for-yesterdays-outage, request: "Write a postmortem for yesterday's outage", stage: existing, expect: [engineering/incidents], forbid: [design/, seo/, media/]}
+  - {id: d64-set-up-oncall-for-our-team, request: "Set up on-call for our team", stage: existing, expect: [engineering/incidents], forbid: [design/, seo/, media/]}
+  - {id: d64-add-file-uploads-to-s3, request: "Add file uploads to S3", stage: existing, expect: [engineering/files], forbid: [design/, seo/, media/]}
+  - {id: d64-let-users-upload-a-profile-photo, request: "Let users upload a profile photo", stage: existing, expect: [engineering/files], forbid: [design/, seo/, media/]}
+  - {id: d64-import-customers-from-a-csv-file, request: "Import customers from a CSV file", stage: existing, expect: [engineering/files], forbid: [design/, seo/, media/]}
+  - {id: d64-export-the-report-as-pdf, request: "Export the report as PDF", stage: existing, expect: [engineering/files], forbid: [design/, seo/, media/]}
+  - {id: d64-generate-thumbnails-for-uploaded-photos, request: "Generate thumbnails for uploaded photos", stage: existing, expect: [engineering/files], forbid: [design/, seo/, media/]}
   - {id: s6-not-ai-landing-page, request: "Build a landing page for our AI agent startup", stage: existing, expect: [design/design-direction]}
   - {id: s6-not-login-bug, request: "Fix the bug where login fails with an expired JWT", stage: existing, expect: [engineering/debugging]}
   - {id: s6-not-docker-failure, request: "Our docker build is failing", stage: existing, expect: [engineering/debugging], forbid: [engineering/release]}

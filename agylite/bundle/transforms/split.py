@@ -33,6 +33,35 @@ SPLITS = {
     ("gstack", "ship/SKILL.md.tmpl"): ("gstack-ship.md", "6adf2d0aebcb0b0eb7ae7baf17597b987a7644ea", [
         ("control", None), ("prepare", "## Step 0: Detect the base branch"), ("release", "## Step 11.5: Bind the reviews"),
         ("verify", "## Step 16: Verification Gate"), ("push", "## Step 17: Push")]),
+    # Step 6 skills over the skill-text target (D-064)
+    ("lastmile", "plugin/skills/ship/SKILL.md"): ("lastmile-ship.md", "7ea9857a1b95637c03e1fa29ef4591087bd84100", [
+        ("start", None), ("plan", "## 0. Where you stand"), ("sweep", "## 1. Rejection sweep"), ("build", "## 2. Version bump"),
+        ("listing", "## 5. Store listing"), ("submit", "## 6. Upload and submit")]),
+    ("ecc", "skills/kubernetes-patterns/SKILL.md"): ("ecc-kubernetes.md", "fdd0eba6883e14a1f82688acf9ef5a96ddc6180f", [
+        ("deployment", None), ("probes", "## Probes — Liveness, Readiness, Startup"), ("network", "## Services and Ingress"),
+        ("config", "## ConfigMaps and Secrets"), ("access", "## RBAC — Roles and ServiceAccounts"),
+        ("scaling", "## Horizontal Pod Autoscaler (HPA)"), ("debug", "## kubectl Debugging Cheatsheet"),
+        ("checks", "## Anti-Patterns")]),
+    ("ecc", "skills/mysql-patterns/SKILL.md"): ("ecc-mysql.md", "d9043b49989034ac8d0a8f562d561a98452bfb38", [
+        ("schema", None), ("queries", "## Query Patterns"), ("transactions", "## Transactions"),
+        ("pools", "## Connection Pools"), ("operate", "## Diagnostics")]),
+    ("ecc", "skills/deployment-patterns/SKILL.md"): ("ecc-deployment.md", "b9d279f8a99889b6f36db99b17b762374474dc99", [
+        ("strategies", None), ("docker", "## Docker"), ("pipeline", "## CI/CD Pipeline"), ("health", "## Health Checks"),
+        ("rollback", "## Rollback Strategy")]),
+    ("addy", "skills/observability-and-instrumentation/SKILL.md"): (
+        "addy-observability.md", "84d9cb373467fe0e15236e190833ecc90f840c38", [
+            ("questions", None), ("logs", "### 3. Structured logging"), ("metrics", "### 4. Metrics"),
+            ("alerts", "### 6. Alerting"), ("verify", "### 7. Verify the telemetry itself")]),
+    ("addy", "skills/ci-cd-and-automation/SKILL.md"): ("addy-ci-cd.md", "118456fcb10225c030769a4fee7815b9c536b0ce", [
+        ("pipeline", None), ("failures", "## Feeding CI Failures Back to Agents"), ("deploy", "## Deployment Strategies"),
+        ("settings", "## Environment Management"), ("speed", "## CI Optimization")]),
+    ("pgaiguide", "skills/design-postgres-tables/SKILL.md"): ("pgaiguide-tables.md", "20d8acb9f56761475793f9f041a14c898aafd60a", [
+        ("types", None), ("constraints", "## Table Types"), ("indexes", "## Indexing"), ("workloads", "## Special Considerations"),
+        ("jsonb", "## Generated Columns"), ("examples", "## Examples")]),
+    ("pgaiguide", "skills/pgvector-semantic-search/SKILL.md"): (
+        "pgaiguide-pgvector.md", "7188e436a949233ca6839b1ddabe7aeec358acd6", [
+            ("setup", None), ("indexes", "## HNSW Index"), ("memory", "## Quantization Strategies"),
+            ("filters", "## Filtering Best Practices"), ("operate", "## Bulk Loading")]),
 }
 
 

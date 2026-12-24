@@ -27,7 +27,7 @@ About 2,580 of ~24,600 upstream files are bundled.
 
 - Every source file must match its audited blob hash (no drift, no tampering).
 - Transforms (`agylite/bundle/transforms/`): gstack template rendering; targeted rewrites with drift detection;
-  five large skills cut into a core plus word-for-word section files (`split.py`, D-059);
+  thirteen large skills cut into a core plus word-for-word section files (`split.py`, D-059, D-064);
   domain adaptation — unresolved gstack placeholders replaced with OS text, gstack runtime steps removed and marked,
   upstream skill hooks dropped, browser-verification lines annotated with the policy.
 - Dependency closure: a bundled file may not reference a non-bundled file (markdown links, skill-relative paths,

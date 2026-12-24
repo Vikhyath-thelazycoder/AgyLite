@@ -173,7 +173,7 @@ class TestTransformVersion(unittest.TestCase):
     SOURCES = {"8": "810cd13134fb8f50", "9": "7f654346b1b1d600", "10": "483186e14277807a", "11": "8af8e01f4c475e41",
                "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375",
                "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1", "16": "22c62e4d23468aaf",
-               "17": "cd4cf3c3dd1a6f3b"}
+               "17": "cd4cf3c3dd1a6f3b", "18": "d322cacb3e39fcce"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib

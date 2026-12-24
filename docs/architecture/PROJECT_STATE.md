@@ -32,8 +32,14 @@ routes:
 
 A match adds one line to Agylite's own route: read this skill first, and it wins a disagreement. Security, browser and
 release checks stay. Routes take plain phrases, not patterns. `agylite validate --no-unittest`, run in the project, checks
-the folder and warns about text that looks written to steer an agent. A cloned repository can bring such a folder, so
-read it as you would read its `CLAUDE.md`. If `.agylite/` is ignored by git, the skills and conventions stay on this machine.
+the folder and warns about text that looks written to steer an agent. If `.agylite/` is ignored by git, the skills and
+conventions stay on this machine.
+
+A cloned repository can bring such a folder, so its skills are not used until you allow them: read the folder, then run
+`agylite skills approve` in the project. It lists the files and any suspicious text, and asks. The approval is a hash of the
+whole folder, kept in `~/.agylite/projects/<id>/`, never in the repository; any change to the folder, also one that arrives
+with `git pull`, asks again. It does not cover scripts elsewhere in the repository that a skill tells the agent to run, nor
+`.agylite/conventions.md`, which is sent without approval: read that file too.
 
 ## Lifecycle
 

@@ -45,7 +45,8 @@ def _validate_project():
     if not local_skills.folder(project).is_dir():
         return 0
     problems, warnings, count = local_skills.check(project, ContextLoader(project, None, current_bundle()))
-    print(f"\nProject skills in {local_skills.folder(project)}: {count}")
+    print(f"\nProject skills in {local_skills.folder(project)}: {count}"
+          + ("" if not count or local_skills.approved(project) else " (not used yet: read them, then `agylite skills approve`)"))
     for w in warnings:
         print(f"  ⚠️  may be written to steer an agent, read it: {w}")
     for p in problems:
@@ -352,11 +353,51 @@ def _skill(args):
     return 0
 
 
+def _approve_skills(yes: bool) -> int:
+    """D-064: the user allows this project's own skills on this computer, after seeing what is in the folder."""
+    from .context.loader import ContextLoader
+    from .paths import current_bundle
+    from .project import local_skills
+    from .project.identity import detect
+    project = detect(None)
+    base = local_skills.folder(project)
+    if not base.is_dir():
+        print(f"agylite skills: this project has no {base}", file=sys.stderr)
+        return 1
+    seen = local_skills.digest(project)
+    print(f"Project skills in {base}:")
+    for path in local_skills.files(project):
+        print(f"  {path.relative_to(base)}" + (" (a link)" if path.is_symlink() else f"  {path.stat().st_size:,} bytes"))
+    problems, warnings, _ = local_skills.check(project, ContextLoader(project, None, current_bundle()))
+    for w in warnings:
+        print(f"  ⚠️  may be written to steer an agent, read it: {w}")
+    for p in problems:
+        print(f"  ❌ {p}")
+    if seen is None:
+        print("Not approved: replace the links with the files themselves.", file=sys.stderr)
+        return 1
+    if local_skills.approved(project):
+        print("Already approved on this computer.")
+        return 0
+    if not yes:
+        if not sys.stdin.isatty():
+            print("Not approved. Read the files, then run this in a terminal, or add --yes.", file=sys.stderr)
+            return 1
+        if input("Agents will follow these files. Did you read them, and do you trust them? [y/N] ").strip().lower() != "y":
+            print("Not approved.")
+            return 1
+    local_skills.approve(project, seen)
+    print("Approved on this computer. A change in the folder asks again.")
+    return 0
+
+
 def _skills(args):
     """Plan B breadth: `skills search` ranks the catalog of every pinned upstream; `skills get` fetches one folder;
     `skills list` shows what is installed, by area."""
     import json
 
+    if args.skills_cmd == "approve":
+        return _approve_skills(args.yes)
     from . import catalog
     from .paths import agylite_home, current_bundle
     bundle = current_bundle()
@@ -1778,10 +1819,11 @@ def build_parser():
     p.add_argument("--no-cache", action="store_true")
     p.set_defaults(func=_skill)
 
-    p = sub.add_parser("skills", help="List the installed skills by area, search every upstream's skills, or fetch one at its pin")
-    p.add_argument("skills_cmd", choices=("list", "search", "get"))
+    p = sub.add_parser("skills", help="List the installed skills by area, search every upstream's skills, fetch one at its pin, or approve this project's own")
+    p.add_argument("skills_cmd", choices=("list", "search", "get", "approve"))
     p.add_argument("words", nargs="*", help="list: an area or capability (optional) · search: words · get: one skill id from search")
     p.add_argument("-n", type=int, default=5, help="search: results (default 5)")
+    p.add_argument("--yes", action="store_true", help="approve: allow this project's own skills without the question")
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=_skills)
 

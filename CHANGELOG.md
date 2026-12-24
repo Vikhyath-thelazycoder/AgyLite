@@ -4,6 +4,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-24
+
 ### Added
 - AI systems: requests about answering from your own documents, evals, agents, model cost and very long input each load
   their own skill or guide.
@@ -16,11 +18,21 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   them. `agylite validate`, run in the project, checks the folder.
 - `agylite conventions learn`: measures how the code is written (file names, indentation, quotes, tests, tools, commit
   messages) and sends it once per session with a code change. Your own rules in the same file stay and come first.
+- New guides for product analytics, privacy pages and account deletion, cloud cost, incident runbooks and reviews, and
+  features that upload, import, convert or export files.
+- `agylite skills approve`: a project's own skills are used only after you approve them on this computer, because a cloned
+  repository can bring its own. A change in the folder asks again.
+
+### Changed
+- Eight large skills (store release, Kubernetes, MySQL, Postgres tables, pgvector, deployment, pipelines, observability)
+  load as a short core of about 1,050 to 1,700 tokens instead of 2,800 to 5,250. The full text sits next to it in section files.
 
 ### Fixed
 - "A tool that renames photos" is no longer treated as a refactor, a bot that answers from your docs no longer as
   documentation work, a database schema no longer as visual design, and error monitoring no longer as a bug.
 - "Deploy my website" loads the deployment skill, not a page design skill.
+- The README names the right number of capabilities, areas, upstream projects and
+  licenses, and a test keeps those numbers true.
 
 ## [2.4.0] - 2026-12-23
 

@@ -114,19 +114,47 @@ Chosen by reading the skill files unless the row says otherwise. Pins are from 2
 Secure coding and the security audit keep their jobs: "store the tokens securely" and "review our OAuth" do not go to the
 sign-in guide. A failing build or a login bug stays debugging work.
 
-## 9. Gaps left open
+## 9. Gaps closed afterwards (D-064, 2026-12-24)
 
-No upstream was adopted for product analytics, privacy and legal pages, cloud cost or incident runbooks. The rules for
-them stay in the production-readiness modules, which such requests still reach. Looked at by file list or search only,
-not read: PostHog/skills (one vendor), nimrodfisher/data-analytics-skills (data analysis), OptimNow and costory-io
-(cloud cost), mawero83, bregman-arie and prakhar-mathur4 (operations). Privacy repos found had 0 to 4 stars.
-Terraform has no skill and was not in the plan. "File tooling" in the original list was never explained, so nothing was
-built for it.
+No upstream was good enough for product analytics, privacy pages, cloud cost or incident runbooks. Looked at by file list
+or search only, not read: PostHog/skills (one vendor), nimrodfisher/data-analytics-skills (data analysis), OptimNow and
+costory-io (cloud cost), mawero83, bregman-arie and prakhar-mathur4 (operations). Privacy repos found had 0 to 4 stars.
+They now have house guides. "File tooling" in the original list was never explained; it is read as "features that take in,
+import, convert and export files".
+
+| Job | Owner | Capability |
+|---|---|---|
+| Product analytics, funnels, event plans | house guide | engineering/analytics (new) |
+| Privacy, terms and cookie pages, consent, account deletion, export | house guide | engineering/privacy (new) |
+| Lower or cap a cloud bill | house guide | engineering/cloud-cost (new) |
+| Runbooks, on-call, incident reviews | house guide | engineering/incidents (new) |
+| Upload, import, convert, export files | house guide | engineering/files (new) |
+
+The production-readiness modules (PRIV, LEGAL, COST, OPS, UPLOAD) keep the launch rules; the guides follow them. The cost of
+model calls stays with `ecc/cost-aware-llm-pipeline`, a slow page with the performance skills, a failing upload with
+debugging, and "is our upload secure" with the security audit. Terraform still has no skill and was not in the plan.
 
 ## 10. Changed text, and what is not checked
 
 - Commands and paths that do not exist in Agylite are rewritten, and neighbours are named by `agylite skill load`.
   Two rollback commands in the deployment skill were wrong and are corrected.
-- Eight skills are larger than the 2,500-token target. They stay whole, each with its own limit in `config/budgets.yaml`.
-- No paid run: whether these skills improve results is not measured. This goes into the Final run.
-- The five house guides were written and reviewed, not tried on a test build of each feature.
+- Eight skills were larger than the 2,500-token target. Since D-064 each loads as a core of about 1,050 to 1,700 tokens
+  that names its section files, which hold the original text word for word.
+- The large paid comparison has not run: whether the Step 6 skills improve results is not measured. This goes into the Final run.
+- **Small build test of the five house guides, 2026-12-24.** One small invoicing app, five tasks, one Sonnet 5.5 session per task
+  with and without Agylite, one blind Sonnet 5.5 judge with 9 or 10 yes/no lines per task.
+
+  | Task | Without | With Agylite | Cost without → with |
+  |---|---:|---:|---:|
+  | files | 5 of 9 | 9 of 9 | $0.15 → $0.26 |
+  | privacy | 9 of 10 | 9 of 10 | $0.20 → $0.41 |
+  | analytics | 5 of 9 | 9 of 9 | $0.10 → $0.31 |
+  | cloud-cost | 8 of 9 | 8 of 9 | $0.16 → $0.17 |
+  | incidents | 8 of 10 | 10 of 10 | $0.26 → $0.29 |
+
+  It is weak evidence: one session per cell, and the person who wrote the guides also wrote the judge's lines. Hand checks found one
+  verdict too strict against the plain build (files, the line about tests). Agylite cost more on every task.
+- The test found two faults. The privacy page left out services named only in the README; the cloud-cost report skipped one. Both
+  guides were changed and run once more: privacy 10 of 10; cloud-cost 7 of 9 (without: 8), because the report called alerts a cap.
+  The cloud-cost guide now asks for a table that says which limits stop spending. That last change has not been tried on a build,
+  and **the cloud-cost guide has shown no gain over no guide**. The Final run should include it.

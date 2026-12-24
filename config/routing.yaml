@@ -830,6 +830,59 @@ rules:
     suppress: [design]
     weight: 5
 
+  # House guides for what no upstream covers well (D-064). engineering/production-readiness keeps the launch rules.
+  - id: analytics
+    description: Product analytics in the user's app
+    any: [product analytics, event tracking, analytics events, posthog, mixpanel, amplitude, plausible analytics, conversion funnel, signup funnel, sign-up funnel, onboarding funnel]
+    regex: ['\b(?:add|set up|setup|integrate|implement|install)\s+(?:[\w-]+\s+){0,2}?(?:analytics|ga4)\b(?!\s+(?:dashboard|page|screen|chart|view|section|tab|card))',
+            '\btrack\s+(?:how|which|what|when|user|users|signups?|sign-ups|conversions?|clicks|retention)\b[^.]*\b(?:users?|signups?|sign-ups|conversions?|clicks?|features?|buttons?|retention|app)\b']
+    unless: [bug, broken, crash, crashes, failing, not working, doesn't work, review, landing page, launch page, homepage, hero, headline, youtube, video, videos, channel, deck, slides, presentation, blog post, diagram, seo, rankings, search console, dashboard]
+    select: [engineering/analytics]
+    suppress: [design, seo, youtube]
+    weight: 5
+
+  - id: privacy
+    description: Privacy pages, consent, account deletion, data export and retention
+    any: [privacy policy, privacy page, terms of service, terms and conditions, cookie banner, cookie consent, consent banner, cookie notice, cookie policy, gdpr, ccpa, dpdp, account deletion, data retention, right to be forgotten, data map]
+    regex: ['\bdelete\s+(?:my|their|your|his|her|the|an?)\s+(?:own\s+)?accounts?\b',
+            '\b(?:download|export)\s+(?:all\s+)?(?:my|their|your)\s+(?:own\s+|personal\s+)?data\b']
+    unless: *product_unless
+    select: [engineering/privacy]
+    suppress: [design]
+    weight: 6
+
+  - id: cloud-cost
+    description: A cloud bill that is too high or could become so
+    any: [cloud bill, cloud bills, cloud costs, cloud cost, hosting costs, hosting bill, aws bill, aws costs, budget alert, budget alerts, spending cap, spend cap, billing alert, billing alerts, finops]
+    regex: ['\b(?:reduce|cut|lower|optimi[sz]e|save|too\s+high|expensive)\b[^.]*\b(?:aws|gcp|google cloud|azure|vercel|cloudflare|supabase|firebase|hosting|infrastructure|infra|server|cloud)\b[^.]*\b(?:bills?|costs?|spend|spending)\b',
+            '\b(?:aws|gcp|google cloud|azure|vercel|cloudflare|supabase|firebase|hosting|infrastructure|cloud)\s+(?:bills?|costs?)\b[^.]*\b(?:high|expensive|jumped|doubled|reduce|cut|lower)\b']
+    unless: [landing page, launch page, homepage, pricing page, hero, headline, youtube, video, deck, slides, presentation, blog post, diagram]
+    unless_regex: *infra_unless_regex
+    select: [engineering/cloud-cost]
+    suppress: [design]
+    weight: 6
+
+  - id: incidents
+    description: Runbooks, on-call and incident reviews
+    any: [runbook, runbooks, incident response, incident review, incident report, on-call, on call rotation, postmortem, post-mortem, postmortems, severity levels, disaster recovery plan]
+    unless: [landing page, launch page, homepage, hero, headline, youtube, video, deck, slides, presentation, blog post, diagram]
+    select: [engineering/incidents]
+    suppress: [design, engineering/documentation]
+    weight: 6
+
+  - id: files
+    description: Features that take in, import, convert or export files
+    any: [file upload, file uploads, image upload, image uploads, photo upload, photo uploads, avatar upload, csv import, csv importer, csv export, excel import, excel export, pdf export, export to csv, export to pdf, export to excel, export as csv, export as pdf, presigned url, presigned urls, pre-signed urls, signed upload]
+    regex: ['\b(?:add|build|let|allow|support|implement|create|handle|users?\s+can)\b[^.]*\b(?:uploads?|uploading)\b',
+            '\b(?:import|importing|export|exporting|download)\b[^.]*\b(?:csv|xlsx|excel|spreadsheets?|pdfs?)\b',
+            '\b(?:generate|create|render)\s+(?:an?\s+|the\s+)?(?:[\w-]+\s+){0,2}?pdfs?\b[^.]*\b(?:invoices?|receipts?|reports?|orders?|tickets?|certificates?|customers?|users?)\b',
+            '\b(?:resize|compress|thumbnails?)\b[^.]*\b(?:uploaded|uploads?|user|photos?|images?)\b']
+    unless: [bug, broken, crash, crashes, failing, fails, not working, doesn't work, review, audit, harden, secure, securely, vulnerability, vulnerabilities, vulnerable, pentest, landing page, launch page, homepage, hero, headline, youtube, video, videos, channel, shorts, deck, slides, presentation, blog post, diagram, seo, rag, chatbot,
+             button component, app store, play store, testflight, page speed, speed up, core web vitals]
+    select: [engineering/files]
+    suppress: [design, media, youtube, seo]
+    weight: 5
+
   - id: idea-shaping
     description: An idea that is not yet a plan
     regex: ['\b(?:i|we)(?:''ve| have)?\s+(?:have\s+|got\s+)?an?\s+(?:\w+\s+){0,2}?idea\s+for\s+(?:an?|the|my)\b', '\bfigure\s+out\s+what\s+to\s+build\b']
@@ -877,7 +930,7 @@ rules:
           incident runbook, incident response, on-call runbook]
     regex: ['\bplan\s+(?:for\s+)?my\s+(?:\w+\s+){0,2}?(?:store|shop|app|site|website|saas|product|marketplace)\b',
             '\bis\s+(?:it|this|my\s+\w+)\s+(?:production|launch)[ -]ready\b']
-    unless: [youtube, video, deck, slides, presentation, seo]
+    unless: [youtube, video, deck, slides, presentation, seo, pricing page]
     select: [engineering/production-readiness]
     weight: 3
 

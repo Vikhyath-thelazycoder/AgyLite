@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Vikhyath-thelazycoder/AgyLite/releases"><img alt="Version" src="https://img.shields.io/badge/version-2.4.0-5b8cff"></a>
+  <a href="https://github.com/Vikhyath-thelazycoder/AgyLite/releases"><img alt="Version" src="https://img.shields.io/badge/version-2.5.0-5b8cff"></a>
   <a href="https://github.com/Vikhyath-thelazycoder/AgyLite/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Vikhyath-thelazycoder/AgyLite/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-7cf2c4"></a>
   <img alt="Python 3.10+" src="https://img.shields.io/badge/python-3.10%2B-3776ab">
@@ -27,7 +27,7 @@
 
 ---
 
-Agylite is a local engineering OS for coding agents. It bundles the best parts of 15 open-source agent projects (ECC,
+Agylite is a local engineering OS for coding agents. It bundles the best parts of 31 open-source agent projects (ECC,
 gstack, Graphify, UI/UX Pro Max, Open Design, Karpathy Skills and more) into **one plugin and one CLI**. Each request
 loads only the few capabilities it needs, the agent follows one planned lifecycle, and work counts as done only when
 local tests, types and builds pass and the evidence is recorded.
@@ -82,7 +82,7 @@ one applies. Agylite routes deterministically and loads sections on demand.
 
 | | Upstream plugins installed directly | **Agylite** |
 |---|---:|---:|
-| Per-turn context | ~32,000 tokens with five plugins installed | **~900 tokens** (plus up to 800 per prompt for the injected route, D-048) |
+| Per-turn context | ~32,000 tokens with four plugins installed | **~900 tokens** (plus at most about 2,400 per prompt for the route and the skill that fits it) |
 | Per-task guidance | the whole skill files a task triggers | **about half** (51.6 % less in the published run) |
 | Choosing what applies | the model picks among all descriptions | **rules: 26/26 scenarios correct, p95 0.46 ms** |
 | "Done" means | the agent says so | **tests, types and build passed, evidence on file** |
@@ -92,7 +92,8 @@ installed, and 703,956 of its 1,027,007 OLD tokens were their per-turn descripti
 26-scenario suite is 42 % smaller with Agylite. In 7 of the 26 scenarios Agylite loads more than the upstream skill
 would (small tasks pay its fixed per-task overhead).
 
-Agylite loads selected sections of at most two files per capability. Whether that keeps the upstream skills' quality
+The skill that fits a request arrives with the prompt. A very large skill arrives as a short summary of its steps, and the
+agent opens the detailed files only when a step needs them. Whether that keeps the upstream skills' quality
 is measured by `agylite benchmark --quality` (see [docs/benchmarks/QUALITY.md](docs/benchmarks/QUALITY.md)).
 [Full results](docs/benchmarks/RESULTS.md).
 
@@ -124,24 +125,29 @@ flowchart LR
   `agylite production status` refuses "ready to launch" while a blocker rule is open
   ([how it works](docs/architecture/PRODUCTION_PROFILES.md)).
 - **Verify.** `agylite verify` runs the tests, type checks, lint and build that the change reaches, and records
-  machine-readable evidence. Browser and screenshot "verification" is turned off by policy.
+  machine-readable evidence. UI work also needs `agylite verify --browser`; a screenshot alone never counts.
 - **Watch it.** `agylite dashboard --open` shows the Agent Office: one agent per capability, lighting up as it works.
 - **See what was used.** Every answer ends with `agylite used`: the routed capabilities, the upstream projects whose
   guidance was loaded (ECC, gstack, UI/UX Pro Max, …) and the engines that ran.
 
 ## What's inside
 
-63 capabilities in 7 domains, each with recorded provenance (upstream, commit, path, hash, license):
+97 capabilities in 9 domains, each with recorded provenance (upstream, commit, path, hash, license):
 
 | Domain | Capabilities | Highlights |
 |---|---:|---|
-| Engineering | 17 | planning, architecture, implementation, debugging, security, performance, migration, release, review |
-| Testing | 9 | test strategy, local verification, regression, security and accessibility testing, evidence |
+| Engineering | 35 | planning, implementation, debugging, security, databases, sign-in, files, analytics, privacy, cloud cost, incidents, release |
+| Testing | 10 | test strategy, local and browser verification, regression, security and accessibility testing, evidence |
 | Codebase | 3 | repository understanding, code search, impact analysis (Graphify code graph) |
-| Design | 10 | design direction, design systems, typography, motion, accessibility, UI/UX Pro Max engine |
+| Design | 13 | design direction, design systems, typography, motion, accessibility, UI/UX Pro Max engine |
 | SEO | 16 | technical and on-page audits, AI-search readiness, research, reporting (BeyondSEO runtime) |
 | Media | 4 | launch videos, demos, presentations, showcases (Brag) |
-| Observability | 4 | events, sessions, token metrics, risk detection (Beacon rules) |
+| YouTube | 6 | scripts, titles and thumbnails, repurposing, channel analytics |
+| Research | 5 | web, social, video and code research, one combined report |
+| Observability | 5 | events, sessions, token metrics, risk detection (Beacon rules), updates |
+
+A project can add its own skills in `.agylite/skills/`; they are used only after you run `agylite skills approve`
+([how](docs/architecture/PROJECT_STATE.md#project-skills-and-routes)).
 
 ## Commands
 
@@ -165,7 +171,7 @@ agylite conventions learn                                    # record how this c
 
 | Area | Commands |
 |---|---|
-| Routing and context | `route`, `context`, `bootstrap`, `skills list\|search\|get`, `skill load` |
+| Routing and context | `route`, `context`, `bootstrap`, `skills list\|search\|get\|approve`, `skill load` |
 | Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove`, `conventions learn\|show` |
 | Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |
@@ -213,6 +219,22 @@ Agylite stands on the work of these projects. Their content keeps its original l
 | [BeyondSEO](https://github.com/beyondtahir/beyondseo) | SEO crawler and audits | MIT |
 | [Brag](https://github.com/latent-spaces/brag) | launch videos and showcases | MIT |
 | [Agent Beacon](https://github.com/Asymptote-Labs/agent-beacon) | risk-detection rules | MIT |
+| [Matt Pocock's skills](https://github.com/mattpocock/skills) | diagnosing bugs, planning | MIT |
+| [Trail of Bits skills](https://github.com/trailofbits/skills) | security reviews | CC-BY-SA-4.0 |
+| [Cloudflare security audit](https://github.com/cloudflare/security-audit-skill) | security audits | MIT |
+| [system-design-skills](https://github.com/proyecto26/system-design-skills) | scaling, queues, load balancing | MIT |
+| [pg-aiguide](https://github.com/timescale/pg-aiguide) | Postgres tables and vector search | Apache-2.0 |
+| [evals-skills](https://github.com/ai-evals-course/evals-skills) | evals for AI features | Apache-2.0 |
+| [Resend skills](https://github.com/resend/resend-skills) | email an app sends | MIT |
+| [The Last Mile](https://github.com/namedtoaster/The-Last-Mile) | App Store and Google Play release | MIT |
+| [Elaya](https://github.com/elayadesign/ai-design-skills) | landing page design | MIT |
+| [Astryx](https://github.com/meta/astryx) | React design system | MIT |
+| [designlang](https://github.com/Manavarya09/design-extract) | reading a site's design | MIT |
+| [Archify](https://github.com/tt-a1i/archify) | diagrams | MIT |
+| [Caldo](https://github.com/caldoai/skills) | refactoring a whole codebase | MIT |
+| [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model) | document and spec reviews | Apache-2.0 |
+| [Agent Reach](https://github.com/Panniantong/Agent-Reach) | research tools | MIT |
+| [YouTube agent skill](https://github.com/Jakeschincariol/youtube-agent-skill) | YouTube scripts and analytics | MIT |
 
 ## FAQ
 
@@ -274,4 +296,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## License
 
-Agylite is [MIT](LICENSE) licensed. Bundled upstream files keep their own licenses (13 MIT, 2 Apache-2.0).
+Agylite is [MIT](LICENSE) licensed. Bundled upstream files keep their own licenses (25 MIT, 5 Apache-2.0, and 1 CC-BY-SA-4.0,
+the Trail of Bits skills); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

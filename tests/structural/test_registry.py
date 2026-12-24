@@ -13,7 +13,7 @@ sys.path.insert(0, ROOT_DIR)
 from agylite.cli import main  # noqa: E402
 from agylite.registry import generate, loader, schema  # noqa: E402
 
-EXPECTED_CAPABILITIES = 92  # Step 6: + engineering/realtime, database, email, i18n, offline, app-store, auth, rag, rlm; PP4: + engineering/production-readiness; Step 4b: + engineering/spec-review, design/react-design-system; Step 4: + design/landing-conversion, engineering/secure-coding; D-035: + testing/evidence; MP4 §2.5: + design/inspiration-extract; MP5: + 5 research, 6 youtube, engineering/diagrams; MP6: + observability/updates; D-049: browser-exception → browser-verification + browser-qa
+EXPECTED_CAPABILITIES = 97  # D-064: + engineering/files, analytics, privacy, cloud-cost, incidents; Step 6: + engineering/realtime, database, email, i18n, offline, app-store, auth, rag, rlm; PP4: + engineering/production-readiness; Step 4b: + engineering/spec-review, design/react-design-system; Step 4: + design/landing-conversion, engineering/secure-coding; D-035: + testing/evidence; MP4 §2.5: + design/inspiration-extract; MP5: + 5 research, 6 youtube, engineering/diagrams; MP6: + observability/updates; D-049: browser-exception → browser-verification + browser-qa
 def _expected_bundled_files():
     """Bundled files per the generated extraction summary (COPY + ADAPT + PRESERVE + GENERATED, MP3 §2.1). Upstream updates (P28) change the
     number; these tests check that provenance, registry and licenses all agree with the audited extraction matrix."""
@@ -38,6 +38,28 @@ class TestRegistrySource(unittest.TestCase):
         for retired in ("config/capabilities.yaml", "integrations", "tools/audit/domain-model.yaml"):
             self.assertFalse(os.path.exists(os.path.join(ROOT_DIR, retired)), f"{retired} must be removed (P7)")
         self.assertEqual(len(self.cards), EXPECTED_CAPABILITIES)
+
+    def test_the_readme_counts_match(self):
+        """The README said 63 capabilities in 7 domains until there were 92 in 9 (D-064)."""
+        from agylite.registry.loader import load_domains
+        import re
+        import yaml
+        with open(os.path.join(ROOT_DIR, "README.md"), encoding="utf-8") as f:
+            readme = f.read()
+        domains = {k: len(v["capabilities"]) for k, v in load_domains().items()}
+        self.assertIn(f"{EXPECTED_CAPABILITIES} capabilities in {len(domains)} domains", readme)
+        rows = {name.lower(): int(n) for name, n in re.findall(r"^\| ([A-Za-z]+) \| (\d+) \|", readme, re.M)}
+        self.assertEqual(rows, domains)
+        with open(os.path.join(ROOT_DIR, "config", "upstreams.yaml"), encoding="utf-8") as f:
+            upstreams = yaml.safe_load(f)["upstreams"]
+        self.assertIn(f"best parts of {len(upstreams)} open-source agent projects", readme)
+        built_on = readme.split("## Built on")[1].split("## FAQ")[0]
+        self.assertEqual(len(re.findall(r"^\| \[", built_on, re.M)), len(upstreams))
+        with open(os.path.join(ROOT_DIR, "THIRD_PARTY_NOTICES.md"), encoding="utf-8") as f:
+            licenses = re.findall(r"^\| \[[^|]*\| `[^|]*\| ([^|]+?) \|", f.read(), re.M)
+        self.assertEqual(len(licenses), len(upstreams))
+        for name in set(licenses):
+            self.assertIn(f"{licenses.count(name)} {name}", readme.split("## License")[1])
 
     def test_no_references_to_retired_registries(self):
         files = subprocess.run(["git", "ls-files"], cwd=ROOT_DIR, capture_output=True, text=True).stdout.split()
