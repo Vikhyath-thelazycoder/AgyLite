@@ -135,9 +135,13 @@ def _bundle(args):
     from .paths import agylite_home
     home = agylite_home()
     if args.bundle_cmd == "fetch":
-        from .bundle.fetch import fetch
+        from .bundle.fetch import FetchError, fetch
         # C1-7: the staging `bundle build` reads (the checkout's .staging when present), so a fetch fixes its drift
-        fetch(Path(args.staging) if args.staging else bundle_build.default_staging(home))
+        try:
+            fetch(Path(args.staging) if args.staging else bundle_build.default_staging(home))
+        except FetchError as exc:
+            print(f"bundle fetch failed: {exc}\nRun the same command again: it continues where it stopped.", file=sys.stderr)
+            return 1
         return 0
     if args.bundle_cmd == "build":
         try:

@@ -230,5 +230,19 @@ class TestGeneratedRuleset(unittest.TestCase):
         self.assertIn("hooks/ponytail-config.js", paths)
         self.assertIn("skills/ponytail/SKILL.md", paths)      # the JS reads it (getPonytailInstructions → SKILL_PATH)
 
+    def test_fetch_retries_the_network_then_shows_gits_message(self):
+        from agylite.bundle import fetch
+        bad = mock.Mock(returncode=128, stdout="", stderr="fatal: unable to access\n")
+        good = mock.Mock(returncode=0, stdout="ok\n", stderr="")
+        with mock.patch.object(fetch.time, "sleep") as sleep:
+            with mock.patch.object(fetch.subprocess, "run", side_effect=[bad, good]):
+                self.assertEqual(fetch._git("fetch", waits=fetch.RETRY_WAITS), "ok")
+            self.assertEqual(sleep.call_count, 1)
+            with mock.patch.object(fetch.subprocess, "run", return_value=bad) as run:
+                with self.assertRaisesRegex(fetch.FetchError, "unable to access"):
+                    fetch._git("fetch", waits=fetch.RETRY_WAITS)
+                self.assertEqual(run.call_count, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,7 +1,7 @@
 # 27 — 3D websites (3D-1 to 3D-5)
 
 Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written and routed (section 6)
-and proved with one page (section 7), unreleased**.
+and proved with one page (section 7), released as 2.6.0**.
 
 The plan, the 18 techniques and the comparison of three upstreams are in `docs/plan/IMPLEMENTATION_PLAN.md`, section
 "3D websites (3D)". This document records what was brought in and how it was checked.
@@ -132,4 +132,5 @@ three.js" and "add bloom to my three.js scene" load the guide, "3D printing shop
 name.
 
 The first attempt stopped while fetching Graphify from GitHub; the same command worked a minute later, and the installer went on from
-where it had stopped. `agylite bundle fetch` does not retry, and it shows a Python traceback without git's own message.
+where it had stopped. At that commit `agylite bundle fetch` did not retry and showed a Python traceback; 2.6.0
+retries each download and shows git's own message.

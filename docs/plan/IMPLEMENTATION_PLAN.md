@@ -650,8 +650,8 @@ Still to do:
         injected with the route, because both change how skills are found and loaded.
   - [x] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
         3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5), 3D-3 (routes, doc 27 §6)
-        3D-4 (proof page, doc 27 §7) and 3D-5 (scratch install, doc 27 §8) done, on main, unreleased. Open: release 2.6.0 on
-        the owner's word; one phone measured by the owner; the paid comparison joins the Final run.
+        3D-4 (proof page, doc 27 §7) and 3D-5 (scratch install, doc 27 §8) done, released as
+        2.6.0 on 2026-12-25. Open: one phone measured by the owner; the paid comparison joins the Final run.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1985,7 +1985,7 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
       *Done when:* each technique can be switched off and visibly changes the picture, there are no console errors, both
       renderers work, and the page is complete without 3D. Headless Chrome draws in software, so frame rates come from the
       owner's Mac and one real phone.
-- [x] **3D-5 — close.** DONE 2026-12-25 (doc 27 §8), not released. `./scripts/validate` once, CHANGELOG, README, this plan, a scratch install. Release (2.6.0) and any
+- [x] **3D-5 — close.** DONE 2026-12-25 (doc 27 §8), released as 2.6.0. `./scripts/validate` once, CHANGELOG, README, this plan, a scratch install. Release (2.6.0) and any
       paid comparison only on the owner's word; the comparison joins the Final run.
 
 ### Risks
@@ -2099,3 +2099,4 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 | 2026-12-25 | 3D-3 | Rules `three-d` and `three-d-page`; Taste + the 3D guide load together on a new 3D page (`skill_overlaps`, listed before Elaya's pair); one line in the Taste core; bundle transforms v20; `skill_path_problems` accepts house guides. Doc 27 §6. ▶ Next: 3D-4 (proof page). |
 | 2026-12-25 | 3D-4 | Proof page `tools/three-d/harbour` (night harbour, 21 switches for the 18 techniques) and its check `tools/three-d/check-page.mjs`. All switches change the picture on WebGPU and WebGL 2; no console messages; complete without 3D. It found errors in our own guide (resizing a live shadow map, passes left in memory, god rays, reflections), now corrected. Doc 27 §7. ▶ Next: 3D-5. |
 | 2026-12-25 | 3D-5 | Closed: README names 3D websites; scratch install from main in its own home folder: bundle 948ed56f4029 built and intact, doctor 63/0, 3D requests load the guide there; validate 25/25, 689 tests. The first install attempt stopped on a brief network failure while fetching Graphify; running it again finished it. Doc 27 §8. ▶ Next: release 2.6.0 when the owner says so, then Step 7. |
+| 2026-12-25 | Release 2.6.0 | The 3D websites phase, and a fix for installing on an unsteady connection: `agylite bundle fetch` tries each download up to three times, then shows git's own message (bundle 948ed56f4029). Tested before the push: fresh install and upgrade from 2.5.0, both doctor green, bundle intact, 3D guide sent by the hook; validate 25/25. Rollback: tag `v2.5.0`. ▶ Next: Step 7, design with the owner first; the owner measures one phone; the Final run (paid) needs the owner's word and a token |

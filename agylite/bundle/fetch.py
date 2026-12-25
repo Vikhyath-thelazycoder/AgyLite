@@ -5,6 +5,7 @@ license/notice files), so the download is a fraction of the full upstream workin
 """
 import json
 import subprocess
+import time
 from pathlib import Path
 
 from ..paths import repo_root
@@ -12,8 +13,21 @@ from .rules import (BUNDLED, classify, compile_rules, evidence_dir, load_capabil
                     load_rules, load_yaml, read_inventory)
 
 
-def _git(*args, cwd=None, stdin=None):
-    return subprocess.run(["git", *args], cwd=cwd, input=stdin, capture_output=True, text=True, check=True).stdout.strip()
+RETRY_WAITS = (2, 5)   # seconds before the second and third try of a step that uses the network
+
+
+class FetchError(RuntimeError):
+    pass
+
+
+def _git(*args, cwd=None, stdin=None, waits=()):
+    for wait in (*waits, None):
+        run = subprocess.run(["git", *args], cwd=cwd, input=stdin, capture_output=True, text=True)
+        if run.returncode == 0:
+            return run.stdout.strip()
+        if wait is not None:
+            time.sleep(wait)
+    raise FetchError(f"git {args[0]} failed (exit {run.returncode}): {run.stderr.strip() or 'no message from git'}")
 
 
 def needed_paths(evidence: Path):
@@ -61,16 +75,16 @@ def fetch(staging: Path, evidence: Path | None = None, log=print):
         if not (target / ".git").is_dir():
             log(f"  cloning {meta['repo']} …")
             _git("clone", "--quiet", "--filter=blob:none", "--no-checkout", "--sparse",
-                 f"https://github.com/{meta['repo']}.git", str(target))
+                 f"https://github.com/{meta['repo']}.git", str(target), waits=RETRY_WAITS)
         _git("sparse-checkout", "set", "--no-cone", "--stdin", cwd=target,
              stdin="".join(f"/{p}\n" for p in needed.get(name, [])))
         try:
             _git("cat-file", "-e", f"{sha}^{{commit}}", cwd=target)
-        except subprocess.CalledProcessError:
-            _git("fetch", "--quiet", "origin", sha, cwd=target)
-        _git("checkout", "--quiet", "--detach", sha, cwd=target)
+        except FetchError:
+            _git("fetch", "--quiet", "origin", sha, cwd=target, waits=RETRY_WAITS)
+        _git("checkout", "--quiet", "--detach", sha, cwd=target, waits=RETRY_WAITS)   # blobless: downloads the files
         head = _git("rev-parse", "HEAD", cwd=target)
         if head != sha:
-            raise RuntimeError(f"{name}: checked out {head}, expected pinned {sha}")
+            raise FetchError(f"{name}: checked out {head}, expected pinned {sha}")
         log(f"  {name:11} @ {sha[:7]}  ({len(needed.get(name, []))} paths)")
     return staging
