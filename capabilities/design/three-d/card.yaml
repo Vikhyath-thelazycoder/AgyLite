@@ -1,10 +1,12 @@
 # design/three-d — capability card (spec §13). Provenance fields (sources, commit, license, size) are generated
 # by agylite/registry/generate.py; domain defaults come from config/priorities.yaml.
-# 3D-1 (doc 27, D-065): the three.js skills are bundled; `internal` until the guide (3D-2) and its routes (3D-3) exist.
+# 3D (doc 27, D-065): a house guide with recipes leads, the bundled three.js skills give the API; `internal` until its
+# routes exist (3D-3). `tools/three-d/check-samples.mjs` runs every code sample of the guide in a browser.
 name: 3D scenes
 description: 3D scenes for web pages with three.js — materials, light, shaders, models, image effects, speed, React Three Fiber
 intent_tags: [three.js, threejs, webgl, webgpu, react three fiber, r3f]
-origin: bundled
+origin: mixed
+guide: GUIDE.md
 runtime_type: none
 requires_network: false
 requires_browser: none
@@ -14,7 +16,7 @@ security_class: read-only
 cache_strategy: static
 activation_conditions:
   mode: internal
-  when: [loaded by name until its guide and routes exist]
+  when: [loaded by name until its routes exist]
 verification_requirements: [no errors in the browser console, the page is complete without the 3D scene, frame time is measured]
 dependencies: []
 related_capabilities: [design/motion, design/frontend, engineering/performance]

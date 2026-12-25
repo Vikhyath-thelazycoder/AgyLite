@@ -5,8 +5,9 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 ## [Unreleased]
 
 ### Added
-- Thirteen three.js skills (from CloudAI-X/threejs-skills, MIT) for the coming 3D website guide. They load by name; requests
-  are not routed to them yet.
+- A guide for 3D websites with recipes for 18 rendering techniques, quality tiers and fallbacks, tested on three.js 0.188.0
+  with WebGPU and WebGL 2, and thirteen three.js skills (from CloudAI-X/threejs-skills, MIT) for the API. They load by name;
+  requests are not routed to them yet.
 
 ## [2.5.0] - 2026-12-24
 

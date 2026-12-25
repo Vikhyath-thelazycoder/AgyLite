@@ -645,11 +645,12 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: 3D-2 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: 3D-3 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
-        3D-0 (audit) and 3D-1 (13 three.js skills bundled, doc 27) done. ▶ NEXT: 3D-2 on the owner's word.
+        3D-0 (audit), 3D-1 (13 three.js skills bundled) and 3D-2 (guide and recipes, doc 27 §5) done. ▶ NEXT: 3D-3 on the
+        owner's word.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1958,12 +1959,14 @@ Starting numbers, not measurements; 3D-4 corrects them.
       *Result:* all three hold. The `design/three-d` card came forward from 3D-3 because bundled files need a
       capability; it stays `internal` (not routed) until 3D-3. The advice to install `n8ao` was replaced: it does not
       fit three.js 0.188.
-- [ ] **3D-2 — write the guide.** `capabilities/design/three-d/GUIDE.md` (at most 2,500 tokens): choose the renderer, set
+- [x] **3D-2 — write the guide.** DONE 2026-12-25 (doc 27 §5). `capabilities/design/three-d/GUIDE.md` (at most 2,500 tokens): choose the renderer, set
       the tier, base look, scene techniques, image order, page rules, finish line. The recipes go into `references/`:
       `surfaces.md` (1–4, 6, 9, 18), `light-and-image.md` (5, 7, 8, 13, 14), `water.md` (15–17),
       `building-and-amount.md` (10–12), `performance-and-fallback.md`. Each recipe: when to use it, short code, cost, the
       cheaper version, the usual mistake.
       *Done when:* all 18 techniques have a recipe and every code sample runs on the pinned three.js.
+      *Result:* both hold: 22 samples run on WebGPU and on forced WebGL 2 without errors or warnings
+      (`tools/three-d/check-samples.mjs`, needs three.js from npm and the browser runtime). Phones and frame rates: 3D-4.
 - [ ] **3D-3 — connect it.** Card mode `internal` → on-demand; a short core or a measured ceiling for the ten skills
       above 2,500 tokens (doc 27 §4); routing rules for building a 3D page, adding
       an effect and fixing a scene; `config/priorities.yaml`, `config/budgets.yaml`.
@@ -2089,3 +2092,4 @@ Starting numbers, not measurements; 3D-4 corrects them.
 | 2026-12-24 | Release 2.5.0 | Step 6 groups 2 and 3, project skills and conventions, five new guides (analytics, privacy, cloud cost, incidents, files), eight large skills split into cores, `agylite skills approve`, README counts with a guard test (D-064; bundle 3be0a632c6b2). Tested before the push: fresh install and upgrade from 2.4.0, both doctor 63/0 and validate 25/25. Small build test of the five guides: doc 26 §10; cloud-cost showed no gain, and its last change was not tried. Rollback: tag `v2.4.0`. ▶ Next: Step 7, design with the owner first; the Final run (paid) needs the owner's word and a token |
 | 2026-12-25 | 3D (plan) | Owner request: 3D websites with 18 rendering techniques (noise, PBR maps, soft shadows, subsurface scattering, planar reflection, water and caustics, fog, bloom, ACES, grading, instancing, particles). 3D-0 audit done: no 3D capability today, three of six test prompts load nothing. 3D-1 to 3D-5 planned, D-065 proposed. Nothing built. ▶ Next: 3D-1 on the owner's word, then Step 7 |
 | 2026-12-25 | 3D-1 | D-065 accepted. CloudAI-X/threejs-skills pinned at `9dd1234` (MIT, 32nd upstream); 13 of 18 skills bundled for `design/three-d` (98th capability, not routed yet), transforms 19, doc 27. ▶ Next: 3D-2 (the guide) on the owner's word |
+| 2026-12-25 | 3D-2 | `design/three-d` guide and five recipe files for the 18 techniques; every sample runs on three.js 0.188.0 with WebGPU and WebGL 2 (new `tools/three-d/check-samples.mjs`); still not routed. Findings in doc 27 §5. ▶ Next: 3D-3 (routes). |

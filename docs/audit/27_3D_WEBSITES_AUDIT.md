@@ -1,7 +1,7 @@
-# 27 — 3D websites (3D-1)
+# 27 — 3D websites (3D-1, 3D-2)
 
-Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled, unreleased**. No route loads them yet; the
-guide (3D-2) and the routes (3D-3) come next.
+Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written, unreleased**. No
+route loads them yet; that is 3D-3.
 
 The plan, the 18 techniques and the comparison of three upstreams are in `docs/plan/IMPLEMENTATION_PLAN.md`, section
 "3D websites (3D)". This document records what was brought in and how it was checked.
@@ -39,7 +39,36 @@ license and a README. The skills target three.js r188.
 
 - **Size.** Ten of the 13 skills are above the 2,500-token target; the largest is lighting, about 3,700. 3D-3 needs a
   short core or a measured ceiling for each one a route can lead with.
-- **Gaps in the source:** subsurface scattering, planar reflection, caustics, fresnel and volumetric light. The guide
-  writes those recipes (3D-2).
+- **Gaps in the source:** subsurface scattering, planar reflection, caustics, fresnel and volumetric light. Closed by the
+  guide (section 5).
 - `design/three-d` has a card because bundled files need a capability. Its mode is `internal`, so no request is routed
-  to it before the guide exists.
+  to it before 3D-3.
+
+## 5. The guide (3D-2)
+
+`capabilities/design/three-d/GUIDE.md` (about 1,700 tokens) and five recipe files in `references/` cover all 18 techniques.
+
+**Check:** `tools/three-d/check-samples.mjs` runs every JavaScript sample in Chromium, once on WebGPU and once on forced
+WebGL 2. A sample passes with no console error or warning, a drawn canvas and, for scene samples, a visible change. Result on
+three.js 0.188.0, 2026-12-25: 22 samples, 44 runs, 0 failed. The pictures were opened as well, because a pass says nothing
+about the look.
+
+**Found by running and looking, and corrected in the recipes:**
+
+| Finding | What the guide does |
+|---|---|
+| The canvas was blank on WebGPU after the first picture: the resize observer fires later and clears it | The start code draws again after each resize |
+| `bumpMap()` leaves noise made from a position flat; it only shifts texture coordinates | Own normal from four noise values |
+| God rays keep 8 bits per channel and show bands in a dark sky | Buffer set to half float |
+| God rays are only haze unless the light is in front of the camera and mostly blocked | Said in the recipe |
+| `GTAONode` does not darken sunlit surfaces | Said in the recipe |
+| `BatchedMesh` with 60 instances: 92 draw calls in the test scene on WebGPU, 7 on WebGL 2 | Said in the recipe |
+| A bright `sunColor` turns `WaterMesh` brown | Dim value and a warning |
+
+**Page behaviour, tried once:** with 3D blocked and after a lost WebGL context the picture comes back; reduced motion draws no
+further frames; off screen the drawing stops and starts again; slowed frames step the tier from high to low; after cleaning up
+every counter in `renderer.info.memory` is 0.
+
+**Not checked:** a real WebGPU device loss (three.js ignores a deliberate `destroy()`; the handler is the same one WebGL uses),
+React Three Fiber, real models and compressed textures, phones, frame rates. The tier numbers are still starting values. 3D-4
+covers phones, frame rates and tiers.

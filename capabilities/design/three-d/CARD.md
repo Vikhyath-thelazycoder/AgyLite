@@ -5,6 +5,6 @@
 - **Use when:** three.js, threejs, webgl, webgpu, react three fiber, r3f
 - **Activation:** internal · priority 50 · context L2
 - **Needs:** runtime none
-- **Loads:** 14 bundled files; entry points: threejs-animation, threejs-asset-pipeline, threejs-fundamentals, threejs-geometry, threejs-interaction, threejs-lighting (+7 more)
+- **Loads:** Agylite guide (skill agylite/design-three-d); 14 bundled files; entry points: threejs-animation, threejs-asset-pipeline, threejs-fundamentals, threejs-geometry, threejs-interaction, threejs-lighting (+7 more)
 - **Done means:** no errors in the browser console · the page is complete without the 3D scene · frame time is measured
 - **Related:** design/motion, design/frontend, engineering/performance · **Fallback:** —
