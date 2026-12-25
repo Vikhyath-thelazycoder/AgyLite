@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slackwater: candle evenings on Whitby harbour</title>
+<meta name="description" content="Pour your own candle in a net loft on Whitby harbour. Twelve seats an evening, starting when the tide turns.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0a0a'/%3E%3Crect x='5' y='7' width='6' height='9' fill='%23efdcc0'/%3E%3Cpath d='M8 1c2 3 2 5 0 5s-2-2 0-5' fill='%23ffa447'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="page.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.webgpu.js",
+  "three/tsl":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.tsl.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#dates">Skip to the dates</a>
+
+<header class="top">
+  <section class="hero" aria-labelledby="title">
+    <picture>
+      <source media="(max-width: 47.99em)" srcset="images/poster-phone.webp" width="785" height="1172">
+      <img class="poster" src="images/poster.webp" width="1598" height="1188" fetchpriority="high"
+        alt="Night on a harbour quay in drizzle: six lit candles on two crates, a lantern, a red boat and a timber net loft">
+    </picture>
+    <canvas class="scene" aria-hidden="true"></canvas>
+    <p class="mark">Slackwater</p>
+    <h1 id="title" class="lines"><span class="line"><span data-line>Pour your</span></span> <span class="line"><span data-line style="--i:1">own candle</span></span></h1>
+    <div class="offer">
+      <p data-rise style="--i:4">Evenings in a net loft on Whitby harbour. Twelve seats, and we start when the tide turns.</p>
+      <a class="button" href="#dates" data-rise style="--i:5">Choose an evening</a>
+    </div>
+    <div class="controls">
+      <button class="pause" type="button" hidden>Pause</button>
+      <button class="snuff" type="button" hidden>Blow out the candles</button>
+    </div>
+    <output class="stats" hidden></output>
+  </section>
+  <nav class="swatches" aria-label="Page">
+    <a href="#evening" style="background:#e9b46a;color:#0a0a0a">The evening</a>
+    <a href="#trade" style="background:#1c1c1c;color:#efefef">The trade</a>
+    <a href="#dates" style="background:#8e1626;color:#fff">Dates</a>
+    <a href="#questions" style="background:#1d3340;color:#efefef">Questions</a>
+    <a href="#find" style="background:#efefef;color:#0a0a0a">Find us</a>
+  </nav>
+</header>
+
+<main>
+  <section id="evening" class="stages" aria-label="The evening">
+    <article class="stage">
+      <img src="images/candles-hanging.webp" width="1800" height="1350" loading="lazy" alt="Twenty beeswax candles hanging by their wicks in order of thickness, from a taper to a pillar">
+      <div class="verb"><h2>Choose</h2></div>
+      <p class="note" data-reveal>Thin ones burn for a supper, thick ones for a week of suppers. Pick your size and cut the wick.</p>
+    </article>
+    <article class="stage pale">
+      <img src="images/moulds.webp" width="1800" height="1350" loading="lazy" alt="Metal candle moulds filled with blue, green and dark red wax, each wick held straight by a clip">
+      <div class="verb"><h2>Pour</h2></div>
+      <p class="note" data-reveal>The wax comes off the stove at about 75 degrees. You pour in one go, slowly, down the side of the mould.</p>
+    </article>
+    <article class="stage pale">
+      <img src="images/mist.webp" width="2000" height="1314" loading="lazy" alt="Fishing boats with raised sails lying still in thick mist in Whitby harbour, photographed in the nineteenth century">
+      <div class="verb"><h2>Wait</h2></div>
+      <p class="note" data-reveal>Wax needs an hour before it can be left alone. There is soup, and the quay is outside the door.</p>
+    </article>
+  </section>
+
+  <section id="trade" class="trade" aria-labelledby="trade-title">
+    <div class="pin" data-step="0">
+      <h2 id="trade-title"><span>One machine</span> <span>or two hands</span></h2>
+      <div class="frame"><img src="images/moulding-room.webp" width="1600" height="1195" loading="lazy" alt="A woman in a long work coat beside a candle moulding machine in a crowded factory room, 1919"></div>
+      <p class="caption">A candle moulding room in Whiting, Indiana, in 1919. Each spool under the machine fed the wick of one mould. In the loft you thread your own.</p>
+    </div>
+    <i data-marker="0"></i><i data-marker="1"></i><i data-marker="2"></i>
+  </section>
+
+  <section id="dates" class="dates" aria-labelledby="dates-title">
+    <div class="sheet" data-reveal>
+      <h2 id="dates-title">Twelve evenings</h2>
+      <p class="sub">38 pounds a seat, with wax, wick, soup and your candle to take home. Choose a date to write to us.</p>
+      <h3>January 2027</h3>
+      <ul>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Thursday%207%20January">Thursday 7</a></b><span>18.10</span><small>One tall pillar. Four seats left.</small></li>
+        <li class="full"><b>Friday 8</b><span>19.05</span><small>One tall pillar. Full.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Friday%2022%20January">Friday 22</a></b><span>18.20</span><small>A pair for the table. Seven seats left.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Saturday%2023%20January">Saturday 23</a></b><span>19.10</span><small>A pair for the table. Two seats left.</small></li>
+      </ul>
+      <h3>February 2027</h3>
+      <ul>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Friday%205%20February">Friday 5</a></b><span>17.55</span><small>Beeswax in a mussel tin. Six seats left.</small></li>
+        <li class="full"><b>Saturday 6</b><span>18.45</span><small>Beeswax in a mussel tin. Full.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Friday%2019%20February">Friday 19</a></b><span>17.40</span><small>One tall pillar. Nine seats left.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Saturday%2020%20February">Saturday 20</a></b><span>18.30</span><small>One tall pillar. Five seats left.</small></li>
+      </ul>
+      <h3>March 2027</h3>
+      <ul>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Friday%205%20March">Friday 5</a></b><span>17.30</span><small>Three small ones for a windowsill. Eight seats left.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Saturday%206%20March">Saturday 6</a></b><span>18.15</span><small>Three small ones for a windowsill. Three seats left.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Friday%2019%20March">Friday 19</a></b><span>17.15</span><small>A pair for the table. Twelve seats left.</small></li>
+        <li><b><a href="mailto:loft@slackwater.example?subject=A%20seat%20on%20Saturday%2020%20March">Saturday 20</a></b><span>18.00</span><small>A pair for the table. Twelve seats left.</small></li>
+      </ul>
+      <p class="sub">Every evening ends about three hours after it starts.</p>
+      <a class="button" href="mailto:loft@slackwater.example?subject=A%20seat%20at%20Slackwater">Ask about a group</a>
+    </div>
+  </section>
+
+  <section id="questions" class="questions" aria-labelledby="questions-title">
+    <div class="asked">
+      <h2 id="questions-title" data-reveal>Before you come</h2>
+      <p data-reveal>The loft is up one flight of open wooden stairs. The door opens fifteen minutes before the start. Wear sleeves you can roll.</p>
+      <details name="q"><summary>Why do the times move?</summary><p>At slack water the tide has stopped and not yet turned, and the harbour goes quiet for a while. It falls later each day, so we do too.</p></details>
+      <details name="q"><summary>What if it rains?</summary><p>We pour. The loft has a roof, and the quay looks better wet.</p></details>
+      <details name="q"><summary>Can I bring a child?</summary><p>From twelve years, with an adult in the next seat. The wax is hot enough to burn.</p></details>
+      <details name="q"><summary>Is the candle ready the same night?</summary><p>Ready to carry, yes. Give it two days before you light it.</p></details>
+      <details name="q"><summary>What if I have to cancel?</summary><p>Write up to three days before and we move your seat to another evening.</p></details>
+      <a class="link-plain" href="mailto:loft@slackwater.example?subject=A%20question">Ask something else</a>
+    </div>
+    <div class="views">
+      <figure class="tall shutter" data-reveal><img src="images/evening.webp" width="814" height="604" loading="lazy" alt="A two-masted boat drifting on calm water in Whitby harbour at dusk, about 1880"></figure>
+      <figure class="small shutter" data-reveal><img src="images/harbour.webp" width="812" height="514" loading="lazy" alt="Sailing ships moored beside Whitby's old warehouses, with the abbey ruin on the hill"></figure>
+    </div>
+  </section>
+</main>
+
+<footer id="find" class="foot">
+  <h2 class="sr-only">Find us</h2>
+  <div class="columns">
+    <address>The Net Loft<br>East side of the harbour<br>Whitby</address>
+    <p>Write to<br><a class="link-plain" href="mailto:loft@slackwater.example">loft@slackwater.example</a></p>
+    <p>By train<br>Twelve minutes on foot from the station, over the swing bridge</p>
+    <p>Slackwater is a sample site made to test a 3D guide. The loft, dates and prices are invented.</p>
+  </div>
+  <svg class="word" viewBox="0 0 1000 214" role="img" aria-label="Slackwater"><text x="-6" y="206" textLength="1010" lengthAdjust="spacingAndGlyphs">SLACKWATER</text></svg>
+  <p class="credits">Pictures: hanging candles by Bigul Malayi, CC0, <a href="https://wordpress.org/photos/photo/66567eae3f/">WordPress Photos</a>. <a href="https://commons.wikimedia.org/wiki/File:Candlemaking,_candle_molds,_poured_candles.JPG">Candle moulds</a> by WillieWax, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, resized. Whitby in mist and Whitby harbour by Frank Meadow Sutcliffe, CC0, <a href="https://commons.wikimedia.org/w/index.php?curid=148839836">Rijksmuseum</a> and <a href="https://www.rawpixel.com/image/14321486/whitby-harbour-frank-meadow-sutcliffe">Getty</a>. <a href="https://commons.wikimedia.org/wiki/File:Industries_of_War_-_Candles_-_MANUFACTURING_WAX_CANDLES_FOR_THE_GOVERNMENT_-_NARA_-_31486370.jpg">Moulding room</a>, US National Archives, public domain.</p>
+</footer>
+</body>
+</html>

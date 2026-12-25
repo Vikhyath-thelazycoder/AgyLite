@@ -81,6 +81,7 @@ scene.add(sea);
 ```
 
 **Cheaper:** fewer segments, no foam, and `depth` replaced by a fixed number.
+**Large water:** work out the wave normal per pixel, not in `varying()`; the grid is too coarse for it.
 **Usual mistakes:** too few segments for the shortest wave, so it jumps; forgetting `transparent: true`: the water then loses
 its depth colour and foam; an `OrthographicCamera`, which needs `orthographicDepthToViewZ`.
 
@@ -123,7 +124,7 @@ The pattern multiplies the ground colour, so shadows and dark places stay dark w
 import * as THREE from 'three/webgpu';
 import { color, mx_fractal_noise_float, mx_noise_vec3, normalWorldGeometry, cameraPosition, positionWorld, reflector, smoothstep } from 'three/tsl';
 
-const mirror = reflector({ resolutionScale: 0.5, bounces: false });
+const mirror = reflector({ resolutionScale: 0.5, bounces: false, samples: renderer.samples });    // samples: see below
 mirror.uvNode = mirror.uvNode.add(mx_noise_vec3(positionWorld.xz.mul(9)).xy.mul(0.006));      // rough stone bends it
 const puddle = smoothstep(-0.15, 0.25, mx_fractal_noise_float(positionWorld.xz.mul(0.9), 3));
 const toEye = cameraPosition.sub(positionWorld).normalize();
@@ -147,5 +148,9 @@ scene.add(post);
 ```
 
 **Cheaper:** `resolutionScale: 0.25`; or no reflector, low roughness and an environment map.
+**With the water of 15b in the same scene**, leave `samples` in. Without it WebGPU reports "Binding multisampled flag doesn't
+match", because the water reads the depth of two images with different anti-aliasing.
+**Lamps in the reflection** break into bright flakes when the distortion is fine and strong. Keep it coarse and small, and
+average a few looks up and down: `mirror.sample(mirror.uvNode.add(vec2(0, i * 0.018))).rgb.min(0.5)` for i from -2 to 2.
 **Usual mistakes:** forgetting to add `mirror.target`, so the reflection comes from the wrong plane; using it for a curved
 surface; a perfect mirror where the material should be wet stone.

@@ -184,4 +184,5 @@ candle.position.y = 0.6;
 scene.add(candle);
 ```
 
-**Usual mistake:** the same strength everywhere. Thick parts stay dark; that difference is the effect.
+**Usual mistakes:** the same strength everywhere: thick parts stay dark, and that difference is the effect. A point light
+closer than about 0.4 m to the wax: with bloom it gets a red halo.

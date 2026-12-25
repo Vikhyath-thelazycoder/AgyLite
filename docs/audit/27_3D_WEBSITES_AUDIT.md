@@ -1,7 +1,7 @@
-# 27 — 3D websites (3D-1 to 3D-3)
+# 27 — 3D websites (3D-1 to 3D-4)
 
-Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written and routed (section 6),
-unreleased**. The proof page is 3D-4.
+Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written and routed (section 6)
+and proved with one page (section 7), unreleased**.
 
 The plan, the 18 techniques and the comparison of three upstreams are in `docs/plan/IMPLEMENTATION_PLAN.md`, section
 "3D websites (3D)". This document records what was brought in and how it was checked.
@@ -87,3 +87,39 @@ covers phones, frame rates and tiers.
   the guide names all load by name there.
 - **Known limit:** the rules match words. A request that means 3D without naming it ("make the bottle turn when I drag it")
   is not routed to the guide.
+
+## 7. The proof page (3D-4)
+
+`tools/three-d/harbour`: "Slackwater", an invented candle workshop, with a live night harbour as the first screen. Check it with
+`node tools/three-d/check-page.mjs --three <three package> --playwright <folder> --out <dir>` (parts: pages, switches, behaviour,
+speed). `tools/` is not part of the installed bundle.
+
+**Result:** 21 switches cover the 18 techniques, and each one visibly changes the picture on both renderers. No console messages at
+1440, 768 and 390 px. With 3D blocked, or without WebGPU and WebGL, the picture, text and button stay. Taste lint and inspect report
+0 failures; `agylite verify --browser` passes.
+
+**Milliseconds per frame**, each frame waited for, Apple laptop, page 1440 × 900 at pixel ratio 2:
+
+| | High (82 draw calls) | Medium (56) | Low (27) |
+|---|---|---|---|
+| WebGPU | 18 | 5 | 4 |
+| WebGL 2 | 26 | 19 | 11 |
+
+three.js itself is 841 KB compressed from the CDN, which has no minified files.
+
+**Wrong or missing in the guide, now corrected**
+
+| Found | Correction |
+|---|---|
+| Stepping down a tier resized the shadow map in use: errors on both renderers | Size is set before the first frame only |
+| `pipeline.dispose()` leaves the image passes: 29 textures stayed, and more with each tier change | Every pass is freed; 2 textures of three.js's own remain |
+| Water plus reflection fails on WebGPU when ambient occlusion is off, which is the medium tier | `samples: renderer.samples` on the reflector |
+| God rays gave only haze, and crash when nothing receives shadows | Tight shadow box, light from the side; both conditions named |
+| Lamps break into yellow flakes in the wet stone | Coarse distortion and an average of five looks |
+| WebGL 2 is clearly slower | It starts on medium |
+
+One fresh critique gave eight findings. Fixed: booking links per date, flakes, cut-off windows, hard light shaft, text over the
+bollard, a pause button, rain under the roof, flat candle tops and two slips in the copy. Not done: the dark crate fronts.
+
+**Not measured:** a phone, and a minified download. For the phone, open the page with `?stats` over https; over plain `http://` it
+can only use WebGL 2.

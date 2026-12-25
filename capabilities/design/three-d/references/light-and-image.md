@@ -113,7 +113,10 @@ function gradeCube(shadows, highlights, amount = 0.12, size = 16) {
   return cube;
 }
 
+const freeImage = () => pipeline.outputNode.traverse((node) => node.dispose());   // pipeline.dispose() leaves the passes behind
+
 function buildImage({ occlusion, rays, glow }) {
+  freeImage();                                                // or every tier change keeps the old render targets
   const scenePass = pass(scene, camera);
   if (occlusion) {
     const before = pass(scene, camera, { samples: 0 });       // depth and normals first
@@ -154,8 +157,11 @@ buildImage({ occlusion: true, rays: true, glow: true });      // the tier decide
 - Tone mapping twice: grey, washed-out colours. If `renderOutput()` is used, `outputColorTransform` must be `false`.
 - A bloom threshold of 0: the whole image glows. Raise `emissiveIntensity` on the lamp instead of the bloom strength.
 - Grading before tone mapping: the colour cube only covers 0 to 1, so highlights clip.
-- God rays in an open scene, or with the light behind the camera: only an even haze over the picture. Shafts need a light in
-  front of the camera and something that blocks most of it, such as windows in a wall, a doorway or dense trees. The light
-  must cast shadows.
+- God rays that are only an even haze. They are drawn inside the sun's shadow camera and nowhere else, so fit its `left`,
+  `right`, `top` and `bottom` tightly around the thing that blocks the light. Best is a light that crosses the view from the
+  side and in front, through a few wide gaps; many narrow slats blur together. Then raise `density` (6 in a box
+  6 m wide) and lower `maxDensity` (0.34) until no hard-edged wedge stands in the open sky.
+- God rays that crash with "reading 'depthTexture'": the shadow map does not exist yet. `castShadow` on the sun and at least
+  one object with `receiveShadow = true` are both needed.
 - Expecting `GTAONode` to darken sunlit surfaces: it works on light from the environment, so it shows in shade and in gaps.
 - The npm packages `postprocessing` and `n8ao`: they do not fit three.js 0.188.

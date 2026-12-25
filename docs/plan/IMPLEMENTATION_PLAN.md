@@ -645,12 +645,12 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: 3D-4 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: 3D-5 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
-        3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5) and 3D-3 (routes, doc 27 §6)
-        done. ▶ NEXT: 3D-4 (proof page) on the owner's word.
+        3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5), 3D-3 (routes, doc 27 §6)
+        and 3D-4 (proof page, doc 27 §7) done. ▶ NEXT: 3D-5 (close) on the owner's word; the owner measures one phone.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1926,11 +1926,11 @@ new dependency in Agylite itself (three.js goes into the user's project).
 | 17 | Planar reflection | `reflector()` at reduced resolution; at most one per view, since it draws the scene again | Wet floor, calm water | High |
 | 18 | Subsurface scattering | `MeshSSSNodeMaterial` with a thickness map; cheap wrap light on low tiers | Wax, skin, leaves | Medium |
 
-Image order: scene → ambient occlusion → fog and god rays → bloom → ACES → colour grading → anti-aliasing. 3D-4 tests it.
+Image order: scene → ambient occlusion → fog and god rays → bloom → ACES → colour grading → anti-aliasing. Tested in 3D-4.
 
 ### Quality tiers and page rules
 
-Starting numbers, not measurements; 3D-4 corrects them.
+Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 
 | | High (desktop) | Medium (laptop, recent phone) | Low (older phone) |
 |---|---|---|---|
@@ -1976,7 +1976,7 @@ Starting numbers, not measurements; 3D-4 corrects them.
       ("3D printing shop website", "3D video in Remotion", "CSS 3D card flip", "bloom filter in Python", "water bill page").
       *Result:* all hold, in new and existing projects (`tests/routing/test_three_d.py`). No route leads with a three.js skill,
       so none needed a core; a new 3D page has a ceiling of 4,300 tokens.
-- [ ] **3D-4 — prove it with one page.** Build one small site from the guide alone: a night harbour with wet stone, water,
+- [x] **3D-4 — prove it with one page.** DONE 2026-12-25 (doc 27 §7), except the phone, which the owner measures. Build one small site from the guide alone: a night harbour with wet stone, water,
       lanterns, fog and wax candles, because that scene has a reason for all 18 techniques. Check it on WebGPU, on forced
       WebGL 2, at 1440, 768 and 390 px, with reduced motion and with 3D blocked. Record frame time, draw calls, download size
       and console errors; open the screenshots; run Taste `inspect` and `agylite verify --browser`. One fresh critique, two
@@ -2096,3 +2096,4 @@ Starting numbers, not measurements; 3D-4 corrects them.
 | 2026-12-25 | 3D-1 | D-065 accepted. CloudAI-X/threejs-skills pinned at `9dd1234` (MIT, 32nd upstream); 13 of 18 skills bundled for `design/three-d` (98th capability, not routed yet), transforms 19, doc 27. ▶ Next: 3D-2 (the guide) on the owner's word |
 | 2026-12-25 | 3D-2 | `design/three-d` guide and five recipe files for the 18 techniques; every sample runs on three.js 0.188.0 with WebGPU and WebGL 2 (new `tools/three-d/check-samples.mjs`); still not routed. Findings in doc 27 §5. ▶ Next: 3D-3 (routes). |
 | 2026-12-25 | 3D-3 | Rules `three-d` and `three-d-page`; Taste + the 3D guide load together on a new 3D page (`skill_overlaps`, listed before Elaya's pair); one line in the Taste core; bundle transforms v20; `skill_path_problems` accepts house guides. Doc 27 §6. ▶ Next: 3D-4 (proof page). |
+| 2026-12-25 | 3D-4 | Proof page `tools/three-d/harbour` (night harbour, 21 switches for the 18 techniques) and its check `tools/three-d/check-page.mjs`. All switches change the picture on WebGPU and WebGL 2; no console messages; complete without 3D. It found errors in our own guide (resizing a live shadow map, passes left in memory, god rays, reflections), now corrected. Doc 27 §7. ▶ Next: 3D-5. |
