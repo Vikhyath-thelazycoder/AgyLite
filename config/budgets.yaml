@@ -70,6 +70,7 @@ skill_text:
   value: 2500
   ceilings:   # by skill id; every other prompt stays under `value`
     elaya/landing-page-design: 5000       # the target for new page design (Taste core + Elaya)
+    agylite/design-three-d: 4300          # a new 3D page: Taste core + the 3D guide (measured 4,116 on 2026-12-25); scene work alone stays under 2,500
     # Above the 2,500 target today: held at today's size (measured 2026-12-22), so they can shrink but not grow.
     addy/security-and-hardening: 4600
     tob/semgrep: 4100

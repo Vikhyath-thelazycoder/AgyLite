@@ -414,6 +414,47 @@ rules:
     skill: files/opendesign/skills/impeccable-design-polish/SKILL.md
     weight: 8
 
+  # 3D-3 (doc 27 §6, D-065): anything drawn by three.js leads with the house guide. "3D", "bloom", "water" and "shader"
+  # also mean other things, so a plain "3D" counts only in front of something a page can show, an effect only next to
+  # "scene", and other 3D tools (video, CSS, game engines, printing) stay out unless the request names three.js or WebGL.
+  - id: three-d
+    description: Build, change or fix a 3D scene on a web page (the 3D guide leads)
+    any: &three_d [three.js, threejs, r3f, react three fiber, react-three-fiber, webgl, webgpu, glsl, shader, caustics, god rays,
+                   subsurface scattering, shadow mapping, volumetric fog, volumetric light, volumetric lighting, instanced mesh]
+    regex: &three_d_rx
+      - '\b3-?d\s+(?:(?!print|secure\b|model+ing\b|artist|designer|scan|glasses\b|movie|film|video|chart|graph|plot|flip|tilt|card|button|hover|icon|text\b|effect|for\b|to\b|on\b|of\b|in\b|and\b)[\w-]+\s+){0,3}(?:websites?|(?:web)?sites?|(?:web ?)?pages?(?!\s+(?:flip|turn|transition))|homepage|portfolio|hero|scenes?|backgrounds?|worlds?|environments?|globe|viewer|configurator|experience|canvas|models?|objects?|graphics|elements|showroom|room|game|city|landscape|terrain|animations?|product)\b(?!\s+(?:marketplace|store|shop|studio)\b)'
+      - '\b(?:interactive|real-?time)\s+3-?d\b(?!\s+(?:print|secure|model+ing|video|chart|graph|plot))'
+      - '\b3-?d\s+[\w-]+\s+(?:that\s+|which\s+)?(?:rotat|spin|orbit)\w*'
+      - '\b(?:page|site|website|homepage|hero)\s+(?:in\s+)?3-?d[.!?]*$'
+      - '\b(?:glb|gltf)\s+(?:models?|files?|assets?)\b'
+      - '\b(?:bloom|fog|haze|particles?|reflections?|shadows?|lighting|water|ocean|tone mapping|ambient occlusion)\b[^.]*\bscene\b'
+    unless_regex:
+      - &three_d_no1 '\b(?:write|draft)\s+(?:(?:a|an|the|our|my)\s+)?(?:[\w.-]+\s+){0,3}(?:article|post|newsletter|essay)\b|\b(?:blog post|slides|presentation|pitch deck|diagram|mind map|research|youtube|seo|xss|vulnerabilit(?:y|ies))\b'
+      - &three_d_no2 '\b(?:list|table|page)\s+of\s+(?:our\s+|the\s+)?(?:technologies|tools|skills|libraries)\b'
+      - &three_d_no3 '^(?!.*(?:three\.?js|webgl|webgpu|r3f|react[ -]three)).*\b(?:remotion|video|film|movie|css 3-?d|3-?d css|blender|unity|unreal|godot|minecraft|swiftui|scenekit|realitykit|roblox|poster|illustration|painting|screenplay|novel|python|pytorch|tensorflow|matplotlib|opencv)\b'
+      # A page about something 3D ("a landing page for our 3D game") is an ordinary page.
+      - &three_d_no4 '^(?!.*(?:three\.?js|webgl|webgpu|r3f|react[ -]three)).*\b(?:page|site|website|app|portfolio|shop|store)\s+(?:for|about|that sells|selling)\s+(?:(?:a|an|the|our|my|your|some)\s+)*(?:(?!with\b)[\w-]+\s+)?3-?d\b'
+      - &three_d_no5 '^(?!.*\b(?:view|show|display|render)).*\bupload|^describe\b|\b(?:sell|buy)(?:s|ing)?\s+(?:our\s+|my\s+)?3-?d\b'
+    select: [design/three-d]
+    weight: 9
+
+  # The page around a new 3D scene is still a page: Taste loads next to the guide (config/priorities.yaml skill_overlaps).
+  - id: three-d-page
+    description: A new page built around a 3D scene (Taste leads the page, the 3D guide the scene)
+    any: *three_d
+    regex: *three_d_rx
+    require_any: [website, site, webpage, web page, landing page, launch page, homepage, home page, portfolio, one-page, product page]
+    unless_regex:
+      - '^(?!.*\b(?:build|create|design|redesign)\b).*\b(?:add|put|insert|move|remove|hide|show|load|fix|change|update|improve|optimi[sz]e|replace|speed up|slow)\b'
+      - *ui_edit
+      - *three_d_no1
+      - *three_d_no2
+      - *three_d_no3
+      - *three_d_no4
+      - *three_d_no5
+    select: [design/design-direction, design/three-d]
+    weight: 1
+
   # Step 4b (doc 24 §2.1): hero and landing work also queries UI UX Pro Max's landing/hero patterns (landing.csv).
   - id: hero-patterns
     description: Hero sections and landing pages query UI UX Pro Max hero and landing patterns

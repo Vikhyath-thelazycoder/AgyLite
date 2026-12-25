@@ -174,7 +174,7 @@ class TestTransformVersion(unittest.TestCase):
                "12": "2a51c6fee81a2485", "13": "94d83b4b0d3d1375",
                "14": "dc1e7b8a9b0b3cac", "15": "991ff189431012c1", "16": "22c62e4d23468aaf",
                "17": "cd4cf3c3dd1a6f3b", "18": "d322cacb3e39fcce",
-               "19": "fe85df4a16e57c06"}
+               "19": "fe85df4a16e57c06", "20": "de394e5bbe29c9fe"}
 
     def test_transform_edits_bump_the_version(self):
         import hashlib

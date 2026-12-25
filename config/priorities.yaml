@@ -64,6 +64,9 @@ skill_overlaps:
   - {lead: files/pocock/skills/engineering/to-tickets/SKILL.md, also: files/addy/skills/planning-and-task-breakdown/SKILL.md}
   - {lead: files/pocock/skills/productivity/grilling/SKILL.md, also: files/addy/skills/interview-me/SKILL.md}
   - {lead: files/ponytail/skills/ponytail/SKILL.md, also: files/addy/skills/code-simplification/SKILL.md}
+  # 3D-3 (D-065): on a new 3D page Taste leads the page and the 3D guide the scene inside the canvas. On a 3D landing page
+  # the guide takes the partner place, so this pair comes before Elaya's (the first match wins, two whole skills at most).
+  - {lead: files/taste/skills/taste-skill/SKILL.md, also: capabilities/design/three-d/GUIDE.md, rules: [three-d-page]}
   # Step 4 (doc 23 §2): one job each, loaded together only on landing pages (the landing-conversion rule): Taste leads on
   # look and structure, Elaya's Part A on what the page says. `rules:` limits a pair to routes where one of them matched.
   - {lead: files/taste/skills/taste-skill/SKILL.md, also: files/elaya/skills/landing-page-design/SKILL.md, rules: [landing-conversion]}

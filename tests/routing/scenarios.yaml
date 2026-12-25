@@ -745,3 +745,11 @@ scenarios:
   - {id: s6-not-ai-landing-page, request: "Build a landing page for our AI agent startup", stage: existing, expect: [design/design-direction]}
   - {id: s6-not-login-bug, request: "Fix the bug where login fails with an expired JWT", stage: existing, expect: [engineering/debugging]}
   - {id: s6-not-docker-failure, request: "Our docker build is failing", stage: existing, expect: [engineering/debugging], forbid: [engineering/release]}
+  - {id: d65-website, request: "build a 3d website with three.js", stage: existing, expect: [design/three-d, design/design-direction], forbid: [seo/, media/]}
+  - {id: d65-water-shader, request: "add a water shader with caustics and fresnel to my landing page", stage: existing, expect: [design/three-d], forbid: [seo/, media/]}
+  - {id: d65-r3f, request: "add particles and shadow mapping to the r3f scene", stage: existing, expect: [design/three-d], forbid: [seo/, media/]}
+  - {id: d65-hero, request: "make an immersive webgl hero with bloom and volumetric fog", stage: existing, expect: [design/three-d], forbid: [seo/, media/]}
+  - {id: d65-viewer, request: "make a 3d product viewer", stage: existing, expect: [design/three-d], forbid: [seo/, media/]}
+  - {id: d65-flicker, request: "fix the three.js scene, shadows are flickering", stage: existing, expect: [design/three-d], forbid: [seo/, media/]}
+  - {id: d65-landing, request: "build a landing page with a 3d globe", stage: existing, expect: [design/three-d, design/design-direction], forbid: [seo/, media/]}
+  - {id: d65-not-printing, request: "3D printing shop website", stage: existing, expect: [], forbid: [design/three-d]}

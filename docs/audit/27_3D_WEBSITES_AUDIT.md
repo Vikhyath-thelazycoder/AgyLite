@@ -1,7 +1,7 @@
-# 27 — 3D websites (3D-1, 3D-2)
+# 27 — 3D websites (3D-1 to 3D-3)
 
-Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written, unreleased**. No
-route loads them yet; that is 3D-3.
+Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written and routed (section 6),
+unreleased**. The proof page is 3D-4.
 
 The plan, the 18 techniques and the comparison of three upstreams are in `docs/plan/IMPLEMENTATION_PLAN.md`, section
 "3D websites (3D)". This document records what was brought in and how it was checked.
@@ -37,12 +37,11 @@ license and a README. The skills target three.js r188.
 
 ## 4. Left for the next steps
 
-- **Size.** Ten of the 13 skills are above the 2,500-token target; the largest is lighting, about 3,700. 3D-3 needs a
-  short core or a measured ceiling for each one a route can lead with.
+- **Size.** Ten of the 13 skills are above the 2,500-token target; the largest is lighting, about 3,700. No route leads
+  with one of them: the guide always leads and names them, so they need no core or ceiling (section 6).
 - **Gaps in the source:** subsurface scattering, planar reflection, caustics, fresnel and volumetric light. Closed by the
   guide (section 5).
-- `design/three-d` has a card because bundled files need a capability. Its mode is `internal`, so no request is routed
-  to it before 3D-3.
+- `design/three-d` has a card because bundled files need a capability. Its mode was `internal` until 3D-3.
 
 ## 5. The guide (3D-2)
 
@@ -72,3 +71,19 @@ every counter in `renderer.info.memory` is 0.
 **Not checked:** a real WebGPU device loss (three.js ignores a deliberate `destroy()`; the handler is the same one WebGL uses),
 React Three Fiber, real models and compressed textures, phones, frame rates. The tier numbers are still starting values. 3D-4
 covers phones, frame rates and tiers.
+
+## 6. The routes (3D-3)
+
+- **`three-d`** leads work on a 3D scene with the guide. "3D" counts only in front of something a page can show, and effects
+  such as bloom or water only together with "scene". Other 3D tools (video, CSS, game engines, printing) stay out unless the
+  request names three.js, WebGL, WebGPU or React Three Fiber.
+- **`three-d-page`** marks a new page. Taste then loads next to the guide and wins a disagreement about the page. The Taste core
+  says that inside a 3D canvas the guide decides light, glow and shadow.
+- **On a 3D landing page Elaya (landing copy) does not load**, because a prompt gets two whole skills at most.
+- **Size of the skill text:** 4,116 tokens for "build a 3d website with three.js", ceiling 4,300. Scene work alone stays under
+  the normal 2,500.
+- **Checked** in `tests/routing/test_three_d.py`: 14 requests that must load the guide and 15 look-alikes that must not, each for
+  a new and an existing project, and the text the hook really sends, on a bundle built from this checkout. The three.js skills
+  the guide names all load by name there.
+- **Known limit:** the rules match words. A request that means 3D without naming it ("make the bottle turn when I drag it")
+  is not routed to the guide.

@@ -290,9 +290,13 @@ def skill_path_problems(bundle_dir: Path, root=None):
     """D-050: every `skill_overlaps` path (config/priorities.yaml) and rule `skill` (config/routing.yaml) must be a
     file of the bundle, so an upstream rename fails the check instead of silently dropping the overlap or hint."""
     from ..context.levels import skill_overlaps
+    from ..context.loader import guide_entries
     from ..routing.rules import load_routing
     files = json.loads((bundle_dir / "index.json").read_text(encoding="utf-8")).get("files") or {}
     named = [("skill_overlaps", p) for pair in skill_overlaps(root) for p in pair]
     named += [(f"rule {r['id']} skill", r["skill"]) for r in load_routing(root).get("rules") or [] if r.get("skill")]
     named += [("unsure.menu", m["skill"]) for m in (load_routing(root).get("unsure") or {}).get("menu") or []]
-    return [f"{where}: {path} is not in bundle {bundle_dir.name}" for where, path in named if path not in files]
+    # an Agylite-authored guide (capabilities/<id>/GUIDE.md) lives in the engine, not in the bundle
+    guides = {e["path"] for e in guide_entries(root).values()}
+    return [f"{where}: {path} is not in bundle {bundle_dir.name}" for where, path in named
+            if path not in files and path not in guides]

@@ -6,8 +6,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ### Added
 - A guide for 3D websites with recipes for 18 rendering techniques, quality tiers and fallbacks, tested on three.js 0.188.0
-  with WebGPU and WebGL 2, and thirteen three.js skills (from CloudAI-X/threejs-skills, MIT) for the API. They load by name;
-  requests are not routed to them yet.
+  with WebGPU and WebGL 2, and thirteen three.js skills (from CloudAI-X/threejs-skills, MIT) for the API. Requests to
+  build, change or fix a 3D scene now load the guide, and a new 3D page also loads Taste.
 
 ## [2.5.0] - 2026-12-24
 

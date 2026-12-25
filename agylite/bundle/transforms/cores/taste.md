@@ -74,7 +74,8 @@ Run commands from the project's root. The scripts need Node 22+ and Chrome.
 - None of these: labels or pills above headings; monospace outside code; 01/02/03 numbering; hairlines or outlined
   boxes; gradients (except a neutral scrim under text on a photo); shadows on things at rest; glows; glass; tiny
   uppercase labels; icon-topped cards or rows of identical cards; emoji; blobs; fake dashboards; a styled accent word.
-  Real code, tables, form fields and interface fragments marked `data-ui` keep their own conventions.
+  Inside a 3D canvas the `agylite/design-three-d` guide decides light, glow and shadow; the page around it keeps these
+  rules, real pictures included. Real code, tables, form fields and interface fragments marked `data-ui` keep their own conventions.
 - Fill the space with scale, content, a picture of this subject or flat colour, never with another ornament.
 - Nothing on top of a headline. Buttons flat, square or fully round. Never fake a payment form.
 

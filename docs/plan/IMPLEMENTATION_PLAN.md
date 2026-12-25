@@ -645,12 +645,12 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: 3D-3 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: 3D-4 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
-        3D-0 (audit), 3D-1 (13 three.js skills bundled) and 3D-2 (guide and recipes, doc 27 §5) done. ▶ NEXT: 3D-3 on the
-        owner's word.
+        3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5) and 3D-3 (routes, doc 27 §6)
+        done. ▶ NEXT: 3D-4 (proof page) on the owner's word.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1967,13 +1967,15 @@ Starting numbers, not measurements; 3D-4 corrects them.
       *Done when:* all 18 techniques have a recipe and every code sample runs on the pinned three.js.
       *Result:* both hold: 22 samples run on WebGPU and on forced WebGL 2 without errors or warnings
       (`tools/three-d/check-samples.mjs`, needs three.js from npm and the browser runtime). Phones and frame rates: 3D-4.
-- [ ] **3D-3 — connect it.** Card mode `internal` → on-demand; a short core or a measured ceiling for the ten skills
+- [x] **3D-3 — connect it.** DONE 2026-12-25 (doc 27 §6). Card mode `internal` → on-demand; a short core or a measured ceiling for the ten skills
       above 2,500 tokens (doc 27 §4); routing rules for building a 3D page, adding
       an effect and fixing a scene; `config/priorities.yaml`, `config/budgets.yaml`.
       One line in the Taste core: inside a 3D canvas the `three-d` guide decides light, glow and shadow; the page around it
       keeps the house rules, including real pictures. Raise `TRANSFORM_VERSION`.
       *Done when:* the six prompts above load `design/three-d`, a new 3D page also loads Taste, and look-alikes do not
       ("3D printing shop website", "3D video in Remotion", "CSS 3D card flip", "bloom filter in Python", "water bill page").
+      *Result:* all hold, in new and existing projects (`tests/routing/test_three_d.py`). No route leads with a three.js skill,
+      so none needed a core; a new 3D page has a ceiling of 4,300 tokens.
 - [ ] **3D-4 — prove it with one page.** Build one small site from the guide alone: a night harbour with wet stone, water,
       lanterns, fog and wax candles, because that scene has a reason for all 18 techniques. Check it on WebGPU, on forced
       WebGL 2, at 1440, 768 and 390 px, with reduced motion and with 3D blocked. Record frame time, draw calls, download size
@@ -2093,3 +2095,4 @@ Starting numbers, not measurements; 3D-4 corrects them.
 | 2026-12-25 | 3D (plan) | Owner request: 3D websites with 18 rendering techniques (noise, PBR maps, soft shadows, subsurface scattering, planar reflection, water and caustics, fog, bloom, ACES, grading, instancing, particles). 3D-0 audit done: no 3D capability today, three of six test prompts load nothing. 3D-1 to 3D-5 planned, D-065 proposed. Nothing built. ▶ Next: 3D-1 on the owner's word, then Step 7 |
 | 2026-12-25 | 3D-1 | D-065 accepted. CloudAI-X/threejs-skills pinned at `9dd1234` (MIT, 32nd upstream); 13 of 18 skills bundled for `design/three-d` (98th capability, not routed yet), transforms 19, doc 27. ▶ Next: 3D-2 (the guide) on the owner's word |
 | 2026-12-25 | 3D-2 | `design/three-d` guide and five recipe files for the 18 techniques; every sample runs on three.js 0.188.0 with WebGPU and WebGL 2 (new `tools/three-d/check-samples.mjs`); still not routed. Findings in doc 27 §5. ▶ Next: 3D-3 (routes). |
+| 2026-12-25 | 3D-3 | Rules `three-d` and `three-d-page`; Taste + the 3D guide load together on a new 3D page (`skill_overlaps`, listed before Elaya's pair); one line in the Taste core; bundle transforms v20; `skill_path_problems` accepts house guides. Doc 27 §6. ▶ Next: 3D-4 (proof page). |
