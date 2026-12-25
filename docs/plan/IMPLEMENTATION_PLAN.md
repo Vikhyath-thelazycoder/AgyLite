@@ -645,12 +645,13 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: 3D-5 below, then Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
-  - [ ] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
+  - [x] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
         3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5), 3D-3 (routes, doc 27 §6)
-        and 3D-4 (proof page, doc 27 §7) done. ▶ NEXT: 3D-5 (close) on the owner's word; the owner measures one phone.
+        3D-4 (proof page, doc 27 §7) and 3D-5 (scratch install, doc 27 §8) done, on main, unreleased. Open: release 2.6.0 on
+        the owner's word; one phone measured by the owner; the paid comparison joins the Final run.
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
         **K** implementer subagents per task with a review and fix loop. Design with the owner first.
   - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
@@ -1984,7 +1985,7 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
       *Done when:* each technique can be switched off and visibly changes the picture, there are no console errors, both
       renderers work, and the page is complete without 3D. Headless Chrome draws in software, so frame rates come from the
       owner's Mac and one real phone.
-- [ ] **3D-5 — close.** `./scripts/validate` once, CHANGELOG, README, this plan, a scratch install. Release (2.6.0) and any
+- [x] **3D-5 — close.** DONE 2026-12-25 (doc 27 §8), not released. `./scripts/validate` once, CHANGELOG, README, this plan, a scratch install. Release (2.6.0) and any
       paid comparison only on the owner's word; the comparison joins the Final run.
 
 ### Risks
@@ -2097,3 +2098,4 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 | 2026-12-25 | 3D-2 | `design/three-d` guide and five recipe files for the 18 techniques; every sample runs on three.js 0.188.0 with WebGPU and WebGL 2 (new `tools/three-d/check-samples.mjs`); still not routed. Findings in doc 27 §5. ▶ Next: 3D-3 (routes). |
 | 2026-12-25 | 3D-3 | Rules `three-d` and `three-d-page`; Taste + the 3D guide load together on a new 3D page (`skill_overlaps`, listed before Elaya's pair); one line in the Taste core; bundle transforms v20; `skill_path_problems` accepts house guides. Doc 27 §6. ▶ Next: 3D-4 (proof page). |
 | 2026-12-25 | 3D-4 | Proof page `tools/three-d/harbour` (night harbour, 21 switches for the 18 techniques) and its check `tools/three-d/check-page.mjs`. All switches change the picture on WebGPU and WebGL 2; no console messages; complete without 3D. It found errors in our own guide (resizing a live shadow map, passes left in memory, god rays, reflections), now corrected. Doc 27 §7. ▶ Next: 3D-5. |
+| 2026-12-25 | 3D-5 | Closed: README names 3D websites; scratch install from main in its own home folder: bundle 948ed56f4029 built and intact, doctor 63/0, 3D requests load the guide there; validate 25/25, 689 tests. The first install attempt stopped on a brief network failure while fetching Graphify; running it again finished it. Doc 27 §8. ▶ Next: release 2.6.0 when the owner says so, then Step 7. |

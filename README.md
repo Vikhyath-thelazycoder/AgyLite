@@ -139,7 +139,7 @@ flowchart LR
 | Engineering | 35 | planning, implementation, debugging, security, databases, sign-in, files, analytics, privacy, cloud cost, incidents, release |
 | Testing | 10 | test strategy, local and browser verification, regression, security and accessibility testing, evidence |
 | Codebase | 3 | repository understanding, code search, impact analysis (Graphify code graph) |
-| Design | 14 | design direction, design systems, typography, motion, accessibility, UI/UX Pro Max engine |
+| Design | 14 | design direction, design systems, typography, motion, 3D websites (three.js), accessibility, UI/UX Pro Max engine |
 | SEO | 16 | technical and on-page audits, AI-search readiness, research, reporting (BeyondSEO runtime) |
 | Media | 4 | launch videos, demos, presentations, showcases (Brag) |
 | YouTube | 6 | scripts, titles and thumbnails, repurposing, channel analytics |

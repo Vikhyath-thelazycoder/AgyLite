@@ -1,4 +1,4 @@
-# 27 — 3D websites (3D-1 to 3D-4)
+# 27 — 3D websites (3D-1 to 3D-5)
 
 Date: 2026-12-25 · Decision: D-065 · Status: **13 three.js skills bundled and the guide written and routed (section 6)
 and proved with one page (section 7), unreleased**.
@@ -123,3 +123,13 @@ bollard, a pause button, rain under the roof, flat candle tops and two slips in 
 
 **Not measured:** a phone, and a minified download. For the phone, open the page with `?stats` over https; over plain `http://` it
 can only use WebGL 2.
+
+## 8. Scratch install (3D-5)
+
+Commit `0373742` installed with `scripts/install` into an empty home folder. Bundle `948ed56f4029` built and intact; `agylite doctor`
+63 passed, 0 failed, 5 warnings (old pins, two optional tools not installed). In an empty project there, "build a 3d website with
+three.js" and "add bloom to my three.js scene" load the guide, "3D printing shop website" does not, and a three.js skill loads by
+name.
+
+The first attempt stopped while fetching Graphify from GitHub; the same command worked a minute later, and the installer went on from
+where it had stopped. `agylite bundle fetch` does not retry, and it shows a Python traceback without git's own message.
