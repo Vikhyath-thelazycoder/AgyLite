@@ -456,6 +456,24 @@ complete on the branch; release (merge to main, tag v2.0.0, reinstall in hosts) 
 
 ## Resume here (next session)
 
+### What is left, in order (2026-12-25)
+
+This table is the full remaining plan. The checklist under it keeps the history; where an old open box there disagrees,
+this table wins.
+
+| # | Work | State | Needs from the owner |
+|---|---|---|---|
+| 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | ▶ NEXT, proposed, nothing built | Approve the design and its six decisions |
+| 2 | Release 2.7.0 with Step 7 | After S7-7 | A yes at that point |
+| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | Planned, about $48 ($35–68) | A yes before each suite |
+| 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
+| 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
+| 6 | **Final paid run:** the remaining suites | Planned, cost worked out from a dry run first | Choose the scope and approve the cost |
+| 7 | Results website, `PARITY_REPORT.md`, the waiting addy update | After the final run | Approve the addy update |
+
+Waiting on a detail: the owner did the phone check of the 3D sample page on 2026-12-25; the phone model and the `?stats`
+numbers are still to be added to doc 27 §7.
+
 ### Progress checklist (owner request 2026-10-23)
 
 Done (on `main`):
@@ -645,16 +663,19 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: Step 7, designed with the owner first. Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. ▶ NEXT: Step 7, proposed in "Step 7 — product pipeline". Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [x] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
         3D-0 (audit), 3D-1 (13 three.js skills bundled), 3D-2 (guide and recipes, doc 27 §5), 3D-3 (routes, doc 27 §6)
         3D-4 (proof page, doc 27 §7) and 3D-5 (scratch install, doc 27 §8) done, released as
-        2.6.0 on 2026-12-25. Open: one phone measured by the owner; the paid comparison joins the Final run.
+        2.6.0 on 2026-12-25. The owner checked a phone (numbers not recorded yet). The paid
+        comparison runs right after Step 7 (owner 2026-12-25).
   - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
-        **K** implementer subagents per task with a review and fix loop. Design with the owner first.
-  - [ ] **G3 — reach, before the second release:** **I** a free skill-trigger check on Codex or Cursor; **L** a
+        **K** implementer subagents per task with a review and fix loop. Design proposed 2026-12-25 in the detailed
+        section "Step 7 — product pipeline"; waits for the owner's approval.
+  - [ ] **Paid round 1 (owner 2026-12-25: after Step 7):** ECC, 3D websites, design. Section "Paid runs after Step 7".
+  - [ ] **G3 — reach:** **I** a free skill-trigger check on Codex or Cursor; **L** a
         Windows launcher and an `npx skills` package of the entry skills.
   - [ ] Final (paid) and the results website, as planned.
   Each of A–L gets tests; anything Agylite writes (a skill, guide or card) follows the standard in `CONTRIBUTING.md`.
@@ -2004,6 +2025,161 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 2. CloudAI-X as the new upstream.
 3. The 3D phase goes before Step 7.
 
+## Step 7 — product pipeline (S7) — detailed (proposed 2026-12-25, D-066 when approved)
+
+**Goal:** the owner says what to build once. Agylite asks what it must, writes the documents and the plan, and carries the
+product through design, build, security, search and launch. The user never has to know which stage to ask for next.
+
+**How we know it worked:** two small products (a command-line tool and a web app with sign-in) go from one sentence to
+"ready to launch" in a scratch folder. The only prompts are answers, approvals and "continue". Every finished task has
+recorded evidence.
+
+**Must stay the same:** projects without a pipeline behave as today, and so do single requests and small changes. There is
+one living plan and no second list of tasks. The security, browser and release checks stay. No MCP, no new dependency.
+
+### What happens today (checked 2026-12-25 on 2.6.0, two scratch projects, no model used, except the last row)
+
+| Checked | Result |
+|---|---|
+| "Build me a SaaS app for invoicing freelancers" in an empty project | Planning, architecture, security and design load. `agylite next` only says "Write the plan" |
+| The existing commands run by hand in the right order | They work: product type found, 11 documents, 320 rules, 9 phases |
+| `product detect` before `project init` | The result is shown but not stored, and nothing says so clearly |
+| Tasks in the new plan | One bulk task of rules per phase. No task for any feature the user asked for |
+| Phase order | Foundations is P1 and comes before Design |
+| "ok, continue with the next step" | The hook sends nothing: no task, no skill |
+| Search, content and launch material | In no phase |
+| A subagent reports back (seen in this repository's session, on 2.5.0) | The hook routes the report as a new request and sent a security skill that did not fit |
+
+So the parts exist. What is missing is the thread that joins them.
+
+### Design
+
+**Stages come from the plan.** A new `config/pipeline.yaml` lists the stages and the plan phases each one uses. The current
+stage is read from the plan's own statuses, so the two cannot disagree. Only approvals and the unattended run are stored, in
+`.agylite/state.yaml`. A stage is skipped when the product has no rules or tasks for it.
+
+| # | Stage | Plan phases | Skipped for | Owner approves |
+|---|---|---|---|---|
+| 1 | Brief: product type, users, first release, questions | none yet | never | **Yes: the scope** |
+| 2 | Documents and plan, one task per feature | all are created here | never (a CLI gets a short set) | **Yes: the plan** |
+| 3 | Design direction and sample screens | Design | API, CLI | **Yes: the look** |
+| 4 | Foundations: repository, tests, CI, database | Prep, Foundations | never | |
+| 5 | Accounts and payments | Accounts, Payments gate | products with neither | Real payments only |
+| 6 | Features: backend, screens and tests per feature | Core, Integrations, Admin | never | |
+| 7 | Security and hardening | Hardening | never (short for a CLI) | |
+| 8 | Search and content | Search (new) | API, CLI, private apps | |
+| 9 | Store release | Store release | everything but mobile apps | Yes: the submission |
+| 10 | Launch | Launch | never (a CLI publishes its package) | **Yes: going live** |
+| 11 | After launch; launch video or posts on request | After launch | never | |
+
+**Commands, one group:** `agylite pipeline start "<pitch>"`, `status`, `approve <stage> --by "<who, when>"`,
+`auto [--tasks N] [--hours N]`, `stop`. `agylite next` stays the single answer to "what now" and learns the stages.
+
+**The hook.** In a project with a pipeline, "continue", "next" and similar send the next task, its acceptance criteria and
+the skill for that task. After a task closes, the hook names the next one. Elsewhere those words stay silent, as today.
+
+**Implementer subagents (K).** Each feature task goes to a fresh subagent with the task, its acceptance criteria, the files
+and one skill. The main session then runs `agylite verify` itself and has the change reviewed once; sign-in, payment and
+data tasks go to the security reviewer. It sends back what must be fixed, at most two rounds, then marks the task BLOCKED.
+One at a time, never in parallel. Hosts without subagents do the same steps in the main session.
+Reason for the limits: in the November spec-review run one cell started 13 subagents and cost $4.88 against $0.24 with no
+skill, with the same score.
+
+**Unattended mode (J).** `agylite pipeline auto` works through the open tasks up to the next approval. On Claude Code a Stop
+hook gives it the next task; other hosts follow the same loop from the written instructions. It stops, writes a handoff
+and says why when:
+
+1. an approval or a blocking question is reached;
+2. a task still fails after two fix rounds, or a security blocker is open;
+3. the task or time limit is reached (default: 5 tasks or 2 hours), or two turns pass with no progress;
+4. a password, key, account or payment is needed;
+5. the next step would leave the computer: push, deploy, publish, send, buy, or delete data;
+6. the user interrupts or runs `agylite pipeline stop`.
+
+It cannot approve a stage and does not change the host's permission settings. The stop rules are instructions plus a hook,
+not a lock: the host's own permission prompts remain the real barrier, and the guide says so.
+
+### Steps
+
+Each step ends with its tests green and a short report. Steps S7-1 to S7-5 cost nothing.
+
+- [ ] **S7-0 — see what a real session does.** Two short Sonnet sessions on 2.6.0 with the two pitches, to confirm the
+      table above with a model in the loop. New `docs/audit/28_PRODUCT_PIPELINE_AUDIT.md`. Also try the Stop hook limits
+      that the Claude Code documentation gives (read through a summary on 2026-12-25): at most 8 forced continuations in a
+      row, counted again from zero after a tool call; no Stop event when the user interrupts or an API error ends the turn.
+      *Done when:* each gap is confirmed or struck out, with the transcript line that shows it.
+- [ ] **S7-1 — stages.** `config/pipeline.yaml`, `agylite/project/pipeline.py`, `agylite pipeline status`; stages from product
+      and plan; Design before Foundations; the new Search phase; a validate check for the file.
+      *Done when:* a test per product type (nine) shows the right stages, and existing plans are not reordered.
+- [ ] **S7-2 — start and approvals.** `pipeline start` joins the existing pieces in order (project, product, questions,
+      documents, production rules); the guide turns each requested feature into a task with acceptance criteria; `approve`.
+      *Done when:* one command takes an empty folder to the first question, and no build task can start before the plan is
+      approved.
+- [ ] **S7-3 — the hook names the next task.** "Continue" sends the task and its skill; `agylite next` and the session start
+      show the stage. Look-alike tests: "continue" with no pipeline, a bug report in the middle, a plain question.
+      *Done when:* those tests pass and the text stays under the hook's size limit.
+- [ ] **S7-4 — implementer subagents (K).** `agents/implementer.md`, the loop in the engineering guide, the two-round limit
+      kept in the plan so that a new session cannot reset it. The prompt hook ignores subagent reports.
+      *Done when:* tests cover pass, fail twice then BLOCKED, a host without subagents, and a report that is not routed.
+- [ ] **S7-5 — unattended mode (J).** `auto` and `stop`, the Stop hook, the six stop conditions, the handoff.
+      *Done when:* there is a test per stop condition; the hook does nothing when no run is active; it works together with
+      the Unlazy Stop hook; a crashed run leaves no loop behind.
+- [ ] **S7-6 — prove it.** Build the two products from one sentence each, on Sonnet, one attended and one unattended. Record
+      prompts needed, tasks finished, fix rounds, time and cost in doc 28. This also closes PP5.
+      *Done when:* both reach "ready to launch", or what stopped them is fixed and tried once more.
+- [ ] **S7-7 — close.** `./scripts/validate`, scratch install and upgrade, README, `TRY_AGYLITE.md`,
+      `docs/architecture/PRODUCT_PIPELINE.md`, CHANGELOG. Release 2.7.0 on the owner's word.
+
+### Risks
+
+| Risk | What we do |
+|---|---|
+| Too much process for a small idea | Stages without work are skipped; single requests never start a pipeline |
+| The unattended run loops or burns the usage limit | Task and time limits; it stops after two turns without progress |
+| A stage is approved without the owner | `approve` needs who and when; the unattended run may not call it |
+| Subagents cost more than they give | One per task, two rounds at most; S7-6 records the cost |
+| The plan grows too long to read | The hook sends one task, never the whole plan |
+| Two Stop hooks disagree (ours and Unlazy's) | S7-5 tests them together |
+
+### Decisions for the owner (recommended answer first)
+
+1. **Approvals:** four stops, for scope, plan, look and going live. (Other choice: only plan and going live.)
+2. **Implementer subagents:** on for feature tasks in a pipeline, off everywhere else. (Other choice: only when asked.)
+3. **Commits in an unattended run:** a local commit per finished task on its own branch, never a push. (Other choice: no
+   commits.)
+4. **Limits of an unattended run:** 5 tasks or 2 hours, whichever comes first.
+5. **Test spending inside Step 7 (S7-0 and S7-6):** Sonnet only, $20 at most in total. At $20 the work stops and asks.
+6. **Left out of Step 7:** parallel subagents, automatic deployment, and measuring Cursor, Codex or Antigravity (that is
+   G3).
+
+## Paid runs after Step 7 — round 1 (owner 2026-12-25)
+
+Sonnet 5.5 does the work, Opus 5.5 judges, three runs per task. Every suite compares no skill, the original skills and
+Agylite. One suite at a time, with a report and a yes before the next.
+
+| Order | Suite | Sessions | Estimate | Range | Based on |
+|---|---|---|---|---|---|
+| 1 | ECC (`eng-ecc`, 6 tasks) | 54 | $8 | $5–12 | 12 Agylite sessions cost $1.08 on 2026-12-22; the other two arms have never run |
+| 2 | 3D websites (new suite: one full page, one fix) | 18 | $20 | $14–28 | A guess from the design pages; the suite is not written yet |
+| 3 | Design (`design`, 3 pages) | 27 | $20 | $16–28 | The same 27 sessions cost $15.02 in November, plus an Opus judge |
+| | **Total** | **99** | **$48** | **$35–68** | Judge cost is not recorded by the harness, so that part is a guess |
+
+- [ ] **R1-0 — prepare (free).** Write the 3D suite: a new page with water, fog and bloom, and a slow scene to repair.
+      Score: it renders without errors in WebGPU and in WebGL 2, frame time, a fallback without 3D, reduced motion, and a blind
+      judge. Record judge cost in the harness. Dry-run all three. Build the candidate bundle once and keep it for the round.
+- [ ] **R1-1 — ECC.** Its hold of 2026-11-27 ends when the owner says start.
+- [ ] **R1-2 — 3D websites.** One trial session per arm first; correct the estimate before the full suite.
+- [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
+      judge, so the two scores cannot be compared directly.
+- [ ] **R1-4 — report.** Ledger rows and a list of gaps with proposed fixes. No fixes between suites.
+
+Runs work with the normal Claude login and then use the plan's limits. A token (`claude setup-token`) gives a cleaner
+comparison, because each session gets its own empty home folder.
+
+**Not in round 1, for the final run:** `diagram-archify`, `spec-review` with the one-pass guide, a suite for the Step 6
+backend and AI skills (not written yet), O56-5, and any older suite whose skills or routing changed since its last run.
+Recommended scope: only those, not every suite again.
+
 ## Change history
 
 | Date | Phase | Change |
@@ -2100,3 +2276,4 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 | 2026-12-25 | 3D-4 | Proof page `tools/three-d/harbour` (night harbour, 21 switches for the 18 techniques) and its check `tools/three-d/check-page.mjs`. All switches change the picture on WebGPU and WebGL 2; no console messages; complete without 3D. It found errors in our own guide (resizing a live shadow map, passes left in memory, god rays, reflections), now corrected. Doc 27 §7. ▶ Next: 3D-5. |
 | 2026-12-25 | 3D-5 | Closed: README names 3D websites; scratch install from main in its own home folder: bundle 948ed56f4029 built and intact, doctor 63/0, 3D requests load the guide there; validate 25/25, 689 tests. The first install attempt stopped on a brief network failure while fetching Graphify; running it again finished it. Doc 27 §8. ▶ Next: release 2.6.0 when the owner says so, then Step 7. |
 | 2026-12-25 | Release 2.6.0 | The 3D websites phase, and a fix for installing on an unsteady connection: `agylite bundle fetch` tries each download up to three times, then shows git's own message (bundle 948ed56f4029). Tested before the push: fresh install and upgrade from 2.5.0, both doctor green, bundle intact, 3D guide sent by the hook; validate 25/25. Rollback: tag `v2.5.0`. ▶ Next: Step 7, design with the owner first; the owner measures one phone; the Final run (paid) needs the owner's word and a token |
+| 2026-12-25 | Plan | Step 7 designed after a free check of 2.6.0 in two scratch projects (stages, approvals, implementer subagents, unattended mode; S7-0 to S7-7), proposed as D-066. Owner: the paid ECC, 3D and design runs come after Step 7 (round 1, about $48). "What is left, in order" added. Nothing built. ▶ Next: the owner approves Step 7 |
