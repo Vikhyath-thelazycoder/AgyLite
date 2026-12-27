@@ -55,6 +55,29 @@ OWNERS = {   # request → (capability, the skill that leads; None = the capabil
     "Export the report as PDF": ("engineering/files", None),
     "Generate thumbnails for uploaded photos": ("engineering/files", None),
     "I have an idea for an app, help me figure out what to build": ("engineering/planning", None),
+    # E1, E2 (paid ECC round, 2026-12-27)
+    "Our support agent's triage step sends refund requests to the general queue. Make it route them to a new billing queue.":
+        ("engineering/ai-systems", "files/ecc/skills/agentic-engineering"),
+    "The chatbot keeps answering in English when the customer writes in Spanish. Change that.":
+        ("engineering/ai-systems", "files/ecc/skills/agentic-engineering"),
+    "Make our AI assistant escalate angry customers to a person":
+        ("engineering/ai-systems", "files/ecc/skills/agentic-engineering"),
+    "Our email classifier misroutes invoices to the spam folder":
+        ("engineering/ai-systems", "files/ecc/skills/agentic-engineering"),
+    "Update the triage prompt so urgent tickets go first":
+        ("engineering/ai-systems", "files/ecc/skills/agentic-engineering"),
+    "Users click 'New Email' and the compose window never opens. Audit the inbox buttons and fix what is broken.":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
+    "The Save button does nothing on the settings screen":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
+    "Nothing happens when I press Archive":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
+    "The filter dropdown doesn't close after picking an option":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
+    "the modal doesn't close when I click outside it":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
+    "Audit every button on the orders screen":
+        ("engineering/debugging", "files/ecc/skills/click-path-audit"),
 }
 
 LOOK_ALIKES = {   # request → a capability that must stay out
@@ -81,6 +104,20 @@ LOOK_ALIKES = {   # request → a capability that must stay out
     "Harden the file upload endpoint": "engineering/files",
     "Export the deck as PDF": "engineering/files",
     "Compress images to speed up the page": "engineering/files",
+    "Email the customer when a support agent replies to their ticket": "engineering/ai-systems",
+}
+
+HINT_LOOK_ALIKES = {   # request → a skill that must not lead
+    "Show each agent's name and photo on the listing page": "agentic-engineering",
+    "Parse the user agent's version string": "agentic-engineering",
+    "Add a chatbot that answers from our help docs": "agentic-engineering",
+    "Build an AI agent that books meetings": "agentic-engineering",
+    "Set up evals for our LLM prompts": "agentic-engineering",
+    "Add a button that opens the compose window": "click-path-audit",
+    "Audit the button colors for contrast": "click-path-audit",
+    "The Save button does nothing because the API returns a 500": "click-path-audit",
+    "Fix the crash when the CSV is empty": "click-path-audit",
+    "Clicking a row should never reload the page": "click-path-audit",
 }
 
 
@@ -98,6 +135,10 @@ class TestProductOwners(unittest.TestCase):
             with self.subTest(request):
                 route = self.route(request)
                 self.assertIn(capability, route["whole_skills"])
+                if skill and skill.endswith(("/agentic-engineering", "/click-path-audit")):   # the hook sends the first one
+                    self.assertEqual(route["whole_skills"][0], capability)
+                if skill and skill.endswith("/click-path-audit"):
+                    self.assertEqual(route["change_type"], "BUG_FIX")
                 self.assertFalse(route["unsure"])
                 lead = route["skill_hints"].get(capability)
                 self.assertEqual(lead, f"{skill}/SKILL.md" if skill else None)
@@ -108,6 +149,11 @@ class TestProductOwners(unittest.TestCase):
             with self.subTest(request):
                 route = self.route(request)
                 self.assertNotIn(capability, route["whole_skills"] + list(route["skill_hints"]))
+
+    def test_eval_first_and_click_path_lead_only_their_own_job(self):
+        for request, skill in HINT_LOOK_ALIKES.items():
+            with self.subTest(request):
+                self.assertFalse([h for h in self.route(request)["skill_hints"].values() if f"/{skill}/" in h])
 
     def test_input_words_do_not_pick_the_change_type(self):
         for request, change in (("Build a CLI tool that renames photos by date", "NEW_FEATURE"),

@@ -281,7 +281,7 @@ class TestPromptHook(unittest.TestCase):
             cfg["unsure"]["menu"] = menu
             with mock.patch("agylite.routing.router.load_routing", return_value=cfg):
                 for prompt in ("Can we make the notifications less annoying", "We need a new 404 page that matches the site",
-                               "the modal doesn't close when I click outside it"):
+                               "the search results come back in a strange order, sort out"):
                     out = self.hook({"prompt": prompt})[1]
                     self.assertTrue(out.startswith("Agylite route: no clear match, so you choose."), out)
                     self.assertIn("- add or change behaviour: x/skills/a/SKILL.md", out)

@@ -573,6 +573,21 @@ rules:
     select: [engineering/debugging, testing/regression]
     weight: 2
 
+  # E2 (paid ECC round 2026-12-27): a control that does nothing is often two calls that cancel each other. The click-path
+  # audit maps what each store action sets and resets first; plain debugging fixed the bug but never made that map.
+  - id: dead-control
+    description: A button or other control does nothing, or the buttons need an audit (ECC click-path-audit)
+    regex:
+      - '\b(?:buttons?|toggles?|checkbox(?:es)?|dropdowns?|menus?|modals?|dialogs?|tabs?|click(?:s|ed|ing)?|press(?:es|ed|ing)?|tap(?:s|ped|ping)?)\b[^.]*\b(?:do(?:es)? nothing|nothing happens|(?:doesn[''’]?t|does not|don[''’]?t|do not|won[''’]?t|will not|never|no longer|stopped)\s+(?:work(?:s|ing)?|open(?:s|ing)?|clos(?:e|es|ing)|respond(?:s|ing)?|react(?:s|ing)?|sav(?:e|es|ing)|submit(?:s|ting)?|toggl(?:e|es|ing)|do(?:ing)? anything))\b'
+      - '\bnothing happens\b[^.]*\b(?:click|press|tap)(?:s|ed|ped|ing|ping)?\b'
+      - '\b(?:audit|trace)\b[^.]*\b(?:buttons?|click[- ]paths?|click handlers?|touchpoints?)\b'
+    unless: [api, endpoint, server, css, styling, color, colors, colour, colours, contrast, accessibility, a11y, seo, landing page, slides, video, youtube]
+    select: [engineering/debugging, testing/regression]
+    only_domains: [engineering, testing, codebase]
+    skill: files/ecc/skills/click-path-audit/SKILL.md
+    change_type: BUG_FIX
+    weight: 5
+
   - id: architecture
     description: Architecture and system design
     any: [architecture, adr, trd]
@@ -702,6 +717,21 @@ rules:
     suppress: [design]
     skill: files/ecc/skills/agent-harness-construction/SKILL.md
     weight: 4
+
+  # E1 (paid ECC round 2026-12-27): a change to what an existing agent or model step does went out without an eval case or a
+  # baseline run. agentic-engineering's eval-first loop leads. A person's title ("a support agent replies") is not a match.
+  - id: ai-behaviour
+    description: Change what an existing agent, chatbot or model step does (evals first, then the change)
+    project: [existing]
+    regex:
+      - '\b(?:(?<!user )(?<!estate )(?<!travel )agent|chat\s?bot|assistant|llm|classifier)[''’]s\s+(?:[\w-]+\s+){0,2}?(?:steps?|routing|triage|prompts?|tools?|tool calls?|instructions|decisions?|classification|behaviou?r)\b'
+      - '\b(?:(?:ai|llm)\s+(?:agent|assistant|classifier|bot)|chat\s?bot|classifier|(?:our|the)\s+(?:llm|bot|assistant))\s+(?:(?:keeps?|should|must|to|always|never|sometimes|still|wrongly)\s+)*(?:send|sending|rout(?:e|es|ing)|answer|answering|repl(?:y|ies|ying)|respond|responding|label|labell?ing|tag|tagging|pick|picking|classif(?:y|ies|ying)|misclassif(?:y|ies|ying)|misrout(?:e|es|ing)|call|calling|escalat(?:e|es|ing)|hallucinat(?:e|es|ing)|ignor(?:e|es|ing)|refus(?:e|es|ing)|hand(?:s|ing)? off)s?\b'
+      - '\b(?:change|update|edit|improve|tweak|tune|shorten|rewrite|adjust)\b[^.]*\b(?:llm|chat\s?bot|classifier|classification|triage|routing)\s+prompts?\b'
+    unless: *backend_unless
+    select: [engineering/ai-systems]
+    suppress: [design]
+    skill: files/ecc/skills/agentic-engineering/SKILL.md
+    weight: 5
 
   - id: llm-app
     description: A feature built on a language model

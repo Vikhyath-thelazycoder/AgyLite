@@ -2192,6 +2192,11 @@ Agylite. One suite at a time, with a report and a yes before the next.
         "audit the buttons" request gets the click-path steps.
       - **E3, `ai-regression-testing`:** Agylite and the original both read the code before running the tests, in all runs. No
         gap between them.
+- [ ] **R1-1b — close E1 and E2 before the 3D suite** (owner 2026-12-27; replaces "no fixes between suites" for this one).
+      Two routing rules in `config/routing.yaml`: `ai-behaviour` (leads with `agentic-engineering`) and `dead-control` (leads
+      with `click-path-audit`), tested on other wordings and on look-alikes in `tests/routing/test_step6_product.py`. Then
+      re-measure the Agylite arm only: 18 sessions, `--arms agylite --reuse-from 20261227T102200Z-eng-ecc`. Target: average
+      0.85–0.90 and level with the original.
 - [ ] **R1-2 — 3D websites.** One trial session per arm first; correct the estimate before the full suite.
 - [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
       judge, so the two scores cannot be compared directly.

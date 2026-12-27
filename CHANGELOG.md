@@ -4,6 +4,12 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+### Fixed
+- A change to what an existing agent, chatbot or model step does now starts with ECC's eval-first skill: add the eval case,
+  run the evals, make the change, run them again. Before, such a request got the general feature skill.
+- "This button does nothing" and "audit the buttons" now start with ECC's click-path audit, which maps what each action sets
+  and resets before the fix. Before, they got general debugging or a list to choose from.
+
 ## [2.7.0] - 2026-12-27
 
 ### Added
