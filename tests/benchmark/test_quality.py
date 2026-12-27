@@ -490,6 +490,7 @@ class TestMeasurementFixes(unittest.TestCase):
         cmd = run.call_args.args[0]
         self.assertIn("--disallowedTools", cmd)
         self.assertIn(f"Read(/{self.sources[2]}/**)", cmd[cmd.index("--disallowedTools") + 1])
+        self.assertIn("Artifact", cmd[cmd.index("--disallowedTools") + 1].split(","))   # no publishing from a test session
         self.assertIn("skill source", rec["isolation_error"])
         self.assertFalse(tier1._valid({**rec, "metrics": {"score": 1}}))
 

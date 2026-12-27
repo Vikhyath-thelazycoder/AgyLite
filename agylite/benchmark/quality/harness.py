@@ -271,9 +271,8 @@ def run_session(prompt: str, workspace: Path, arm: ArmSetup, *, model=None, allo
         dest = workspace / ".claude" / "skills" / Path(skill).name
         shutil.copytree(skill, dest, dirs_exist_ok=True)
     cmd = base_cmd(model) + ["--permission-mode", permission_mode] + list(arm.args) + list(extra_args)
-    denies = skill_source_denies(arm, workspace)
-    if denies:
-        cmd += ["--disallowedTools", ",".join(denies)]
+    # Artifact: a page task published to claude.ai from outside the workspace leaves nothing to measure (R1-3)
+    cmd += ["--disallowedTools", ",".join(["Artifact", *skill_source_denies(arm, workspace)])]
     if allowed_tools:
         cmd += ["--allowedTools", allowed_tools]
     if append_system:
