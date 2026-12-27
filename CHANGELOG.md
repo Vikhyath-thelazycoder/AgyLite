@@ -13,6 +13,7 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - The 3D guide no longer lets a browser check of a slow scene hold up the work: it gives a screenshot command that finishes
   and a 30-second limit. It also asks for a close look at the lamp, its reflection and the model, and for repeated prices and
   dates to agree.
+- A speed repair of a 3D scene now ends with two checks: the pixel ratio is capped, and repeated shapes have few segments.
 
 ## [2.7.0] - 2026-12-27
 

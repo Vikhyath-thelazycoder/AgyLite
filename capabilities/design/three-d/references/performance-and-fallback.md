@@ -174,4 +174,9 @@ keeps 2 geometries and 2 textures of its own; more than that is yours.
 - WebGPU needs https or localhost. A phone that opens `http://` and your laptop's address gets WebGL 2.
 - Slow? Halve the pixel ratio first. If that helps, the pixels are the cost: image steps, large transparent areas, noise. If
   not, it is the number of objects or JavaScript: merge, instance, move work into the shader.
+- Two checks end every speed repair, also when the frame rate already looks good:
+  - The pixel ratio has its cap: `renderer.setPixelRatio(Math.min(devicePixelRatio, 2))`. A screen of ratio 1 does not show you
+    that it is missing.
+  - Repeated shapes have few segments. Instancing saves draw calls, not triangles: a 40×30 sphere drawn 2,700 times is still
+    6 million. Small on the screen, 24×16 or less is enough; compare the outline in a screenshot before and after.
 - Test both paths: `new THREE.WebGPURenderer({ canvas, forceWebGL: true })` forces WebGL 2.

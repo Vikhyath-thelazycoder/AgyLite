@@ -23,6 +23,9 @@ class ThreeDGuide(unittest.TestCase):
         for needed in ("30-second limit", "the reflection is dimmer than its source", '"from" price is the lowest'):
             self.assertIn(needed, self.guide)
         self.assertIn("Do not add `--virtual-time-budget`", self.recipes["performance-and-fallback.md"])
+        repair = self.recipes["performance-and-fallback.md"].split("Two checks end every speed repair")[1]      # W4, W5
+        for needed in ("Math.min(devicePixelRatio, 2)", "Repeated shapes have few segments"):
+            self.assertIn(needed, repair)
 
     def test_every_recipe_file_is_linked_and_exists(self):
         self.assertEqual({Path(x).name for x in re.findall(r"\]\((references/[^)]+)\)", self.guide)}, set(self.recipes))

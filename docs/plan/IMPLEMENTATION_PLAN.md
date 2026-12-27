@@ -465,7 +465,7 @@ this table wins.
 |---|---|---|---|
 | 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | DONE 2026-12-27 (D-066); results in doc 28 §3 | Nothing |
 | 2 | Release 2.7.0 with Step 7 | DONE 2026-12-27, tag v2.7.0 | Nothing |
-| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27, both gaps closed (R1-1b, 0.947 against 0.925); 3D suite done 2026-12-27 (R1-2: checks 100% against 82.5% for the original and 92.8% for no skill; gaps W1–W3 fixed in the 3D guide; repair re-tested: 12 min down to about 2, checks 9, 9, 10 of 10; small gaps W4, W5 open); next the design suite (R1-3, 27 sessions, about $20) on the owner's yes | A yes before each suite |
+| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27, both gaps closed (R1-1b, 0.947 against 0.925); 3D suite done 2026-12-27 (R1-2: checks 100% against 82.5% for the original and 92.8% for no skill; gaps W1–W3 fixed in the 3D guide; repair re-tested: 12 min down to about 2, checks 9, 8, 10 of 10; W4, W5 now in the guide too, no paid re-test); next the design suite (R1-3, 27 sessions, about $20) on the owner's yes | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
 | 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
 | 6 | **Final paid run:** the remaining suites | Planned, cost worked out from a dry run first | Choose the scope and approve the cost |
@@ -2241,13 +2241,15 @@ Agylite. One suite at a time, with a report and a yes before the next.
         now has that command, a 30-second limit, a close look at lamp, reflection and model, and a check that repeated prices
         agree.
       - **Repair re-tested 2026-12-27** (`20261227T150231Z-web-3d`, 3 Agylite sessions on `slow-orchard`, $0.94): 2.6, 1.9 and
-        2.2 min, before 12.2, 1.8 and 12.7 min, so W1 is confirmed. Checks 9, 9 and 10 of 10 on a quieter computer (9, 8, 10
-        during the run, when the owner's own browser tests kept it busy). W2 and W3 concern the lake page: not re-tested.
+        2.2 min, before 12.2, 1.8 and 12.7 min, so W1 is confirmed. Checks 9, 8 and 10 of 10 (session 2 scored 9 once, on a
+        computer that was not quite quiet; 8 twice on a quiet one). W2 and W3 concern the lake page: not re-tested.
         The isolation warning on session 2 is harmless: it listed the names in the run's own folder, read no other skill.
-      - **W4, pixel ratio (open):** session 1 left `setPixelRatio(window.devicePixelRatio)` uncapped, though the guide says 2.
-        Proposed fix: name the cap in the repair steps, not only in the setup code.
-      - **W5, heavy shapes (open):** session 2 kept 40×30 spheres for 2,700 crowns and needs 20.3 ms per frame; the sessions that
-        reduced them need 12 ms. Proposed fix: the repair steps say to cut the segments of repeated shapes.
+      - **W4, pixel ratio (in the guide 2026-12-27):** session 1 left `setPixelRatio(window.devicePixelRatio)` uncapped, though the guide says 2.
+        Fix: "Measure" in `performance-and-fallback.md`, which all
+        three sessions read, now ends a speed repair with this check.
+      - **W5, heavy shapes (in the guide 2026-12-27):** session 2 kept 40×30 spheres for 2,700 crowns and needs 20.3 ms per frame; the sessions that
+        reduced them need 12 ms. Fix: the same place asks for few segments. Free check on a copy
+        of session 2's page, only the segments changed: 19 to 9 ms, 8 to 10 of 10 checks, twice each. No new paid sessions.
 - [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
       judge, so the two scores cannot be compared directly.
 - [ ] **R1-4 — report.** Ledger rows and a list of gaps with proposed fixes. No fixes between suites.
@@ -2363,4 +2365,4 @@ Recommended scope: only those, not every suite again.
 | 2026-12-27 | R1-0, R1-1b | E1 and E2 closed by two routing rules and a rule-level `finish` line: Agylite 0.947 against 0.925 (two runs joined, same tasks as the fixes). Suite `web-3d` written with a browser instrument; judge cost is now recorded |
 | 2026-12-27 | R1-2 trial | 3 sessions, $3.84 with the judge: checks 11 / 11 / 12 of 12, judge 6.5 / 6.23 / 7.0. Verdict rule fixed for an original that scores below no skill. |
 | 2026-12-27 | R1-2 (3D websites) | 18 of 18 sessions, inconclusive: checks 0.928 no skill, 0.825 original, 1.0 Agylite; judge 6.5 / 6.27 / 7.07; Agylite twice the cost and 3 times the time. Gaps W1–W3. ▶ Next: the owner's choice, fix W1–W3 or the design suite |
-| 2026-12-27 | R1-2 (repair re-test) | 3 Agylite sessions, $0.94: about 2 min each (two took 12 before); checks 9, 9, 10 of 10 after a free re-measurement. W1 confirmed, W4 and W5 open |
+| 2026-12-27 | R1-2 (repair re-test) | 3 Agylite sessions, $0.94: about 2 min each (two took 12 before); checks 9, 8, 10 of 10 after free re-measurements. W1 confirmed; W4 and W5 added to the 3D guide |
