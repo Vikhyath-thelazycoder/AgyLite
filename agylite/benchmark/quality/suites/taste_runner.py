@@ -113,10 +113,11 @@ Return ONLY JSON: {{"pages": {{"A": {{"design": n, "usability": n, "creativity":
 with overall = 0.4·design + 0.3·usability + 0.2·creativity + 0.1·content."""
 
 
-def finalize(records, ctx):
-    """One blind judge per eval over all arms that produced a page (fixed shuffle per eval id and run)."""
-    rubric = (_skill_dir() / "references" / "critique.md").read_text(encoding="utf-8")
-    evals = _evals()
+def finalize(records, ctx, briefs=None, extra_rubric=""):
+    """One blind judge per eval over all arms that produced a page (fixed shuffle per eval id and run). `briefs`
+    ({task: prompt}) and `extra_rubric`: another suite judges its own pages the same way."""
+    rubric = (_skill_dir() / "references" / "critique.md").read_text(encoding="utf-8") + extra_rubric
+    briefs = briefs or {str(k): e["prompt"] for k, e in _evals().items()}
     for key in sorted({(r["task"], r["run"]) for r in records}):
         group = [r for r in records if (r["task"], r["run"]) == key and r.get("shots") and Path(r["shots"]).is_dir()]
         if not group:
@@ -133,11 +134,9 @@ def finalize(records, ctx):
             for n in keep:
                 shutil.copy2(Path(r["shots"]) / n, d / n)
             listing.append(f"- Page {letter}: " + ", ".join(f"{letter}/{n}" for n in keep))
-        prompt = JUDGE.format(n=len(group), brief=evals[int(key[0])]["prompt"], listing="\n".join(listing),
+        prompt = JUDGE.format(n=len(group), brief=briefs[key[0]], listing="\n".join(listing),
                               rubric=rubric)
-        raw = subprocess.run(["claude", "-p", "--setting-sources", "project,local", "--strict-mcp-config",
-                              "--model", ctx.get("judge_model") or harness.DEFAULT_MODEL, "--allowedTools", "Read"],
-                             input=prompt, text=True, capture_output=True, cwd=jdir, timeout=900).stdout
+        raw = harness.judge_call(prompt, model=ctx.get("judge_model"), cwd=jdir, tools="Read", timeout=900)
         (jdir / "verdict.raw.txt").write_text(raw, encoding="utf-8")
         m = re.search(r"\{[\s\S]*\}", raw)
         try:

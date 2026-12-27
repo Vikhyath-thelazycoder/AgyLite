@@ -219,6 +219,16 @@ class TestPromptHook(unittest.TestCase):
             self.assertEqual(got, want)
         self.assertEqual(prompt_hook._scoped_finish(router, None, ids, "design/design-direction"), [])
 
+    def test_a_rules_finish_line_rides_only_with_its_own_skill(self):
+        """Paid ECC round 2026-12-27: the click-path skill was followed, but its state map never reached the answer."""
+        from agylite.routing import rules
+        cfg, own, line = rules.load_routing(), "files/alpha/skills/hardening/SKILL.md", "the threat list"
+        for skill, want in ((own, True), ("files/beta/skills/test-security/SKILL.md", False)):
+            changed = {**cfg, "rules": [{**r, "skill": skill, "finish": line} for r in cfg["rules"]]}
+            with mock.patch("agylite.routing.router.load_routing", return_value=changed):
+                lines = self.with_cap(None).splitlines()
+            self.assertEqual(f"Your final answer must contain {line}." in lines, want, skill)
+
     def test_compose_is_the_hook_text_without_side_effects(self):
         """The token report measures the hook with compose(): same text, no events, no fired marker."""
         from agylite.context import prompt_hook

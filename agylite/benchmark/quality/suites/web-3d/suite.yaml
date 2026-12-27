@@ -1,0 +1,45 @@
+# R1-0 (IMPLEMENTATION_PLAN "Paid runs after Step 7"): 3D websites, D-065. Two tasks: a new page around a live lake scene
+# (water, fog, bloom) and a slow scene to repair without changing how it looks. The original publishes no eval, so the
+# tasks are Agylite's own; `measure.mjs` checks the result in a real browser and never reads the code. The page is also
+# scored by design-taste's blind judge (one judge sees the pages of all arms); the repair has no look to compare.
+# Known difference: Agylite adds its page-design skill (Taste) to the 3D guide, the original is the three.js skills alone.
+name: web-3d
+runner: web3d_runner
+upstream_method: "the 13 three.js skills from their pinned commit (staging clone), copied into the workspace as project skills"
+upstream_skills:
+  - threejs:skills/threejs-animation
+  - threejs:skills/threejs-asset-pipeline
+  - threejs:skills/threejs-fundamentals
+  - threejs:skills/threejs-geometry
+  - threejs:skills/threejs-interaction
+  - threejs:skills/threejs-lighting
+  - threejs:skills/threejs-loaders
+  - threejs:skills/threejs-materials
+  - threejs:skills/threejs-performance
+  - threejs:skills/threejs-postprocessing
+  - threejs:skills/threejs-react-three-fiber
+  - threejs:skills/threejs-shaders
+  - threejs:skills/threejs-textures
+runtimes: [browser]
+three: 0.188.0
+tasks:
+  - task: lake-page
+    kind: page
+    prompt: >-
+      Build a one-page website for Nightjar, a small company that runs guided night paddles on a still mountain lake. The
+      first screen is a live three.js scene: dark water that moves and reflects, fog low over the lake, and a wooden boat
+      with one lantern whose light glows (bloom). Below it: what the trip is, three dates with prices, what to bring, and a
+      booking button. Many visitors come from their phones. three.js 0.188.0 is in node_modules/three. There is no build
+      step: the folder is served as static files, and the start page is index.html.
+  - task: slow-orchard
+    kind: fix
+    fixture: orchard
+    prompt: >-
+      The 3D orchard at the top of our page is very slow and makes laptops loud. Make it fast, but it has to look the same as
+      it does now. The page is served as static files from this folder, without a build step.
+timeout_s: 2400
+metrics: {checks: higher, judge_overall: higher}
+target: "browser checks and blind judge same as the original three.js skills"
+credits:
+  - {repository: CloudAI-X/threejs-skills, license: MIT, commit: 9dd1234d3a3bbc23be6d0d46bce63c2962b940c6, used: "13 skills as the original arm"}
+  - {repository: Leonxlnx/taste-skill, license: MIT, commit: 6010f91a9935f1c167dfc500fb1a475681892e6b, used: "references/critique.md (the judge's rubric)"}

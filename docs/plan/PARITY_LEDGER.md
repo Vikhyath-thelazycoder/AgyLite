@@ -45,6 +45,9 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261222T181030Z | design | 3 | caad919afe1f | 82971f9d | claude-sonnet-5-5 | inspector_fail: — / — / 0.333 (—, missing)<br>lint_fail: — / — / 0 (—, missing)<br>judge_overall: — / — / — (—, missing) | **missing** | $0.00 / $0.00 / $10.44 | — | — |
 | 20261222T200331Z | design | 3 | 6645425b2962 | 69327250 | claude-sonnet-5-5 | inspector_fail: — / — / 0 (—, missing)<br>lint_fail: — / — / 0 (—, missing)<br>judge_overall: — / — / — (—, missing) | **missing** | $0.00 / $0.00 / $3.59 | — | — |
 | 20261227T102200Z | eng-ecc | 3 | 948ed56f4029 | 7d4a011a | claude-sonnet-5-5 | expectations_passed: 0.722 / 0.925 / 0.781 (0.288, inconclusive) | **inconclusive** | $1.26 / $1.64 / $1.94 | — | — |
+| 20261227T111225Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.722 / 0.925 / 0.906 (0.904, inconclusive) | **inconclusive** | $1.26 / $1.64 / $1.65 | — | — |
+| 20261227T112148Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 0.875 (0.25, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.21 | — | — |
+| 20261227T115440Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 1 (1, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.31 | — | — |
 
 ## Notes
 
@@ -62,3 +65,4 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 - 20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2.
 - 20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6.
 - 20261227T102200Z eng-ecc: 54/54. Judge changed during the run on the owner's word: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43. Rounds 2 and 3 (Opus only): 0.729 / 0.908 / 0.775. Results and gaps: IMPLEMENTATION_PLAN R1-1.
+- 20261227T112148Z eng-ecc: click-path only, 2 valid Agylite sessions (1.00 and 0.75); the third hit the usage limit. Replaced by 20261227T115440Z. The commit shown for both is the parent: the `finish` line was not committed yet.

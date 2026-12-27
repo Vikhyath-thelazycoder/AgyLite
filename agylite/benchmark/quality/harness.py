@@ -351,15 +351,31 @@ def require_token():
                            f"`claude setup-token` once and `export {TOKEN}=…` in this shell (never in a file)")
 
 
-def ask(prompt: str, *, model=None, timeout=600) -> str:
-    """A plain one-shot model call (graders, judges), in an empty directory, no plugins, no MCP."""
-    with tempfile.TemporaryDirectory() as d:
-        out = subprocess.run(["claude", "-p", "--setting-sources", "project,local", "--strict-mcp-config",
-                              "--model", model or DEFAULT_MODEL], input=prompt, text=True, capture_output=True,
-                             cwd=d, timeout=timeout).stdout
+JUDGE_USD = [0.0]   # running total of this process; tier1 records what each cell and the final judging added
+
+
+def judge_call(prompt: str, *, model=None, cwd=None, tools=None, timeout=600) -> str:
+    """One grader or judge call without plugins or MCP; its cost is added to JUDGE_USD."""
+    raw = subprocess.run(["claude", "-p", "--setting-sources", "project,local", "--strict-mcp-config", "--output-format", "json",
+                          "--model", model or DEFAULT_MODEL, *(["--allowedTools", tools] if tools else [])],
+                         input=prompt, text=True, capture_output=True, cwd=cwd, timeout=timeout).stdout
+    out = raw
+    try:
+        reply = json.loads(raw)
+        if isinstance(reply, dict) and "result" in reply:
+            out = reply["result"] or ""
+            JUDGE_USD[0] += reply.get("total_cost_usd") or 0
+    except ValueError:
+        pass
     if is_usage_limit(out):
         raise UsageLimit(out.strip()[:200])
     return out
+
+
+def ask(prompt: str, *, model=None, timeout=600) -> str:
+    """A plain one-shot model call (graders, judges), in an empty directory."""
+    with tempfile.TemporaryDirectory() as d:
+        return judge_call(prompt, model=model, cwd=d, timeout=timeout)
 
 
 def require_spend(yes_spend: bool, sessions: int, max_sessions: int | None):

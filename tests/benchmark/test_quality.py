@@ -696,5 +696,35 @@ class TestStep5Suites(unittest.TestCase):
             arm = case_runner.upstream_arm(suites.load_suite("security")["upstream"], Path(d))
             self.assertTrue((Path(arm.project_skills[0]) / "WEB-PROTOCOL-AND-AUTH.md").is_file())
 
+
+class TestWeb3d(unittest.TestCase):
+    def test_dry_run_prompts_route_and_workspace(self):
+        from agylite.benchmark.quality.suites import web3d_runner
+        from agylite.routing import ProjectFacts, Router
+        self.assertEqual(tier1.run("web-3d", runs=3, dry_run=True, log=lambda *_: None)["planned"], 18)
+        page, fix = web3d_runner.cells(suites.load_suite("web-3d"))
+        self.assertIn("three-d-page", Router().route(page["prompt"], project=ProjectFacts(stage="new"))["rules"])
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "package.json").write_text("{}", encoding="utf-8")
+            ws = web3d_runner.workspace(fix, "web3d-test", Path(d))
+            self.assertTrue((ws / "scene.js").is_file() and (ws / "node_modules" / "three" / "package.json").is_file())
+            self.assertEqual(subprocess.run(["git", "status", "--porcelain"], cwd=ws, capture_output=True, text=True).stdout, "")
+            shutil.rmtree(ws)
+
+    def test_checks_that_do_not_apply_are_not_counted(self):
+        from agylite.benchmark.quality.suites import web3d_runner
+        self.assertEqual(web3d_runner.share({"a": True, "b": False, "c": None}), 0.5)
+        self.assertEqual(web3d_runner.share({}), 0.0)
+
+    def test_judge_cost_is_added_up_and_a_plain_reply_passes_through(self):
+        reply = json.dumps({"result": "{}", "total_cost_usd": 0.25})
+        before = harness.JUDGE_USD[0]
+        with mock.patch("subprocess.run", return_value=mock.Mock(stdout=reply)):
+            self.assertEqual(harness.ask("x"), "{}")
+        with mock.patch("subprocess.run", return_value=mock.Mock(stdout="not json")):
+            self.assertEqual(harness.ask("x"), "not json")
+        self.assertAlmostEqual(harness.JUDGE_USD[0] - before, 0.25)
+
+
 if __name__ == "__main__":
     unittest.main()

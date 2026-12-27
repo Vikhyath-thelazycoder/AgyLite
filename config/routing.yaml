@@ -423,6 +423,9 @@ rules:
                    subsurface scattering, shadow mapping, volumetric fog, volumetric light, volumetric lighting, instanced mesh]
     regex: &three_d_rx
       - '\b3-?d\s+(?:(?!print|secure\b|model+ing\b|artist|designer|scan|glasses\b|movie|film|video|chart|graph|plot|flip|tilt|card|button|hover|icon|text\b|effect|for\b|to\b|on\b|of\b|in\b|and\b)[\w-]+\s+){0,3}(?:websites?|(?:web)?sites?|(?:web ?)?pages?(?!\s+(?:flip|turn|transition))|homepage|portfolio|hero|scenes?|backgrounds?|worlds?|environments?|globe|viewer|configurator|experience|canvas|models?|objects?|graphics|elements|showroom|room|game|city|landscape|terrain|animations?|product)\b(?!\s+(?:marketplace|store|shop|studio)\b)'
+      # Any thing in 3D that sits on the user's page, or that runs badly ("the 3D orchard at the top of our page is slow").
+      - '\b3-?d\s+(?!print|secure\b|model+ing\b|artist|designer|scan|glasses\b|movie|film|video|chart|graph|plot|flip|tilt|card|button|hover|icon|text\b|effect)[\w-]+\s+(?:at|on|in|behind)\s+(?:the\s+(?:top|bottom|middle|header|background)\s+(?:of|on)\s+)?(?:our|my|the|this)\s+(?:[\w-]+\s+)?(?:page|site|website|homepage)\b'
+      - '\b3-?d\s+(?!print|secure\b|model+ing\b|artist|designer|scan|glasses\b|movie|film|video|chart|graph|plot|flip|tilt|card|button|hover|icon|text\b|effect)[\w-]+\s+(?:is|are|runs?|feels?|gets?)\s+(?:(?:very|too|so|really|quite)\s+)?(?:slow|laggy|choppy|janky|jerky|stuttering)\b'
       - '\b(?:interactive|real-?time)\s+3-?d\b(?!\s+(?:print|secure|model+ing|video|chart|graph|plot))'
       - '\b3-?d\s+[\w-]+\s+(?:that\s+|which\s+)?(?:rotat|spin|orbit)\w*'
       - '\b(?:page|site|website|homepage|hero)\s+(?:in\s+)?3-?d[.!?]*$'
@@ -585,6 +588,7 @@ rules:
     select: [engineering/debugging, testing/regression]
     only_domains: [engineering, testing, codebase]
     skill: files/ecc/skills/click-path-audit/SKILL.md
+    finish: "the skill's Step 1 state map, written out (one line per store action: what it sets, what it resets), then a verdict per control"
     change_type: BUG_FIX
     weight: 5
 

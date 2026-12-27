@@ -465,7 +465,7 @@ this table wins.
 |---|---|---|---|
 | 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | DONE 2026-12-27 (D-066); results in doc 28 §3 | Nothing |
 | 2 | Release 2.7.0 with Step 7 | DONE 2026-12-27, tag v2.7.0 | Nothing |
-| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27 (R1-1, two gaps E1 and E2); next 3D websites, whose suite is still to be written (free) | A yes before each suite |
+| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27, both gaps closed (R1-1b, 0.947 against 0.925); the 3D suite `web-3d` is written; next its 3 trial sessions (`--tasks lake-page --runs 1`), then the corrected estimate | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
 | 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
 | 6 | **Final paid run:** the remaining suites | Planned, cost worked out from a dry run first | Choose the scope and approve the cost |
@@ -2165,7 +2165,7 @@ Agylite. One suite at a time, with a report and a yes before the next.
 | 3 | Design (`design`, 3 pages) | 27 | $20 | $16–28 | The same 27 sessions cost $15.02 in November, plus an Opus judge |
 | | **Total** | **99** | **$48** | **$35–68** | Judge cost is not recorded by the harness, so that part is a guess |
 
-- [ ] **R1-0 — prepare (free).** Write the 3D suite: a new page with water, fog and bloom, and a slow scene to repair.
+- [x] **R1-0 — prepare (free).** DONE 2026-12-27: suite `web-3d` (tasks `lake-page` and `slow-orchard`). Write the 3D suite: a new page with water, fog and bloom, and a slow scene to repair.
       Score: it renders without errors in WebGPU and in WebGL 2, frame time, a fallback without 3D, reduced motion, and a blind
       judge. Record judge cost in the harness. Dry-run all three. Build the candidate bundle once and keep it for the round.
 - [x] **R1-1 — ECC.** DONE 2026-12-27, run `20261227T102200Z-eng-ecc`, 54 of 54 sessions, no errors, Agylite 2.7.0.
@@ -2192,11 +2192,20 @@ Agylite. One suite at a time, with a report and a yes before the next.
         "audit the buttons" request gets the click-path steps.
       - **E3, `ai-regression-testing`:** Agylite and the original both read the code before running the tests, in all runs. No
         gap between them.
-- [ ] **R1-1b — close E1 and E2 before the 3D suite** (owner 2026-12-27; replaces "no fixes between suites" for this one).
+- [x] **R1-1b — DONE 2026-12-27: close E1 and E2 before the 3D suite** (owner 2026-12-27; replaces "no fixes between suites" for this one).
       Two routing rules in `config/routing.yaml`: `ai-behaviour` (leads with `agentic-engineering`) and `dead-control` (leads
       with `click-path-audit`), tested on other wordings and on look-alikes in `tests/routing/test_step6_product.py`. Then
       re-measure the Agylite arm only: 18 sessions, `--arms agylite --reuse-from 20261227T102200Z-eng-ecc`. Target: average
       0.85–0.90 and level with the original.
+      **Result:** 18 sessions (`20261227T111225Z-eng-ecc`): 0.906, against 0.925 for the original. E1 closed (0.25 → 0.92).
+      E2 was still 0.75 three times: the skill was followed, but its state map never reached the answer. A routing rule can now
+      carry `finish`, one line naming what the answer must contain, sent only with that rule's own skill. Inside "Done means"
+      it was ignored (`20261227T112148Z`: 2 valid sessions, the third hit the usage limit); on a line of its own it worked
+      3 of 3 (`20261227T115440Z`, 1.00).
+      Per task now: onboarding 0.93, agentic 0.92, backend 1.00, click-path 1.00, ai-regression 0.83, verification 1.00;
+      **average 0.947** against 0.925. This joins two runs, and the fixes were made after seeing these same six tasks, so it
+      shows the gaps are closed, not that Agylite beats the original on new tasks. Other wordings are only checked for free
+      (routing tests).
 - [ ] **R1-2 — 3D websites.** One trial session per arm first; correct the estimate before the full suite.
 - [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
       judge, so the two scores cannot be compared directly.
@@ -2310,3 +2319,4 @@ Recommended scope: only those, not every suite again.
 | 2026-12-27 | S7-6, S7-7 | Both products reached "ready to launch" from one sentence (CLI 8 messages, $0.96; web app 9 messages, 15 tasks, $4.91; about $9 of $20 in all). Fixed on the way: a rules task cannot close with unanswered rules, the owner is told about the subagents, one security review of the whole product in hardening. Limits in doc 28 §3. PP5 closed. ▶ Next: the owner's yes to release 2.7.0, then paid round 1 |
 | 2026-12-27 | Release 2.7.0 | Step 7, and an installer fix found by the upgrade test: `rsync --checksum`, because a version bump keeps a file's size (bundle 948ed56f4029, unchanged). Tested before the push: fresh install and upgrade from 2.6.0, both doctor 63/0; validate 26/26. ▶ Next: paid round 1 (section "Paid runs after Step 7"), on the owner's word |
 | 2026-12-27 | R1-1 (ECC) | 54 paid sessions: 0.722 no skill, 0.925 original, 0.781 Agylite, inconclusive; agent cost $4.83, judge not recorded. Gaps E1 and E2 are routing, fixed after the round (R1-4). ▶ Next: write the 3D suite (free), then the owner's yes for it |
+| 2026-12-27 | R1-0, R1-1b | E1 and E2 closed by two routing rules and a rule-level `finish` line: Agylite 0.947 against 0.925 (two runs joined, same tasks as the fixes). Suite `web-3d` written with a browser instrument; judge cost is now recorded. ▶ Next: 3 trial sessions of `web-3d` |

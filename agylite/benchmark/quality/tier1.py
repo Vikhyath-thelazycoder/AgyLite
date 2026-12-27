@@ -88,6 +88,7 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
         ctx = {"arm": m["arm"], "run_dir": run_dir, "model": model or harness.DEFAULT_MODEL, "judge_model": judge_model,
                "python": python, "label": label, "run": m["run"]}
         log(f"[{i + 1}/{len(todo)}] {suite} · {m['task']} · {m['arm']} …")
+        judged = harness.JUDGE_USD[0]
         try:
             rec = mod.run_cell(m, ctx)
         except harness.UsageLimit as exc:
@@ -97,7 +98,7 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
         except Exception as exc:   # one broken cell is recorded, never silently dropped
             rec = {"label": label, "arm": m["arm"], "error": f"{type(exc).__name__}: {exc}"[:400], "metrics": {}}
         rec.pop("_trace", None)
-        rec.update(task=m["task"], run=m["run"])
+        rec.update(task=m["task"], run=m["run"], judge_cost=round(harness.JUDGE_USD[0] - judged, 4))
         if m["arm"] == "agylite" and rec.get("workspace") and not rec.get("error"):
             rec["agylite_usage"] = harness.agylite_usage(run_dir / "agylite-home", Path(rec["workspace"]))
             wrong = harness.engine_error(rec["agylite_usage"], run_dir / "agylite-plugin")
@@ -107,6 +108,7 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
         log(f"    metrics {rec.get('metrics')} cost {rec.get('cost')} {rec.get('isolation_error') or rec.get('error') or ''}")
         records.append(rec)
         (run_dir / "records.json").write_text(json.dumps(records, indent=1, default=str), encoding="utf-8")
+    judged = harness.JUDGE_USD[0]
     if judge and not stopped and hasattr(mod, "finalize"):   # suite-level steps that need every arm (e.g. a blind judge)
         try:
             records = mod.finalize(records, {"run_dir": run_dir, "judge_model": judge_model})
@@ -124,6 +126,7 @@ def run(suite: str, *, arms=ARMS, runs=1, tasks=None, dry_run=False, yes_spend=F
                                f"cells; resume: `{resume_cmd}`")
         return report
     report = score(suite, cfg, mod, records)
+    report["judge_cost_usd"] = round(sum(r.get("judge_cost") or 0 for r in records) + harness.JUDGE_USD[0] - judged, 4)
     report.update(run_dir=str(run_dir), model=model or harness.DEFAULT_MODEL, judge_model=judge_model,
                   reused_from=str(reuse_from) if reuse_from else None,
                   bundle=(Path(bundle).name if bundle else current_bundle().name if current_bundle() else None),
@@ -260,7 +263,8 @@ def render(rep: dict) -> str:
         lines.append(f"| {m}{' (lower is better)' if v.get('lower_is_better') else ''} | {fmt(v['baseline'])} | "
                      f"{fmt(v['upstream'])} | {fmt(v['agylite'])} | {fmt(v.get('retained'))} | {v['verdict']}"
                      f"{' (' + v['note'] + ')' if v.get('note') else ''} |")
-    lines += ["", f"Cost (USD) per arm: {rep['cost_usd']} · agent time (s): {rep['agent_seconds']}"]
+    lines += ["", f"Cost (USD) per arm: {rep['cost_usd']} · agent time (s): {rep['agent_seconds']}"
+              + (f" · judge (USD): {rep['judge_cost_usd']}" if rep.get("judge_cost_usd") else "")]
     if rep["errors"]:
         lines.append(f"Errors/isolation problems: {', '.join(rep['errors'])}")
     if rep.get("skill_not_used"):

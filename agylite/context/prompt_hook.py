@@ -231,6 +231,9 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     pair = _overlap_partner(loader, skills[0], root, route.get("rules")) if lead else None
 
     finish = list((router.cards.get(lead_cid) or {}).get("verification_requirements") or []) if lead else []
+    # What the matched rule's own skill must show in the answer. Its own line: inside "Done means" agents skipped it.
+    show = [f"Your final answer must contain {r['finish']}." for r in router.cfg.get("rules") or []
+            if lead and r.get("finish") and r["id"] in (route.get("rules") or []) and r["skill"] == lead["key"]]
     partner_finish = _scoped_finish(router, _scoped_pair(pair, root), ids, lead_cid, root)
 
     def head(inline, pair, both=None):
@@ -269,7 +272,7 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
                 + (partner_finish if pair or both else []))
         if done:   # C1-4: a diagram, script or static page has no tests, types or build to verify
             out.append("Done means: " + " · ".join(done) + ".")
-        return out
+        return out + show
 
     def size(lines, texts=()):
         return len("\n".join(list(lines) + [t.rstrip() for t in texts]) + "\n")

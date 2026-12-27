@@ -11,7 +11,7 @@ from .classify import CHANGE_TYPES, find_phrases
 PROJECT_STAGES = ("new", "existing", "unknown")
 RULE_KEYS = {"id", "description", "any", "regex", "require_any", "unless", "project", "select", "suppress",
              "pipeline", "explicit", "weight", "requires_urls", "url_hosts", "skill", "only", "only_domains", "change_type",
-             "stack", "stack_unless", "unless_regex"}   # Step 4b: project stack tags every one of `stack` / none of `stack_unless`
+             "stack", "stack_unless", "unless_regex", "finish"}   # Step 4b: project stack tags every one of `stack` / none of `stack_unless`
 
 
 @dataclass
@@ -125,6 +125,8 @@ def validate_routing(cfg, cards, hierarchy):
         if "skill" in rule and not (isinstance(rule["skill"], str) and rule["skill"].startswith("files/")
                                     and rule["skill"].endswith("/SKILL.md")):
             p.append(f"rule {rid}: skill must be a bundle path files/…/SKILL.md")
+        if "finish" in rule and not ("skill" in rule and isinstance(rule["finish"], str) and rule["finish"].strip()):
+            p.append(f"rule {rid}: finish is one line of text for the rule's own skill")
         if "change_type" in rule and rule["change_type"] not in CHANGE_TYPES:
             p.append(f"rule {rid}: change_type must be a spec §54 type")
         for cid in rule.get("select") or []:

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hollin Orchard</title>
+  <link rel="icon" href="data:,">
+  <style>
+    body { margin: 0; font: 18px/1.6 Georgia, serif; color: #24301f; background: #f4f1e6; }
+    .hero { position: relative; height: 100vh; }
+    .hero canvas { display: block; width: 100%; height: 100%; }
+    .hero h1 { position: absolute; left: 6vw; top: 8vh; margin: 0; font-size: clamp(36px, 6vw, 72px); }
+    main { max-width: 640px; margin: 0 auto; padding: 80px 24px 160px; }
+    section { min-height: 60vh; }
+  </style>
+  <script type="importmap">{"imports": {"three": "./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+  <div class="hero"><canvas id="orchard"></canvas><h1>Hollin Orchard</h1></div>
+  <main>
+    <section><h2>Nine hundred trees</h2><p>We grow eleven kinds of apple on the south side of the hill. Most of the trees are older than we are.</p></section>
+    <section><h2>Pick your own</h2><p>Saturdays and Sundays in September and October, from ten until dusk. Bring a basket or borrow one of ours.</p></section>
+    <section><h2>Find us</h2><p>Take the lane behind the church and follow it to the end.</p></section>
+  </main>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

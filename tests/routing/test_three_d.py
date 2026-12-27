@@ -38,6 +38,9 @@ SCENES = [   # the guide alone
     "add a 3D model of the shoe to the product page",
     "make the page 3d",
     "add bloom to the scene",
+    "The 3D orchard at the top of our page is very slow and makes laptops loud. Make it fast, but it has to look the same as it does now.",
+    "our 3d bottle is laggy",
+    "the 3D bridge on my homepage flickers, fix it",
 ]
 LOOK_ALIKES = [
     "3D printing shop website",
@@ -53,6 +56,9 @@ LOOK_ALIKES = [
     "add a 3d tilt effect to product cards",
     "render a 3d bar chart in the report",
     "add shadows to the cards",
+    "the 3D printing section on our page is slow",
+    "fix the 3D chart on our page",
+    "add the 3D artists on our site to the team list",
     "set the scene for our story",
     "add three.js to the list of technologies on the about page",
 ]
