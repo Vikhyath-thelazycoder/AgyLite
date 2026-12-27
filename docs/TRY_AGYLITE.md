@@ -78,6 +78,14 @@ plan --write`, and leave `docs/PRODUCTION_READINESS.md` with a register row per 
 `[production]` task rows in the plan. Asked "is it ready to launch?", it must answer with the open blockers from
 `agylite production status`, not "yes". Add the product line, the rule count and the status output to the report.
 
+## Optional: a whole product, from one sentence
+
+In a third, empty folder, open a new session and write one sentence, for example *"Build a web app where freelancers sign
+in and send invoices to their clients"*. No code should appear before you have answered the questions and approved the
+scope and the plan. After that, say "continue" for the next task, or "work on your own" for up to 5 tasks or 2 hours. The
+session stops when it needs you to approve the look. `agylite pipeline status` shows the stage at any time. Add its
+output to the report, with the number of messages you had to write.
+
 ---
 
 ## What a good report looks like (for the reviewer)

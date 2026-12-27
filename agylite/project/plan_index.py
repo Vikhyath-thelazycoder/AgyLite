@@ -31,7 +31,8 @@ class PlanError(ValueError):
 
 
 def _cells(line: str):
-    return [c.strip() for c in line.strip().strip("|").split("|")]
+    """The cells of one table row; `\\|` inside a cell is text, not a border."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
 
 
 def _list(value: str):
@@ -171,6 +172,11 @@ def phase(index, phase_id):
         if p["phase_id"].lower() == phase_id.lower():
             return p
     raise PlanError(f"no phase {phase_id} in the plan")
+
+
+def task_rows(project, state, index, phase_id):
+    """The full task rows of one phase ({id, task, status, depends, capabilities, …, acceptance}), read from the plan."""
+    return [r for r in _tasks(phase_section(project, state, index, phase_id)) if r.get("id")]
 
 
 def phase_section(project, state, index, phase_id):

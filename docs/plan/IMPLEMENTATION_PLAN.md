@@ -456,14 +456,14 @@ complete on the branch; release (merge to main, tag v2.0.0, reinstall in hosts) 
 
 ## Resume here (next session)
 
-### What is left, in order (2026-12-25)
+### What is left, in order (2026-12-27)
 
 This table is the full remaining plan. The checklist under it keeps the history; where an old open box there disagrees,
 this table wins.
 
 | # | Work | State | Needs from the owner |
 |---|---|---|---|
-| 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | ▶ NEXT, proposed, nothing built | Approve the design and its six decisions |
+| 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | ▶ RESUME: S7-0 to S7-5 built (D-066); S7-6 running, results in doc 28; then S7-7 | Nothing |
 | 2 | Release 2.7.0 with Step 7 | After S7-7 | A yes at that point |
 | 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | Planned, about $48 ($35–68) | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
@@ -2025,7 +2025,7 @@ Starting numbers; 3D-4 measured a laptop (doc 27 §7), no phone yet.
 2. CloudAI-X as the new upstream.
 3. The 3D phase goes before Step 7.
 
-## Step 7 — product pipeline (S7) — detailed (proposed 2026-12-25, D-066 when approved)
+## Step 7 — product pipeline (S7) — detailed (approved 2026-12-27, D-066)
 
 **Goal:** the owner says what to build once. Agylite asks what it must, writes the documents and the plan, and carries the
 product through design, build, security, search and launch. The user never has to know which stage to ask for next.
@@ -2103,25 +2103,25 @@ not a lock: the host's own permission prompts remain the real barrier, and the g
 
 Each step ends with its tests green and a short report. Steps S7-1 to S7-5 cost nothing.
 
-- [ ] **S7-0 — see what a real session does.** Two short Sonnet sessions on 2.6.0 with the two pitches, to confirm the
+- [x] **S7-0 — see what a real session does.** Two short Sonnet sessions on 2.6.0 with the two pitches, to confirm the
       table above with a model in the loop. New `docs/audit/28_PRODUCT_PIPELINE_AUDIT.md`. Also try the Stop hook limits
       that the Claude Code documentation gives (read through a summary on 2026-12-25): at most 8 forced continuations in a
       row, counted again from zero after a tool call; no Stop event when the user interrupts or an API error ends the turn.
       *Done when:* each gap is confirmed or struck out, with the transcript line that shows it.
-- [ ] **S7-1 — stages.** `config/pipeline.yaml`, `agylite/project/pipeline.py`, `agylite pipeline status`; stages from product
+- [x] **S7-1 — stages.** `config/pipeline.yaml`, `agylite/project/pipeline.py`, `agylite pipeline status`; stages from product
       and plan; Design before Foundations; the new Search phase; a validate check for the file.
       *Done when:* a test per product type (nine) shows the right stages, and existing plans are not reordered.
-- [ ] **S7-2 — start and approvals.** `pipeline start` joins the existing pieces in order (project, product, questions,
+- [x] **S7-2 — start and approvals.** `pipeline start` joins the existing pieces in order (project, product, questions,
       documents, production rules); the guide turns each requested feature into a task with acceptance criteria; `approve`.
       *Done when:* one command takes an empty folder to the first question, and no build task can start before the plan is
       approved.
-- [ ] **S7-3 — the hook names the next task.** "Continue" sends the task and its skill; `agylite next` and the session start
+- [x] **S7-3 — the hook names the next task.** "Continue" sends the task and its skill; `agylite next` and the session start
       show the stage. Look-alike tests: "continue" with no pipeline, a bug report in the middle, a plain question.
       *Done when:* those tests pass and the text stays under the hook's size limit.
-- [ ] **S7-4 — implementer subagents (K).** `agents/implementer.md`, the loop in the engineering guide, the two-round limit
+- [x] **S7-4 — implementer subagents (K).** `agents/implementer.md`, the loop in the engineering guide, the two-round limit
       kept in the plan so that a new session cannot reset it. The prompt hook ignores subagent reports.
       *Done when:* tests cover pass, fail twice then BLOCKED, a host without subagents, and a report that is not routed.
-- [ ] **S7-5 — unattended mode (J).** `auto` and `stop`, the Stop hook, the six stop conditions, the handoff.
+- [x] **S7-5 — unattended mode (J).** `auto` and `stop`, the Stop hook, the six stop conditions, the handoff.
       *Done when:* there is a test per stop condition; the hook does nothing when no run is active; it works together with
       the Unlazy Stop hook; a crashed run leaves no loop behind.
 - [ ] **S7-6 — prove it.** Build the two products from one sentence each, on Sonnet, one attended and one unattended. Record
@@ -2141,7 +2141,7 @@ Each step ends with its tests green and a short report. Steps S7-1 to S7-5 cost 
 | The plan grows too long to read | The hook sends one task, never the whole plan |
 | Two Stop hooks disagree (ours and Unlazy's) | S7-5 tests them together |
 
-### Decisions for the owner (recommended answer first)
+### Decisions (the owner took all six recommendations, 2026-12-27)
 
 1. **Approvals:** four stops, for scope, plan, look and going live. (Other choice: only plan and going live.)
 2. **Implementer subagents:** on for feature tasks in a pipeline, off everywhere else. (Other choice: only when asked.)
@@ -2277,3 +2277,4 @@ Recommended scope: only those, not every suite again.
 | 2026-12-25 | 3D-5 | Closed: README names 3D websites; scratch install from main in its own home folder: bundle 948ed56f4029 built and intact, doctor 63/0, 3D requests load the guide there; validate 25/25, 689 tests. The first install attempt stopped on a brief network failure while fetching Graphify; running it again finished it. Doc 27 §8. ▶ Next: release 2.6.0 when the owner says so, then Step 7. |
 | 2026-12-25 | Release 2.6.0 | The 3D websites phase, and a fix for installing on an unsteady connection: `agylite bundle fetch` tries each download up to three times, then shows git's own message (bundle 948ed56f4029). Tested before the push: fresh install and upgrade from 2.5.0, both doctor green, bundle intact, 3D guide sent by the hook; validate 25/25. Rollback: tag `v2.5.0`. ▶ Next: Step 7, design with the owner first; the owner measures one phone; the Final run (paid) needs the owner's word and a token |
 | 2026-12-25 | Plan | Step 7 designed after a free check of 2.6.0 in two scratch projects (stages, approvals, implementer subagents, unattended mode; S7-0 to S7-7), proposed as D-066. Owner: the paid ECC, 3D and design runs come after Step 7 (round 1, about $48). "What is left, in order" added. Nothing built. ▶ Next: the owner approves Step 7 |
+| 2026-12-27 | S7 | Owner approved Step 7 with all six recommendations (D-066). S7-0 to S7-5 built: stages, start and approvals, the hook that names the next task, the implementer agent, the unattended mode with a Stop hook. Doc 28 records what 2.6.0 did and what the test builds changed. |

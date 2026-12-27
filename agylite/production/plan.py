@@ -280,6 +280,13 @@ def _acceptances(block: str):
     return out
 
 
+def open_rows(project, phase_title):
+    """Register rows of one phase that are not finished yet, blockers and others, in register order."""
+    path = project.root / "docs" / "PRODUCTION_READINESS.md"
+    rows = _rows_of(_block(path.read_text(encoding="utf-8"))) if path.is_file() else {}
+    return [r for r in rows.values() if r["phase"] == phase_title and r["status"] not in ("DONE", "N/A", "ACCEPTED")]
+
+
 def status(project, today=None):
     """PP4 gate: open blocker rows per phase from docs/PRODUCTION_READINESS.md; None when there is no register.
     A blocker is closed when DONE or N/A, or accepted in writing with every field filled and the expiry not passed."""

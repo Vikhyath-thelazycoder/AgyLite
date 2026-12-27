@@ -117,6 +117,10 @@ flowchart LR
   within a token budget.
 - **Plan.** Every project has one plan (`docs/IMPLEMENTATION_PLAN.md`). Blocking requirement questions must be
   answered before a task starts, and task status rolls up into its phase.
+- **Whole products.** Say what you want to build in an empty folder. Agylite asks its questions, writes the documents
+  and the plan, and gives the agent one task at a time. You approve the scope, the plan, the look and going live, and say
+  "continue" in between. `agylite pipeline auto` works through up to 5 tasks by itself and never pushes or deploys
+  ([how it works](docs/architecture/PRODUCT_PIPELINE.md)).
 - **Production rules.** Describe the product (*"an online store for my candles, India only, COD and UPI"*) and
   Agylite stores its type, facets and markets (`agylite product detect`), then `agylite production plan --write`
   puts every security, privacy, reliability, cost and launch rule that product needs into a register
@@ -161,6 +165,7 @@ agylite used                                                 # what this session
 agylite diagnose                                             # what went wrong in a session, and what to do next
 agylite skills list                                          # everything Agylite can do, by area; add an area for detail
 agylite next                                                 # the project's next step and why
+agylite pipeline status                                      # a whole product: its stage, its tasks, what comes next
 agylite handoff write --done "…" --left "…" --next "…"       # pause: the next session start shows it
 agylite pitfalls add "…"                                     # a mistake later sessions must not repeat
 agylite conventions learn                                    # record how this code is written; sent with later changes
@@ -173,6 +178,7 @@ agylite conventions learn                                    # record how this c
 |---|---|
 | Routing and context | `route`, `context`, `bootstrap`, `skills list\|search\|get\|approve`, `skill load` |
 | Project | `project init\|status\|questions\|answer`, `state`, `plan index\|show\|add-task\|set-status\|reconcile`, `decide`, `pitfalls add\|list\|remove`, `conventions learn\|show` |
+| Whole products | `pipeline start\|status\|approve\|task\|fix\|auto\|stop` |
 | Production | `product detect\|set\|show`, `production plan\|rules\|status` |
 | Codebase | `codebase affected\|update\|query\|path\|explain` |
 | Engineering | `gates` (acceptance gates) |

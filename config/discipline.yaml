@@ -53,3 +53,17 @@ prompt_hook_conversation:
   task_patterns:
     - '^(?:can|could|would|will)\s+you\b'
     - '\bplease\s+(?:fix|add|build|create|implement|write|make|update|change|remove|run|deploy|refactor|review)\b'
+
+# Step 7 (D-066), only in a project with a product pipeline (`agylite pipeline start`): these words mean its next task.
+# The whole message has to match, so "continue, but fix the login bug first" is routed as a bug report.
+prompt_hook_pipeline:
+  continue:
+    - "^(?:(?:ok|okay|yes|yeah|yep|sure|great|good|fine|nice|cool|perfect|please|now|so|and|then|alright|right|thanks|bro)[,.!;]*\\s+)*(?:(?:let's|lets|just|please|you can|can you|you may)\\s+)*(?:continue|go on|go ahead|keep going|carry on|proceed|next|resume|move on|start|do it|do the next)(?:[,.]?\\s+(?:please|now|then|with|to|the|on|and|next|step|steps|task|tasks|stage|phase|one|pipeline|working|work|building|build|product|app|project|plan|it|this|that|finish|start|bro))*$"
+    - "^(?:(?:ok|okay|so|and|now)[,.]?\\s+)*what(?:'s| is)\\s+(?:the\\s+)?next(?:\\s+(?:step|task|stage))?$"
+  # while a stage waits for the owner's approval: the message may be that approval
+  reply:
+    - "^(?:ok|okay|yes|yeah|yep|yup|sure|good|great|fine|nice|perfect|cool|approved|approve|agreed|lgtm|looks|go)\\b"
+    - "\\b(?:approve|approved|i agree|go live|looks good)\\b"
+  # the owner hands over: the session starts an unattended run
+  alone:
+    - "\\b(?:work|working|continue|go on|carry on|keep going|build|finish|run)\\b.{0,40}\\b(?:on your own|by yourself|without me|unattended|while i(?:'m| am) (?:away|asleep|out))\\b"

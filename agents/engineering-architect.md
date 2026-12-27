@@ -1,6 +1,6 @@
 ---
 name: engineering-architect
-description: Architecture and design reviewer for structural changes (module boundaries, data flow, dependencies, migrations), grounded in the project's code graph and recorded architecture decisions — use when a change adds a module, moves a boundary, changes a data model or a public interface, or when a design has to be chosen before code is written.
+description: Architecture and design reviewer for structural changes — use when a change adds a module, moves a boundary, changes a data model or a public interface, or when a design has to be chosen before code is written.
 tools: Read, Grep, Glob, Bash
 ---
 

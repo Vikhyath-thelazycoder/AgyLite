@@ -316,9 +316,9 @@ def _session_id(args, create=False):
 
 def _hook(args):
     """MP1 F15: print the context to inject for the prompt on stdin; never fail, never block (exit 0 always)."""
-    from .context import prompt_hook
+    from .context import pipeline_hook, prompt_hook
     try:
-        out = prompt_hook.run(sys.stdin.read(), args.host)
+        out = (pipeline_hook.stop if args.hook_cmd == "stop" else prompt_hook.run)(sys.stdin.read(), args.host)
     except BaseException:   # noqa: BLE001 — a hook may never break the host's prompt
         out = ""
     if out:
@@ -477,6 +477,9 @@ def _bootstrap(args):
         lines = [waiting] + lines
     from .project import resume   # G1 C: the last session's handoff comes first; `agylite next` says what to do
     from .project import pitfalls   # G2 E: after the handoff, before the state summary `agylite state` can reprint
+    if st and st.get("pipeline"):
+        from .project import pipeline
+        lines = pipeline.session_lines(project, st, index) + lines
     lines = resume.handoff_lines(resume.read_handoff(project)) + pitfalls.start_lines(pitfalls.load(project)) + lines
     pointer = (f"{index['plan_path']}#{index['current_phase']} · index .agylite/plan-index.yaml" if index else None)
     result = bootstrap(project=project, session_id=sid, host=args.host, bundle_dir=current_bundle(),
@@ -560,6 +563,35 @@ def _print(data, as_json):
         print(yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=120), end="")
 
 
+def _open_questions(project, request):
+    """(questions to ask now, {id: why not}); the blocking ones are recorded, so no task starts before they are answered."""
+    from .production import detect, intake
+    from .project import decisions, lifecycle, questions, state as pstate
+    from .routing import Router, capability_ids
+    st = pstate.load_state(project) or {}
+    stage = (st.get("project") or {}).get("stage") or lifecycle.detect_stage(project.root)
+    route = Router().route(request, project=_facts(project))
+    # PP2: the stored product, else what the request and repository show (not stored: `agylite product detect`)
+    product = st.get("product") or detect.classify(request, project.root)
+    if not st.get("product") and stage != "new":   # a change to an existing codebase is not held up by the intake
+        product = {**product, "unknown": []}
+    bank = questions.load_bank()
+    decided = {d["topic"] for d in decisions.find(project)} if st else set()
+    bank = {**bank, "questions": (bank.get("questions") or []) + intake.decision_questions(product, decided)}
+    qs, skipped = questions.next_questions(bank, request, stage=stage,
+                                           answers=st.get("answers"), stack=st.get("stack") or
+                                           lifecycle.detect_stack(project.root), capabilities=capability_ids(route),
+                                           product=product)
+    for q in qs:
+        if q["id"] == "product" and product.get("type"):   # gaps doc §2.4: the detector's best guess first
+            q["question"] = f"Best guess: {detect.line(product)}. " + q["question"]
+    blocking = [q["id"] for q in qs if q["priority"] == "BLOCKING"]
+    if st and blocking:   # recorded: `plan set-status <task> IN_PROGRESS` refuses until they are answered
+        pstate.update_state(project, lambda s: s.__setitem__(
+            "pending_questions", sorted(set(s.get("pending_questions") or []) | set(blocking))))
+    return qs, skipped
+
+
 def _project_cmd(args):
     import shutil
 
@@ -579,16 +611,8 @@ def _project_cmd(args):
             st["product"] = old_product
         written = []
         if args.docs:
-            from datetime import date
-            docs = project.root / "docs"
-            docs.mkdir(exist_ok=True)
-            for tpl in sorted((repo_root() / "templates" / "project-docs").glob("*.md")):
-                dest = docs / tpl.name
-                if dest.exists():
-                    continue
-                dest.write_text(tpl.read_text(encoding="utf-8").replace("{{PROJECT_NAME}}", project.name)
-                                .replace("{{DATE}}", date.today().isoformat()), encoding="utf-8")
-                written.append(f"docs/{tpl.name}")
+            from .project import pipeline
+            written = pipeline.write_docs(project)
         pstate.save_state(project, st)
         reconcile.register(project)
         index = plan_index.load_index(project, st)
@@ -614,30 +638,7 @@ def _project_cmd(args):
                 "summary": pstate.summary_lines(st, index)}, args.json)
         return 0
     if cmd == "questions":
-        st = pstate.load_state(project) or {}
-        stage = (st.get("project") or {}).get("stage") or lifecycle.detect_stage(project.root)
-        from .production import detect, intake
-        from .project import decisions
-        from .routing import Router, capability_ids
-        route = Router().route(" ".join(args.request), project=_facts(project))
-        # PP2: the stored product, else what the request and repository show (not stored: `agylite product detect`)
-        product = st.get("product") or detect.classify(" ".join(args.request), project.root)
-        if not st.get("product") and stage != "new":   # a change to an existing codebase is not held up by the intake
-            product = {**product, "unknown": []}
-        bank = questions.load_bank()
-        decided = {d["topic"] for d in decisions.find(project)} if st else set()
-        bank = {**bank, "questions": (bank.get("questions") or []) + intake.decision_questions(product, decided)}
-        qs, skipped = questions.next_questions(bank, " ".join(args.request), stage=stage,
-                                               answers=st.get("answers"), stack=st.get("stack") or
-                                               lifecycle.detect_stack(project.root), capabilities=capability_ids(route),
-                                               product=product)
-        for q in qs:
-            if q["id"] == "product" and product.get("type"):   # gaps doc §2.4: the detector's best guess first
-                q["question"] = f"Best guess: {detect.line(product)}. " + q["question"]
-        blocking = [q["id"] for q in qs if q["priority"] == "BLOCKING"]
-        if st and blocking:   # recorded: `plan set-status <task> IN_PROGRESS` refuses until they are answered
-            pstate.update_state(project, lambda s: s.__setitem__(
-                "pending_questions", sorted(set(s.get("pending_questions") or []) | set(blocking))))
+        qs, skipped = _open_questions(project, " ".join(args.request))
         _print({"ask": qs, "not_asked": skipped,
                 **({"answer_with": "agylite project answer <id> \"<answer>\" (unless the question names its own command)"}
                    if qs else {})}, args.json)
@@ -798,7 +799,11 @@ def _next_cmd(args):
     st = pstate.load_state(project)
     index = plan_index.load_index(project, st) if st else None
     handoff = resume.read_handoff(project)
-    step = resume.next_step(st, index, handoff)
+    if st and st.get("pipeline"):
+        from .project import pipeline
+        step = pipeline.next_step(project, st, index)
+    else:
+        step = resume.next_step(st, index, handoff)
     if args.json:
         _print({**step, "handoff": handoff}, True)
     else:
@@ -883,6 +888,157 @@ def _conventions_cmd(args):
     return 0
 
 
+def _pipeline_refuses(project, st, index, item):
+    """Why this task may not start now: an earlier stage waits for the owner, or an unattended run would unblock it."""
+    from .project import pipeline
+    missing = pipeline.missing_approval(project, st, index, item)
+    if missing:
+        return (f"the owner has not approved {missing['approve']} yet (stage {missing['title']}): finish that stage, ask them, "
+                f"then agylite pipeline approve {missing['id']} --by \"<who, when>\"")
+    if st["pipeline"].get("run") and any(t["id"] == item and t["status"] == "BLOCKED" for p in index["phases"] for t in p["tasks"]):
+        return "an unattended run cannot unblock a task; only the owner decides that"
+    return None
+
+
+def _after_task(project, index):
+    """A task was closed: end an unattended run that reached a limit, then say what comes next."""
+    from .context import pipeline_hook
+    from .project import pipeline, state as pstate
+    st = pstate.require_state(project)
+    reason = st["pipeline"].get("run") and pipeline.stop_reason(project, st, index)
+    if reason:
+        last = pipeline.end_run(project, st, index, reason)
+        print(f"unattended run ended: {last['reason']}. Stop here and report; do not start another task.")
+        return
+    # The whole step, not only its name (S7-6: a session that went straight on skipped the subagent and the review).
+    print(pipeline_hook.step_text(project, st, index, _last_host(project), with_skill=False)[0], end="")
+
+
+def _pipeline_cmd(args):
+    """Step 7 (D-066): carry a product through its stages; `agylite next` and the prompt hook follow the same order."""
+    from .context import pipeline_hook
+    from .events import emit
+    from .project import lifecycle, pipeline, plan_index, reconcile, state as pstate
+    project = _project_ref(args)
+    st = pstate.load_state(project)
+    cmd = args.pipeline_cmd
+    args.host = getattr(args, "host", None) or _last_host(project)
+
+    def changed(what, **details):
+        emit(project, "STATE_UPDATED", details={"change": f"pipeline_{what}", **details})
+
+    def show_next(st):
+        index = plan_index.load_index(project, st)
+        print(pipeline_hook.step_text(project, st, index, args.host, with_skill=False)[0], end="")
+    try:
+        if cmd == "start":
+            pitch = " ".join(args.pitch)
+            if st and st.get("pipeline"):
+                raise pipeline.PipelineError("this project already has a pipeline: agylite pipeline status")
+            if not pitch.strip():
+                raise pipeline.PipelineError("say in one sentence what to build")
+            if st is None:
+                stage = lifecycle.detect_stage(project.root)
+                pstate.save_state(project, pstate.new_state(project, stage, lifecycle.detect_stack(project.root)))
+                reconcile.register(project)
+                st = pstate.require_state(project)
+            if not st.get("product"):
+                _store_detected(project, pitch)
+            pipeline.start(project, pstate.require_state(project), pitch)
+            written = pipeline.write_docs(project, ["PRD.md"])
+            qs, _ = _open_questions(project, pitch)
+            changed("started")
+            st = pstate.require_state(project)
+            from .production.detect import line
+            print(f"pipeline started: {st['pipeline']['pitch']}\nproduct: {line(st.get('product')) or 'unknown'}"
+                  + "".join(f"\n  + {w}" for w in written))
+            if qs:
+                print("ask the owner, in one message:")
+            for q in qs:
+                print(f"- {q['id']} ({q['priority']}): {' '.join(q['question'].split())}\n  record: "
+                      + (q.get("answer_with") or f'agylite project answer {q["id"]} "<answer>"'))
+            print("Wait for the answers; then:" if qs else "", end="\n" if qs else "")
+            show_next(st)
+            return 0
+        if not st or not st.get("pipeline"):
+            raise pipeline.PipelineError('this project has no pipeline: agylite pipeline start "<what to build>"')
+        index = plan_index.load_index(project, st)
+        if cmd == "status":
+            if args.json:
+                rows = pipeline.stages(project, st, index)
+                _print({"pitch": st["pipeline"]["pitch"], "stages": rows, "run": st["pipeline"].get("run"),
+                        "last_run": st["pipeline"].get("last_run"), "next": pipeline.next_step(project, st, index, rows)}, True)
+            else:
+                print("\n".join(pipeline.status_lines(project, st, index)))
+            return 0
+        if cmd == "task":
+            step = pipeline.next_step(project, st, index)
+            task = pipeline.find_task(index, args.task) if args.task else step["task"]
+            if task is None:
+                show_next(st)
+                return 0
+            print("\n".join(pipeline_hook.work_order(project, st, index, task, args.host)))
+            return 0
+        if cmd == "approve":
+            written = pipeline.approve(project, st, index, args.stage, args.by)
+            changed("approved", stage=args.stage, by=args.by)
+            print(f"{args.stage} approved by {args.by}" + "".join(f"\n  + {w}" for w in written))
+            show_next(pstate.require_state(project))
+            return 0
+        if cmd == "fix":
+            result = pipeline.fix(project, st, index, args.task, " ".join(args.what))
+            if not result["blocked"]:
+                print(f"{result['task']}: fix round {result['round']} recorded; send it back with what must be fixed")
+                return 0
+            print(f"{result['task']} is BLOCKED: it still fails after {result['round']} fix rounds. Stop and tell the owner "
+                  "what was tried and what you saw.")
+            st = pstate.require_state(project)
+            if st["pipeline"].get("run"):
+                pipeline.end_run(project, st, plan_index.load_index(project, st), f"{result['task']} still fails after "
+                                 f"{result['round']} fix rounds")
+            return 3
+        if cmd == "auto":
+            run = pipeline.auto(project, st, index, args.tasks, args.hours)
+            changed("run_started", tasks=run["max_tasks"], deadline=run["deadline"])
+            print(f"started {pipeline.run_line(run)}")
+            if args.host != "claude-code":
+                print("This host has no Stop hook: after each task run `agylite pipeline task` and go on until it says to stop.")
+            show_next(pstate.require_state(project))
+            return 0
+        if cmd == "stop":
+            last = pipeline.end_run(project, st, index, args.reason or "it was stopped with `agylite pipeline stop`")
+            print(f"unattended run ended: {last['reason']}; tasks finished: {last['tasks']}. The handoff says what is left."
+                  if last else "no unattended run is active")
+            if last:
+                changed("run_ended", reason=last["reason"], tasks=last["tasks"])
+            return 0
+    except (pipeline.PipelineError, lifecycle.TransitionError) as exc:
+        print(f"agylite pipeline: {exc}", file=sys.stderr)
+        return 3
+    return 2
+
+
+def _last_host(project):
+    import json
+
+    from .events.log import CURRENT_SESSION, sessions_dir
+    try:
+        return json.loads((sessions_dir(project) / CURRENT_SESSION).read_text(encoding="utf-8")).get("host")
+    except (OSError, ValueError):
+        return None
+
+
+def _store_detected(project, pitch):
+    from datetime import date
+
+    from .production import detect
+    from .project import state as pstate
+    found = detect.classify(pitch, project.root)
+    product = {**{k: found[k] for k in ("type", "also", "facets", "markets", "unknown")}, "source": "detected",
+               "decided": date.today().isoformat()}
+    pstate.update_state(project, lambda s: s.__setitem__("product", product))
+
+
 def _plan_cmd(args):
     from .project import plan_index, reconcile, state as pstate
     project = _project_ref(args)
@@ -936,10 +1092,15 @@ def _plan_cmd(args):
                   f"  answer each first: agylite project answer <id> \"<answer>\" "
                   f"(the questions: agylite project questions \"<request>\")", file=sys.stderr)
             return 3
+        if st.get("pipeline") and args.status.upper() == "IN_PROGRESS" and (why := _pipeline_refuses(project, st, index, args.item)):
+            print(f"agylite plan: {why}", file=sys.stderr)
+            return 3
         old = reconcile.set_status(project, st, index, args.item, args.status.upper(), args.evidence)
-        plan_index.load_index(project, st, rebuild=True)
+        index = plan_index.load_index(project, st, rebuild=True)
         print(f"{args.item}: already {old} (unchanged)" if old == args.status.upper()
               else f"{args.item}: {old} → {args.status.upper()}")
+        if st.get("pipeline") and args.status.upper() in ("VERIFIED", "COMPLETED") and old != args.status.upper():
+            _after_task(project, index)
         return 0
     if cmd == "reconcile":
         from .routing import Router
@@ -1809,8 +1970,8 @@ def build_parser():
     p.add_argument("--json", action="store_true", help="JSON output")
     p.set_defaults(func=_bootstrap)
 
-    p = sub.add_parser("hook", help="Host hook entry points (Claude Code UserPromptSubmit: `hook prompt`)")
-    p.add_argument("hook_cmd", choices=("prompt",))
+    p = sub.add_parser("hook", help="Host hook entry points (Claude Code UserPromptSubmit: `hook prompt`, Stop: `hook stop`)")
+    p.add_argument("hook_cmd", choices=("prompt", "stop"))
     p.add_argument("--host", default="claude-code")
     p.set_defaults(func=_hook)
 
@@ -1902,6 +2063,39 @@ def build_parser():
     p = sub.add_parser("state", help="Compact project state (cheap read)")
     project_arg(p)
     p.set_defaults(func=_guarded(_state_cmd))
+
+    p = sub.add_parser("pipeline", help="Carry a product from one sentence to launch: stages, approvals, one task at a time")
+    p.set_defaults(func=_guarded(_pipeline_cmd))
+    ps = p.add_subparsers(dest="pipeline_cmd", required=True)
+    host = dict(default=None, choices=("claude-code", "codex", "cursor", "antigravity"),
+                help="Which host runs this (default: the last session's host)")
+    x = ps.add_parser("start", help="Start with one sentence; prints the first questions for the owner")
+    project_arg(x)
+    x.add_argument("pitch", nargs="+")
+    x.add_argument("--host", **host)
+    x = ps.add_parser("status", help="Every stage, what is approved and what comes next")
+    project_arg(x)
+    x = ps.add_parser("approve", help="Record the owner's approval of the current stage")
+    project_arg(x)
+    x.add_argument("stage")
+    x.add_argument("--by", required=True, help='Who approved and when: "Asha, 2027-01-04"')
+    x.add_argument("--host", **host)
+    x = ps.add_parser("task", help="The work order of one task (default: the next one)")
+    project_arg(x)
+    x.add_argument("task", nargs="?")
+    x.add_argument("--host", **host)
+    x = ps.add_parser("fix", help="Send a task back with what must be fixed; after two rounds it is BLOCKED")
+    project_arg(x)
+    x.add_argument("task")
+    x.add_argument("what", nargs="+")
+    x = ps.add_parser("auto", help="Work unattended up to the next approval, on a local branch (default: 5 tasks or 2 hours)")
+    project_arg(x)
+    x.add_argument("--tasks", type=int, default=None)
+    x.add_argument("--hours", type=float, default=None)
+    x.add_argument("--host", **host)
+    x = ps.add_parser("stop", help="End the unattended run and write a handoff")
+    project_arg(x)
+    x.add_argument("--reason", default=None)
 
     p = sub.add_parser("next", help="The project's next step and why (blocking question, handoff, active or planned task)")
     project_arg(p)

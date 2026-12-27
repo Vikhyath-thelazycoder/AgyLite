@@ -199,7 +199,7 @@ def _set_status_locked(project, state, item_id, status, evidence):
         if old is None:
             raise ReconcileError(f"no task {item_id} in the plan")
         check_transition(old, status, evidence)
-        pattern = re.compile(rf"^(\|[ \t]*{re.escape(item_id)}[ \t]*\|[^|\n]*\|[ \t]*)([A-Z_]+)", re.M)
+        pattern = re.compile(rf"^(\|[ \t]*{re.escape(item_id)}[ \t]*\|(?:\\.|[^|\\\n])*\|[ \t]*)([A-Z_]+)", re.M)
         text, n = pattern.subn(rf"\g<1>{status}", text, count=1)
         if not n:
             raise ReconcileError(f"could not find the status cell of {item_id}")
@@ -268,6 +268,13 @@ def _add_phase_locked(project, state, name):
     _write_plan(project, state, text)
     plan_index.load_index(project, state)
     return pid
+
+
+def note(project, state, line):
+    """One line in the plan's change history (no status change)."""
+    with project_lock(project, "plan"):
+        _write_plan(project, state, _append_history(_read_plan(project, state), _cell(line)))
+        plan_index.load_index(project, state)
 
 
 def register(project):

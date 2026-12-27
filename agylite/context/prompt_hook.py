@@ -90,7 +90,8 @@ def _quote(text: str) -> str:
     return text[:LOAD_REQUEST_CHARS].replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ")
 
 
-def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, budgets: dict, root=None) -> str:
+def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, budgets: dict, root=None,
+          transcript=None) -> str:
     """The text to inject for one prompt ("" when nothing should be injected)."""
     from ..events import emit
     from ..project.identity import detect
@@ -100,9 +101,25 @@ def build(prompt: str, session_id: str | None, cwd: str | None, host: str, *, bu
         return ""
     # S5-5: a background task's completion arrives as a <task-notification> prompt; it is not the user's work
     prompt, own = split_prompt(prompt)
-    if not prompt or prompt.startswith(("/", "<task-notification>")) or (not own and is_followup(prompt, cfg)):
+    if not prompt or prompt.startswith(("/", "<task-notification>")):
         return ""
     project = detect(Path(cwd) if cwd else None)
+    from .pipeline_hook import prompt_text   # Step 7: in a project with a pipeline "continue" means its next task
+    before, skills, handled = prompt_text(prompt, own, project, cfg, session_id=session_id, host=host, budgets=budgets,
+                                          transcript=transcript)
+    if handled:
+        emit(project, "PROMPT_ROUTED", session_id=session_id, host=host, est_tokens=est_tokens(nbytes(before)),
+             details={"length": len(prompt), "change_type": "PIPELINE", "skills": skills})
+        _mark_fired(host)
+        return before
+    return before + _routed(prompt, own, project, cfg, session_id, host, budgets, root)
+
+
+def _routed(prompt, own, project, cfg, session_id, host, budgets, root) -> str:
+    """The route of a prompt that is not about the pipeline."""
+    from ..events import emit
+    if not own and is_followup(prompt, cfg):
+        return ""
 
     def strong(text=None):
         """What the routing rules (not stray tags) matched: domains and capability ids; empty when none did."""
@@ -174,6 +191,11 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
         return own_only()
     ids = [c["id"] for c in route["capabilities"]]
     deps = [d["id"] for d in route["dependencies"]]
+    from .pipeline_hook import new_product_line
+    start = new_product_line(prompt, route, project)
+    if start:   # Step 7: the skill would start the coding; the pipeline sends it with the first task
+        return {"text": "\n".join([f"Agylite route: {route['change_type']} · {', '.join(ids)}", start, *own]) + "\n", "ids": ids,
+                "change_type": route["change_type"], "cards": [], "cached": [], "skills": [], "reads": []}
     if route.get("small_change"):   # G1 B: three lines, no skill and no cards
         text = "\n".join([f"Agylite route: {' · '.join(filter(None, [route['change_type'], ', '.join(ids)]))} (small change)",
                           SMALL.format(what=route["small_change"]), *own,
@@ -451,6 +473,7 @@ def run(stdin_text: str, host: str) -> str:
         if not isinstance(data, dict) or not isinstance(data.get("prompt"), str):
             return ""
         from .budget import load_budgets
-        return build(data["prompt"], data.get("session_id"), data.get("cwd"), host, budgets=load_budgets())
+        return build(data["prompt"], data.get("session_id"), data.get("cwd"), host, budgets=load_budgets(),
+                     transcript=data.get("transcript_path"))
     except Exception:   # the hook must never break or block a prompt
         return ""

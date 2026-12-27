@@ -12,7 +12,7 @@ STRICT = True
 MAX_SKILL_BYTES = 6500
 SKILL_SECTIONS = ("## Use when", "## Steps", "## Output", "## Quality bar", "## When something fails")
 AGENT_SECTIONS = ("## Method", "## Output", "## Do not report")
-OWN_AGENTS = ("engineering-architect", "security-reviewer", "production-reviewer")
+OWN_AGENTS = ("engineering-architect", "security-reviewer", "production-reviewer", "implementer")
 HOST_FILES = ("CLAUDE.md", "AGENTS.md", ".agents/skills/agylite/SKILL.md")
 
 # Plan sections, spec paragraphs and decision numbers mean nothing to an agent that reads the skill.
@@ -86,8 +86,8 @@ def file_problems(path: Path, root: Path, kind: str, parser=None, mode="tests-an
     if kind == "skill":
         out += [f"names a missing file {r}" for r in sorted(set(REFERENCE.findall(text)))
                 if not (path.parent / r).is_file()]
-    if kind == "agent" and "incomplete review" not in flat.lower():
-        out.append("no rule for an incomplete review (a required file cannot be read)")
+    if kind == "agent" and not re.search("incomplete (review|work)", flat.lower()):
+        out.append("no rule for an incomplete review or incomplete work (a required file cannot be read)")
     out += _common(text, flat, root, mode)
     if parser is not None:
         out += [f"unknown command `{c}`" for c in _unknown_commands(text, parser)]

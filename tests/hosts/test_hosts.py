@@ -62,7 +62,7 @@ class TestPolicy(unittest.TestCase):
 
     def test_claude_hooks_session_bootstrap_and_prompt_route(self):
         hooks = json.loads(Path(ROOT_DIR, "hooks", "hooks.json").read_text(encoding="utf-8"))["hooks"]
-        self.assertEqual(list(hooks), ["SessionStart", "UserPromptSubmit"])   # D-042 amended by D-048 (MP1 F15)
+        self.assertEqual(list(hooks), ["SessionStart", "UserPromptSubmit", "Stop"])   # D-042 amended by D-048 and D-066
         cmd = hooks["SessionStart"][0]["hooks"][0]["command"]
         self.assertIn("${CLAUDE_PLUGIN_ROOT}/bin/agylite", cmd)
         self.assertIn("bootstrap --host claude-code", cmd)
@@ -70,6 +70,9 @@ class TestPolicy(unittest.TestCase):
         self.assertIn("${CLAUDE_PLUGIN_ROOT}/bin/agylite", prompt["command"])
         self.assertIn("hook prompt --host claude-code", prompt["command"])
         self.assertLessEqual(prompt["timeout"], 2)
+        stop = hooks["Stop"][0]["hooks"][0]["command"]
+        self.assertIn("hook stop --host claude-code", stop)
+        self.assertTrue(stop.endswith("|| true"))   # exit 2 from an older engine would keep the session from stopping
 
     def test_manifest_versions_match(self):
         version = Path(ROOT_DIR, "VERSION").read_text(encoding="utf-8").strip()

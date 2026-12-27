@@ -161,6 +161,18 @@ def run(root: Path, online=False, unittests=True) -> int:
         r.warn(w)
     r.end_section()
 
+    r.section("🧭 Product Pipeline (config/pipeline.yaml)")
+    from ..project import pipeline
+    from ..registry.loader import load_cards
+    try:
+        cfg = pipeline.load(root)
+        broken = pipeline.problems(cfg, catalogue.load(root)["profiles"], load_cards())
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        cfg, broken = {}, [f"{type(exc).__name__}: {exc}"]
+    r.check(not broken, f"{len(cfg.get('stages') or [])} stages, every production phase in one of them",
+            "Pipeline problems: " + "; ".join(broken[:3]))
+    r.end_section()
+
     r.section("✍️  Skill Quality (Agylite's own entry skills and agents)")
     from . import skill_quality
     try:

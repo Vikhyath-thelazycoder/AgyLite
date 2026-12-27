@@ -97,6 +97,7 @@ Check each line before you answer:
 
 ## References (read only when needed)
 
+- `references/pipeline.md` — a whole new product, stage by stage.
 - `references/examples.md` — a good and a weak final answer for the same bug fix, with notes.
 
 No MCP. End your answer with the output of `agylite used` (what this work used).

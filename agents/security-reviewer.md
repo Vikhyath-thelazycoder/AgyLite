@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Security reviewer for authentication, authorization, secrets, payments and webhooks, and input handling; reports only defects with a concrete attack and names the negative test that proves each fix — use when a change touches login, permissions, secrets, payments, webhooks or untrusted input, or when a review needs a security pass.
+description: Security reviewer for authentication, authorization, secrets, payments and webhooks, and input handling; each defect with a concrete attack and a negative test — use when a change touches login, permissions, secrets, payments, webhooks or untrusted input, or when a review needs a security pass.
 tools: Read, Grep, Glob, Bash
 ---
 

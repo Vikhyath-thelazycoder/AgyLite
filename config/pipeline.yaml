@@ -1,0 +1,132 @@
+# Product pipeline (Step 7, D-066): the stages that carry a product from one sentence to launch.
+# Read by agylite/project/pipeline.py. The current stage comes from the plan's own statuses; only the pitch, the
+# approvals and an unattended run are stored (.agylite/state.yaml `pipeline`).
+#
+# phases: production phases (config/production/profiles.yaml) whose plan phases belong to the stage, by name.
+# phase_names: the names `pipeline approve brief` gives them in a new plan.
+# skip: product types without this stage; what their rules still ask for moves to the next stage.
+# skip_words: words in the pitch that skip the stage (a private app needs no search pages).
+# approve: what the owner approves at the end of the stage. approve_when: only for these facets or types.
+# task: one task the stage always gets, before the production rules of its phases.
+# capability: whose skill a task gets when neither its Capabilities cell nor a routing rule names one.
+# implementer: tasks go to a fresh implementer subagent. security_review: the security reviewer checks each task.
+
+version: 1
+
+docs:                     # written at `approve brief`; `short` for the types in `short_for`, every template otherwise
+  short_for: [cli-or-library]
+  short: [IMPLEMENTATION_PLAN.md, PRD.md, TRD.md, FEATURES.md]
+
+run: {max_tasks: 5, max_hours: 2, idle_turns: 2}    # unattended mode, unless --tasks or --hours say otherwise
+fix_rounds: 2                                       # after these a task that still fails is BLOCKED
+
+stages:
+  - id: brief
+    title: Brief
+    approve: the scope
+    do: >-
+      Ask the owner the open questions and record each answer. Then fill in docs/PRD.md: who it is for, what the first
+      release does, what it leaves out. Show the scope in a few lines and ask the owner to approve it.
+
+  - id: plan
+    title: Documents and plan
+    approve: the plan
+    do: >-
+      Fill in the documents that matter for this product. Turn each feature of the first release into one task with
+      acceptance criteria that a test or a command can check: `agylite plan add-task <phase> "<feature>" --acceptance
+      "<criteria>"` (sign-in and billing go to the Accounts phase, other features to Core features). Keep a task small
+      enough for one session. Show the owner the task list and ask them to approve it.
+
+  - id: design
+    title: Design direction and sample screens
+    phases: [design]
+    phase_names: {design: Design}
+    skip: [api-service, cli-or-library]
+    approve: the look
+    capability: design/design-direction
+    task:
+      phase: design
+      title: Design direction and sample screens
+      acceptance: >-
+        docs/DESIGN.md holds the direction (type, colour, spacing, components) and the main screens open in a browser
+        with sample data; `agylite verify --browser` passes on them
+      capabilities: [design/design-direction]
+
+  - id: foundations
+    title: Foundations
+    phases: [prep, foundations]
+    phase_names: {prep: Prep, foundations: Foundations}
+    capability: engineering/implementation
+    task:
+      phase: foundations
+      title: Project skeleton with tests and CI
+      acceptance: >-
+        the project installs and starts with the commands in the README, one real test passes, and a CI file runs the
+        same tests
+      capabilities: [engineering/implementation]
+
+  - id: accounts
+    title: Accounts and payments
+    phases: [accounts, payments]
+    phase_names: {accounts: Accounts, payments: Payments}
+    approve: real payments
+    approve_when: {facets: [payments-one-time, subscriptions], types: [ecommerce, marketplace]}
+    capability: engineering/security
+    implementer: true
+    security_review: true
+
+  - id: features
+    title: Features
+    phases: [core, integrations, admin]
+    phase_names: {core: Core features, integrations: Integrations, admin: Admin}
+    capability: engineering/implementation
+    implementer: true
+
+  - id: hardening
+    title: Security and hardening
+    phases: [hardening]
+    phase_names: {hardening: Hardening}
+    capability: engineering/security
+
+  - id: search
+    title: Search and content
+    phases: [search]
+    phase_names: {search: Search and content}
+    skip: [api-service, cli-or-library]
+    skip_words: [internal tool, internal app, private app, for my team, for our team, only for me, just for me, personal use]
+    capability: seo/technical
+    task:
+      phase: search
+      title: Search and content basics
+      acceptance: >-
+        every public page has its own title, description and heading, the sitemap and robots.txt match the public pages,
+        and no page has placeholder text
+      capabilities: [seo/technical]
+
+  - id: store
+    title: Store release
+    phases: [store-release]
+    phase_names: {store-release: Store release}
+    skip: [static-site, content-site, web-app, ecommerce, marketplace, api-service, cli-or-library, browser-extension]
+    approve: the submission
+    capability: engineering/production-readiness
+
+  - id: launch
+    title: Launch
+    phases: [launch]
+    phase_names: {launch: Launch}
+    approve: going live
+    capability: engineering/production-readiness
+    task:
+      phase: launch
+      title: Launch check and launch steps
+      acceptance: >-
+        the production build (or package) is made and started from a clean copy, its main path passes a smoke test, and
+        docs/LAUNCH.md lists the steps the owner takes to go live and to roll back
+      capabilities: [engineering/production-readiness]
+
+  - id: after-launch
+    title: After launch
+    phases: [after-launch]
+    phase_names: {after-launch: After launch}
+    capability: engineering/production-readiness
