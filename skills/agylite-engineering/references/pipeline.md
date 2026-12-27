@@ -26,7 +26,8 @@ is a reason to show the result and ask, not an approval of something they have n
 3. Run `agylite verify --task <T-id>` yourself; the subagent's own result is not evidence. Add `--browser` when a
    screen changed.
 4. One review of the diff against the acceptance criteria. Sign-in, payment, permission and personal-data tasks go to
-   the `security-reviewer` agent; the others you review yourself.
+   the `security-reviewer` agent; the others you review yourself. In the hardening stage that agent reads all of the
+   product's code once.
 5. Something has to change: `agylite pipeline fix <T-id> "<what>"`, then send it back. After two rounds the command
    marks the task BLOCKED. Stop and tell the owner what was tried and what you saw. The count is in the plan, so a new
    session does not start it again.

@@ -117,10 +117,12 @@ flowchart LR
   within a token budget.
 - **Plan.** Every project has one plan (`docs/IMPLEMENTATION_PLAN.md`). Blocking requirement questions must be
   answered before a task starts, and task status rolls up into its phase.
-- **Whole products.** Say what you want to build in an empty folder. Agylite asks its questions, writes the documents
-  and the plan, and gives the agent one task at a time. You approve the scope, the plan, the look and going live, and say
-  "continue" in between. `agylite pipeline auto` works through up to 5 tasks by itself and never pushes or deploys
-  ([how it works](docs/architecture/PRODUCT_PIPELINE.md)).
+- **Whole products.** In an empty folder, say what you want to build, for example *"Build a web app where freelancers sign
+  in and send invoices"*. Agylite asks its questions, writes the documents and the plan, and gives the agent one task at a
+  time. You approve the scope, the plan, the look (if there are screens) and going live, plus real payments and the store
+  submission if there are any, and say "continue" in between. After the plan is approved you can also say "work on your
+  own" for up to 5 tasks or 2 hours; the agent is told not to push or deploy, and your permission prompts still apply
+  ([how it works](docs/architecture/PRODUCT_PIPELINE.md)). A landing page or portfolio is treated as one design job.
 - **Production rules.** Describe the product (*"an online store for my candles, India only, COD and UPI"*) and
   Agylite stores its type, facets and markets (`agylite product detect`), then `agylite production plan --write`
   puts every security, privacy, reliability, cost and launch rule that product needs into a register

@@ -9,7 +9,8 @@
 # approve: what the owner approves at the end of the stage. approve_when: only for these facets or types.
 # task: one task the stage always gets, before the production rules of its phases.
 # capability: whose skill a task gets when neither its Capabilities cell nor a routing rule names one.
-# implementer: tasks go to a fresh implementer subagent. security_review: the security reviewer checks each task.
+# implementer: tasks go to a fresh implementer subagent. security_review: the security reviewer checks each task
+# (true: its diff; product: all code of the product).
 
 version: 1
 
@@ -35,7 +36,8 @@ stages:
       Fill in the documents that matter for this product. Turn each feature of the first release into one task with
       acceptance criteria that a test or a command can check: `agylite plan add-task <phase> "<feature>" --acceptance
       "<criteria>"` (sign-in and billing go to the Accounts phase, other features to Core features). Keep a task small
-      enough for one session. Show the owner the task list and ask them to approve it.
+      enough for one session. Show the owner the task list, say that a fresh subagent builds
+      each feature and another one reviews sign-in, payments and personal data, and ask them to approve it.
 
   - id: design
     title: Design direction and sample screens
@@ -87,6 +89,7 @@ stages:
     phases: [hardening]
     phase_names: {hardening: Hardening}
     capability: engineering/security
+    security_review: product
 
   - id: search
     title: Search and content

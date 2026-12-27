@@ -463,8 +463,8 @@ this table wins.
 
 | # | Work | State | Needs from the owner |
 |---|---|---|---|
-| 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | ▶ RESUME: S7-0 to S7-5 built (D-066); S7-6 running, results in doc 28; then S7-7 | Nothing |
-| 2 | Release 2.7.0 with Step 7 | After S7-7 | A yes at that point |
+| 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | DONE 2026-12-27 (D-066); results in doc 28 §3 | Nothing |
+| 2 | Release 2.7.0 with Step 7 | ▶ RESUME: ready, waits for the owner | A yes at that point |
 | 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | Planned, about $48 ($35–68) | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
 | 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
@@ -602,7 +602,7 @@ Still to do:
   - [x] **PP2 — product detector and intake DONE 2026-12-02.**
   - [x] **PP3 — plan and documents from the profile DONE 2026-12-02.**
   - [x] **PP4 — capability, routing and the release gate DONE 2026-12-02.**
-  - [x] **PP6 — close DONE 2026-12-02.** Production profiles are complete except PP5, which is done inside Step 7.
+  - [x] **PP6 — close DONE 2026-12-02.** Production profiles are complete; PP5 was closed with Step 7 on 2026-12-27.
         ▶ Next: the Hallmark audit, then G2 (order below); releasing PP1–PP4 as 2.3.0 needs the owner's word.
   - [x] **SP — Single plugin (owner 2026-12-02, D-055), DONE 2026-12-02 (v2.2.1).** Everything ships inside the Agylite plugin:
         - [x] SP1 engine self-setup (DONE 2026-12-02: fresh HOME + plugin folder only → session 1 "setting itself up",
@@ -663,7 +663,7 @@ Still to do:
         Groups 2 and 3 (AI systems, databases, running it, email, i18n, auth, app store, offline; D-062, doc 26 §6–10)
         done 2026-12-23. G and H done 2026-12-23 (D-063). Leftovers done 2026-12-24 (D-064): guides for analytics,
         privacy, cloud cost, incidents and files; eight more cores; `agylite skills approve`. All of it is released in
-        2.5.0. ▶ NEXT: Step 7, proposed in "Step 7 — product pipeline". Step 6 also took **G** project-local skills and routing rules (a
+        2.5.0. Step 7 followed, see "Step 7 — product pipeline". Step 6 also took **G** project-local skills and routing rules (a
         folder in the project, checked by `validate`) and **H** a conventions file learned from the codebase and
         injected with the route, because both change how skills are found and loaded.
   - [x] **3D websites (3D-0 to 3D-5, owner request 2026-12-25, D-065).** Detailed section "3D websites (3D)".
@@ -671,9 +671,9 @@ Still to do:
         3D-4 (proof page, doc 27 §7) and 3D-5 (scratch install, doc 27 §8) done, released as
         2.6.0 on 2026-12-25. The owner checked a phone (numbers not recorded yet). The paid
         comparison runs right after Step 7 (owner 2026-12-25).
-  - [ ] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
-        **K** implementer subagents per task with a review and fix loop. Design proposed 2026-12-25 in the detailed
-        section "Step 7 — product pipeline"; waits for the owner's approval.
+  - [x] Step 7 — **J** the product pipeline (built on A, B and C) with an unattended mode and stop conditions, and
+        **K** implementer subagents per task with a review and fix loop. Done 2026-12-27, detailed
+        section "Step 7 — product pipeline"; results in doc 28.
   - [ ] **Paid round 1 (owner 2026-12-25: after Step 7):** ECC, 3D websites, design. Section "Paid runs after Step 7".
   - [ ] **G3 — reach:** **I** a free skill-trigger check on Codex or Cursor; **L** a
         Windows launcher and an `npx skills` package of the entry skills.
@@ -1592,9 +1592,10 @@ rebuilds the bundle (PP6).
       re-rendered for the new capability.
 
 ### PP5 — Step 7 hookup (done inside Step 7)
-- [ ] The product pipeline reads `product` from state to pick stages and skips (Step 7 note). The production phases
+- [x] The product pipeline reads `product` from state to pick stages and skips (Step 7 note). The production phases
       and gates from PP3 are its security, legal and launch stages; mobile adds Store release; the YouTube and launch
       media domains are optional stages for products that publish video.
+      Closed with Step 7 on 2026-12-27, without the optional media stages: a launch video stays a separate request.
 
 ### PP6 — Close · DONE 2026-12-02
 Result: `docs/architecture/PRODUCTION_PROFILES.md`, a row in `TARGET_ARCHITECTURE.md`, one README bullet (and the
@@ -2124,10 +2125,10 @@ Each step ends with its tests green and a short report. Steps S7-1 to S7-5 cost 
 - [x] **S7-5 — unattended mode (J).** `auto` and `stop`, the Stop hook, the six stop conditions, the handoff.
       *Done when:* there is a test per stop condition; the hook does nothing when no run is active; it works together with
       the Unlazy Stop hook; a crashed run leaves no loop behind.
-- [ ] **S7-6 — prove it.** Build the two products from one sentence each, on Sonnet, one attended and one unattended. Record
+- [x] **S7-6 — prove it.** Build the two products from one sentence each, on Sonnet, one attended and one unattended. Record
       prompts needed, tasks finished, fix rounds, time and cost in doc 28. This also closes PP5.
       *Done when:* both reach "ready to launch", or what stopped them is fixed and tried once more.
-- [ ] **S7-7 — close.** `./scripts/validate`, scratch install and upgrade, README, `TRY_AGYLITE.md`,
+- [x] **S7-7 — close.** `./scripts/validate`, scratch install and upgrade, README, `TRY_AGYLITE.md`,
       `docs/architecture/PRODUCT_PIPELINE.md`, CHANGELOG. Release 2.7.0 on the owner's word.
 
 ### Risks
@@ -2278,3 +2279,4 @@ Recommended scope: only those, not every suite again.
 | 2026-12-25 | Release 2.6.0 | The 3D websites phase, and a fix for installing on an unsteady connection: `agylite bundle fetch` tries each download up to three times, then shows git's own message (bundle 948ed56f4029). Tested before the push: fresh install and upgrade from 2.5.0, both doctor green, bundle intact, 3D guide sent by the hook; validate 25/25. Rollback: tag `v2.5.0`. ▶ Next: Step 7, design with the owner first; the owner measures one phone; the Final run (paid) needs the owner's word and a token |
 | 2026-12-25 | Plan | Step 7 designed after a free check of 2.6.0 in two scratch projects (stages, approvals, implementer subagents, unattended mode; S7-0 to S7-7), proposed as D-066. Owner: the paid ECC, 3D and design runs come after Step 7 (round 1, about $48). "What is left, in order" added. Nothing built. ▶ Next: the owner approves Step 7 |
 | 2026-12-27 | S7 | Owner approved Step 7 with all six recommendations (D-066). S7-0 to S7-5 built: stages, start and approvals, the hook that names the next task, the implementer agent, the unattended mode with a Stop hook. Doc 28 records what 2.6.0 did and what the test builds changed. |
+| 2026-12-27 | S7-6, S7-7 | Both products reached "ready to launch" from one sentence (CLI 8 messages, $0.96; web app 9 messages, 15 tasks, $4.91; about $9 of $20 in all). Fixed on the way: a rules task cannot close with unanswered rules, the owner is told about the subagents, one security review of the whole product in hardening. Limits in doc 28 §3. PP5 closed. ▶ Next: the owner's yes to release 2.7.0, then paid round 1 |

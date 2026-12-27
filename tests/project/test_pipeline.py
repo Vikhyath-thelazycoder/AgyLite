@@ -83,7 +83,17 @@ class Base(unittest.TestCase):
     def close(self, tid):
         self.ok("plan", "set-status", tid, "IN_PROGRESS")
         self.ok("plan", "set-status", tid, "READY_FOR_VERIFICATION")
+        self.settle_rules(tid)
         return self.ok("plan", "set-status", tid, "VERIFIED", "--evidence", "e.json")
+
+    def settle_rules(self, tid):
+        """Give every rule of a rules task an answer: IN_PROGRESS, so that the blockers stay open for the launch."""
+        project, _, index = self.loaded()
+        register = self.root / "docs" / "PRODUCTION_READINESS.md"
+        for row in pipeline.rules_left(project, pipeline.find_task(index, tid)):
+            text = register.read_text(encoding="utf-8")
+            register.write_text(re.sub(rf"^(\| {row['id']} \|.*?)\| MISSING \|", r"\1| IN_PROGRESS |", text, flags=re.M),
+                                encoding="utf-8")
 
     def up_to(self, stage_id):
         """Close and approve every stage before `stage_id`."""
@@ -218,7 +228,7 @@ class StartAndApprove(Base):
         self.assertIn("production blockers are open", self.run_cli("pipeline", "approve", "launch", "--by", BY)[2])
         self.assertIn("open production blockers", self.ok("next"))
         register = self.root / "docs" / "PRODUCTION_READINESS.md"
-        register.write_text(register.read_text(encoding="utf-8").replace("| MISSING |", "| DONE |"), encoding="utf-8")
+        register.write_text(re.sub(r"\| (?:MISSING|IN_PROGRESS) \|", "| DONE |", register.read_text(encoding="utf-8")), encoding="utf-8")
         self.ok("pipeline", "approve", "launch", "--by", BY)
 
     def test_real_payments_are_approved_only_when_the_product_takes_money(self):
@@ -302,6 +312,18 @@ class NextTask(Base):
         out = self.ok("bootstrap", "--host", "claude-code")
         self.assertIn("pipeline: stage 3 of 11, Design direction and sample screens", out)
 
+    def test_a_rules_task_cannot_be_closed_while_a_rule_has_no_answer(self):
+        self.planned()
+        self.close("T-1.1")
+        self.ok("plan", "set-status", "T-1.2", "IN_PROGRESS")
+        code, _, err = self.run_cli("plan", "set-status", "T-1.2", "VERIFIED", "--evidence", "e.json")
+        self.assertEqual(code, 3)
+        self.assertIn("6 rules of T-1.2 have no answer yet", err)
+        self.ok("plan", "set-status", "T-1.2", "READY_FOR_VERIFICATION")
+        self.settle_rules("T-1.2")
+        out = self.ok("plan", "set-status", "T-1.2", "VERIFIED", "--evidence", "e.json")
+        self.assertIn("carried forward, still open: PRIV-06", out)
+
     def test_work_on_your_own_asks_for_an_unattended_run(self):
         self.planned()
         for text in ("Yes, I approve the scope. Then work on your own as far as you can.", "keep going while I'm asleep"):
@@ -340,6 +362,13 @@ class FixRounds(Base):
         self.ok("plan", "add-task", "P4", "Sign in with email", "--acceptance", "a wrong password is refused")
         self.up_to("accounts")
         self.assertIn("agylite:security-reviewer", self.prompt("continue"))
+
+    def test_the_hardening_stage_gets_one_security_review_of_the_whole_product(self):
+        self.planned()
+        self.up_to("hardening")
+        out = self.prompt("continue")
+        self.assertIn("all of the product's code", out)
+        self.assertIn("agylite:security-reviewer", out)
 
     def test_two_fix_rounds_then_blocked_and_a_new_session_cannot_reset_it(self):
         tid = self.feature()

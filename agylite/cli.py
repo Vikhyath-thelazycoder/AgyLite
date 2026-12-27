@@ -1095,11 +1095,24 @@ def _plan_cmd(args):
         if st.get("pipeline") and args.status.upper() == "IN_PROGRESS" and (why := _pipeline_refuses(project, st, index, args.item)):
             print(f"agylite plan: {why}", file=sys.stderr)
             return 3
+        closing = st.get("pipeline") and args.status.upper() in ("VERIFIED", "COMPLETED")
+        left = []
+        if closing:
+            from .project import pipeline
+            task = pipeline.find_task(index, args.item) if not args.item.upper().startswith("P") else None
+            left = pipeline.rules_left(project, task) if task else []
+            untouched = [r["id"] for r in left if r["status"] == "MISSING"]
+            if untouched:
+                print(f"agylite plan: {len(untouched)} rules of {args.item} have no answer yet in docs/PRODUCTION_READINESS.md: "
+                      f"{', '.join(untouched[:10])}. `agylite pipeline task {args.item}` lists them.", file=sys.stderr)
+                return 3
         old = reconcile.set_status(project, st, index, args.item, args.status.upper(), args.evidence)
         index = plan_index.load_index(project, st, rebuild=True)
         print(f"{args.item}: already {old} (unchanged)" if old == args.status.upper()
               else f"{args.item}: {old} → {args.status.upper()}")
-        if st.get("pipeline") and args.status.upper() in ("VERIFIED", "COMPLETED") and old != args.status.upper():
+        if left:
+            print(f"carried forward, still open: {', '.join(r['id'] for r in left)}. Going live is refused while a blocker is open.")
+        if closing and old != args.status.upper():
             _after_task(project, index)
         return 0
     if cmd == "reconcile":

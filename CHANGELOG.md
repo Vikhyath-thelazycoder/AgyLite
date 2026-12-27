@@ -6,10 +6,12 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ### Added
 - Product pipeline: describe a new product once in an empty folder, and Agylite asks what it needs to know, writes the
-  documents and the plan, and works through the build one task at a time. You approve the scope, the plan, the look and
-  going live; "continue" does the next task. `agylite pipeline start|status|approve|task|fix|auto|stop`.
-- Unattended runs (`agylite pipeline auto`): up to 5 tasks or 2 hours, with a commit per task on a local branch and never a
-  push. It stops at the next approval and leaves a handoff. On Claude Code this adds a Stop hook, which does nothing
+  documents and the plan, and works through the build one task at a time. You approve the scope, the plan, the look
+  (if there are screens) and going live, plus real payments and the store submission if there are any; "continue" does the
+  next task. `agylite pipeline start|status|approve|task|fix|auto|stop`.
+- Unattended runs (`agylite pipeline auto`): up to 5 tasks or 2 hours. In a git repository the agent commits each task on a
+  local branch and is told never to push; the host's permission prompts still apply. The run stops at the next approval and
+  leaves a handoff. On Claude Code this adds a Stop hook, which does nothing
   outside such a run.
 - An `implementer` agent that does one feature task from a work order.
 

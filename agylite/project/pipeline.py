@@ -452,15 +452,22 @@ def fix(project, state, index, task_id, what) -> dict:
     return {"task": task["id"], "round": done + 1, "blocked": False}
 
 
+def rules_left(project, task) -> list:
+    """The register rows a production-rules task still has to settle; [] for any other task."""
+    from ..production import plan as production
+    if not task["title"].startswith(TAG):
+        return []
+    return production.open_rows(project, task["title"][len(TAG):].split(" rules:")[0].strip())
+
+
 def order_lines(project, state, index, task) -> list:
     """The work order's facts: task, acceptance, dependencies, for a rules task the next open rules, and past fixes."""
     cell = next(r for r in plan_index.task_rows(project, state, index, task["phase_id"]) if r["id"] == task["id"])
     title = task["title"]
     out = []
     if title.startswith(TAG):       # its rule list can be 70 ids long: name one module's open rules at a time
-        from ..production import plan as production
         name = title[len(TAG):].split(" rules:")[0].strip()
-        rows = production.open_rows(project, name)
+        rows = rules_left(project, task)
         title = f"{TAG} {name} rules"
         out.append(f"Open rules: {len(rows)} left in docs/PRODUCTION_READINESS.md. Do these now, then the next module; "
                    "the task is done when none is left:" if rows else
@@ -470,7 +477,7 @@ def order_lines(project, state, index, task) -> list:
         out += [f"- {r['id']} {r['requirement']} (test: {r['test']})" for r in now_]
         if module:
             out.append(f"Rule text: `agylite production rules --module {module}`. Set a row to DONE with its file and test, "
-                       "or N/A with the reason.")
+                       "N/A with the reason, or IN_PROGRESS when it can only be tested after a later task (name that task).")
     else:
         out.append(f"Acceptance: {cell.get('acceptance') or '—'}")
     deps = plan_index._list(cell.get("depends", ""))

@@ -44,12 +44,14 @@ def _how(project, state, index, task, host) -> tuple[list, str | None]:
         name = "agylite:implementer" if host == "claude-code" else "implementer (agents/implementer.md)"
         out.append(f"{n}. Give it to one fresh {name} subagent (`{tool}`), in the foreground, never two at a time. Its "
                    f"prompt: \"Do the work order printed by `agylite pipeline task {tid}`.\" plus what you know that it needs.")
+        out.append(OWNER_SAID)
     else:
         out.append(f"{n}. Do the task here, in this session: this task only. Code for a later task waits until that task "
                    "is handed to you, also when the owner told you to work on your own.")
     reviewer = "the agylite:security-reviewer subagent" if security and tool else \
         "you, as a security review (agylite-security)" if security else "you"
-    out.append(f"{n + 1}. Run `agylite verify --task {tid}` yourself (add --browser when a screen changed), then have the diff "
+    what = "all of the product's code, not only this diff," if stage.get("security_review") == "product" else "the diff"
+    out.append(f"{n + 1}. Run `agylite verify --task {tid}` yourself (add --browser when a screen changed), then have {what} "
                f"reviewed once against the acceptance by {reviewer}.")
     out.append(f"{n + 2}. Not good: `agylite pipeline fix {tid} \"<what>\"` and send it back; after two rounds the command "
                "marks it BLOCKED, and you stop and tell the owner.")
@@ -136,6 +138,8 @@ def prompt_text(prompt, own, project, cfg, *, session_id, host, budgets, transcr
     return before + text, skills, True
 
 
+OWNER_SAID = ("   The owner asked for these subagents when they approved the plan. Do not do the work or the security review "
+              "yourself instead, also not to save cost.")
 ALONE = ("The owner wants you to work on without them: "
          "once what they approved is recorded, run `agylite pipeline auto` and follow it, one task at a time. It says where to stop.\n")
 NEW_PRODUCT = ("New product: before any code, run `agylite pipeline start \"{pitch}\"` and do what it prints. It asks what has to "

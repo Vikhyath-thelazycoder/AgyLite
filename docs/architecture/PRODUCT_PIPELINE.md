@@ -10,8 +10,8 @@ product through design, build, security, search and launch, one task at a time. 
       ready to launch ◄─ … ◄─ look approved ◄─ one task ─► verify ─► review ─► VERIFIED ◄─ plan approved
 ```
 
-A project without a pipeline behaves as before. A single request, a small change, one page or a one-off script never
-starts one.
+A project without a pipeline behaves as before. A single request, a small change, a landing page or other static website,
+or a one-off script does not start one automatically.
 
 ## Stages
 
@@ -32,8 +32,8 @@ starts one.
 | 11 | After launch | never | |
 
 The plan (`docs/IMPLEMENTATION_PLAN.md`) is the only list of tasks. The current stage is read from its statuses, so the
-two cannot disagree. A stage without tasks is skipped. `.agylite/state.yaml` holds only the pitch, the approvals and the
-unattended run.
+two cannot disagree. A stage without tasks is skipped. The `pipeline` entry in `.agylite/state.yaml` holds only the
+pitch, the approvals and the current or last unattended run.
 
 ## Commands
 
@@ -41,13 +41,14 @@ unattended run.
 |---|---|
 | `agylite pipeline start "<pitch>"` | Creates the project state, detects the product and prints the open questions |
 | `agylite pipeline status` | The stages, their tasks and what comes next |
-| `agylite pipeline approve <stage> --by "<who, when>"` | Records the owner's approval; refused while something in that stage is open |
+| `agylite pipeline approve <stage> --by "<who, when>"` | Records the owner's approval of the current stage (`brief`, `plan`, `design`, `accounts`, `store` or `launch`), for example `--by "Asha, 2027-01-04"`. Refused while a question or task of that stage is open, and during an unattended run |
 | `agylite pipeline task [T-id]` | The work order for the next task, or for one named task |
 | `agylite pipeline fix <T-id> "<what>"` | Records a fix round; the third one marks the task BLOCKED |
 | `agylite pipeline auto [--tasks N] [--hours N]` | Starts an unattended run |
 | `agylite pipeline stop [--reason "<why>"]` | Ends it and writes a handoff |
 
-`agylite next` gives the same answer as before the pipeline: the one next step. `agylite plan set-status` refuses to
+In a project with a pipeline, `agylite next` prints its next step: a question, an approval or a task. Other projects get
+the same answer as before. `agylite plan set-status` refuses to
 start a task while an earlier approval is missing.
 
 ## The prompt hook
@@ -64,8 +65,12 @@ start a task while an earlier approval is missing.
 
 A feature task goes to one fresh `implementer` subagent (`agents/implementer.md`) with the work order. The main session
 then runs `agylite verify` itself and has the change reviewed once; tasks about sign-in, payments, permissions or
-personal data go to the security reviewer. Two fix rounds at most. The count is kept in the plan, so a new session cannot
+personal data go to the security reviewer, which also reads the whole product once in the hardening stage. Two fix rounds at most. The count is kept in the plan, so a new session cannot
 reset it. Hosts without subagents do the same steps in the main session.
+
+The owner hears about these subagents before approving the plan. A task that settles production rules cannot be closed
+while one of its rules has no answer in `docs/PRODUCTION_READINESS.md`. Rules that can only be tested later are carried
+forward and named, and going live is refused while a blocker is open.
 
 ## Unattended runs
 
@@ -77,14 +82,17 @@ the written instructions. The run ends, and a handoff says why, when
 3. the limit is reached (5 tasks or 2 hours unless changed), or two turns pass without progress;
 4. a password, key, account or payment is needed;
 5. the next step would leave the computer: push, deploy, publish, send, buy, or delete data;
-6. the owner writes a message, interrupts, or runs `agylite pipeline stop`.
+6. the owner writes a message in that session or runs `agylite pipeline stop`. An interrupt pauses the session; the
+   owner's next message there closes the run.
 
-The program checks 1 to 3 and the owner's message. The agent has to follow 4 and 5 itself. These are instructions and a
-hook, not a lock: **the host's permission prompts remain the real barrier**, and an unattended run does not change them.
-In a git repository each finished task is one commit on a local branch. Nothing is pushed.
+On Claude Code the program checks 1 to 3 when a task is closed and at the end of each turn, so a long task can run past
+the time limit. On other hosts it checks them only when a task is closed, and does not notice turns without progress.
+The agent has to follow 4 and 5 itself. These are instructions and a hook, not a lock: **the host's permission prompts
+remain the real barrier**, and an unattended run does not change them. In a git repository each finished task is one
+commit on a local branch. Nothing is pushed.
 
-The hook acts only for the session that started the run, so a second session in the same folder is not held open, and a
-crashed run does not carry over.
+The hook acts only for the session that started the run, so a second session in the same folder is not held open.
+After a crash the run stays recorded: run `agylite pipeline stop` before approving a stage or starting another run.
 
 ## Code
 
