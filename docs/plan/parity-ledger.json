@@ -5302,6 +5302,80 @@
    "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T115717Z-web-3d",
    "fix_applied": "",
    "next_step": ""
+  },
+  {
+   "date": "20261227T150231Z",
+   "suite": "web-3d",
+   "n": 3,
+   "bundle": "948ed56f4029",
+   "agylite_commit": "42be0087de518e765c08e77f7f1bbc99433b791e",
+   "upstream_shas": {},
+   "model": "claude-sonnet-5-5",
+   "metrics": {
+    "checks": {
+     "baseline": 0.9666666666666667,
+     "upstream": 0.7333333333333334,
+     "agylite": 0.9,
+     "retained": null,
+     "verdict": "regressed"
+    },
+    "judge_overall": {
+     "baseline": null,
+     "upstream": null,
+     "agylite": null,
+     "retained": null,
+     "verdict": "missing"
+    }
+   },
+   "verdict": "regressed",
+   "cost_usd": {
+    "baseline": 0.3583,
+    "upstream": 0.5495,
+    "agylite": 0.9378
+   },
+   "agent_seconds": {
+    "baseline": 112.2,
+    "upstream": 382.1,
+    "agylite": 397.8
+   },
+   "agylite_usage": [
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T150231Z-web-3d/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T150231Z-web-3d/agylite-plugin"
+     ]
+    },
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 2,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T150231Z-web-3d/agylite-plugin"
+     ]
+    }
+   ],
+   "errors": [
+    "slow-orchard__agylite__1"
+   ],
+   "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T150231Z-web-3d",
+   "fix_applied": "",
+   "next_step": ""
   }
  ],
  "notes": [
@@ -5320,6 +5394,7 @@
   "20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6.",
   "20261227T102200Z eng-ecc: 54/54. Judge changed during the run on the owner's word: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43. Rounds 2 and 3 (Opus only): 0.729 / 0.908 / 0.775. Results and gaps: IMPLEMENTATION_PLAN R1-1.",
   "20261227T112148Z eng-ecc: click-path only, 2 valid Agylite sessions (1.00 and 0.75); the third hit the usage limit. Replaced by 20261227T115440Z. The commit shown for both is the parent: the `finish` line was not committed yet.",
-  "20261227T115717Z web-3d: trial, one run of lake-page per arm. 'regressed' in this row is wrong: the original scored below no skill (6.23 against 6.5) and the old rule divided by that negative gain. Agylite had the highest score (7.0); scoring.py is fixed."
+  "20261227T115717Z web-3d: trial, one run of lake-page per arm. 'regressed' in this row is wrong: the original scored below no skill (6.23 against 6.5) and the old rule divided by that negative gain. Agylite had the highest score (7.0); scoring.py is fixed.",
+  "20261227T150231Z web-3d: slow-orchard only, Agylite arm (other arms reused). 'regressed' in this row is not reliable: the computer was busy during the run. Re-measured the same pages when quieter: checks 9, 9, 10 of 10 (mean 0.933; no skill 0.967, original 0.733). Two misses are real: pixel ratio not capped (session 1), 20.3 ms per frame (session 2). Time 2.6, 1.9, 2.2 min against 12.2, 1.8, 12.7. IMPLEMENTATION_PLAN R1-2, W4 and W5."
  ]
 }
