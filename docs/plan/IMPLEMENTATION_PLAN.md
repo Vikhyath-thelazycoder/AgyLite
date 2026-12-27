@@ -465,7 +465,7 @@ this table wins.
 |---|---|---|---|
 | 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | DONE 2026-12-27 (D-066); results in doc 28 §3 | Nothing |
 | 2 | Release 2.7.0 with Step 7 | DONE 2026-12-27, tag v2.7.0 | Nothing |
-| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | Planned, about $48 ($35–68) | A yes before each suite |
+| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27 (R1-1, two gaps E1 and E2); next 3D websites, whose suite is still to be written (free) | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
 | 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
 | 6 | **Final paid run:** the remaining suites | Planned, cost worked out from a dry run first | Choose the scope and approve the cost |
@@ -2155,7 +2155,7 @@ Each step ends with its tests green and a short report. Steps S7-1 to S7-5 cost 
 
 ## Paid runs after Step 7 — round 1 (owner 2026-12-25)
 
-Sonnet 5.5 does the work, Opus 5.5 judges, three runs per task. Every suite compares no skill, the original skills and
+Sonnet 5.5 does the work, Opus 5.6 judges (owner 2026-12-27; before: Opus 5.5), three runs per task. Every suite compares no skill, the original skills and
 Agylite. One suite at a time, with a report and a yes before the next.
 
 | Order | Suite | Sessions | Estimate | Range | Based on |
@@ -2168,7 +2168,30 @@ Agylite. One suite at a time, with a report and a yes before the next.
 - [ ] **R1-0 — prepare (free).** Write the 3D suite: a new page with water, fog and bloom, and a slow scene to repair.
       Score: it renders without errors in WebGPU and in WebGL 2, frame time, a fallback without 3D, reduced motion, and a blind
       judge. Record judge cost in the harness. Dry-run all three. Build the candidate bundle once and keep it for the round.
-- [ ] **R1-1 — ECC.** Its hold of 2026-11-27 ends when the owner says start.
+- [x] **R1-1 — ECC.** DONE 2026-12-27, run `20261227T102200Z-eng-ecc`, 54 of 54 sessions, no errors, Agylite 2.7.0.
+      **Verdict: inconclusive** (the original skill's gain is within the run-to-run noise); Agylite is behind the original.
+
+      | Task (3 runs each) | No skill | Original | Agylite |
+      |---|---|---|---|
+      | `codebase-onboarding` | 1.00 | 0.80 | 0.93 |
+      | `agentic-engineering` | 0.25 | 1.00 | **0.25** |
+      | `backend-patterns` | 0.83 | 1.00 | 1.00 |
+      | `click-path-audit` | 0.83 | 1.00 | **0.75** |
+      | `ai-regression-testing` | 0.67 | 0.75 | 0.75 |
+      | `verification-loop` | 0.75 | 1.00 | 1.00 |
+      | All | 0.722 | 0.925 | 0.781 |
+      | Agent cost (judge not recorded) | $1.26 | $1.64 | $1.94 |
+
+      Judge: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43 (owner's correction during the run). Rounds 2
+      and 3, judged by Opus only, show the same order: 0.729 / 0.908 / 0.775.
+      - **E1, `agentic-engineering`:** in all three runs Agylite changed the code before it added an eval case and never ran
+        the evals first. The prompt routes to `engineering/implementation`; `engineering/ai-systems` comes second. Proposed
+        fix: a change to an AI step in a project with an evals folder leads with the eval-first skill.
+      - **E2, `click-path-audit`:** the bug was found and fixed each time, but the full list of what each store action sets and
+        resets was never written. The prompt routes to `engineering/debugging`. Proposed fix: a UI "nothing happens" or
+        "audit the buttons" request gets the click-path steps.
+      - **E3, `ai-regression-testing`:** Agylite and the original both read the code before running the tests, in all runs. No
+        gap between them.
 - [ ] **R1-2 — 3D websites.** One trial session per arm first; correct the estimate before the full suite.
 - [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
       judge, so the two scores cannot be compared directly.
@@ -2281,3 +2304,4 @@ Recommended scope: only those, not every suite again.
 | 2026-12-27 | S7 | Owner approved Step 7 with all six recommendations (D-066). S7-0 to S7-5 built: stages, start and approvals, the hook that names the next task, the implementer agent, the unattended mode with a Stop hook. Doc 28 records what 2.6.0 did and what the test builds changed. |
 | 2026-12-27 | S7-6, S7-7 | Both products reached "ready to launch" from one sentence (CLI 8 messages, $0.96; web app 9 messages, 15 tasks, $4.91; about $9 of $20 in all). Fixed on the way: a rules task cannot close with unanswered rules, the owner is told about the subagents, one security review of the whole product in hardening. Limits in doc 28 §3. PP5 closed. ▶ Next: the owner's yes to release 2.7.0, then paid round 1 |
 | 2026-12-27 | Release 2.7.0 | Step 7, and an installer fix found by the upgrade test: `rsync --checksum`, because a version bump keeps a file's size (bundle 948ed56f4029, unchanged). Tested before the push: fresh install and upgrade from 2.6.0, both doctor 63/0; validate 26/26. ▶ Next: paid round 1 (section "Paid runs after Step 7"), on the owner's word |
+| 2026-12-27 | R1-1 (ECC) | 54 paid sessions: 0.722 no skill, 0.925 original, 0.781 Agylite, inconclusive; agent cost $4.83, judge not recorded. Gaps E1 and E2 are routing, fixed after the round (R1-4). ▶ Next: write the 3D suite (free), then the owner's yes for it |

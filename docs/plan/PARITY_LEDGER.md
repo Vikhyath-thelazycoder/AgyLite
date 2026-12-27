@@ -44,6 +44,7 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261222T163121Z | eng-ecc | 3 | caad919afe1f | 7b0c651b | claude-sonnet-5-5 | expectations_passed: — / — / 0.812 (—, missing) | **missing** | $0.00 / $0.00 / $1.08 | — | — |
 | 20261222T181030Z | design | 3 | caad919afe1f | 82971f9d | claude-sonnet-5-5 | inspector_fail: — / — / 0.333 (—, missing)<br>lint_fail: — / — / 0 (—, missing)<br>judge_overall: — / — / — (—, missing) | **missing** | $0.00 / $0.00 / $10.44 | — | — |
 | 20261222T200331Z | design | 3 | 6645425b2962 | 69327250 | claude-sonnet-5-5 | inspector_fail: — / — / 0 (—, missing)<br>lint_fail: — / — / 0 (—, missing)<br>judge_overall: — / — / — (—, missing) | **missing** | $0.00 / $0.00 / $3.59 | — | — |
+| 20261227T102200Z | eng-ecc | 3 | 948ed56f4029 | 7d4a011a | claude-sonnet-5-5 | expectations_passed: 0.722 / 0.925 / 0.781 (0.288, inconclusive) | **inconclusive** | $1.26 / $1.64 / $1.94 | — | — |
 
 ## Notes
 
@@ -60,3 +61,4 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 - 20261122T065009Z design: resumed 2026-11-27 on Sonnet 5.5 and finished; 10__agylite__0 timed out again (n = 2 for AgyLite on task 10). Total $15.02.
 - 20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2.
 - 20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6.
+- 20261227T102200Z eng-ecc: 54/54. Judge changed during the run on the owner's word: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43. Rounds 2 and 3 (Opus only): 0.729 / 0.908 / 0.775. Results and gaps: IMPLEMENTATION_PLAN R1-1.
