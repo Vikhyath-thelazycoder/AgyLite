@@ -20,7 +20,8 @@ command -v rsync >/dev/null || { echo "rsync is required (macOS has it; Linux: a
 echo "→ Installing Agylite into $HOME_DIR"
 mkdir -p "$HOME_DIR"
 # A stable copy of the OS source: host plugin caches can be replaced on update, the central install must not be.
-rsync -a --delete --exclude .git --exclude .staging --exclude '*.egg-info' --exclude '__pycache__' "$ROOT_DIR/" "$HOME_DIR/src/"
+# --checksum: a version bump keeps a file's size, so size and time alone can miss it.
+rsync -a --checksum --delete --exclude .git --exclude .staging --exclude '*.egg-info' --exclude '__pycache__' "$ROOT_DIR/" "$HOME_DIR/src/"
 "$PY" -m venv "$HOME_DIR/core"
 "$HOME_DIR/core/bin/python" -m pip install --quiet --upgrade pip
 "$HOME_DIR/core/bin/python" -m pip install --quiet -e "$HOME_DIR/src"

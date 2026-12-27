@@ -4,6 +4,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-27
+
 ### Added
 - Product pipeline: describe a new product once in an empty folder, and Agylite asks what it needs to know, writes the
   documents and the plan, and works through the build one task at a time. You approve the scope, the plan, the look
@@ -11,9 +13,10 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
   next task. `agylite pipeline start|status|approve|task|fix|auto|stop`.
 - Unattended runs (`agylite pipeline auto`): up to 5 tasks or 2 hours. In a git repository the agent commits each task on a
   local branch and is told never to push; the host's permission prompts still apply. The run stops at the next approval and
-  leaves a handoff. On Claude Code this adds a Stop hook, which does nothing
-  outside such a run.
+  leaves a handoff. On Claude Code this adds a Stop hook, which does nothing outside such a run.
 - An `implementer` agent that does one feature task from a work order.
+- In such a product, the security reviewer checks sign-in and payment tasks and reads all of the code once before launch.
+  Going live is refused while a production blocker is open.
 
 ### Changed
 - In a project with a pipeline, the plan's Design phase comes before Foundations and there is a phase for search and
@@ -23,6 +26,7 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ### Fixed
 - A `|` inside a plan table cell no longer breaks that row.
+- The installer compares file contents when it upgrades, so a changed file with the same size and time is no longer missed.
 
 ## [2.6.0] - 2026-12-25
 
