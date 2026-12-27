@@ -34,6 +34,9 @@ class TestScoring(unittest.TestCase):
     def test_no_upstream_gain_and_noise(self):
         self.assertEqual(scoring.verdict(1, 1, 1)["verdict"], "same")
         self.assertEqual(scoring.verdict(1, 1, 0)["verdict"], "regressed")
+        v = scoring.verdict(6.5, 6.23, 7)                                      # the original below no skill
+        self.assertEqual((v["verdict"], v["retained"]), ("same", None))
+        self.assertEqual(scoring.verdict(6.5, 6.23, 6.3)["verdict"], "regressed")
         v = scoring.verdict([2, 4, 3], [3, 5, 2], [3, 3, 3])                   # gain 0.33, stdev ~1
         self.assertEqual(v["verdict"], "inconclusive")
         self.assertEqual(scoring.verdict(None, 1, 1)["verdict"], "missing")

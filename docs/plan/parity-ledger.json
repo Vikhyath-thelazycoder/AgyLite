@@ -5148,6 +5148,58 @@
    "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T115440Z-eng-ecc",
    "fix_applied": "",
    "next_step": ""
+  },
+  {
+   "date": "20261227T115717Z",
+   "suite": "web-3d",
+   "n": 1,
+   "bundle": "948ed56f4029",
+   "agylite_commit": "0e3487bf3fa78a35bf725961adf15ea6f584dbab",
+   "upstream_shas": {},
+   "model": "claude-sonnet-5-5",
+   "metrics": {
+    "checks": {
+     "baseline": 0.9167,
+     "upstream": 0.9167,
+     "agylite": 1.0,
+     "retained": null,
+     "verdict": "same"
+    },
+    "judge_overall": {
+     "baseline": 6.5,
+     "upstream": 6.23,
+     "agylite": 7.0,
+     "retained": -1.852,
+     "verdict": "regressed"
+    }
+   },
+   "verdict": "regressed",
+   "cost_usd": {
+    "baseline": 0.8637,
+    "upstream": 0.8509,
+    "agylite": 1.5819
+   },
+   "agent_seconds": {
+    "baseline": 368.1,
+    "upstream": 338.5,
+    "agylite": 681.0
+   },
+   "agylite_usage": [
+    {
+     "prompt_routed": 1,
+     "context_loaded": 0,
+     "route_unmatched": 0,
+     "capabilities_selected": 8,
+     "sessions": 1,
+     "engines": [
+      "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T115717Z-web-3d/agylite-plugin"
+     ]
+    }
+   ],
+   "errors": [],
+   "run_dir": "/Users/vikhyathmgowda007/.agylite/benchmarks/quality/20261227T115717Z-web-3d",
+   "fix_applied": "",
+   "next_step": ""
   }
  ],
  "notes": [
@@ -5165,6 +5217,7 @@
   "20261222T181030Z design is one half of a comparison of two versions (2.2.1 against caad919afe1f), so it has no other arms; both versions were judged together in 20261222T192737Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6 stage 2.",
   "20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6.",
   "20261227T102200Z eng-ecc: 54/54. Judge changed during the run on the owner's word: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43. Rounds 2 and 3 (Opus only): 0.729 / 0.908 / 0.775. Results and gaps: IMPLEMENTATION_PLAN R1-1.",
-  "20261227T112148Z eng-ecc: click-path only, 2 valid Agylite sessions (1.00 and 0.75); the third hit the usage limit. Replaced by 20261227T115440Z. The commit shown for both is the parent: the `finish` line was not committed yet."
+  "20261227T112148Z eng-ecc: click-path only, 2 valid Agylite sessions (1.00 and 0.75); the third hit the usage limit. Replaced by 20261227T115440Z. The commit shown for both is the parent: the `finish` line was not committed yet.",
+  "20261227T115717Z web-3d: trial, one run of lake-page per arm. 'regressed' in this row is wrong: the original scored below no skill (6.23 against 6.5) and the old rule divided by that negative gain. Agylite had the highest score (7.0); scoring.py is fixed."
  ]
 }

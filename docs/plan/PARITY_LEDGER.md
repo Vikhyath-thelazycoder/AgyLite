@@ -48,6 +48,7 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261227T111225Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.722 / 0.925 / 0.906 (0.904, inconclusive) | **inconclusive** | $1.26 / $1.64 / $1.65 | — | — |
 | 20261227T112148Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 0.875 (0.25, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.21 | — | — |
 | 20261227T115440Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 1 (1, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.31 | — | — |
+| 20261227T115717Z | web-3d | 1 | 948ed56f4029 | 0e3487bf | claude-sonnet-5-5 | checks: 0.917 / 0.917 / 1 (—, same)<br>judge_overall: 6.5 / 6.23 / 7 (-1.85, regressed) | **regressed** | $0.86 / $0.85 / $1.58 | — | — |
 
 ## Notes
 
@@ -66,3 +67,4 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 - 20261222T200331Z design: page 5 only, the fixed version; judged against the 2.2.1 pages in 20261222T203244Z-design-judge. Results: IMPLEMENTATION_PLAN O57-6.
 - 20261227T102200Z eng-ecc: 54/54. Judge changed during the run on the owner's word: Sonnet 5.5 for the first 11 sessions, Opus 5.6 for the other 43. Rounds 2 and 3 (Opus only): 0.729 / 0.908 / 0.775. Results and gaps: IMPLEMENTATION_PLAN R1-1.
 - 20261227T112148Z eng-ecc: click-path only, 2 valid Agylite sessions (1.00 and 0.75); the third hit the usage limit. Replaced by 20261227T115440Z. The commit shown for both is the parent: the `finish` line was not committed yet.
+- 20261227T115717Z web-3d: trial, one run of lake-page per arm. 'regressed' in this row is wrong: the original scored below no skill (6.23 against 6.5) and the old rule divided by that negative gain. Agylite had the highest score (7.0); scoring.py is fixed.

@@ -54,8 +54,11 @@ def verdict(baseline, upstream, agylite, lower_is_better=False):
     if noise and abs(gain_u) < 2 * noise:
         return {**out, "retained": round(gain_a / gain_u, 3), "verdict": "inconclusive",
                 "note": "upstream gain within run-to-run noise"}
+    if gain_u < 0:   # the original is worse than no skill: dividing by a negative gain would flip a better result to a loss
+        return {**out, "retained": None, "verdict": "same" if gain_a >= -EPS else "regressed",
+                "note": "the original is worse than no skill"}
     retained = gain_a / gain_u
-    if gain_u > 0 and gain_a < -EPS:
+    if gain_a < -EPS:
         v = "regressed"   # worse than no skill
     elif retained >= SAME - 1e-6:   # float noise: (2.9 − 2) ÷ (3 − 2) is 0.8999…, which is 0.90
         v = "same"
