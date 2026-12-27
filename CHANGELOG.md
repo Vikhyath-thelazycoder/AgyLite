@@ -10,6 +10,9 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 - "This button does nothing" and "audit the buttons" now start with ECC's click-path audit, which maps what each action sets
   and resets before the fix, and shows that map in the answer. Before, they got general debugging or a list to choose from.
 - "The 3D scene at the top of our page is slow" and similar requests now reach the 3D guide.
+- The 3D guide no longer lets a browser check of a slow scene hold up the work: it gives a screenshot command that finishes
+  and a 30-second limit. It also asks for a close look at the lamp, its reflection and the model, and for repeated prices and
+  dates to agree.
 
 ## [2.7.0] - 2026-12-27
 

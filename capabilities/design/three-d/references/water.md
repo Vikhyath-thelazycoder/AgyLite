@@ -152,5 +152,7 @@ scene.add(post);
 match", because the water reads the depth of two images with different anti-aliasing.
 **Lamps in the reflection** break into bright flakes when the distortion is fine and strong. Keep it coarse and small, and
 average a few looks up and down: `mirror.sample(mirror.uvNode.add(vec2(0, i * 0.018))).rgb.min(0.5)` for i from -2 to 2.
+**A reflection brighter than its lamp:** bloom is counting it as a lamp too. Keep the reflected colour under the bloom
+threshold; the `.min(0.5)` above does that.
 **Usual mistakes:** forgetting to add `mirror.target`, so the reflection comes from the wrong plane; using it for a curved
 surface; a perfect mirror where the material should be wet stone.

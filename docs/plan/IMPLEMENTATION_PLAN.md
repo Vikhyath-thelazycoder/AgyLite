@@ -465,7 +465,7 @@ this table wins.
 |---|---|---|---|
 | 1 | **Step 7: product pipeline** (S7-0 to S7-7, section "Step 7 — product pipeline") | DONE 2026-12-27 (D-066); results in doc 28 §3 | Nothing |
 | 2 | Release 2.7.0 with Step 7 | DONE 2026-12-27, tag v2.7.0 | Nothing |
-| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27, both gaps closed (R1-1b, 0.947 against 0.925); 3D suite done 2026-12-27 (R1-2: checks 100% against 82.5% for the original and 92.8% for no skill; gaps W1–W3); next the design suite (R1-3, 27 sessions, about $20) on the owner's yes | A yes before each suite |
+| 3 | **Paid round 1:** ECC, then 3D websites, then design (section "Paid runs after Step 7") | ▶ RESUME: ECC done 2026-12-27, both gaps closed (R1-1b, 0.947 against 0.925); 3D suite done 2026-12-27 (R1-2: checks 100% against 82.5% for the original and 92.8% for no skill; gaps W1–W3 fixed in the 3D guide, not re-measured); next the design suite (R1-3, 27 sessions, about $20) on the owner's yes | A yes before each suite |
 | 4 | Fix what round 1 finds, with free checks | After round 1 | Nothing, unless a fix needs another paid run |
 | 5 | **G3, reach:** L (Windows launcher, `npx skills` package), then I (free check that skills load on Codex or Cursor) | Planned | Access to a Windows computer for one real test |
 | 6 | **Final paid run:** the remaining suites | Planned, cost worked out from a dry run first | Choose the scope and approve the cost |
@@ -2236,6 +2236,10 @@ Agylite. One suite at a time, with a report and a yes before the next.
         pages. Proposed fix: a short check in the 3D guide, look at the reflection and the hull up close before finishing.
       - **W3, facts:** one page said "from $85" above a date that costs $80. Proposed fix: compare repeated prices and dates
         once before finishing.
+      - **W1–W3 written into the 3D guide 2026-12-27** (owner's yes). Cause of W1: headless Chrome with software rendering and
+        `--virtual-time-budget` never finishes on a slow scene (no picture after 30 s; the plain command took 3 s). The guide
+        now has that command, a 30-second limit, a close look at lamp, reflection and model, and a check that repeated prices
+        agree. Not re-measured with paid sessions.
 - [ ] **R1-3 — design.** Checks the shortened Taste skill. The November result (7.66 against 6.61 and 6.52) used a Sonnet
       judge, so the two scores cannot be compared directly.
 - [ ] **R1-4 — report.** Ledger rows and a list of gaps with proposed fixes. No fixes between suites.

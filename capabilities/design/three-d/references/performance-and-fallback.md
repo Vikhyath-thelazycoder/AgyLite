@@ -168,6 +168,9 @@ keeps 2 geometries and 2 textures of its own; more than that is yours.
 - Frame time on a real phone and a real laptop. Headless Chrome may draw in software: print
   `(await navigator.gpu.requestAdapter()).info` first. The time between two frames stops at the screen's own rhythm. To see
   the real cost, stop the loop and time `renderer.updateFrame()`, the draw and `await device.queue.onSubmittedWorkDone()`.
+- A screenshot from the command line: `chrome --headless=new --user-data-dir=<new folder> --window-size=1440,900 --timeout=8000
+  --screenshot=out.png http://localhost:8000/`. Do not add `--virtual-time-budget` or `--use-angle=swiftshader`: a slow scene
+  then never finishes (3 seconds against no picture after 30, same scene).
 - WebGPU needs https or localhost. A phone that opens `http://` and your laptop's address gets WebGL 2.
 - Slow? Halve the pixel ratio first. If that helps, the pixels are the cost: image steps, large transparent areas, noise. If
   not, it is the number of objects or JavaScript: merge, instance, move work into the shader.

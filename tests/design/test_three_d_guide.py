@@ -18,6 +18,12 @@ class ThreeDGuide(unittest.TestCase):
     def test_guide_fits_the_skill_budget(self):
         self.assertLessEqual(est_tokens(len(self.guide.encode("utf-8"))), 2500)
 
+    def test_the_gaps_of_the_paid_3d_round_stay_closed(self):
+        """R1-2 (2026-12-27), W1-W3: hung browser checks, a bad reflection or hull, a "from" price that was not the lowest."""
+        for needed in ("30-second limit", "the reflection is dimmer than its source", '"from" price is the lowest'):
+            self.assertIn(needed, self.guide)
+        self.assertIn("Do not add `--virtual-time-budget`", self.recipes["performance-and-fallback.md"])
+
     def test_every_recipe_file_is_linked_and_exists(self):
         self.assertEqual({Path(x).name for x in re.findall(r"\]\((references/[^)]+)\)", self.guide)}, set(self.recipes))
 

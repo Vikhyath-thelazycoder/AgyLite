@@ -88,7 +88,12 @@ Tested with three.js 0.188.0. Names change often: check the installed version, a
 8. **Make it fast and safe.** Use [performance and fallback](references/performance-and-fallback.md) for the still picture, late
    loading, the three quality tiers, pausing, a lost graphics context and cleaning up. This is part of the job, not an extra.
 9. **Look at it.** Open screenshots at 1440, 768 and 390 px. Turn each effect off once: if the picture does not get worse, leave
-   it off.
+   it off. Then crop the main object, its lamp and its reflection at full size and fix what you see:
+   - the reflection is dimmer than its source, in one piece, and starts where the object meets the water or floor;
+   - no part pokes through another, and there are no holes or cut-off ends;
+   - only the lamp itself glows, not the post that holds it; fog has no hard edge.
+10. **Do not wait for a slow scene.** Give every browser check a 30-second limit; if a "before" picture does not come, go on
+   without it and say so. The screenshot command is in performance and fallback, under "Measure".
 
 For the three.js API itself load one skill at a time with `agylite skill load threejs/<name>`: `threejs-geometry`,
 `threejs-lighting`, `threejs-textures`, `threejs-animation`, `threejs-loaders`, `threejs-interaction`, `threejs-performance`.
@@ -116,4 +121,5 @@ For the three.js API itself load one skill at a time with `agylite skill load th
 - With 3D blocked, the page still shows the picture, the text and a working main button.
 - With reduced motion the scene stands still; off screen or in a hidden tab it stops drawing.
 - The page scrolls by wheel and by touch over the canvas, and everything clickable works from the keyboard.
+- On a page you wrote: a price, date or time that appears twice is the same, and a "from" price is the lowest one listed.
 - Leaving and returning to the page several times does not raise `renderer.info.memory`.
