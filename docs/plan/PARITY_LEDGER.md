@@ -49,6 +49,7 @@ near 0.70–0.90 · regressed < 0.70 or worse than no skill · inconclusive with
 | 20261227T112148Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 0.875 (0.25, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.21 | — | — |
 | 20261227T115440Z | eng-ecc | 3 | 948ed56f4029 | e82ab89b | claude-sonnet-5-5 | expectations_passed: 0.833 / 1 / 1 (1, inconclusive) | **inconclusive** | $0.21 / $0.25 / $0.31 | — | — |
 | 20261227T115717Z | web-3d | 1 | 948ed56f4029 | 0e3487bf | claude-sonnet-5-5 | checks: 0.917 / 0.917 / 1 (—, same)<br>judge_overall: 6.5 / 6.23 / 7 (-1.85, regressed) | **regressed** | $0.86 / $0.85 / $1.58 | — | — |
+| 20261227T115717Z | web-3d | 3 | 948ed56f4029 | 0e3487bf | claude-sonnet-5-5 | checks: 0.928 / 0.825 / 1 (-0.703, inconclusive)<br>judge_overall: 6.5 / 6.27 / 7.07 (-2.49, inconclusive) | **inconclusive** | $3.30 / $3.01 / $6.48 | — | — |
 
 ## Notes
 
