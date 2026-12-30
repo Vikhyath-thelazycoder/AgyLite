@@ -4,6 +4,8 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-30
+
 ### Added
 - Five UI rules for everything Agylite designs: clear hierarchy, spacing on the 8px grid, four font sizes in the whole
   app, layered glass panels and ambient light behind the page. They win over Taste's own bans on glass and glows.
