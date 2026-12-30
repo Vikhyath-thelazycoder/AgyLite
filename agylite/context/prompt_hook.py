@@ -178,6 +178,7 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
     from .loader import ContextLoader
     from ..project import conventions, local_skills
     from ..cli import _facts   # the same project facts `agylite route` uses
+    from ..design.tokens import ui_rules
     router = Router(root)
     route = router.route(prompt, project=_facts(project))
     unsure = route.get("unsure")
@@ -265,6 +266,9 @@ def compose(prompt: str, project, budgets: dict, *, root=None, session_id=None, 
             out.append(ANNOUNCE)
         if "engineering/production-readiness" in ids:   # PP4: one product line and the command, never the catalogue
             out.append(production_line(project))
+        sent = skills[:1] + [p["partner"] for p in (pair, both) if p]
+        if any(c.startswith("design/") for c in ids) and not any(s.startswith("taste/") for s in sent):
+            out.append(ui_rules(root))   # D-067: Taste's core carries them itself
         out += review_lines(route, host) + own
         # D-053 (owner 2026-11-14): with a skill in hand the cards are not sent (C1-3), so the lead capability's
         # finish line rides here; without a skill the cards below carry their own.

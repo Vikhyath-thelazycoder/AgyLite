@@ -23,9 +23,11 @@ picked a direction.
   `agylite route "<request>" --paths <files…>`, then `agylite context --request "<the user's request>" <id>…`.
   Taste's skill loads whole: `agylite skill load taste/design-taste-frontend`.
 - **Recorded decisions:** `agylite decide list --kind design`. Keep to them.
-- **When sources disagree, this order wins:** (1) the owner's explicit instruction; (2) the project's existing
+- **Owner's UI rules, for every UI:** hierarchy, 8px grid, four font sizes, layered glass, ambient light. Read
+  `agylite design rules` first.
+- **When sources disagree, this order wins:** (1) the owner's explicit instruction, UI rules included; (2) the project's existing
   design system (`DESIGN.md`, `design-system/`, tokens in code); (3) the DESIGN.md extracted from inspiration;
-  (4) Taste v2.1 house rules (its tells, the House rules and Laws of the craft); (5) UI/UX Pro Max
+  (4) Taste v2.1 house rules; (5) UI/UX Pro Max
   (`agylite design search|system`); (6) Open Design reference systems, as examples, never imposed.
 
 ## Steps
@@ -41,7 +43,7 @@ picked a direction.
    DESIGN.md fixes palette and type; Taste deals composition, hero, sections and the idea. Move on when: the owner
    has picked one (`--direction <id>`).
 3. **Build** in the project's stack, following Taste's "Build it, still" and house rules. Use
-   `agylite design search "<product type>"` for UX rules and stack guidance. Tokens come from DESIGN.md only.
+   `agylite design search "<product type>"` for UX rules and stack guidance.
 4. **Inspect loop.** `agylite design taste inspect <local url or file>`. Fix every FAIL, then go through the juror
    rubric (`files/taste/skills/taste-skill/references/critique.md`) and look again. Move on when: 0 FAIL.
 5. **Done** when `agylite verify [--inspect <url or file>]` passes: the project's tests, types, lint and build
@@ -94,10 +96,10 @@ Not done: <what is missing>, or "None"
 | The extract or browser runtime is missing | `agylite runtime status`; `agylite runtime install designlang` (or `browser`) when the owner agrees. |
 | `draw` rejects `--sector` | It prints the valid sectors. Pick the closest; `other` only when nothing fits. |
 | `inspect` cannot open the page | Report the check as BLOCKED, not as passed. |
-| The direction conflicts with the existing design system | The existing system wins (precedence 2): draw again with `--keep palette,type`. |
 
 ## References (read only when needed)
 
+- `references/ui-rules.md` — the UI rules, with CSS.
 - `references/examples.md` — a good and a weak final answer for the same landing page, with notes.
 
 Verification policy: `config/verification.yaml` (design work adds Taste lint and inspect). No MCP, no `--smart`, no

@@ -11,4 +11,15 @@ limits:
   radius_values: 4          # distinct non-zero corner radii
   font_families: 3          # display + body + mono
   grey_max_saturation: 0.2  # HLS saturation below this is grey (Tailwind slate ≈ 0.16)
+  type_sizes: 4             # owner's UI rules (D-067): FAIL above the limit, no WARN band
+  off_grid_spacing: 0       # distinct paddings, margins and gaps that are not 4px or a multiple of 8px
+  missing_glass: 0          # 1 when the UI has no glass layer; a project that must not have one sets 1 in DESIGN.md
+  missing_ambient_light: 0  # the same for the light behind the page
   hue_bucket_degrees: 30    # hues within one bucket count as one accent / grey family
+
+# Owner's UI rules (D-067). The prompt hook sends this line with every design route whose skill does not carry the rules
+# itself (Taste's core does), and `agylite design taste draw` prints it under the sheet. Recipe: `agylite design rules`.
+ui_rules: >-
+  UI rules (owner; they win over a skill's style rules): 1. one clear first thing per screen; 2. 8px grid (4px only inside
+  a component); 3. four font sizes in the whole app; 4. layered glass panels that float, text at 4.5:1; 5. ambient light
+  behind the page. CSS and exceptions: `agylite design rules`. Check: `agylite design check`.

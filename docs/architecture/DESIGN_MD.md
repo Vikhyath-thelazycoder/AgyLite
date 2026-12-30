@@ -8,6 +8,8 @@ AgyLite follows **designlang's** format, because designlang generates the file:
 - YAML front matter: `site`, `url`, `generator`, and `tokens` (colors, typography, spacing, radii, shadows). AgyLite
   adds `sources` (URL, extraction date, designlang version), `mode: inspiration` and, when needed,
   `design_check_overrides` (limits `agylite design check` reads; the first use is recorded as a design decision).
+  Approved exceptions to the owner's UI rules (D-067) go there too: `type_sizes`, `off_grid_spacing`, `missing_glass`,
+  `missing_ambient_light`. `extract` never writes these four: only the owner can.
 - Eight top-level (`#`) sections: Overview, Colors, Typography, Layout, Elevation and Depth, Shapes, Components,
   Do's and Don'ts (designlang `src/formatters/design-md.js`, `formatDesignMd`).
 

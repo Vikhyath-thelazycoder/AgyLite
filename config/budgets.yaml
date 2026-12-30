@@ -70,18 +70,18 @@ skill_text:
   value: 2500
   ceilings:   # by skill id; every other prompt stays under `value`
     elaya/landing-page-design: 5000       # the target for new page design (Taste core + Elaya)
-    agylite/design-three-d: 4300          # a new 3D page: Taste core + the 3D guide (measured 4,116 on 2026-12-25); scene work alone stays under 2,500
+    agylite/design-three-d: 4450          # a new 3D page: Taste core + the 3D guide (4,407 on 2026-12-30 with the owner's UI rules, D-067); scene work alone stays under 2,500
     # Above the 2,500 target today: held at today's size (measured 2026-12-22), so they can shrink but not grow.
     addy/security-and-hardening: 4600
     tob/semgrep: 4100
     ecc/backend-patterns: 3500
     tob/sharp-edges: 3250
     ecc/ai-regression-testing: 3100       # O57-6: leads bug and regression checks since 2026-12-23, whole skill
-    uiuxpromax/ui-styling: 2950
+    uiuxpromax/ui-styling: 3000           # + the owner's UI rules line (D-067)
     addy/incremental-implementation: 2650
     menu: 2650
     # Step 6 group 1 (D-061, owner 2026-12-23): whole skills, held just above the size measured that day.
-    uiuxpromax/ui-ux-pro-max: 4150        # not new: first measured by a Step 6 scenario
+    uiuxpromax/ui-ux-pro-max: 4250        # not new: first measured by a Step 6 scenario; + the UI rules line (D-067)
     sysdesign/task-scheduling: 3750
     sysdesign/messaging-streaming: 3700
     sysdesign/load-balancing: 3650

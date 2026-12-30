@@ -4,6 +4,15 @@ All notable changes to Agylite (formerly Vikhyath AI Engineering OS) are documen
 
 ## [Unreleased]
 
+### Added
+- Five UI rules for everything Agylite designs: clear hierarchy, spacing on the 8px grid, four font sizes in the whole
+  app, layered glass panels and ambient light behind the page. They win over Taste's own bans on glass and glows.
+  `agylite design rules` shows them with the CSS.
+
+### Changed
+- `agylite design check` now **fails** on a fifth font size, spacing off the 8px grid, no glass or no ambient light. An
+  existing app that should keep its look sets its exceptions in DESIGN.md (`design_check_overrides`).
+
 ### Fixed
 - A change to what an existing agent, chatbot or model step does now starts with ECC's eval-first skill: add the eval case,
   run the evals, make the change, run them again. Before, such a request got the general feature skill.

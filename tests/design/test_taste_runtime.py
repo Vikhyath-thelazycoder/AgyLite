@@ -46,7 +46,11 @@ class TestTasteRuntime(unittest.TestCase):
 
     def test_commands_run_bundle_scripts_with_agylite_paths(self):
         argv, env = taste.command(self.bundle, self.home, "inspect", ["index.html", "--app"])
-        self.assertEqual(argv[1:], [str(self.bundle / taste.SKILL_SCRIPTS / "inspect.mjs"), "index.html", "--app"])
+        self.assertEqual(argv[1:], [str(self.bundle / taste.SKILL_SCRIPTS / "inspect.mjs"), "index.html", "--app",
+                                    "--allow", taste.OWNER_ALLOWS])   # D-067
+        argv, _ = taste.command(self.bundle, self.home, "inspect", ["index.html", "--allow", "mono"])
+        self.assertEqual(argv[-2:], ["--allow", "mono," + taste.OWNER_ALLOWS])
+        self.assertNotIn("--allow", taste.command(self.bundle, self.home, "lint", ["a.css"])[0])
         self.assertEqual(env["TASTE_SKILL_TMP"], str(self.home / "tmp" / "taste"))
         self.assertEqual(env["TASTE_SKILL_HISTORY"], str(self.home / "taste" / "history.json"))
         self.assertTrue((self.home / "tmp" / "taste").is_dir())

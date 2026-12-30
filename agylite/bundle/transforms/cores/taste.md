@@ -63,6 +63,14 @@ Run commands from the project's root. The scripts need Node 22+ and Chrome.
 
 ## House rules (the inspector measures them)
 
+**The owner's UI rules come first. Every page and app screen has all five, and they win over the section files and the
+dealt sheet** (CSS: `agylite design rules`; check: `agylite design check`):
+1. Hierarchy: one clear first thing on each screen, by size, weight and space.
+2. Spacing on the 8px grid; 4px only inside a component.
+3. Four font sizes in the whole app.
+4. Layered glass panels that float; text on them keeps 4.5:1.
+5. Ambient light behind the whole page.
+
 - Headlines two lines or fewer at every width: cut words, then widen, size last. A longer statement is a `<p>` or
   `<blockquote>` of 36px or less.
 - One `h1` on the first screen that says what this is; a heading on every section.
@@ -70,9 +78,9 @@ Run commands from the project's root. The scripts need Node 22+ and Chrome.
   desktop; neighbouring sections never share a layout.
 - One ground, one ink, one accent: the dealt palette. Never cream with terracotta or rust, never violet or indigo. Text
   in full ink, 16–20px, 45–75 characters a line.
-- Two typefaces at most, five sizes at most, left-aligned.
+- Two typefaces at most, left-aligned.
 - None of these: labels or pills above headings; monospace outside code; 01/02/03 numbering; hairlines or outlined
-  boxes; gradients (except a neutral scrim under text on a photo); shadows on things at rest; glows; glass; tiny
+  boxes; gradients, shadows and glows (except the glass, the ambient light and a scrim under text on a photo); tiny
   uppercase labels; icon-topped cards or rows of identical cards; emoji; blobs; fake dashboards; a styled accent word.
   Inside a 3D canvas the `agylite/design-three-d` guide decides light, glow and shadow; the page around it keeps these
   rules, real pictures included. Real code, tables, form fields and interface fragments marked `data-ui` keep their own conventions.

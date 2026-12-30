@@ -6,6 +6,9 @@ working files land in the project's `.taste-skill/`. Every call sets:
 - `TASTE_SKILL_HISTORY=<home>/taste/history.json`: draw.mjs remembers recent draws so consecutive projects do not look
   alike. Upstream keeps it in ~/.taste-skill; it is cross-project by design, so it moves to an Agylite-owned file
   (never into another project) rather than per project, which would defeat it.
+The owner's UI rules (D-067) ask for glass and ambient light, which Taste bans: `inspect` runs with those three rules
+allowed, and `draw` prints the owner's rules under its sheet. `lint` is unchanged, so a gradient or shadow outside the
+glass and the light still fails; the lines that are meant carry Taste's own `taste-skill-ignore` comment.
 Credentials never reach the scripts (assets.mjs is the only one that uses the network, and needs no key).
 Node >= 22 and a Chrome/Edge/Chromium are required (inspect, scenes); `status` says which is missing.
 """
@@ -22,6 +25,7 @@ BROWSERS = ("google-chrome", "google-chrome-stable", "chromium", "chromium-brows
 MAC_BROWSERS = ("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
                 "/Applications/Chromium.app/Contents/MacOS/Chromium",
                 "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge")
+OWNER_ALLOWS = "glass,gradient,shadow"   # inspect only
 SECRET = re.compile(r"(KEY|TOKEN|SECRET|PASSWORD|CREDENTIAL)", re.I)
 
 
@@ -86,12 +90,22 @@ def command(bundle_dir: Path | None, home: Path, script: str, args) -> tuple:
     d = scripts_dir(bundle_dir)
     if d is None:
         raise TasteError(health(bundle_dir, home)["reason"])
+    args = list(args)
+    if script == "inspect":
+        if "--allow" in args[:-1]:
+            args[args.index("--allow") + 1] += "," + OWNER_ALLOWS
+        else:
+            args += ["--allow", OWNER_ALLOWS]
     return [shutil.which("node") or "node", str(d / f"{script}.mjs"), *args], env_for(home)
 
 
 def run(bundle_dir, home, script, args, cwd: Path, capture=False) -> subprocess.CompletedProcess:
     argv, env = command(bundle_dir, home, script, args)
-    return subprocess.run(argv, cwd=cwd, env=env, capture_output=capture, text=True)
+    done = subprocess.run(argv, cwd=cwd, env=env, capture_output=capture, text=True)
+    if script == "draw" and not capture and done.returncode == 0 and not {"--json", "--list"} & set(args):
+        from ..design.tokens import ui_rules
+        print("\nThese win over the sheet above. " + ui_rules())
+    return done
 
 
 def self_test(bundle_dir: Path, home: Path, fixtures: Path) -> dict:

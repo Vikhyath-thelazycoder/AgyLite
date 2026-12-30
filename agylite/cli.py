@@ -1560,6 +1560,10 @@ def _design_cmd(args):
     from .paths import current_bundle
     from .runtimes import uiux
     project = _project_ref(args)
+    if args.design_cmd == "rules":   # D-067: the owner's UI rules with the CSS for glass and ambient light
+        from .paths import repo_root
+        print((repo_root() / "skills/agylite-design/references/ui-rules.md").read_text(encoding="utf-8").rstrip())
+        return 0
     if args.design_cmd == "taste":   # MP4 §1.3: Taste v2.1 scripts from the bundle, run in the project
         from .paths import agylite_home
         from .runtimes import taste
@@ -1616,7 +1620,8 @@ def _design_cmd(args):
             _print(result, True)
         else:
             for c in result["checks"]:
-                print(f"{c['status']:4}  {c['check']:15} {c['count']:>3} (limit {c['limit']})  {', '.join(map(str, c['values']))}")
+                fix = f"  → {c['why']}" if c["status"] == "FAIL" else ""
+                print(f"{c['status']:4}  {c['check']:16} {c['count']:>3} (limit {c['limit']})  {', '.join(map(str, c['values']))}{fix}")
             print(f"design check: {result['status']}" + ("" if result["design_md"] else " · no DESIGN.md"))
         return 1 if result["status"] == "FAIL" else 0
     try:
@@ -2375,7 +2380,10 @@ def build_parser():
     for dial in ("variance", "motion", "density"):
         q.add_argument(f"--{dial}", type=int, choices=range(1, 11), metavar="1-10")
     project_arg(q)
-    q = dsub2.add_parser("check", help="Design-token checks: accents, greys, radii, fonts (config/design.yaml)")
+    q = dsub2.add_parser("check", help="Design-token checks: accents, greys, radii, fonts, the owner's UI rules "
+                                           "(config/design.yaml)")
+    project_arg(q)
+    q = dsub2.add_parser("rules", help="The owner's UI rules, with the CSS for glass and ambient light")
     project_arg(q)
     q = dsub2.add_parser("extract", help="1-3 inspiration URLs → one DESIGN.md (designlang; MP4)")
     q.add_argument("urls", nargs="+")
